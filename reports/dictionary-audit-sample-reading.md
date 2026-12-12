@@ -1,48 +1,48 @@
 # Third blind reading of a sample of pages
 
-A third blind reading of 220 printed pages, drawn at random across the 17 page ranges of the [page-reading batches](dictionary-audit-page-reading-2.md), measures what the passes have left behind. Opus read each column of the sample by the batches' own method (the same column pieces and the same reader prompt, blind to the record), and the reading was compared with the record as it stands. The [ledger](dictionary-audit-sample-reading.jsonl) has a row for each difference.
+A third blind reading of 230 printed pages, drawn at random across the 17 page ranges of the [page-reading batches](dictionary-audit-page-reading-2.md), measures what the passes have left behind. Opus read each column of the sample by the batches' own method (the same column pieces and the same reader prompt, blind to the record), and the reading was compared with the record as it stands. The [ledger](dictionary-audit-sample-reading.jsonl) has a row for each difference.
 
-The sample reading has 541,272 words. It differs from the record in 1,379 places. 22 are corrected and 48 are held. That puts what the passes left behind at 0.13 differences per 1,000 words, counting the corrections and the held places, and 0.04 corrections per 1,000 words.
+The sample reading has 565,820 words. It differs from the record in 1,437 places. 23 are corrected and 50 are held. That puts what the passes left behind at 0.13 differences per 1,000 words, counting the corrections and the held places, and 0.04 corrections per 1,000 words.
 
 ## The sample
 
-The pages of each range were shuffled with `random.Random(20261121)`, the ranges were taken in a shuffled order, and pages were drawn round-robin across them, leaving out the 145 pages of the 10 November benchmark (`sample-reading-plan.json` in `.context/dictionary-audit/exhaustive/`). Printed pages read: 1, 5, 6, 11, 12, 18, 22, 23, 24, 34, 39, 47, 49, 53, 79, 82, 84, 106, 109, 110, 117, 125, 127, 135, 139, 150, 172, 176, 178, 180, 185, 188, 189, 200, 215, 220, 233, 238, 246, 251, 257, 264, 265, 284, 287, 288, 292, 296, 301, 320, 334, 336, 353, 356, 358, 372, 383, 393, 402, 420, 421, 428, 431, 432, 444, 462, 481, 482, 489, 510, 513, 517, 528, 529, 537, 539, 540, 543, 552, 565, 582, 590, 593, 595, 599, 601, 602, 620, 623, 631, 649, 666, 683, 693, 696, 702, 717, 722, 725, 730, 742, 745, 746, 747, 756, 783, 785, 790, 794, 795, 802, 805, 810, 820, 825, 837, 847, 851, 861, 865, 868, 888, 891, 901, 919, 921, 927, 930, 933, 935, 969, 970, 971, 974, 1002, 1008, 1022, 1027, 1030, 1033, 1044, 1045, 1046, 1062, 1063, 1064, 1068, 1071, 1088, 1089, 1093, 1096, 1140, 1150, 1156, 1164, 1168, 1185, 1191, 1194, 1195, 1200, 1207, 1215, 1231, 1235, 1238, 1239, 1261, 1262, 1263, 1281, 1291, 1292, 1295, 1301, 1306, 1310, 1311, 1323, 1327, 1381, 1386, 1392, 1404, 1406, 1433, 1435, 1436, 1437, 1443, 1450, 1451, 1453, 1463, 1473, 1496, 1497, 1510, 1515, 1519, 1524, 1529, 1530, 1541, 1542, 1560, 1563, 1575, 1585, 1595, 1600, 1615, 1626, 1631, 1638, 1642, 1647, 1649, 1666.
+The pages of each range were shuffled with `random.Random(20261121)`, the ranges were taken in a shuffled order, and pages were drawn round-robin across them, leaving out the 145 pages of the 10 November benchmark (`sample-reading-plan.json` in `.context/dictionary-audit/exhaustive/`). Printed pages read: 1, 5, 6, 11, 12, 18, 22, 23, 24, 34, 39, 47, 49, 53, 79, 82, 84, 106, 109, 110, 117, 118, 125, 127, 135, 139, 150, 172, 176, 178, 180, 185, 188, 189, 200, 215, 220, 233, 238, 246, 251, 257, 264, 265, 284, 287, 288, 292, 296, 301, 320, 334, 336, 353, 356, 358, 364, 372, 383, 393, 402, 420, 421, 428, 431, 432, 444, 462, 481, 482, 489, 510, 513, 517, 528, 529, 537, 539, 540, 543, 552, 565, 582, 590, 593, 595, 599, 601, 602, 620, 623, 631, 649, 666, 678, 683, 693, 696, 702, 717, 722, 725, 730, 742, 745, 746, 747, 756, 783, 785, 790, 794, 795, 802, 805, 810, 820, 825, 837, 839, 847, 851, 861, 865, 868, 888, 891, 901, 908, 919, 921, 927, 930, 933, 935, 969, 970, 971, 974, 1002, 1008, 1022, 1027, 1030, 1033, 1044, 1045, 1046, 1051, 1062, 1063, 1064, 1068, 1071, 1088, 1089, 1093, 1096, 1134, 1140, 1150, 1156, 1164, 1168, 1185, 1191, 1194, 1195, 1200, 1207, 1215, 1230, 1231, 1235, 1238, 1239, 1261, 1262, 1263, 1281, 1291, 1292, 1295, 1301, 1306, 1310, 1311, 1323, 1327, 1381, 1386, 1392, 1404, 1406, 1433, 1435, 1436, 1437, 1443, 1450, 1451, 1453, 1463, 1473, 1496, 1497, 1510, 1515, 1519, 1524, 1529, 1530, 1541, 1542, 1548, 1560, 1563, 1575, 1585, 1595, 1600, 1615, 1626, 1631, 1638, 1642, 1647, 1649, 1662, 1666.
 
 ## What the differences are
 
 | Where the difference lies      | Differences |
 | ------------------------------ | ----------: |
-| In a registered later addition |         654 |
-| In the text itself             |         331 |
-| A genus the print abbreviates  |         155 |
-| Text only GCIDE has            |          73 |
-| Unreadable in the reading      |          63 |
-| Inside braces                  |          41 |
-| Inside inflected-form brackets |          33 |
+| In a registered later addition |         686 |
+| In the text itself             |         346 |
+| A genus the print abbreviates  |         159 |
+| Text only GCIDE has            |          75 |
+| Unreadable in the reading      |          64 |
+| Inside braces                  |          43 |
+| Inside inflected-form brackets |          35 |
 | In a pronunciation             |          24 |
 | A source mark                  |           5 |
 
-An open difference is settled only where two certain readings agree against the record: the new blind reading, and a blind reading by Opus of a strip of the 1898 printing that reads as the print. The 1898 strip reads as the new reading in 228 of the 331 open differences. Sense numbers and letters count as structure, as the senses-5 lesson describes, and are not changed here.
+An open difference is settled only where two certain readings agree against the record: the new blind reading, and a blind reading by Opus of a strip of the 1898 printing that reads as the print. The 1898 strip reads as the new reading in 234 of the 346 open differences. Sense numbers and letters count as structure, as the senses-5 lesson describes, and are not changed here.
 
 Under the ruling of 12 December 2026 that the print is the source of truth, a definition or etymology that GCIDE rewrote in the printed one's place is restored as a unit where every reading of the page and the 1898 strip agree on the printed text. Where Gutenberg's transcription of the 1913 printing agrees with the record and not with the older pages, the 1913 printing revised the passage, and the record stands. Later text that only GCIDE has, such as a later synonym line, stays after the printed text and is registered as a later addition. Each step compares every page read so far with the record as it stands, so the counts of earlier pages change as the record is corrected.
 
 | Outcome                                                                                                                                        | Differences |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------: |
-| Corrected                                                                                                                                      |          22 |
-| In a registered later addition                                                                                                                 |         675 |
-| A genus the print abbreviates                                                                                                                  |         155 |
-| The 1898 reading does not side with the new reading                                                                                            |          74 |
-| Text only GCIDE has                                                                                                                            |          73 |
-| Unreadable in the reading                                                                                                                      |          63 |
-| The source batch already decided this place                                                                                                    |          55 |
-| By hand, comparison artifact                                                                                                                   |          43 |
-| Inside braces                                                                                                                                  |          41 |
-| Inside inflected-form brackets                                                                                                                 |          33 |
+| Corrected                                                                                                                                      |          23 |
+| In a registered later addition                                                                                                                 |         707 |
+| A genus the print abbreviates                                                                                                                  |         159 |
+| The 1898 reading does not side with the new reading                                                                                            |          80 |
+| Text only GCIDE has                                                                                                                            |          75 |
+| Unreadable in the reading                                                                                                                      |          64 |
+| The source batch already decided this place                                                                                                    |          59 |
+| By hand, comparison artifact                                                                                                                   |          44 |
+| Inside braces                                                                                                                                  |          43 |
+| Inside inflected-form brackets                                                                                                                 |          35 |
 | In a pronunciation                                                                                                                             |          24 |
 | Page edge                                                                                                                                      |          18 |
+| Structure                                                                                                                                      |          15 |
 | By hand, reading artifact                                                                                                                      |          14 |
-| Structure                                                                                                                                      |          14 |
-| By hand, a misprint the record corrects                                                                                                        |          13 |
+| By hand, a misprint the record corrects                                                                                                        |          14 |
 | By hand, the alignment is unclear and the place needs a hand reading                                                                           |          13 |
 | By hand, an abbreviated compound heading in the print, which the record spells out                                                             |          10 |
 | By hand, Gutenberg's 1913 text agrees with the record, so the 1913 printing revised the definition, and the later printing stands              |           8 |
@@ -58,10 +58,11 @@ Under the ruling of 12 December 2026 that the print is the source of truth, a de
 | By hand, Gutenberg's 1913 text agrees with the record, so the 1913 printing revised the name to Erigeron annuus, and the later printing stands |           1 |
 | By hand, h and k in a transliteration, and the Gutenberg text has neither reading                                                              |           1 |
 | By hand, the record holds the 1913 Supplement's etymology and label in place of the main printed ones, which Gutenberg's 1913 text also prints |           1 |
+| By hand, the 1898 strip located Wood nymph's "Any one of several species" instead, so no second printing reads Wood engraver                   |           1 |
 
 ## Cost
 
-660 Opus calls read the 660 columns and 58 read the 1898 strips. No Fable calls.
+690 Opus calls read the 690 columns and 60 read the 1898 strips. No Fable calls.
 
 ## Limits
 
