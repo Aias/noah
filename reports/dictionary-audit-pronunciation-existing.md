@@ -44,28 +44,28 @@ Corrections include "(fẽr)" to "(fĭp′p’l)" under Fipple; "(să′chem)"
 
 ## Read again by another model family
 
-The page readings question none of the pronunciations below together, so no closer reading had covered them. On 2026-12-12 GPT-6.3-Astra, which belongs to another model family than the page readers, read 2,912 of them blind on an enlarged crop of the 1898 printing. 0 are corrected. The [ledger](dictionary-audit-pronunciation-existing-2.jsonl) has a row for each.
+The page readings question none of the pronunciations below together, so no closer reading had covered them. On 2026-12-12 GPT-6.3-Astra, which belongs to another model family than the page readers, read 3,880 of them blind on an enlarged crop of the 1898 printing. 32 are corrected. The [ledger](dictionary-audit-pronunciation-existing-2.jsonl) has a row for each.
 
 | How the record stands against the page readings                      | Entries |  Read | Corrected | Waits for another reading |
 | -------------------------------------------------------------------- | ------: | ----: | --------: | ------------------------: |
 | It sides with one page reading at every letter                       |   2,438 | 2,432 |         0 |                         7 |
 | Both page readings match it                                          |  14,281 |   320 |         0 |                         0 |
-| It has a mark of a kind readers miss that neither page reading gives |   1,132 |   160 |         0 |                         0 |
+| It has a mark of a kind readers miss that neither page reading gives |   1,132 | 1,128 |        32 |                         1 |
 
 A pronunciation changes only where Astra's reading and one other reading give the same letters, stresses and marks. The other reading is one of the two page readings, or a further blind reading of a taller crop by Opus. Where the change would take away a mark of a kind readers miss, such as the tick on a long vowel, or turn two dots below a vowel into one, a page reading does not count, because two readers can miss the same mark: Astra and a page reading both lack the tick that the print has under Bicaudate. The weight of an accent changes only where Astra and a further reading of the crop give the same weights.
 
-Corrections include .
+Corrections include "(ē̍-rōs′)" to "(ē-rōs′)" under AErose; "(-bē̍rz)" to "(-bērz)" under Barbiers; "(-wạrdˊ)" to "(-wa̤rdˊ)" under Bearward; "(ạlˊ)" to "(a̤lˊ)" under Brad awl; "(jō̍ˊhăn-nē′an)" to "(jōˊhăn-nē′an)" under Johannean; "(fĭ-sŏs′tō̍-mŭs)" to "(fī̍-sŏs′tō̍-mŭs)" under Physostomous.
 
 | Why the others stay                                                                                                                     | Entries |
 | --------------------------------------------------------------------------------------------------------------------------------------- | ------: |
-| Astra gives the same letters, stresses, marks and weights                                                                               |   2,302 |
-| Astra gives the same letters, stresses and marks                                                                                        |     477 |
-| The entry has changed since it was read                                                                                                 |     107 |
-| Astra finds no pronunciation in the crop                                                                                                |      11 |
+| Astra gives the same letters, stresses, marks and weights                                                                               |   3,157 |
+| Astra gives the same letters, stresses and marks                                                                                        |     556 |
+| The entry has changed since it was read                                                                                                 |     106 |
+| Astra finds no pronunciation in the crop                                                                                                |      13 |
 | The crop cut to show the entry alone shows another headword of the same spelling                                                        |       3 |
+| Astra and a reading of the page lack a mark that readers miss and the record has                                                        |       3 |
 | Astra gives a reading that no other reader gives, and a further reading gives the pronunciation of the record                           |       3 |
 | It holds something other than a respelling                                                                                              |       3 |
-| Astra and a reading of the page lack a mark that readers miss and the record has                                                        |       2 |
 | Astra gives a reading that no other reader gives                                                                                        |       2 |
 | The record prints only the end of the pronunciation and the crop shows a whole one, which belongs to another entry of the same spelling |       1 |
 | The reading is that of an entry with the same headword                                                                                  |       1 |
