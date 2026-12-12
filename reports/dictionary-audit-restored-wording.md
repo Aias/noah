@@ -1,6 +1,6 @@
 # Restored wording
 
-GCIDE, the electronic text this dictionary descends from, rewrote some of Webster's definitions after 1913. This pass returns the printed wording to 347 passages in 343 entries. It follows the ruling of December 12, 2026: the print is the source of truth over the earlier digitization wherever the print is read with confidence. The [ledger](dictionary-audit-restored-wording.jsonl) has a row for each passage, with the text before and after and the printed text it rests on.
+GCIDE, the electronic text this dictionary descends from, rewrote some of Webster's definitions after 1913. This pass returns the printed wording to 347 passages in 343 entries, and the printed order, spelling or division to 25 more. It follows the ruling of December 12, 2026: the print is the source of truth over the earlier digitization wherever the print is read with confidence. The [ledger](dictionary-audit-restored-wording.jsonl) has a row for each passage, with the text before and after and the printed text it rests on.
 
 | Entry       | GCIDE                                                                                                     | Print                                                                                                                             |
 | ----------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -12,7 +12,7 @@ GCIDE, the electronic text this dictionary descends from, rewrote some of Webste
 ## What changes for a reader
 
 - **Some definitions become cross-references.** The print defines the word once, under the spelling it prefers. Hello reads "See HALLOO", Entrench "See INTRENCH", Kilter "See KELTER", Lectern "See LECTURN" and Pinocle "See PENUCHLE". Every such reference has an entry to lead to.
-- **Science and medicine stand as they did in 1913.** Platinum, Thyroid, Virus and the rare earths lose their modern wording.
+- **Science and medicine stand as they did in 1913.** Platinum, Thyroid and the rare earths lose their modern wording.
 - **Senses that GCIDE split are one sense again**, and the senses after them are renumbered.
 - **Twelve names leave the search index** because only GCIDE's wording carried them: naval code, deflowered, deflowering, dourikuli, kowtowed, kowtowing, to be off one's feed, orangutang, penny pincher, ulterior motive, to yield the breath up and to yield the ghost up.
 
@@ -26,5 +26,18 @@ Text that only GCIDE has stays where it is separate from the rewriting: synonym 
 4. Passages a crop cut short were read by eye on the page. Joule rests on the 1907 page and the 1913 transcription, because the 1898 printing has an earlier definition. Neodymium rests on the 1913 transcription alone, because both scans have an earlier definition.
 
 Two proposals were refused because later printings read as the record does. Bossy's etymology matches the 1913 transcription. Transfigurate's quotation, "High heaven is there, transfused, transfigurated", is in the 1895 printing and gone from the 1898 printing and the 1913 transcription.
+
+## Order, spelling and entries
+
+The same ruling settles 35 further holds. Each was compared with both scans, the 1898 printing and the 1913 transcription.
+
+- **Printed order, 12 entries.** GCIDE had moved words without changing them. Force opens again with "Strength or energy of body or mind", and Supplant's second sense with "To remove or displace by stratagem".
+- **Printed headword, 3 entries.** Centiped, Gendarmery and Matzoth take the spelling the print heads them with. The earlier spellings, Centipede, Gendarmerie and Matzoh, still find them.
+- **Entries the print sets on their own, 6.** Orgies, Arm's end, Y-, Inosite and Jaganatha have records, and the verb Gouge returns to Gouge from Bouge.
+- **Repeats, 2 entries.** Aristarchy and Asphaltite lose a second copy that the print does not have.
+- **Single passages.** Exchange ends its sixth sense as printed, and Escape's later botanical sense follows the printed senses as 8.
+- **Kept, 7 entries.** Cliency, Isochroous, Quandong and Nebulosity stand as they are, because the 1913 transcription agrees with the record against the older scans. Even's "5." is in the 1907 printing alone. Body and Tail already have their printed senses in order.
+
+Virus has its later sense on submicroscopic viruses again, as 3 after the printed senses. The first pass had removed it with the rewritten text. A check of the other 346 passages for a definition or note whose words were lost found no second case.
 
 527 rows of the [later-additions register](dictionary-later-additions.md) marked text that this pass replaced, and are retired. 13 new rows mark the later text it kept.
