@@ -87,6 +87,14 @@ describe('dictionary source restoration', () => {
     const $ = cheerio.load(entrySource(key));
     expect($('.pr i').text()).toMatch(/^[ae]$/);
   });
+
+  test('sets a label inside a pronunciation as a word, not as reduced vowels', () => {
+    const label = /[ (](?:[a-z]*<i class="it">[a-z]<\/i>){2,}[a-z]*[ ,;)-]/i;
+    const broken = [...source].filter(([, html]) =>
+      [...html.matchAll(/<div class="pr">(.*?)<\/div>/g)].some(([, text]) => label.test(text))
+    );
+    expect(broken.map(([key]) => key)).toEqual([]);
+  });
 });
 
 test.each([

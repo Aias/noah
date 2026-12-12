@@ -175,6 +175,10 @@ Astra's accent weights were measured before any of them counted. On 60 pronuncia
 
 The pronunciations written from the two page readings alone had no closer reading, and the audit above put their error at about one wrong mark in 180. Each is now read again on an enlarged crop of the 1898 printing. 37,908 have been read so far. The closer reading confirms 37,550. Where it differs, a second closer reading is made, and the pronunciation changes only where the two closer readings agree with each other: 334 corrections so far. 24 still differ after two closer readings and stay as they are, and 0 wait for their second reading.
 
+## Labels inside a pronunciation
+
+Some pronunciations hold a label beside the respelling, as in "(kŏm′pōrt; _formerly_ kŏm-pōrt′)". In 40 entries the label's vowels had been set italic one at a time, the notation for a reduced vowel, so Comport read "f_o_rm_e_rly". Each label now has the type of the 1898 page. Most are italic. "Turkish" in Cadi, "in solmization" in Ut and the references, such as "see Dis-" in Disband, are roman. `scripts/dictionary-source.test.ts` checks for the fault.
+
 ## Limits and remaining work
 
 - 109 printed pronunciations are not yet in the record: 65 that could hide a missed mark or do not line up with the headword, and 44 where the readers differ. Most wait on the weight of an accent, on an entry that holds several headwords, or on a second reader for a reading that only one gives.
