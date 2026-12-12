@@ -4,18 +4,18 @@
 
 ## Counts
 
-12,750 rows over 10,169 keys.
+12,648 rows over 10,100 keys.
 
 | category             | entry |  span |  total |
 | -------------------- | ----: | ----: | -----: |
-| `wordnet`            |    40 |    40 |     80 |
+| `wordnet`            |    40 |    38 |     78 |
 | `gcide-editor`       |    63 |   139 |    202 |
 | `supplement-1913`    | 3,429 |   917 |  4,346 |
-| `later-unattributed` | 2,083 | 5,785 |  7,868 |
-| `uncertain`          |    74 |   180 |    254 |
-| total                | 5,689 | 7,061 | 12,750 |
+| `later-unattributed` | 2,080 | 5,696 |  7,776 |
+| `uncertain`          |    73 |   173 |    246 |
+| total                | 5,685 | 6,963 | 12,648 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 7,061 span rows, 6,936 have an `owner` pointer and 125 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 6,963 span rows, 6,841 have an `owner` pointer and 122 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -45,14 +45,14 @@ Spans from classification batch 2 have no `surveyHunkId`. Each is a reviewed run
 
 | Outcome                                                        |  Rows |
 | -------------------------------------------------------------- | ----: |
-| Span absent from both readings, no longer `uncertain`          | 2,819 |
-| Span printed in both readings, removed from the register       |   497 |
+| Span absent from both readings, no longer `uncertain`          | 2,738 |
+| Span printed in both readings, removed from the register       |   592 |
 | Span partly printed, cut to the words that both readings lack  |    24 |
-| Entry printed in both readings, entry row removed              |   285 |
-| Entry kept, because the readings do not show the same entry    |    18 |
+| Entry printed in both readings, entry row removed              |   289 |
+| Entry kept, because the readings do not show the same entry    |    14 |
 | `later-unattributed` span found in Gutenberg's 1913 Supplement |     7 |
 
-A span that both readings lack becomes `supplement-1913` when the same words stand in the key's Gutenberg Supplement paragraph, and `later-unattributed` otherwise. Where a printed entry also holds later words, such as Azederach's "of the mahogany family, native to Northern India and China", those words become span rows. `uncertain` falls from 3,593 rows to 254: spans on which the readers differ or that occur several times in their entry, and entries that only one reading shows or that no page reading covers.
+A span that both readings lack becomes `supplement-1913` when the same words stand in the key's Gutenberg Supplement paragraph, and `later-unattributed` otherwise. Where a printed entry also holds later words, such as Azederach's "of the mahogany family, native to Northern India and China", those words become span rows. `uncertain` falls from 3,593 rows to 246: spans on which the readers differ or that occur several times in their entry, and entries that only one reading shows or that no page reading covers.
 
 Reviewed entry rows bind source tags to the exact paragraphs supplying the current text. Separate normalized headings and absent GCIDE senses retain their own provenance. A mixed paragraph does not establish that every word came from its latest contributor. [Own-compounds-1/2](dictionary-audit-own-compounds-2.md) corrects six rows under this distinction. [Own-compounds-3-6](dictionary-audit-own-compounds-3-6.md) corrects seven more entry rows and adds Humming bird, whose additional text has no identified contributor. The sole span pointer on its changed owner keys, Lancet's knife-like fragment, retains its matching lexical context.
 
