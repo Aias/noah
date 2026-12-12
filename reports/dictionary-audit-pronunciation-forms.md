@@ -58,12 +58,11 @@ Both readers print 174 forms with a pronunciation that the record's entry does n
 
 ## The record's own form pronunciations
 
-The record already had a pronunciation after 8,412 forms. 166 of them are questioned by both page readings in a letter, a stress or a mark that readers do not miss, as in the [audit of existing headword pronunciations](dictionary-audit-pronunciation-existing.md). Each was read again by Opus on an enlarged crop of the form's line in the 1898 printing, and by Fable where the Opus reading differs from the record. 54 are corrected where the two closer readings agree letter for letter and mark for mark, under the same rules as that audit: a mark of a kind readers miss stays where the record has it, a stressed vowel keeps its mark, and a pronunciation the record spells out is not shortened. The record's accent weights are kept where the stresses stand as they did. The [ledger](dictionary-audit-pronunciation-forms-existing.jsonl) has a row for each form read.
+The record already had a pronunciation after 8,412 forms. 168 of them are questioned by both page readings in a letter, a stress or a mark that readers do not miss, as in the [audit of existing headword pronunciations](dictionary-audit-pronunciation-existing.md). Each was read again by Opus on an enlarged crop of the form's line in the 1898 printing, and by Fable where the Opus reading differs from the record. 58 are corrected where the two closer readings agree letter for letter and mark for mark, under the same rules as that audit: a mark of a kind readers miss stays where the record has it, a stressed vowel keeps its mark, and a pronunciation the record spells out is not shortened. The record's accent weights are kept where the stresses stand as they did. The [ledger](dictionary-audit-pronunciation-forms-existing.jsonl) has a row for each form read.
 
 | Why the record stays                             | Forms |
 | ------------------------------------------------ | ----: |
 | The closer reading confirms the record           |    88 |
 | The record spells out what the print abbreviates |    18 |
-| The two closer readings differ                   |     4 |
+| The two closer readings differ                   |     3 |
 | It holds something other than a respelling       |     1 |
-| The weight of an accent is not known             |     1 |

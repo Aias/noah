@@ -1,6 +1,6 @@
 # Headword pronunciation pass
 
-The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,362 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,931 additions and 2,078 replacements needed a closer reading of an enlarged crop. 89,260 headwords now carry a whole pronunciation.
+The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,362 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,931 additions and 2,078 replacements needed a closer reading of an enlarged crop. 89,288 headwords now carry a whole pronunciation.
 
 A pronunciation is added from the page readings only where both readers give the same marks and the reading falls outside the cases where readers are known to miss a mark. 64 printed pronunciations stay out for now. Each has a row in its ledger that says why.
 
