@@ -42,6 +42,32 @@ Corrections include "(fẽr)" to "(fĭp′p’l)" under Fipple; "(să′chem)"
 | The crop did not show the entry                                     |       3 |
 | The headword's own stress marks are unsound                         |       2 |
 
+## Read again by another model family
+
+The page readings question none of the pronunciations below together, so no closer reading had covered them. On 2026-12-12 GPT-6.3-Astra, which belongs to another model family than the page readers, read 2,912 of them blind on an enlarged crop of the 1898 printing. 111 are corrected. The [ledger](dictionary-audit-pronunciation-existing-2.jsonl) has a row for each.
+
+| How the record stands against the page readings                      | Entries |  Read | Corrected | Waits for another reading |
+| -------------------------------------------------------------------- | ------: | ----: | --------: | ------------------------: |
+| It sides with one page reading at every letter                       |   2,438 | 2,432 |       103 |                         7 |
+| Both page readings match it                                          |  14,281 |   320 |         4 |                         0 |
+| It has a mark of a kind readers miss that neither page reading gives |   1,132 |   160 |         4 |                         0 |
+
+A pronunciation changes only where Astra's reading and one other reading give the same letters, stresses and marks. The other reading is one of the two page readings, or a further blind reading of a taller crop by Opus. Where the change would take away a mark of a kind readers miss, such as the tick on a long vowel, or turn two dots below a vowel into one, a page reading does not count, because two readers can miss the same mark: Astra and a page reading both lack the tick that the print has under Bicaudate. The weight of an accent changes only where Astra and a further reading of the crop give the same weights.
+
+Corrections include "(-tū-al; 135)" to "(-tū̍-al; 135)" under Actual; "(ăl′ĭ-trŭnk)" to "(ăl′ĭ-trŭṉk)" under Alitrunk; "(ăm′bō)" to "(ăm′bō̍)" under Ambo; "(är′gō)" to "(är′gō̍)" under Argo; "(bē̍-kwēth′ȧ-b’l)" to "(bē̍-kwēt͟h′ȧ-b’l)" under Bequeathable; "(brṳˊmâr′)" to "(brụˊmâr′)" under Brumaire.
+
+| Why the others stay                                                                                           | Entries |
+| ------------------------------------------------------------------------------------------------------------- | ------: |
+| Astra gives the same letters, stresses, marks and weights                                                     |   2,298 |
+| Astra gives the same letters, stresses and marks                                                              |     477 |
+| Astra finds no pronunciation in the crop                                                                      |      12 |
+| The crop cut to show the entry alone shows another headword of the same spelling                              |       3 |
+| Astra gives a reading that no other reader gives, and a further reading gives the pronunciation of the record |       3 |
+| It holds something other than a respelling                                                                    |       3 |
+| Astra and a reading of the page lack a mark that readers miss and the record has                              |       2 |
+| Astra gives a reading that no other reader gives                                                              |       2 |
+| The reading is that of an entry with the same headword                                                        |       1 |
+
 ## Limits
 
 - Only pronunciations after a headword are covered, and only where both readers pair the entry with a printed one.
