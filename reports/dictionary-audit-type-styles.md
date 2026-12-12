@@ -31,7 +31,7 @@ The print sets its text in four styles: roman, italic, bold and small capitals. 
 
 ## Method
 
-1. Each word of the record was tied to its box on the 1895 scan through the first blind page reading. 3,449,836 words have a box, and 221,401 more have a box interpolated from their neighbours on the line. Pronunciations, headwords and part-of-speech labels are left out, because the site sets their style by design.
+1. Each word of the record was tied to its box on the scans of the 1907 printing (A to M) and the 1895 printing (N to Z) through the first blind page reading. 3,449,836 words have a box, and 221,401 more have a box interpolated from their neighbours on the line. Pronunciations, headwords and part-of-speech labels are left out, because the site sets their style by design.
 2. A small image classifier learned the four styles from the record's own tags on half the pages and judged the other half, both ways round. No word was judged by a model that had trained on it. It agrees with the record on 99.8% of the words.
 3. The lines where it disagrees or is unsure went to blind readers: 4,339 lines in the first round and 48,948 in two later ones. Opus read every line. GPT-6.3-Astra, a model of another family, read every line of the first round and the 1,098 lines of the later rounds and the random samples where Opus contradicted the record. No reader saw the record.
 4. A correction needs two readers to give the same style, and the words beside it on the line to match the record, so that a word is not compared with the same word elsewhere on the line. Fable read the 72 lines where the first two readers differ, and two of the three decide.
