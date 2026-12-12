@@ -33,7 +33,7 @@ Land urchin awaits an eligible witness establishing omission from the Land-owned
 
 ## Questions for the person
 
-The holds sweep of 2026-11-21 tested every open row against the record on `closer-readings-resume` and the two blind page readings, and closed two whose answer was already in the record: Ship's "To take ship" and Island's "īgland", both restored by page-reading batch 10. The 209 open rows and the held pronunciations group by the single ruling that would settle them, largest first. Each row's `reason` gives its own evidence.
+The holds sweep of 2026-11-21 tested every open row against the record on `closer-readings-resume` and the two blind page readings, and closed two whose answer was already in the record: Ship's "To take ship" and Island's "īgland", both restored by page-reading batch 10. The 210 open rows and the held pronunciations group by the single ruling that would settle them, largest first. Each row's `reason` gives its own evidence.
 
 | Group | Rows | Ruling that settles it                                                                                                                          |
 | ----- | ---: | ----------------------------------------------------------------------------------------------------------------------------------------------- |
