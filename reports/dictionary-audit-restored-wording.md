@@ -1,6 +1,6 @@
 # Restored wording
 
-GCIDE, the electronic text this dictionary descends from, rewrote some of Webster's definitions after 1913. This pass returns the printed wording to 357 passages in 353 entries, restores 17 printed passages that the record had lost, and returns the printed order, spelling or division to 26 more entries. It follows the ruling of December 12, 2026: the print is the source of truth over the earlier digitization wherever the print is read with confidence. The [ledger](dictionary-audit-restored-wording.jsonl) has a row for each passage, with the text before and after and the printed text it rests on.
+GCIDE, the electronic text this dictionary descends from, rewrote some of Webster's definitions after 1913. This pass returns the printed wording to 361 passages in 357 entries, restores 25 printed passages that the record had lost, and returns the printed order, spelling or division to 29 more. It follows the ruling of December 12, 2026: the print is the source of truth over the earlier digitization wherever the print is read with confidence. The [ledger](dictionary-audit-restored-wording.jsonl) has a row for each passage, with the text before and after and the printed text it rests on.
 
 | Entry       | GCIDE                                                                                                     | Print                                                                                                                             |
 | ----------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -44,12 +44,25 @@ Virus has its later sense on submicroscopic viruses again, as 3 after the printe
 
 ## Printed text the record lacked
 
-A second pass compared 194 entries whose page readings hold text that the record does not. Most of their differences called for no change, because the record writes a verb's inflected forms another way, keeps the text under a neighbouring entry, or carries the 1913 Supplement's revision of the definition. Both page readings and Gutenberg's 1913 text had to agree on every restored word, and a third model proofread each draft blind against the readings. 28 passages in 28 entries changed.
+A second pass compared 194 entries whose page readings hold text that the record does not. Both page readings and Gutenberg's 1913 text had to agree on every restored word. Where Gutenberg's typists erred, archive.org's text search of the 1913 printing decided, and a third model proofread each draft blind against the readings. 43 passages in 43 entries changed.
 
-- **Lost text, 17 entries.** Gee and Page each regain a printed verb, so Page opens again with "To attend (one) as a page. [Obs.] Shak." Hit regains its compounds Base hit, Safe hit and Sacrifice hit, and Weeping its Weeping willow. Poteen regains its Irish etymology and the spellings potheen and potteen, and Electrocute its label "[Recent; Newspaper words]".
-- **Rewritten text, 10 entries.** Mimeograph is again "An autographic stencil copying device invented by Edison." Awash is "said of a rock or strip of shore, or (Naut.) of an anchor, etc., when flush with the surface of the water". Kelter is "[Written also kilter.] [Colloq.]", where GCIDE had called it the British spelling.
-- **Order, 1 entry.** Petrify quotes De Quincey before George Eliot, as printed.
+| Entry          | GCIDE                                                                                         | Print                                                                                                            |
+| -------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Mimeograph     | A copying device that uses a stencil through which ink is pressed; it was invented by Edison. | An autographic stencil copying device invented by Edison.                                                        |
+| Morse alphabet | same as Morse code.                                                                           | A telegraphic alphabet in very general use, invented by Samuel F. B. Morse, the inventor of Morse's telegraph. … |
+| Tuna, 2d       | 1. Any one of several species of large oceanic fishes … 2. The bonito, 2.                     | (Zoöl.) (a) The tunny. (b) The bonito, 2.                                                                        |
+| Page           | (no verb)                                                                                     | Page, v. t. To attend (one) as a page. [Obs.] _Shak._                                                            |
 
-Ostracize takes back its printed sense "To banish from society; to put under the ban", with its source Marvell. GCIDE's sentence on formal and informal ostracism follows as a note. 15 rows of the [later-additions register](dictionary-later-additions.md) marked text that this pass replaced, and are retired.
+- **Lost text, 25 entries.** Gee and Page each regain a printed verb. Grass regains the printed list of 54 grasses before Wood grass, the one GCIDE kept. Knock regains its phrases from "To knock down" to "To knock up", Hit its compounds Base hit, Safe hit and Sacrifice hit, and Park its Park of artillery and Park phaeton. Chic and Jumper regain the printed nouns that stood before the 1913 Supplement's entries, and Delf its "Same as Delftware". Poteen regains its Irish etymology, and Electrocute and Stop-over their labels.
+- **Rewritten text, 14 entries.** Besides Mimeograph, Morse alphabet and Tuna, Awash is again "said of a rock or strip of shore, or (Naut.) of an anchor, etc., when flush with the surface of the water", and Kelter is "[Written also kilter.] [Colloq.]", where GCIDE had called it the British spelling.
+- **Order and entries, 4 records.** Petrify quotes De Quincey before George Eliot. Locke's "The conceits of a warmed or overweening brain" returns from Overweening to Overweener. The verb "To place in huts" returns from Hutch to Hut, which a Gutenberg typist had misread as Hutch.
 
-Kangaroo rat is held, because the print sets it under both Kangaroo and Rat and a second copy would leave its search name ambiguous.
+Later text stays after the printed text. Ostracize keeps GCIDE's sentence on formal and informal ostracism as a note, Tuna its note on related species, Flunk its sense "To fail to pass (a test, examination, or course of study)" as 2, and Amyloid its synonym list. 21 rows of the [later-additions register](dictionary-later-additions.md) marked text that this pass replaced, and are retired. 3 new rows mark the later text it kept.
+
+The other differences needed no change.
+
+- **The record writes the text another way, 71 entries.** In 31 the readings carry a verb's inflected forms, which the record spells out. In 32 the difference is spacing, a label or a reader's repeated line. In 8 the record writes a genus in full that the print abbreviates.
+- **A neighbouring entry holds the text, 38 entries.** The record keeps it under its own key, such as Bangue beside Bang, or Breast's "A torus" under Breast.
+- **The 1913 Supplement revised the definition, 38 entries.** Argon, Helium, Paranoia and Spectroscopy carry the revision that the Supplement printed in place of the main definition.
+- **The 1913 printing differs, 4 entries.** Gutenberg agrees with the record or lacks the passage in Offshoot, Pyramid, Pastor and Ure.
+- **Held, 2 entries.** The print sets Kangaroo rat under both Kangaroo and Rat, and a second copy would leave its search name ambiguous. Wich's "A variant of 1st Wick" would link to the candle wick, because the record keeps the village Wick under the key Wich.
