@@ -4,18 +4,18 @@
 
 ## Counts
 
-12,679 rows over 10,118 keys.
+12,682 rows over 10,119 keys.
 
 | category             | entry |  span |  total |
 | -------------------- | ----: | ----: | -----: |
 | `wordnet`            |    40 |    38 |     78 |
 | `gcide-editor`       |    60 |   128 |    188 |
-| `supplement-1913`    | 3,443 | 1,100 |  4,543 |
-| `later-unattributed` | 2,080 | 5,545 |  7,625 |
+| `supplement-1913`    | 3,443 | 1,101 |  4,544 |
+| `later-unattributed` | 2,080 | 5,547 |  7,627 |
 | `uncertain`          |    73 |   172 |    245 |
-| total                | 5,696 | 6,983 | 12,679 |
+| total                | 5,696 | 6,986 | 12,682 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 6,983 span rows, 6,863 have an `owner` pointer and 120 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 6,986 span rows, 6,866 have an `owner` pointer and 120 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
