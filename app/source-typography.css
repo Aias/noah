@@ -67,6 +67,12 @@
   font-variant: small-caps;
 }
 
+.plain {
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 400;
+}
+
 .universbold {
   font-family: var(--font-sans);
   font-weight: 700;
@@ -83,6 +89,10 @@ a.er {
   transition: opacity 0.1s;
   &:hover {
     opacity: 1;
+  }
+  & em,
+  & strong {
+    font-variant: normal;
   }
 }
 

@@ -220,6 +220,17 @@ The tagset defines `.chform` digits as subscripts. Process its direct text witho
 
 An astronomical sign takes its Unicode symbol, even where the print draws a variant: ☉ U+2609 for the Sun's face disc, ⊖ U+2296 and ⊕ U+2295 for the Earth's two forms, ⛢ U+26E2 and ♅ U+2645 for Uranus, and ♆ U+2646 and ⯉ U+2BC9 for Neptune, each pair joined by the print's ", or", as in Solar's table of major planets.
 
+The print sets its text in roman, italic, bold and small capitals, and the record shows each through the class of the element. Change a word's style in the form the corpus already uses:
+
+- Roman words inside a label, name or heading that is otherwise italic or bold go in `<span class="plain">`, as in `[Obs. <span class="plain">or </span>Prov. Eng.]`. A quoted or italic element (`it`, `xex`, `ex`, `qex`, `ets`) that is wholly roman loses its tags, and one that is partly roman has its edge moved instead.
+- New italics are `qex` in a quotation, `ex` in an `as` example, `ets` in an etymology, `altname` after "called", and `<i class="it">` elsewhere and for abbreviations. Extend an adjacent element of the same kind before adding a second one.
+- Small capitals are a cross-reference (`er`) after "See", "Cf." and the like, an inflected form (`conjf`, `plw`, `singw`, `adjf`) after its label, and `sc` with lowercase text for B.C., A.D. and P.M.
+- A cross-reference the print sets in another style keeps its link, with `<i class="it">`, `<b>` or `plain` inside it.
+- Letters that stand for quantities in a `mathex` formula are italic. Digits, operators and function names are roman.
+- A part of a word takes its own element, as in `hen<div class="ex">bane</div>`.
+
+Some styles are the site's design and not a transcription: part-of-speech labels, subsense letters, authors and citations, and bold inflected forms. Leave them where the print differs.
+
 Use existing application treatments for lexical italics, quotation attribution, and other presentation. Do not change fonts, colors, or design tokens to compensate for a damaged character or a failed font load in the review harness. Verify the computed style before claiming a typography defect.
 
 ## Lookup and reference preservation
