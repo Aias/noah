@@ -174,6 +174,33 @@ Astra's accent weights were measured before any of them counted. On 60 pronuncia
 
 The pronunciations written from the two page readings alone had no closer reading, and the audit above put their error at about one wrong mark in 180. Each is now read again on an enlarged crop of the 1898 printing. 37,908 have been read so far. The closer reading confirms 37,550. Where it differs, a second closer reading is made, and the pronunciation changes only where the two closer readings agree with each other: 334 corrections so far. 24 still differ after two closer readings and stay as they are, and 0 wait for their second reading.
 
+## Settled pronunciations read again by another model family
+
+**Samples.** On 2026-12-12 GPT-6.3-Astra read a random sample of each class of settled pronunciation blind, on an enlarged crop of the 1898 printing. Every pronunciation it contradicted was then viewed enlarged by eye. The counts are of letters and marks. Accent weights were wrong in four more sampled rows, Preadvertise, Trou-de-loup, Sea pincushion and the form Criminating. In 31 sampled forms the record spells out what the print shortens, which is a question for the person (`pronunciation-spelled-out-Accloy`) and is not counted.
+
+| Class                                                    | Pronunciations | Shown in the crop | Astra differs | Record wrong |
+| -------------------------------------------------------- | -------------: | ----------------: | ------------: | -----------: |
+| The record had it and it sides with one page reading     |          2,438 |               318 |            14 |    12 (3.8%) |
+| Two or more Opus closer readings settled it              |         12,262 |               320 |             9 |     9 (2.8%) |
+| The record had it with a mark neither page reading gives |          1,132 |               157 |             3 |     3 (1.9%) |
+| Forms the record had                                     |          8,412 |               128 |             2 |     2 (1.6%) |
+| The record had it and both page readings match           |         14,281 |               317 |             2 |     2 (0.6%) |
+| One Opus closer reading settled it                       |         14,238 |               320 |             1 |     1 (0.3%) |
+| Both page readings and one closer reading agree          |         37,439 |               320 |             1 |     1 (0.3%) |
+| Forms the audit added                                    |          6,694 |               191 |             0 |     0 (0.0%) |
+
+**A crop on another entry's line.** The crops of the closer readings were placed by a search for the line that has the entry's headword letters and the page reader's pronunciation. The search took the first such line, so a later entry of the same spelling that the page readers had read the same way was cut from the earlier entry's line. Every closer reading of such a row agreed, and all of them described the other entry. 295 settled pronunciations had such crops. The search now finds an entry by its own opening line, and those rows were cut again, each crop showing its entry alone. Most of the errors are verbs in -ate that took the tick of the adjective printed above them, as Adequate, v. t., "(-kwāt)", had taken "(-kwā̍t)", and adjectives and nouns that took a verb's plain vowel. The adjective Vergetté had been given the pronunciation "(vẽr-jĕt′)" of the noun Vergette below it, and the print has "(vârˊzhā̍ˊtā̍′)". A second check found no other settled pronunciation with the letters of a neighbouring line that neither page reading gives.
+
+**Corrections.** 2,732 settled headword pronunciations have been read by Astra so far. A pronunciation changes only where Astra's reading and one other reading give the same letters, stresses and marks: a further blind reading by Opus, an earlier closer reading on file, or a page reading. Where the change would take away a mark of a kind readers miss, a page reading does not count. 166 are corrected, each with a `laterCorrection` field in its ledger row that keeps the earlier value and the readings. The other rows read have Astra's reading in an `astraRead` field.
+
+| Corrected because                                                                                                       | Pronunciations |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------: |
+| Astra and an earlier blind reading of an enlarged crop give the same letters, stresses and marks                        |             96 |
+| Astra and a further blind reading by Opus give the same letters, stresses and marks                                     |             61 |
+| Astra and a further blind reading by Opus give the accents the same weights                                             |              5 |
+| Both blind readings of the page give a hyphen or a semicolon that worn type has lost from the crop of the 1898 printing |              3 |
+| Astra and the first reading of the page give the same letters, stresses and marks                                       |              1 |
+
 ## Limits and remaining work
 
 - 64 printed pronunciations are not yet in the record: 50 that could hide a missed mark or do not line up with the headword, and 14 where the readers differ. Most wait on the weight of an accent, on an entry that holds several headwords, or on a second reader for a reading that only one gives.
