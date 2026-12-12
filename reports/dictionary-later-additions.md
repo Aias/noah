@@ -4,18 +4,18 @@
 
 ## Counts
 
-13,443 rows over 10,809 keys.
+12,750 rows over 10,169 keys.
 
 | category             | entry |  span |  total |
 | -------------------- | ----: | ----: | -----: |
-| `wordnet`            |    63 |    29 |     92 |
-| `gcide-editor`       |    73 |   138 |    211 |
-| `supplement-1913`    | 3,429 |   841 |  4,270 |
-| `later-unattributed` | 2,149 | 3,128 |  5,277 |
-| `uncertain`          |   260 | 3,333 |  3,593 |
-| total                | 5,974 | 7,469 | 13,443 |
+| `wordnet`            |    40 |    40 |     80 |
+| `gcide-editor`       |    63 |   139 |    202 |
+| `supplement-1913`    | 3,429 |   917 |  4,346 |
+| `later-unattributed` | 2,083 | 5,785 |  7,868 |
+| `uncertain`          |    74 |   180 |    254 |
+| total                | 5,689 | 7,061 | 12,750 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 7,469 span rows, 7,340 have an `owner` pointer and 129 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 7,061 span rows, 6,936 have an `owner` pointer and 125 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -41,15 +41,28 @@ Spans (`ours-extra` hunks):
 
 Spans from classification batch 2 have no `surveyHunkId`. Each is a reviewed run of record words that Gutenberg's 1913 entry lacks, checked against both blind page readings for a main entry. Its X–Z rows for entries with no entry row cover every source-only fragment of the full-alphabet survey (`print-reconciliation-inventory/fresh-survey/full-alphabet/hunks.jsonl`) that the record keeps and both page readings lack, and their `evidence` names the survey hunk. A GCIDE paragraph tagged "1913 Webster + PJC" gives `gcide-editor`, because the 1913 part of its text is printed and the addition is the editor's. A "Webster 1913 Suppl." tag alone gives `later-unattributed` for text that Gutenberg's Supplement entry lacks. Their `printVote` is `gutenberg` where both page readings lack the text and `null` for a Supplement entry, which has no scanned page.
 
+**Classification batch 3** compares every entry and span row outside the Supplement with both blind page readings of its column (page-reading batches 2 to 18). Neither reader saw the record. A change needs both readings to agree, so rows on which they differ keep their category.
+
+| Outcome                                                        |  Rows |
+| -------------------------------------------------------------- | ----: |
+| Span absent from both readings, no longer `uncertain`          | 2,819 |
+| Span printed in both readings, removed from the register       |   497 |
+| Span partly printed, cut to the words that both readings lack  |    24 |
+| Entry printed in both readings, entry row removed              |   285 |
+| Entry kept, because the readings do not show the same entry    |    18 |
+| `later-unattributed` span found in Gutenberg's 1913 Supplement |     7 |
+
+A span that both readings lack becomes `supplement-1913` when the same words stand in the key's Gutenberg Supplement paragraph, and `later-unattributed` otherwise. Where a printed entry also holds later words, such as Azederach's "of the mahogany family, native to Northern India and China", those words become span rows. `uncertain` falls from 3,593 rows to 254: spans on which the readers differ or that occur several times in their entry, and entries that only one reading shows or that no page reading covers.
+
 Reviewed entry rows bind source tags to the exact paragraphs supplying the current text. Separate normalized headings and absent GCIDE senses retain their own provenance. A mixed paragraph does not establish that every word came from its latest contributor. [Own-compounds-1/2](dictionary-audit-own-compounds-2.md) corrects six rows under this distinction. [Own-compounds-3-6](dictionary-audit-own-compounds-3-6.md) corrects seven more entry rows and adds Humming bird, whose additional text has no identified contributor. The sole span pointer on its changed owner keys, Lancet's knife-like fragment, retains its matching lexical context.
 
 ## Known limits
 
-- The print vote agreed with the page on 90% of 60 hand-checked rows (`survey-gutenberg/verify/REPORT.md`). Votes of `gutenberg` were right 94% of the time; about half of the sampled ours-extra rows were words Gutenberg dropped, so some `later-unattributed` spans are 1913 text.
+- The print vote agreed with the page on 90% of 60 hand-checked rows (`survey-gutenberg/verify/REPORT.md`). Votes of `gutenberg` were right 94% of the time; about half of the sampled ours-extra rows were words Gutenberg dropped, so the survey marked some 1913 text as later. Classification batch 3 removed the spans that both page readings print.
 - The survey's normalizer deleted any short lowercase Gutenberg parenthetical containing "?" as a pronunciation, and Gutenberg marks lost Greek as `&?;`. Parentheticals such as `(sc. &?;)` therefore vanished from the Gutenberg side only, and the print vote scores Greek as absent, so spans like "Ω (sc." were flagged although the print and Gutenberg set them. A November 2026 audit of the 95 rows containing Ω retired 77 (66 of this kind, 11 other printed text, Sard's with batch z33) and kept 18, moving the 8 supplement rows among them that carried another category to `supplement-1913` (`.context/dictionary-audit/omega-rows/`).
 - Spans are word-level fragments, often one word or a sense number, and several adjacent spans can belong to one added sentence.
 - GCIDE tags do not mark most additions: added text often sits in "1913 Webster" paragraphs, so `later-unattributed` is the default for anything absent from the print, and `wordnet` and `gcide-editor` are undercounts.
-- `uncertain` spans are mostly one-sided OCR windows. Rows with a high `score` in `evidence` are likely 1913 text.
+- `uncertain` spans are those that the two page readings do not settle.
 - Entry-level trigram checks suffer from OCR errors and from entries whose print wording differs from ours.
 - Source restorations can remove a fragment, move its owner, or leave the same words elsewhere in the entry. Revalidate the retained registry after source edits. A relocation needs matching lexical context. A unique bare-word match can point at unrelated text.
 
