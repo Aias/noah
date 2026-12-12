@@ -64,6 +64,13 @@ A supplement entry with no record takes the 1900 Supplement in the 1907 Merriam 
 
 The 1913 printing on archive.org (`rbanms.webstersrevisedu0000noah`) would settle most of these, but its scan is restricted and cannot be borrowed. Its public full-text search shows a few lines around a phrase. For the six whose 1907 page is unreachable, two blind readings of the 1915 New International and, except for Luffa, one of the 1914 London printing are on file. Banjorine, Line-up, Oscilloscope and Luffa match Gutenberg apart from house style, Franc-tireur adds its plural, and Yunca reads "irrigating" for Gutenberg's "irrigation". A ruling that admits the New International where the 1907 printing cannot be reached would let the first four apply without new readings. The two filed entries need headwords moved, which the pronunciation pass owns until it finishes.
 
+## The 1913 printing's text search
+
+The 1913 printing on archive.org (`rbanms.webstersrevisedu0000noah`) is restricted, and its pages cannot be borrowed. Its public full-text search still returns a few lines of OCR around a phrase. A passage returns when such a snippet and Gutenberg agree word for word over everything the snippet shows, and Gutenberg's text for the rest of the unit raises no doubt. The [restored-wording ledger](dictionary-audit-restored-wording.jsonl) gives each snippet under `supplement-1913-search`.
+
+- **Rewritten definitions, 14 entries.** Automobile, Colonialism's sense 3, Hydroplane's verb, Inferno, Ionize, Karakul, Motor cycle, Oddment, Photosynthesis, Pipe line, Tryout, Tuxedo coat, Yen and Zip's verb take back their 1913 wording as a unit. Later sentences that only GCIDE has stay after the printed text and stay registered, such as Automobile's models and wheels and Yen's rates for 1997 and 1998. Ionize regains its run-on noun Ionization, and Photosynthesis the 1913 account of the process.
+- **Where the snippet and Gutenberg differ.** In Oddment the 1913 page reads "esp. (in pl.), odds and ends", where Gutenberg has "the odds and ends". The 1915 New International also lacks "the", so the record follows the print. The 1913 page and Gutenberg both break "run-about" in Automobile at a line end, and the record takes "runabout" from the 1915 printing.
+
 ## Checks
 
 - The five records and Cockpit's second homograph parse with their headword, part of speech, label and definition in order, and no other record claims their names as aliases.
