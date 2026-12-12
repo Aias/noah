@@ -13,7 +13,9 @@ Before anything was written, the same steps were run on 1,143 forms whose pronun
 
 ## A closer reading of what the page readings wrote
 
-The form pronunciations written from the two page readings alone are read again on an enlarged crop of the 1898 printing, cut around the form's own line. 3,163 have been read so far, and 19 wait. The closer reading confirms 3,144. Where it differs, a second closer reading is made, and the pronunciation changes only where the two closer readings agree with each other: 17 corrections so far. 2 still differ after two closer readings and stay as they are, and 0 wait for their second reading.
+The form pronunciations written from the two page readings alone are read again on an enlarged crop of the 1898 printing, cut around the form's own line. 3,163 have been read so far, and 19 wait. The closer reading confirms 3,148. Where it differs, a second closer reading is made, and the pronunciation changes only where the two closer readings agree with each other: 13 corrections so far. 2 still differ after two closer readings and stay as they are, and 0 wait for their second reading.
+
+95 form pronunciations written or corrected on Opus readings alone were read again blind by Fable, and 91 match. A taller crop of each of the other 4 was read by GPT-6.3-Astra, which belongs to another model family. In 4 of them Astra and Fable agree against the record, and the record takes their reading.
 
 ## Printed forms the record did not mark
 
