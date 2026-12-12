@@ -1,6 +1,6 @@
 # Restored wording
 
-GCIDE, the electronic text this dictionary descends from, rewrote some of Webster's definitions after 1913. This pass returns the printed wording to 347 passages in 343 entries, and the printed order, spelling or division to 25 more. It follows the ruling of December 12, 2026: the print is the source of truth over the earlier digitization wherever the print is read with confidence. The [ledger](dictionary-audit-restored-wording.jsonl) has a row for each passage, with the text before and after and the printed text it rests on.
+GCIDE, the electronic text this dictionary descends from, rewrote some of Webster's definitions after 1913. This pass returns the printed wording to 357 passages in 353 entries, restores 17 printed passages that the record had lost, and returns the printed order, spelling or division to 26 more entries. It follows the ruling of December 12, 2026: the print is the source of truth over the earlier digitization wherever the print is read with confidence. The [ledger](dictionary-audit-restored-wording.jsonl) has a row for each passage, with the text before and after and the printed text it rests on.
 
 | Entry       | GCIDE                                                                                                     | Print                                                                                                                             |
 | ----------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -41,3 +41,15 @@ The same ruling settles 35 further holds. Each was compared with both scans, the
 Virus has its later sense on submicroscopic viruses again, as 3 after the printed senses. The first pass had removed it with the rewritten text. A check of the other 346 passages for a definition or note whose words were lost found no second case.
 
 527 rows of the [later-additions register](dictionary-later-additions.md) marked text that this pass replaced, and are retired. 13 new rows mark the later text it kept.
+
+## Printed text the record lacked
+
+A second pass compared 194 entries whose page readings hold text that the record does not. Most of their differences called for no change, because the record writes a verb's inflected forms another way, keeps the text under a neighbouring entry, or carries the 1913 Supplement's revision of the definition. Both page readings and Gutenberg's 1913 text had to agree on every restored word, and a third model proofread each draft blind against the readings. 28 passages in 28 entries changed.
+
+- **Lost text, 17 entries.** Gee and Page each regain a printed verb, so Page opens again with "To attend (one) as a page. [Obs.] Shak." Hit regains its compounds Base hit, Safe hit and Sacrifice hit, and Weeping its Weeping willow. Poteen regains its Irish etymology and the spellings potheen and potteen, and Electrocute its label "[Recent; Newspaper words]".
+- **Rewritten text, 10 entries.** Mimeograph is again "An autographic stencil copying device invented by Edison." Awash is "said of a rock or strip of shore, or (Naut.) of an anchor, etc., when flush with the surface of the water". Kelter is "[Written also kilter.] [Colloq.]", where GCIDE had called it the British spelling.
+- **Order, 1 entry.** Petrify quotes De Quincey before George Eliot, as printed.
+
+Ostracize takes back its printed sense "To banish from society; to put under the ban", with its source Marvell. GCIDE's sentence on formal and informal ostracism follows as a note. 15 rows of the [later-additions register](dictionary-later-additions.md) marked text that this pass replaced, and are retired.
+
+Kangaroo rat is held, because the print sets it under both Kangaroo and Rat and a second copy would leave its search name ambiguous.
