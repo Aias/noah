@@ -46,10 +46,11 @@ describe('dictionary source restoration', () => {
     expect($('.def').text()).toContain('Loaded; freighted; burdened');
   });
 
-  test('directs Abaca to Manila hemp under Manila', () => {
+  test('directs Abaca to Manilla hemp under Manila', () => {
     const $ = cheerio.load(entrySource('Abaca'));
-    expect($('.cref').text()).toBe('Manila hemp');
+    expect($('.cref').text()).toBe('Manilla hemp');
     expect($('.er').text()).toBe('Manila');
+    expect($('.er').attr('data-target')).toBe('manila_hemp');
   });
 
   test('restores the printed Greek word in the Aam etymology', () => {

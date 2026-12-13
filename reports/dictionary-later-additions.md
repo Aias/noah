@@ -4,19 +4,19 @@
 
 ## Counts
 
-12,685 rows over 10,121 keys.
+12,700 rows over 10,125 keys.
 
 | category             | entry |  span |  total |
 | -------------------- | ----: | ----: | -----: |
 | `wordnet`            |    40 |    38 |     78 |
 | `gcide-editor`       |    60 |   127 |    187 |
 | `supplement-1913`    | 3,443 | 1,102 |  4,545 |
-| `later-unattributed` | 2,080 | 5,548 |  7,628 |
+| `later-unattributed` | 2,080 | 5,546 |  7,626 |
 | `uncertain`          |    73 |   172 |    245 |
-| `modernized`         |     0 |     2 |      2 |
-| total                | 5,696 | 6,989 | 12,685 |
+| `modernized`         |     0 |    19 |     19 |
+| total                | 5,696 | 7,004 | 12,700 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 6,989 span rows, 6,869 have an `owner` pointer and 120 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 7,004 span rows, 6,885 have an `owner` pointer and 119 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -40,6 +40,8 @@ Spans (`ours-extra` hunks):
 2. The GCIDE paragraph holding the text is located (whole span, else span start with left context, else span start). If paragraphs of several kinds match, the priority is `wordnet`, `gcide-editor`, `supplement-1913`, then 1913 Webster, and `evidence` says so. When no paragraph is found, the survey's `gcideSource` tag is used.
 3. A WordNet or editor source gives `wordnet` or `gcide-editor` whatever the vote, because the source is independent of the print. "Webster 1913 Suppl." gives `supplement-1913` (1913 text, kept and marked).
 4. Otherwise a `gutenberg` vote gives `later-unattributed`, and an `unclear` vote gives `uncertain`. The `evidence` field carries the vote anchor, the score, and the OCR window.
+
+`modernized` rows record a printed word that GCIDE had replaced with a later one. The record sets the printed word where both page readings, or Gutenberg and one page reading, show it. For a 1913 Supplement entry, Gutenberg 670 and a snippet of the 1913 printing's text search must show it.
 
 Spans from classification batch 2 have no `surveyHunkId`. Each is a reviewed run of record words that Gutenberg's 1913 entry lacks, checked against both blind page readings for a main entry. Its X–Z rows for entries with no entry row cover every source-only fragment of the full-alphabet survey (`print-reconciliation-inventory/fresh-survey/full-alphabet/hunks.jsonl`) that the record keeps and both page readings lack, and their `evidence` names the survey hunk. A GCIDE paragraph tagged "1913 Webster + PJC" gives `gcide-editor`, because the 1913 part of its text is printed and the addition is the editor's. A "Webster 1913 Suppl." tag alone gives `later-unattributed` for text that Gutenberg's Supplement entry lacks. Their `printVote` is `gutenberg` where both page readings lack the text and `null` for a Supplement entry, which has no scanned page.
 
