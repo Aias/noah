@@ -46,10 +46,11 @@ describe('dictionary source restoration', () => {
     expect($('.def').text()).toContain('Loaded; freighted; burdened');
   });
 
-  test('directs Abaca to Manila hemp under Manila', () => {
+  test('directs Abaca to Manilla hemp under Manila', () => {
     const $ = cheerio.load(entrySource('Abaca'));
-    expect($('.cref').text()).toBe('Manila hemp');
+    expect($('.cref').text()).toBe('Manilla hemp');
     expect($('.er').text()).toBe('Manila');
+    expect($('.er').attr('data-target')).toBe('manila_hemp');
   });
 
   test('restores the printed Greek word in the Aam etymology', () => {
@@ -86,6 +87,14 @@ describe('dictionary source restoration', () => {
   ])('%s retains reduced-vowel italic notation', (key) => {
     const $ = cheerio.load(entrySource(key));
     expect($('.pr i').text()).toMatch(/^[ae]$/);
+  });
+
+  test('sets a label inside a pronunciation as a word, not as reduced vowels', () => {
+    const label = /[ (](?:[a-z]*<i class="it">[a-z]<\/i>){2,}[a-z]*[ ,;)-]/i;
+    const broken = [...source].filter(([, html]) =>
+      [...html.matchAll(/<div class="pr">(.*?)<\/div>/g)].some(([, text]) => label.test(text))
+    );
+    expect(broken.map(([key]) => key)).toEqual([]);
   });
 });
 

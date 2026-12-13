@@ -1,0 +1,69 @@
+# Restored wording
+
+GCIDE, the electronic text this dictionary descends from, rewrote some of Webster's definitions after 1913. This pass returns the printed wording to 362 passages in 358 entries, restores 63 printed passages that the record had lost, and returns the printed order, spelling or division to 29 more. It follows the ruling of December 12, 2026: the print is the source of truth over the earlier digitization wherever the print is read with confidence. The [ledger](dictionary-audit-restored-wording.jsonl) has a row for each passage, with the text before and after and the printed text it rests on.
+
+| Entry       | GCIDE                                                                                                     | Print                                                                                                                             |
+| ----------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Abrasion, 3 | (a) A superficial excoriation, with loss of skin or mucous membranes. (b) Erosion of the tooth substance. | A superficial excoriation, with loss of substance under the form of small shreds. _Dunglison._                                    |
+| Itchy       | 1. Infected with the itch. _Cowper._ 2. Having an itching sensation.                                      | Infected with the itch, or with an itching sensation. _Cowper._                                                                   |
+| Optical, 1  | Of, pertaining to, or using vision or sight; as, _optical_ illusions.                                     | Of or pertaining to vision or sight.                                                                                              |
+| Terbium     | A rare metallic element … Symbol Tb. Atomic number 65. Atomic weight 158.925.                             | A rare metallic element, of uncertain identification, supposed to exist in certain minerals … Symbol Tr or Tb. Atomic weight 150. |
+
+## What changes for a reader
+
+- **Some definitions become cross-references.** The print defines the word once, under the spelling it prefers. Hello reads "See HALLOO", Entrench "See INTRENCH", Kilter "See KELTER", Lectern "See LECTURN" and Pinocle "See PENUCHLE". Every such reference has an entry to lead to.
+- **Science and medicine stand as they did in 1913.** Platinum, Thyroid and the rare earths lose their modern wording.
+- **Senses that GCIDE split are one sense again**, and the senses after them are renumbered.
+- **Twelve names leave the search index** because only GCIDE's wording carried them: naval code, deflowered, deflowering, dourikuli, kowtowed, kowtowing, to be off one's feed, orangutang, penny pincher, ulterior motive, to yield the breath up and to yield the ghost up.
+
+Text that only GCIDE has stays where it is separate from the rewriting: synonym lists, Battalion's note on the army of 1898, Nephrite's on jade, and Chary's second sense. Darky is "A negro. [_Slang_]" in the print. GCIDE's remark that the word is now considered offensive follows as a note.
+
+## How each passage was confirmed
+
+1. Two models read the whole page blind, from the 1907 printing for A to M and the 1895 printing for N to Z. The title pages give those dates.
+2. Where Project Gutenberg's transcription of the 1913 printing covers the passage, its wording was compared with the print. That separates a GCIDE rewriting, where the two agree, from a revision the 1913 printing made.
+3. GPT-6.3-Astra and Claude Opus each read the passage blind on the 1898 printing, and Opus marked the italic, bold and small capitals. The differences led to 11 corrections of the drafts' type. Six set a roman "or" or "formerly" inside an italic species name.
+4. Passages a crop cut short were read by eye on the page. Joule rests on the 1907 page and the 1913 transcription, because the 1898 printing has an earlier definition. Neodymium rests on the 1913 transcription alone, because both scans have an earlier definition.
+
+Two proposals were refused because later printings read as the record does. Bossy's etymology matches the 1913 transcription. Transfigurate's quotation, "High heaven is there, transfused, transfigurated", is in the 1895 printing and gone from the 1898 printing and the 1913 transcription.
+
+## Order, spelling and entries
+
+The same ruling settles 35 further holds. Each was compared with both scans, the 1898 printing and the 1913 transcription.
+
+- **Printed order, 12 entries.** GCIDE had moved words without changing them. Force opens again with "Strength or energy of body or mind", and Supplant's second sense with "To remove or displace by stratagem".
+- **Printed headword, 3 entries.** Centiped, Gendarmery and Matzoth take the spelling the print heads them with. The earlier spellings, Centipede, Gendarmerie and Matzoh, still find them.
+- **Entries the print sets on their own, 6.** Orgies, Arm's end, Y-, Inosite and Jaganatha have records, and the verb Gouge returns to Gouge from Bouge.
+- **Repeats, 2 entries.** Aristarchy and Asphaltite lose a second copy that the print does not have.
+- **Single passages.** Exchange ends its sixth sense as printed, and Escape's later botanical sense follows the printed senses as 8.
+- **Kept, 7 entries.** Cliency, Isochroous, Quandong and Nebulosity stand as they are, because the 1913 transcription agrees with the record against the older scans. Even's "5." is in the 1907 printing alone. Body and Tail already have their printed senses in order.
+
+Virus has its later sense on submicroscopic viruses again, as 3 after the printed senses. The first pass had removed it with the rewritten text. A check of the other 346 passages for a definition or note whose words were lost found no second case.
+
+527 rows of the [later-additions register](dictionary-later-additions.md) marked text that this pass replaced, and are retired. 13 new rows mark the later text it kept.
+
+## Printed text the record lacked
+
+A second pass compared 194 entries whose page readings hold text that the record does not. Both page readings and Gutenberg's 1913 text had to agree on every restored word. Where Gutenberg's typists erred, archive.org's text search of the 1913 printing decided, and a third model proofread each draft blind against the readings. 78 passages in 78 entries changed, and the main entries of four entries the sample reading had held followed.
+
+| Entry          | GCIDE                                                                                         | Print                                                                                                            |
+| -------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Mimeograph     | A copying device that uses a stencil through which ink is pressed; it was invented by Edison. | An autographic stencil copying device invented by Edison.                                                        |
+| Morse alphabet | same as Morse code.                                                                           | A telegraphic alphabet in very general use, invented by Samuel F. B. Morse, the inventor of Morse's telegraph. … |
+| Tuna, 2d       | 1. Any one of several species of large oceanic fishes … 2. The bonito, 2.                     | (Zoöl.) (a) The tunny. (b) The bonito, 2.                                                                        |
+| Page           | (no verb)                                                                                     | Page, v. t. To attend (one) as a page. [Obs.] _Shak._                                                            |
+
+- **Lost text, 25 entries.** Gee and Page each regain a printed verb. Grass regains the printed list of 54 grasses before Wood grass, the one GCIDE kept. Knock regains its phrases from "To knock down" to "To knock up", Hit its compounds Base hit, Safe hit and Sacrifice hit, and Park its Park of artillery and Park phaeton. Chic and Jumper regain the printed nouns that stood before the 1913 Supplement's entries, and Delf its "Same as Delftware". Poteen regains its Irish etymology, and Electrocute and Stop-over their labels.
+- **Rewritten text, 15 entries.** Besides Mimeograph, Morse alphabet and Tuna, Awash is again "said of a rock or strip of shore, or (Naut.) of an anchor, etc., when flush with the surface of the water", and Kelter is "[Written also kilter.] [Colloq.]", where GCIDE had called it the British spelling. Spectroscopy takes back the 1913 Supplement's own wording, which GCIDE had rewritten.
+- **Main entries before the Supplement's, 38 entries.** In Angioma, Boswellian, Culex, Cutin, Emissivity, Extrajudicial, Gadolinia, Landsturm and Multipolar the record held only the 1913 Supplement's revision. The main printed entry, which the 1913 printing also kept, returns before it, read on the 1907 page for its type and pronunciation. Culex is again "A genus of dipterous insects, including the gnat and mosquito." before the Supplement's account of mosquitoes. In 17 more, among them Argon, Ion, Raskolnik and Spectroscopy, Opus and Fable each read the main entry blind on an enlarged crop of the 1907 or 1895 page, and Opus proofread each draft against the crop. Hone regains its printed verb "To pine; to lament; to long", and the adjective printed as "Tac′tic, Tac′tic-al" returns under Tactical. In Dolman, Tramway and Wheatworm GCIDE had written the Supplement's text over the printed text: Dolman's "A cloak of a peculiar fashion worn by women", Tramway's horse railroad and Wheatworm's (Zoöl.) definition return, and the Supplement's entry follows in the wording the 1913 printing's text search confirms. A review then found that the Supplement homographs behind these entries still carried GCIDE's merged text: the main entry's etymology or "[Written also …]" line, merged phrases, and later words. Thirteen now read as Gutenberg's text of the 1913 Supplement, with later text after it and registered: Raskolnik and Cooee lose the main entry's "[Written also …]", Jet d'eau, Sylvanite, Pharmacodynamics and Hone take the Supplement's own etymology, Tactical, Lithophane and Banshie its wording, and Culex, Gadolinia, Angioma and Cutin its text. Ion's and Aeroplane's Supplement entries, which GCIDE had rewritten throughout, then returned whole in Gutenberg's wording, which phrase searches of the 1913 printing confirm, with GCIDE's later sentences after it in a note. Twelve more main entries then returned the same way, with their Supplement homographs read against Gutenberg's text of the 1913 Supplement: Babism, Dolerite, Extra's noun, Helium, Juggernaut, Matelote, Motile, Oxyhydrogen, Paranoia, Thermocurrent, Ulema and Wattle. Wattle regains its printed sense 4 (b) and Wattle turkey ahead of the Supplement's two senses, Oxyhydrogen its printed definition, and Juggernaut its printed entry and note, which GCIDE had rewritten with sentences repeated from the Supplement's Jagannath entry. Helium's Supplement entry, also rewritten throughout, stays held: no phrase search found Gutenberg's wording in the 1913 printing.
+- **Order and entries, 4 records.** Petrify quotes De Quincey before George Eliot. Locke's "The conceits of a warmed or overweening brain" returns from Overweening to Overweener. The verb "To place in huts" returns from Hutch to Hut, which a Gutenberg typist had misread as Hutch.
+
+Later text stays after the printed text. Ostracize keeps GCIDE's sentence on formal and informal ostracism as a note, Tuna its note on related species, Flunk its sense "To fail to pass (a test, examination, or course of study)" as 2, and Amyloid its synonym list. 23 rows of the [later-additions register](dictionary-later-additions.md) marked text that this pass replaced, and are retired. 3 new rows mark the later text it kept.
+
+The other differences needed no change.
+
+- **The record writes the text another way, 71 entries.** In 31 the readings carry a verb's inflected forms, which the record spells out. In 32 the difference is spacing, a label or a reader's repeated line. In 8 the record writes a genus in full that the print abbreviates.
+- **A neighbouring entry holds the text, 39 entries.** The record keeps it under its own key, such as Bangue beside Bang, Breast's "A torus" under Breast, or the Ariel gazelle under Ariel gazelle.
+- **The 1913 Supplement's text stands in place of the main text, 28 entries.** The record carried the revision that the Supplement printed, and the main definition, which the 1913 printing also kept, was missing. 26 now have their main entry back, as listed above. Autodynamic and Piña cloth keep a hold: the readings disagree on one punctuation mark in Autodynamic, and the 1913 printing respells Piña cloth's heading and pronunciation.
+- **The 1913 printing differs, 4 entries.** Gutenberg agrees with the record or lacks the passage in Offshoot, Pyramid, Pastor and Ure.
+- **Held, 2 entries.** The print sets Kangaroo rat under both Kangaroo and Rat, and a second copy would leave its search name ambiguous. Wich's "A variant of 1st Wick" would link to the candle wick, because the record keeps the village Wick under the key Wich.

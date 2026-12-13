@@ -134,7 +134,7 @@ describe('source typography', () => {
   });
 
   test('does not interpret transliteration markers as table rows', () => {
-    const $ = sourceDocument('Kimono');
+    const $ = sourceDocument('Kami');
     expect($('.tr').length).toBeGreaterThan(0);
     expect($('tr')).toHaveLength(0);
   });

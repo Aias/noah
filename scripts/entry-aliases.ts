@@ -35,8 +35,12 @@ export function entryAliases(key: string, rawHtml: string): EntryAliases {
     const definition = $(element).hasClass('col')
       ? $(element).nextAll('.cd').add($(element).parent('.mcol').nextAll('.cd')).first().text()
       : '';
+    const pointer = $(element).hasClass('hw')
+      ? $(element).nextAll('.def').add($(element).parent('.mhw').nextAll('.def')).first().text()
+      : definition;
+    for (const alias of $(element).attr('data-alias')?.split('|') ?? []) aliases.add(alias);
     for (const name of [text, text.replace(/(?<=\p{L})-(?=\p{L})/gu, '')]) {
-      (/^\s*See under\b/.test(definition) ? deferred : aliases).add(name);
+      (/^\s*See under\b/.test(pointer) ? deferred : aliases).add(name);
       if (!/^\s*See\b/.test(definition)) defined.add(name);
       if ($(element).hasClass('hw')) headwords.add(name);
     }
@@ -66,7 +70,14 @@ export function unambiguousAliases(
   const pointers = resolveClaims(deferred, entries.keys());
   for (const name of claimed.names) pointers.aliases.delete(name);
   const canonical = new Map([...entries.keys()].map((key) => [normalizeLookup(key), key]));
+  const compounds = new Map(
+    [...entries].map(([key, names]) => [
+      key,
+      names.filter((name) => normalizeLookup(name).startsWith(`${normalizeLookup(key)} `)),
+    ])
+  );
   return new Map([
+    ...resolveClaims(compounds).aliases,
     ...pointers.aliases,
     ...preferred.flatMap((names) => [...resolveClaims(names).aliases]),
     ...claimed.aliases,

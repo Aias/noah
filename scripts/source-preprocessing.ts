@@ -153,6 +153,7 @@ export function loadPreprocessedDocument(
 
       if (normalizedName === 'class') continue;
       if (normalizedName === 'data-headword' && hasClass(el, 'col')) continue;
+      if (normalizedName === 'data-full' && hasClass(el, 'pr')) continue;
       if (normalizedName === 'data-role' && attributeValue === 'definition' && hasClass(el, 'sd'))
         continue;
       if (
@@ -282,6 +283,14 @@ export function loadPreprocessedDocument(
           .replace(/(?<!\.)[ \t]+([,;:!?)]|\.(?![\s.]*\.|\d))/g, '$1');
       }
     });
+  $('.pr[data-full]').each((_, node) => {
+    const full = loadPreprocessedDocument($(node).attr('data-full') ?? '').html();
+    $(node)
+      .removeAttr('data-full')
+      .wrapInner('<span class="pr-abbreviated" tabindex="0"></span>')
+      .children()
+      .append(`<span class="pr-full">${full}</span>`);
+  });
 
   return $;
 }

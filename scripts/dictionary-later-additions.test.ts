@@ -105,3 +105,43 @@ test('later-addition owner pointers contain their registered spans', () => {
       `${failures.length} invalid owner pointers:\n${failures.slice(0, 20).join('\n')}`
     );
 });
+
+test('later text a restoration keeps has a register row', () => {
+  const source = readDictionarySource();
+  const rows = (file: string) =>
+    readFileSync(join(import.meta.dir, '..', 'reports', file), 'utf8')
+      .split('\n')
+      .filter(Boolean)
+      .map((line): unknown => JSON.parse(line));
+  const registered = new Map<string, string[]>();
+  for (const row of rows('dictionary-later-additions.jsonl')) {
+    if (row === null || typeof row !== 'object' || !('key' in row) || typeof row.key !== 'string')
+      continue;
+    if ('text' in row && typeof row.text === 'string')
+      registered.set(row.key, [...(registered.get(row.key) ?? []), normalize(row.text)]);
+  }
+  const failures: string[] = [];
+  for (const row of rows('dictionary-audit-restored-wording.jsonl')) {
+    if (
+      row === null ||
+      typeof row !== 'object' ||
+      !('key' in row) ||
+      typeof row.key !== 'string' ||
+      !('new' in row) ||
+      typeof row.new !== 'string' ||
+      !('laterTextKept' in row) ||
+      !Array.isArray(row.laterTextKept) ||
+      !source.get(row.key)?.includes(row.new)
+    )
+      continue;
+    for (const text of row.laterTextKept) {
+      const span = typeof text === 'string' ? normalize(text) : '';
+      if (!(registered.get(row.key) ?? []).some((registeredSpan) => registeredSpan.includes(span)))
+        failures.push(`${row.key}: ${JSON.stringify(text)}`);
+    }
+  }
+  if (failures.length)
+    throw new Error(
+      `${failures.length} kept later spans have no register row:\n${failures.join('\n')}`
+    );
+});

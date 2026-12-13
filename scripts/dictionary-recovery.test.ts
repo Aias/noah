@@ -69,9 +69,9 @@ describe('dictionary extraction recovery', () => {
     expect(html).toContain('To present participles');
     expect(html).toContain('Those which have acquired an opposing or contrary');
     expect(html).toContain('is prefixed to nouns to express the absence');
-    expect(html).toContain('class="er">Unabolishable');
-    expect(html).toContain('class="er">Unyielded');
-    expect(html).toContain('class="er">Unyielding');
+    expect(html).toContain('class="er"><b>Unabolishable');
+    expect(html).toContain('class="er"><b>Unyielded');
+    expect(html).toContain('class="er"><b>Unyielding');
   });
 
   test('retains the distinct lexical definition for Unarmed', () => {

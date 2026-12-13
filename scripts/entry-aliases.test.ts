@@ -214,7 +214,35 @@ describe('dictionary reference lookup', () => {
         ['Head', ['Head', 'Arrow head']],
       ])
     );
-    expect(result.has('arrow head')).toBe(false);
+    expect(result.get('arrow head')).toBe('Arrow');
+  });
+
+  test("opens a pointer entry's names, and recorded aliases, at the defining entry", () => {
+    const entries = new Map(
+      [
+        [
+          "Arm's end",
+          '<div class="mhw"><h2 class="hw">Arm’s end</h2>, <h2 class="hw">Arm’s length</h2></div>. <div class="def">See under <div class="er">Arm</div>.</div>',
+        ],
+        ['Arm', '<div class="col"><b>Arm’s length</b></div>, <div class="cd">a distance.</div>'],
+        [
+          'While',
+          '<div class="col" data-alias="Worthwhile"><b>Worth while</b></div>, <div class="cd">worth the time.</div>',
+        ],
+        [
+          'Muezzin',
+          '<h2 class="hw" data-alias="muazzin|mu’adhdhin">Mu-ez′zin</h2> <div class="def">A crier.</div>',
+        ],
+      ].map(([key, html]) => [key, entryAliases(key, html)])
+    );
+    const aliases = unambiguousAliases(
+      new Map([...entries].map(([key, { names }]) => [key, names])),
+      new Map([...entries].map(([key, { deferred }]) => [key, deferred]))
+    );
+    expect(aliases.get("arm's length")).toBe('Arm');
+    expect(aliases.get('worthwhile')).toBe('While');
+    expect(aliases.get("mu'adhdhin")).toBe('Muezzin');
+    expect(aliases.get('muazzin')).toBe('Muezzin');
   });
 
   test('leaves competing hyphenated canonical spellings unresolved', () => {

@@ -3,12 +3,18 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, cpSync } from 'node
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import { normalizeLookup } from '../app/lib/lookup';
-import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
+import {
+  type DictionaryEntry,
+  type HeaderPart,
+  LATER_TITLE,
+  type LexicalBlock,
+} from '../app/lib/types';
 import { readDictionarySource, sourceFingerprint } from './dictionary-source';
 import { entryAliases } from './entry-aliases';
 import { decodeEntryKey } from './entry-references';
 
 const ROOT = join(import.meta.dir, '..');
+const LATER_ATTRIBUTES = ` data-later="true" title="${LATER_TITLE}"`;
 const OUTPUT = join(ROOT, 'build', 'macos');
 const BUNDLE_ID = 'org.websters1913.dictionary';
 const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
@@ -32,6 +38,10 @@ function contentHtml(
   entriesBySlug: ReadonlyMap<string, string>
 ): string {
   const $ = cheerio.load(html, {}, false);
+  $('.pr-full').each((_, element) => {
+    $(element).parent().attr('title', $(element).text()).removeAttr('tabindex');
+    $(element).remove();
+  });
   $('a[href]').each((_, element) => {
     const href = $(element).attr('href');
     if (!href?.startsWith('/entry/')) return;
@@ -66,7 +76,7 @@ function renderHeader(
       const space = index > 0 && !/^[,.;:!?)]/.test(value) ? ' ' : '';
       if ('text' in part) {
         const tag = part.kind === 'headword' ? 'h2' : 'span';
-        return `${space}<${tag} class="${part.kind}">${escapeXml(part.text)}</${tag}>`;
+        return `${space}<${tag} class="${part.kind}"${part.later ? LATER_ATTRIBUTES : ''}>${escapeXml(part.text)}</${tag}>`;
       }
       const tag =
         part.kind === 'forms' || /<(?:table|pre|div|blockquote)\b/.test(part.html) ? 'div' : 'span';
@@ -93,7 +103,7 @@ function renderContent(
       if (block.kind === 'section')
         return `<div class="section">${renderContent(block.content, entryId, entriesBySlug)}</div>`;
       if (block.kind === 'quotation')
-        return `<blockquote class="q">${contentHtml(block.html, entryId, entriesBySlug)}${block.authors.map((author) => ` <span class="quotation-author">— ${escapeXml(author)}</span>`).join('')}</blockquote>`;
+        return `<blockquote class="q"${block.later ? LATER_ATTRIBUTES : ''}>${contentHtml(block.html, entryId, entriesBySlug)}${block.authors.map((author) => ` <span class="quotation-author">— ${escapeXml(author)}</span>`).join('')}</blockquote>`;
       const body = contentHtml(block.html, entryId, entriesBySlug);
       if (['etymology', 'forms', 'note', 'synonyms', 'usage'].includes(block.kind))
         return `<div class="${block.kind}">${body}</div>`;
@@ -120,7 +130,8 @@ export function renderDictionaryEntry(
         `<div class="homograph"${homograph.id ? ` id="${fragmentId(entryId, homograph.id)}"` : ''}><div class="header">${renderHeader(homograph.header, entryId, entriesBySlug)}</div> ${renderContent(homograph.content, entryId, entriesBySlug)}</div>`
     )
     .join('');
-  return `<d:entry id="${entryId}" d:title="${escapeXml(entry.key)}">${indexes}${homographs}</d:entry>`;
+  const later = entry.later ? `<p class="later-entry">${LATER_TITLE}</p>` : '';
+  return `<d:entry id="${entryId}" d:title="${escapeXml(entry.key)}">${indexes}${later}${homographs}</d:entry>`;
 }
 
 function main(): void {

@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { quotationAuthor } from '~/lib/quotation-authors';
-import type {
-  DictionaryEntry,
-  HeaderPart,
-  InlineHTML,
-  LexicalBlock,
-  Quotation,
-  Sense,
+import {
+  type DictionaryEntry,
+  type HeaderPart,
+  type InlineHTML,
+  LATER_TITLE,
+  type LexicalBlock,
+  type Quotation,
+  type Sense,
 } from '~/lib/types';
 import { HoverLinks } from './hover-links';
 
@@ -31,7 +32,13 @@ function HeaderView({ parts }: { parts: ReadonlyArray<HeaderPart> }) {
           ) : part.kind === 'inline' ? (
             <InlineHtml html={part.html} />
           ) : part.kind === 'headword' ? (
-            <h2 className="inline text-2xl font-bold text-foreground">{part.text}</h2>
+            <h2
+              className="inline text-2xl font-bold text-foreground"
+              data-later={part.later}
+              title={part.later ? LATER_TITLE : undefined}
+            >
+              {part.text}
+            </h2>
           ) : part.kind === 'pronunciation' ? (
             <InlineHtml html={part.html} className="text-lg text-muted-foreground" />
           ) : part.kind === 'partOfSpeech' ? (
@@ -105,7 +112,11 @@ export function QuotationView({
   linkAuthors?: boolean;
 }) {
   return (
-    <blockquote className="q">
+    <blockquote
+      className="q"
+      data-later={quotation.later}
+      title={quotation.later ? LATER_TITLE : undefined}
+    >
       <InlineHtml html={quotation.html} />
       {quotation.authors.map((author, i) => {
         const { slug } = quotationAuthor(author, entryKey);
@@ -193,6 +204,7 @@ export function EntryView({ entry }: { entry: DictionaryEntry }) {
   return (
     <HoverLinks>
       <article>
+        {entry.later && <p className="mb-4 text-sm text-muted-foreground">{LATER_TITLE}</p>}
         {entry.homographs.map((homograph, i) => (
           <section key={i} id={homograph.id} className="mb-8">
             <HeaderView parts={homograph.header} />
