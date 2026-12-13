@@ -4,7 +4,7 @@
 
 ## Counts
 
-12,733 rows over 10,132 keys.
+12,733 rows over 10,133 keys.
 
 | category             | entry |  span |  total |
 | -------------------- | ----: | ----: | -----: |
