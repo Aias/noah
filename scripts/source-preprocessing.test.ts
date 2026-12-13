@@ -21,5 +21,11 @@ test('keeps the whole respelling of an abbreviated pronunciation', () => {
   const $ = cheerio.load(preprocess(raw));
   expect($('.pr').attr('data-full')).toBe('(a&#x306;k-kloi&#x2032;)');
   expect($('.pr').text()).toBe('(-kloi\u2032)');
-  expect(parseEntry('Accloy', raw).homographs[0].pronunciation).toBe('-kloi\u2032');
+  const homograph = parseEntry('Accloy', raw).homographs[0];
+  expect(homograph.pronunciation).toBe('-kloi\u2032');
+  expect(homograph.header.find((part) => part.kind === 'pronunciation')).toEqual({
+    kind: 'pronunciation',
+    html: '(-kloi\u2032)',
+    full: '(a\u0306k-kloi\u2032)',
+  });
 });

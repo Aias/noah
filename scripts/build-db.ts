@@ -502,7 +502,12 @@ function parseHomograph(
       header.push({ kind: 'headword', text: getText($, node) });
       inHeader = true;
     } else if (inHeader && hasClass(node, 'pr')) {
-      header.push({ kind: 'pronunciation', html: getHtml($, node).trim() });
+      const full = $(node).attr('data-full');
+      header.push({
+        kind: 'pronunciation',
+        html: getHtml($, node).trim(),
+        ...(full ? { full: preprocess(full) } : {}),
+      });
     } else if (inHeader && hasClass(node, 'pos')) {
       header.push({ kind: 'partOfSpeech', text: getText($, node) });
     } else if (inHeader && node.type === 'text' && /^\s*,\s*a\.\s*$/.test(node.data)) {

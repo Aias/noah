@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Fragment } from 'react';
+import { Fragment, useId } from 'react';
 import { quotationAuthor } from '~/lib/quotation-authors';
 import type {
   DictionaryEntry,
@@ -18,6 +18,26 @@ function InlineHtml({ html, className = '' }: { html: InlineHTML; className?: st
   );
 }
 
+function Pronunciation({ html, full }: { html: InlineHTML; full?: InlineHTML }) {
+  const id = useId();
+  if (!full) return <InlineHtml html={html} className="text-lg text-muted-foreground" />;
+  return (
+    <span
+      tabIndex={0}
+      aria-describedby={id}
+      className="group relative cursor-help rounded-sm text-lg text-muted-foreground underline decoration-dotted underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <InlineHtml html={html} />
+      <span
+        role="tooltip"
+        id={id}
+        className="invisible absolute top-full left-0 z-10 mt-1 rounded-lg border border-border bg-background px-2 py-1 whitespace-nowrap text-foreground shadow-lg group-hover:visible group-focus:visible"
+        dangerouslySetInnerHTML={{ __html: full }}
+      />
+    </span>
+  );
+}
+
 function HeaderView({ parts }: { parts: ReadonlyArray<HeaderPart> }) {
   return (
     <header className="mb-2">
@@ -33,7 +53,7 @@ function HeaderView({ parts }: { parts: ReadonlyArray<HeaderPart> }) {
           ) : part.kind === 'headword' ? (
             <h2 className="inline text-2xl font-bold text-foreground">{part.text}</h2>
           ) : part.kind === 'pronunciation' ? (
-            <InlineHtml html={part.html} className="text-lg text-muted-foreground" />
+            <Pronunciation html={part.html} full={part.full} />
           ) : part.kind === 'partOfSpeech' ? (
             <span className="text-muted-foreground italic">{part.text}</span>
           ) : (

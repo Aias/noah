@@ -70,7 +70,11 @@ function renderHeader(
       }
       const tag =
         part.kind === 'forms' || /<(?:table|pre|div|blockquote)\b/.test(part.html) ? 'div' : 'span';
-      return `${space}<${tag} class="${part.kind}">${contentHtml(part.html, entryId, entriesBySlug)}</${tag}>`;
+      const title =
+        part.kind === 'pronunciation' && part.full
+          ? ` title="${escapeXml(cheerio.load(part.full, {}, false).text())}"`
+          : '';
+      return `${space}<${tag} class="${part.kind}"${title}>${contentHtml(part.html, entryId, entriesBySlug)}</${tag}>`;
     })
     .join('');
 }
