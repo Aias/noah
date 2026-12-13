@@ -166,6 +166,10 @@ Whole-page reading finds differences that entry-by-entry review does not reach, 
 
 [Page-reading batch 2](../../../../reports/dictionary-audit-page-reading-2.md) gives measured costs and yields.
 
+## Declaring kept later text
+
+A restoration that keeps later GCIDE text writes that text, span by span, to its ledger row's `laterTextKept`. Compute it from the drafted unit and its printed reading: every run of the unit's words that the printed reading lacks, aligned with single-word matching blocks counted. `scripts/dictionary-later-additions.test.ts` fails when a declared span has no register row. The test checks only what a row declares, so a landing tool that leaves `laterTextKept` empty passes it unchecked. Ion's, Aeroplane's and Ulema's Supplement entries kept later sentences that no row covered, and only an independent review found them.
+
 ## Readings the readers leave open
 
 When the readers do not settle a field, hand it to the person through the review queue instead of holding it for a later reading. This covers a character every reader marks unreadable, readers who still differ after a second printing, and a question about how the record represents what the print shows.
