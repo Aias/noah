@@ -2,7 +2,7 @@
 
 A third blind reading of 270 printed pages, drawn at random across the 17 page ranges of the [page-reading batches](dictionary-audit-page-reading-2.md), measures what the passes have left behind. Opus read each column of the sample by the batches' own method (the same column pieces and the same reader prompt, blind to the record), and the reading was compared with the record as it stands. The [ledger](dictionary-audit-sample-reading.jsonl) has a row for each difference.
 
-The sample reading has 664,517 words. It differs from the record in 1,620 places. 31 are corrected and 4 are held. That puts what the passes left behind at 0.05 differences per 1,000 words, counting the corrections and the held places, and 0.05 corrections per 1,000 words.
+The sample reading has 664,517 words. It differs from the record in 1,620 places. 32 are corrected and 3 are held. That puts what the passes left behind at 0.05 differences per 1,000 words, counting the corrections and the held places, and 0.05 corrections per 1,000 words.
 
 ## The sample
 
@@ -28,7 +28,7 @@ Under the ruling of 12 December 2026 that the print is the source of truth, a de
 
 | Outcome                                                                                                                                               | Differences |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------: |
-| Corrected                                                                                                                                             |          31 |
+| Corrected                                                                                                                                             |          32 |
 | In a registered later addition                                                                                                                        |         794 |
 | A genus the print abbreviates                                                                                                                         |         179 |
 | Text only GCIDE has                                                                                                                                   |          84 |
@@ -37,7 +37,7 @@ Under the ruling of 12 December 2026 that the print is the source of truth, a de
 | The 1898 reading does not side with the new reading                                                                                                   |          61 |
 | Inside braces                                                                                                                                         |          54 |
 | By hand, comparison artifact                                                                                                                          |          53 |
-| Viewed on the page and read blind by Opus                                                                                                             |          38 |
+| Viewed on the page and read blind by Opus                                                                                                             |          39 |
 | Inside inflected-form brackets                                                                                                                        |          36 |
 | In a pronunciation                                                                                                                                    |          31 |
 | Page edge                                                                                                                                             |          22 |
@@ -55,9 +55,7 @@ Under the ruling of 12 December 2026 that the print is the source of truth, a de
 | By hand, Gutenberg's 1913 text agrees with the record's label, so the 1913 printing revised it, and the later printing stands                         |           1 |
 | By hand, the record's sense 3 ends "                                                                                                                  |           1 |
 | By hand, Gutenberg's 1913 text agrees with the record, so the 1913 printing revised the name to Erigeron annuus, and the later printing stands        |           1 |
-| By hand, the alignment is unclear and the place needs a hand reading                                                                                  |           1 |
 | By hand, Gutenberg's 1913 text agrees with the record's "1st pref. un-", the 1913 printing's form for these etymologies, so the later printing stands |           1 |
-| By hand, the 1898 strip located Wood nymph's "Any one of several species" instead, so no second printing reads Wood engraver                          |           1 |
 
 ## Cost
 
