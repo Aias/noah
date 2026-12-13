@@ -4,6 +4,12 @@ import { join } from 'node:path';
 
 export const SOURCE_FILE = join(import.meta.dir, '..', 'src', 'dict.jsonl');
 const AUTHOR_NAMES_FILE = join(import.meta.dir, '..', 'app', 'lib', 'author-names.json');
+export const LATER_ADDITIONS_FILE = join(
+  import.meta.dir,
+  '..',
+  'reports',
+  'dictionary-later-additions.jsonl'
+);
 
 function isEntry(value: unknown): value is { key: string; html: string } {
   return (
@@ -40,7 +46,7 @@ export function writeDictionarySource(source: ReadonlyMap<string, string>): void
 }
 
 export function sourceFingerprint(
-  files: ReadonlyArray<string> = [SOURCE_FILE, AUTHOR_NAMES_FILE]
+  files: ReadonlyArray<string> = [SOURCE_FILE, AUTHOR_NAMES_FILE, LATER_ADDITIONS_FILE]
 ): string {
   const hash = createHash('sha256');
   for (const file of files) hash.update(readFileSync(file));

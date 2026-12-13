@@ -1,9 +1,13 @@
 export type InlineHTML = string;
 
+export const LATER_TITLE = 'Added after 1913';
+
 type HeaderTextKind = 'headword' | 'partOfSpeech' | 'text';
 
 export type HeaderPart =
-  | { [Kind in HeaderTextKind]: { kind: Kind; text: string } }[HeaderTextKind]
+  | {
+      [Kind in HeaderTextKind]: { kind: Kind; text: string; later?: boolean };
+    }[HeaderTextKind]
   | { kind: 'pronunciation'; html: InlineHTML }
   | { kind: 'forms'; html: InlineHTML }
   | { kind: 'inline'; html: InlineHTML };
@@ -19,6 +23,7 @@ export interface Quotation {
   kind: 'quotation';
   html: InlineHTML;
   authors: ReadonlyArray<string>;
+  later?: boolean;
 }
 
 export interface Sense {
@@ -56,6 +61,7 @@ export interface Homograph {
 export interface DictionaryEntry {
   key: string;
   slug: string;
+  later?: boolean;
   homographs: ReadonlyArray<Homograph>;
 }
 

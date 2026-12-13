@@ -161,3 +161,16 @@ th {
 th {
   text-align: left;
 }
+
+.later,
+[data-later] {
+  border-radius: 0.125em;
+  background: color-mix(in srgb, CanvasText 7%, transparent);
+  box-decoration-break: clone;
+  color: var(--muted-foreground);
+}
+
+.later-entry {
+  color: var(--muted-foreground);
+  font-size: 0.875em;
+}

@@ -122,6 +122,11 @@ pre {
   @apply opacity-100;
 }
 
+.later,
+[data-later] {
+  @apply rounded-sm bg-muted box-decoration-clone text-muted-foreground;
+}
+
 table {
   @apply text-sm;
 }

@@ -23,6 +23,7 @@ import {
   phraseName,
   type EntryResolver,
 } from './entry-references';
+import { markLaterAdditions, readLaterAdditions } from './later-additions';
 import { getHtml, getOuterHtml, getText, hasClass, isBr, isElement, isTag } from './source-dom';
 import { loadPreprocessedDocument } from './source-preprocessing';
 
@@ -31,7 +32,7 @@ const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
 const BUILD_META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
 const PROGRESS_EVERY = 10000;
 // Bump when parser/build output semantics change to force a rebuild.
-const PARSER_VERSION = 44;
+const PARSER_VERSION = 45;
 
 interface BuildMetadata {
   parserVersion: number;
@@ -745,6 +746,7 @@ function writeDatabase(sourceData: Map<string, string>, keys: ReadonlyArray<stri
     'CREATE TABLE quotations (author_slug TEXT NOT NULL, author TEXT NOT NULL, cited TEXT NOT NULL, key TEXT NOT NULL, html TEXT NOT NULL, citation TEXT, owner_id TEXT, owner_label TEXT)'
   );
   const references = createEntryReferences(sourceData, parseEntry);
+  const laterAdditions = readLaterAdditions();
 
   const insert = db.prepare(
     'INSERT INTO entries (key, normalized_key, slug, data) VALUES ($key, $normalizedKey, $slug, $data)'
@@ -765,6 +767,7 @@ function writeDatabase(sourceData: Map<string, string>, keys: ReadonlyArray<stri
         if (rawHtml === undefined) continue;
 
         const entry = parseEntry(key, rawHtml, references.resolve);
+        markLaterAdditions(entry, laterAdditions.get(key) ?? []);
         insert.run({
           $key: entry.key,
           $normalizedKey: normalizeLookup(decodeEntryKey(entry.key)),

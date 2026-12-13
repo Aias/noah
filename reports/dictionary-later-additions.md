@@ -81,6 +81,12 @@ Classification batch 2 locates 856 of the 1,068 rows that had no owner, appendin
 
 The ownership reconciliation at source revision `452e7b9` relocates four spans in Cart, Corn, and Out after confirming their context. It clears 148 stale pointers whose locations remain unconfirmed, retaining their classification and original text for review. Those rows are included in the 1,145 unresolved locations above. For example, Dollar's removed sense-2 word "formerly" must not be reassigned to the same word in Trade dollar.
 
+## Display
+
+The site and the macOS dictionary mark the register's `wordnet`, `gcide-editor` and `later-unattributed` text as added after 1913, under the user's ruling of 2026-12-13. `scripts/later-additions.ts` applies the marks when the database is built, so `src/dict.jsonl` stays free of them. A span row marks its words inside its owner, with a tinted `<span class="later">` around inline text and a `data-later` flag on a headword or quotation whose words it covers in full. An entry row puts "Added after 1913" under the entry's title. `supplement-1913` text is printed and `uncertain` text is unsettled, so neither is marked. Retired text, a row with `later`, is not in the record.
+
+A span stays unmarked when its owner holds its words more often than the register has rows for them. Allure's "it" occurs twice in its owning sense, and one row cannot say which is GCIDE's. A lone sense number or letter, such as Aconitic's "1.", is also unmarked, because the numbering stays as GCIDE has it.
+
 ## Using the file
 
 Select whole-entry classifications for review by category, for example:
