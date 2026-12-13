@@ -502,12 +502,7 @@ function parseHomograph(
       header.push({ kind: 'headword', text: getText($, node) });
       inHeader = true;
     } else if (inHeader && hasClass(node, 'pr')) {
-      const full = $(node).attr('data-full');
-      header.push({
-        kind: 'pronunciation',
-        html: getHtml($, node).trim(),
-        ...(full ? { full: preprocess(full) } : {}),
-      });
+      header.push({ kind: 'pronunciation', html: getHtml($, node).trim() });
     } else if (inHeader && hasClass(node, 'pos')) {
       header.push({ kind: 'partOfSpeech', text: getText($, node) });
     } else if (inHeader && node.type === 'text' && /^\s*,\s*a\.\s*$/.test(node.data)) {
@@ -626,7 +621,12 @@ function parseHomograph(
     .map((part) => part.text.replace(/^‖\s*/, ''));
   if (headwords.length === 0) header.unshift({ kind: 'headword', text: key });
   const pronunciation = header
-    .flatMap((part) => (part.kind === 'pronunciation' ? [cheerio.load(part.html).text()] : []))
+    .flatMap((part) => {
+      if (part.kind !== 'pronunciation') return [];
+      const $part = cheerio.load(part.html);
+      $part('.pr-full').remove();
+      return [$part.text()];
+    })
     .find((text) => !/^\([\d,\s]+\)$/.test(text));
   return {
     headword: headwords[0] ?? key,

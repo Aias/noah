@@ -32,6 +32,10 @@ function contentHtml(
   entriesBySlug: ReadonlyMap<string, string>
 ): string {
   const $ = cheerio.load(html, {}, false);
+  $('.pr-full').each((_, element) => {
+    $(element).parent().attr('title', $(element).text()).removeAttr('tabindex');
+    $(element).remove();
+  });
   $('a[href]').each((_, element) => {
     const href = $(element).attr('href');
     if (!href?.startsWith('/entry/')) return;
@@ -70,11 +74,7 @@ function renderHeader(
       }
       const tag =
         part.kind === 'forms' || /<(?:table|pre|div|blockquote)\b/.test(part.html) ? 'div' : 'span';
-      const title =
-        part.kind === 'pronunciation' && part.full
-          ? ` title="${escapeXml(cheerio.load(part.full, {}, false).text())}"`
-          : '';
-      return `${space}<${tag} class="${part.kind}"${title}>${contentHtml(part.html, entryId, entriesBySlug)}</${tag}>`;
+      return `${space}<${tag} class="${part.kind}">${contentHtml(part.html, entryId, entriesBySlug)}</${tag}>`;
     })
     .join('');
 }
