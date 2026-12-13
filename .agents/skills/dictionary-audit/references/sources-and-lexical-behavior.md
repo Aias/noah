@@ -56,7 +56,7 @@ Faithfulness to the print decides structure as well as text. The application's r
 
 The user's rulings of 2026-12-13 settle these classes:
 
-- **Later senses that continue a printed numbering.** Where the print sets one unnumbered sense and GCIDE numbered it "1." to add its own senses, the record keeps GCIDE's numbering. The register marks the "1." as a `gcide-editor` row.
+- **Later senses that continue a printed numbering.** Where the print sets one unnumbered sense and GCIDE numbered it "1." to add its own senses, the record keeps GCIDE's numbering. The register marks the "1." as a `gcide-editor` row. Check Gutenberg book 670 and both page readings before applying it: senses numbered on from a printed one are often the 1913 Supplement's own entry (Cretaceous, Pot), and a "2." that carries printed words marks a printed sense GCIDE split, which returns as a unit (Miscolor).
 - **Abbreviated pronunciations.** Where the print gives only part of a pronunciation, as Accloy's "(-kloi′)", the record sets the printed part. GCIDE's spelled-out respelling stays on the same element as `data-full`, so the application can show either form. The attribute holds the respelling's own markup, escaped, because a respelling can carry italics: `<div class="pr" data-full="(a&amp;#x306;k-kloi&amp;#x2032;)">(-kloi&#x2032;)</div>`.
 - **The elision mark.** A vowel the print drops is ’ (U+2019), as in "-ĭz’m", "-d’n" and "-b’l". A prime ′ in that place is a typing slip.
 - **Modernized words.** Where GCIDE replaced a printed word with a later one, such as "Muslim" for "Mohammedan" or "Congo" for "Kongo", the record takes the printed word everywhere. The register keeps the later word in a `modernized` row whose `text` is the printed word and whose `later` is GCIDE's word.
