@@ -15,3 +15,11 @@ test.each(['', '()', '( )'])('omits an empty tagged pronunciation: %s', (field) 
     { kind: 'partOfSpeech', text: 'noun' },
   ]);
 });
+
+test('keeps the whole respelling of an abbreviated pronunciation', () => {
+  const raw = `<h2 class="hw">Ac-cloy′</h2><div class="pr" data-full="(a&#x306;k-kloi&#x2032;)">(-kloi&#x2032;)</div>, <div class="pos">v. t.</div><div class="def">To fill.</div>`;
+  const $ = cheerio.load(preprocess(raw));
+  expect($('.pr').attr('data-full')).toBe('(a\u0306k-kloi\u2032)');
+  expect($('.pr').text()).toBe('(-kloi\u2032)');
+  expect(parseEntry('Accloy', raw).homographs[0].pronunciation).toBe('-kloi\u2032');
+});

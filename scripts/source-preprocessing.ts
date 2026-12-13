@@ -153,6 +153,7 @@ export function loadPreprocessedDocument(
 
       if (normalizedName === 'class') continue;
       if (normalizedName === 'data-headword' && hasClass(el, 'col')) continue;
+      if (normalizedName === 'data-full' && hasClass(el, 'pr')) continue;
       if (normalizedName === 'data-role' && attributeValue === 'definition' && hasClass(el, 'sd'))
         continue;
       if (
