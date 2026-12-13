@@ -4,7 +4,7 @@
 
 ## Counts
 
-12,682 rows over 10,119 keys.
+12,684 rows over 10,121 keys.
 
 | category             | entry |  span |  total |
 | -------------------- | ----: | ----: | -----: |
@@ -13,14 +13,16 @@
 | `supplement-1913`    | 3,443 | 1,101 |  4,544 |
 | `later-unattributed` | 2,080 | 5,548 |  7,628 |
 | `uncertain`          |    73 |   172 |    245 |
-| total                | 5,696 | 6,986 | 12,682 |
+| `modernized`         |     0 |     2 |      2 |
+| total                | 5,696 | 6,988 | 12,684 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 6,986 span rows, 6,866 have an `owner` pointer and 120 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 6,988 span rows, 6,868 have an `owner` pointer and 120 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
 - Entry: `key`, `scope` "entry", `category`, `gcideSource`, `evidence`.
 - Span: `key`, `scope` "span", `text`, `owner`, `category`, `gcideSource`, `printVote`, `surveyHunkId`, `evidence`.
+- Modernized word: a span row whose `category` is `modernized`, where GCIDE replaced a printed word with a later one. Its `text` is the printed word the record sets, and `later` is the word GCIDE has in its place.
 - `gcideSource` lists the GCIDE 0.53 `<source>` tags (`none` means a paragraph with no tag), or `null` when no GCIDE paragraph was found.
 - `owner` is a JSON Pointer into `parseEntry(key, html)` from `scripts/build-db.ts`. It locates a containing node, sometimes an array when the span crosses blocks. An owner is `null` when the fragment or its lexical location needs reconciliation. Its container can include printed text outside the classified span.
 

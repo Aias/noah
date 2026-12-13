@@ -2,7 +2,7 @@
 
 A third blind reading of 270 printed pages, drawn at random across the 17 page ranges of the [page-reading batches](dictionary-audit-page-reading-2.md), measures what the passes have left behind. Opus read each column of the sample by the batches' own method (the same column pieces and the same reader prompt, blind to the record), and the reading was compared with the record as it stands. The [ledger](dictionary-audit-sample-reading.jsonl) has a row for each difference.
 
-The sample reading has 664,517 words. It differs from the record in 1,620 places. 26 are corrected and 46 are held. That puts what the passes left behind at 0.11 differences per 1,000 words, counting the corrections and the held places, and 0.04 corrections per 1,000 words.
+The sample reading has 664,517 words. It differs from the record in 1,620 places. 31 are corrected and 4 are held. That puts what the passes left behind at 0.05 differences per 1,000 words, counting the corrections and the held places, and 0.05 corrections per 1,000 words.
 
 ## The sample
 
@@ -28,34 +28,34 @@ Under the ruling of 12 December 2026 that the print is the source of truth, a de
 
 | Outcome                                                                                                                                               | Differences |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------: |
-| Corrected                                                                                                                                             |          26 |
-| In a registered later addition                                                                                                                        |         795 |
+| Corrected                                                                                                                                             |          31 |
+| In a registered later addition                                                                                                                        |         794 |
 | A genus the print abbreviates                                                                                                                         |         179 |
-| The 1898 reading does not side with the new reading                                                                                                   |          94 |
 | Text only GCIDE has                                                                                                                                   |          84 |
 | Unreadable in the reading                                                                                                                             |          71 |
-| The source batch already decided this place                                                                                                           |          68 |
+| The source batch already decided this place                                                                                                           |          65 |
+| The 1898 reading does not side with the new reading                                                                                                   |          61 |
 | Inside braces                                                                                                                                         |          54 |
 | By hand, comparison artifact                                                                                                                          |          53 |
+| Viewed on the page and read blind by Opus                                                                                                             |          38 |
 | Inside inflected-form brackets                                                                                                                        |          36 |
 | In a pronunciation                                                                                                                                    |          31 |
 | Page edge                                                                                                                                             |          22 |
 | By hand, reading artifact                                                                                                                             |          17 |
 | Structure                                                                                                                                             |          16 |
 | By hand, a misprint the record corrects                                                                                                               |          15 |
-| By hand, the alignment is unclear and the place needs a hand reading                                                                                  |          13 |
+| The entry has an open hold                                                                                                                            |          11 |
 | By hand, an abbreviated compound heading in the print, which the record spells out                                                                    |          10 |
 | By hand, Gutenberg's 1913 text agrees with the record, so the 1913 printing revised the definition, and the later printing stands                     |           8 |
 | By hand, the print abbreviates a compound heading that the record spells out                                                                          |           7 |
 | A source mark                                                                                                                                         |           5 |
-| The entry has an open hold                                                                                                                            |           4 |
 | By hand, Gutenberg's 1913 text agrees with the record, so the 1913 printing revised the etymology, and the later printing stands                      |           3 |
 | By hand, settle-2 ruled that the 1913 typists' text decides a respelling the later printing began                                                     |           2 |
 | By hand, the record adds a word, and page-reading-4 kept it                                                                                           |           1 |
 | By hand, Gutenberg's 1913 text agrees with the record's label, so the 1913 printing revised it, and the later printing stands                         |           1 |
 | By hand, the record's sense 3 ends "                                                                                                                  |           1 |
 | By hand, Gutenberg's 1913 text agrees with the record, so the 1913 printing revised the name to Erigeron annuus, and the later printing stands        |           1 |
-| By hand, h and k in a transliteration, and the Gutenberg text has neither reading                                                                     |           1 |
+| By hand, the alignment is unclear and the place needs a hand reading                                                                                  |           1 |
 | By hand, Gutenberg's 1913 text agrees with the record's "1st pref. un-", the 1913 printing's form for these etymologies, so the later printing stands |           1 |
 | By hand, the 1898 strip located Wood nymph's "Any one of several species" instead, so no second printing reads Wood engraver                          |           1 |
 
