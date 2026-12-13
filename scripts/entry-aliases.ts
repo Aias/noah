@@ -38,8 +38,7 @@ export function entryAliases(key: string, rawHtml: string): EntryAliases {
     const pointer = $(element).hasClass('hw')
       ? $(element).nextAll('.def').add($(element).parent('.mhw').nextAll('.def')).first().text()
       : definition;
-    const alias = $(element).attr('data-alias');
-    if (alias) aliases.add(alias);
+    for (const alias of $(element).attr('data-alias')?.split('|') ?? []) aliases.add(alias);
     for (const name of [text, text.replace(/(?<=\p{L})-(?=\p{L})/gu, '')]) {
       (/^\s*See under\b/.test(pointer) ? deferred : aliases).add(name);
       if (!/^\s*See\b/.test(definition)) defined.add(name);
