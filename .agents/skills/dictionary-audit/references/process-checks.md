@@ -239,6 +239,8 @@ A row that ends its own element is at the end of its sense only where no printed
 
 Removing a later spelling from an entry can make a search name unambiguous. `it2/precheck.py` printed `new looney Loony` and unequal counts for batch 21, because "looney" stood in both Luny and Loony and resolved to neither, and it resolves to Loony once Luny's later "and looney" gives way. A `new` line is a gain and passes the landing, while a line with an arrow is a lost or moved name and stops it. An entry that opens a column can lie outside a strip anchored on the entries before it, as Cheap-john did in two runs. Anchor such a strip on the entries after it.
 
+A `join_ok` string has to match the record's own characters. Odds kept its join note with "Preëminent" typed as one letter, because the record writes the diaeresis as a combining mark. Quote plain words beside the join instead ("excess of chances; probability."). `it2/match.py` counts a draft with an open join note as not passed even where the proofread verdict is OK.
+
 ## Readings the readers leave open
 
 When the readers do not settle a field, hand it to the person through the review queue instead of holding it for a later reading. This covers a character every reader marks unreadable, readers who still differ after a second printing, and a question about how the record represents what the print shows.
