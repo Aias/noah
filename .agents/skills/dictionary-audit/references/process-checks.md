@@ -228,6 +228,8 @@ Many reworded rows where Gutenberg's words differ at the spot are plain later op
 
 `it2/sup.py` sets each reworded row on a key with a `supplement-1913` row beside the Supplement's entries for the headword in Gutenberg book 670. A row whose words those entries lack is ordinary later text in the main entry (Jigger, Moose, Kid). Read Gutenberg's own text before returning a printed label: the pages set "[Obs.]" for Obsess and Obsession where the record has "[archaic]", and Gutenberg's 1913 text sets no label, so the 1913 printing dropped it and the later label stays whole. A genus the print sets once before a list of species stays on the first species only, as in Stringy bark's "Eucalyptus amygdalina, obliqua, capitellata". The build needs `notation` for a genus the record spells out elsewhere in the sense (Bower bird, Bunting) and `still` for a row of the same word in another sense (Kid's "kidskin.").
 
+Later words that follow the last printed word of a printed sentence with no mark between them, as Nickel's "of atomic number 28." and Curacoa's "in the Netherlands Antilles near Venezuela.", wait for the person under the holds named `later-words-end-a-printed-sentence`. Leave such a row out of a batch and add the entry to that question. A row can hold a printed word beside the later one, as In particular's "particularly; especially." did, and the draft resets it to the later word alone.
+
 ## Readings the readers leave open
 
 When the readers do not settle a field, hand it to the person through the review queue instead of holding it for a later reading. This covers a character every reader marks unreadable, readers who still differ after a second printing, and a question about how the record represents what the print shows.
