@@ -231,6 +231,8 @@ Many reworded rows where Gutenberg's words differ at the spot are plain later op
 
 Later words that follow the last printed word of a printed sentence with no mark between them, as Nickel's "of atomic number 28." and Curacoa's "in the Netherlands Antilles near Venezuela.", wait for the person under the holds named `later-words-end-a-printed-sentence`. Leave such a row out of a batch and add the entry to that question. A row can hold a printed word beside the later one, as In particular's "particularly; especially." did, and the draft resets it to the later word alone.
 
+A row can mark a printed label as later when the record sets the label in another place. Gurl's "[Obs.]" stood behind the reference "See Girl." where the print sets it before, so the draft returns the printed order with `reordered`, removes the row with `printed`, and gives the reference the `see` element the record uses after a label, as under Al. For a strip of a sense with no row in `rew.json`, `it2/recut8.py` takes the page words of the spot from its `PAGE` table, and its `MORE` table adds a neighbouring entry's words where a short entry gives too few anchor words (Leadership was located with Leadhillite's words). Whole later compounds standing between a printed compound and its printed quotation, as under Mouth and Grindstone, wait for the person under the holds named `later-compounds-before-a-printed-quotation`.
+
 ## Readings the readers leave open
 
 When the readers do not settle a field, hand it to the person through the review queue instead of holding it for a later reading. This covers a character every reader marks unreadable, readers who still differ after a second printing, and a question about how the record represents what the print shows.
