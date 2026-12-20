@@ -1,6 +1,6 @@
 # Pronunciations compared with the third page reading
 
-The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Of 1,206 pronunciations read, 94 are corrected to the print, 1,068 are confirmed and 44 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
+The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 2,389 pronunciations read, 173 are corrected to the print, 2,127 are confirmed and 89 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
 
 ## Method
 
@@ -22,43 +22,47 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 
 ## Results
 
-| Rows                               |  Read | Corrected | Confirmed | Held |
-| ---------------------------------- | ----: | --------: | --------: | ---: |
-| A random sample of 300 leads       |   300 |        12 |       285 |    3 |
-| The other leads left by the filter |   906 |        82 |       783 |   41 |
-| All                                | 1,206 |        94 |     1,068 |   44 |
+| Rows                                                                       |  Read | Corrected | Confirmed | Held |
+| -------------------------------------------------------------------------- | ----: | --------: | --------: | ---: |
+| A random sample of 300 leads                                               |   300 |        12 |       285 |    3 |
+| The other leads left by the filter                                         |   906 |        82 |       783 |   41 |
+| The record's own pronunciations that the existing-pronunciation audit read | 1,183 |        79 |     1,059 |   45 |
+| All                                                                        | 2,389 |       173 |     2,127 |   89 |
 
 - Among the filtered leads the sample did not hold, 82 of 906, 9.1% (7.4% to 11.1%) are record errors.
+- Among the record's own pronunciations that the existing-pronunciation audit read, 79 of 1,183, 6.7% (5.4% to 8.2%) are record errors.
 
-37 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 34, the record's for 3 and neither for 0. To check the views, 6 of the same crops were also read by eye, and 6 of the looks agree with the view. 3 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 3.
+71 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 67, the record's for 3, the third reading's for 1 and none of them for 0. To check the views, 8 of the same crops were also read by eye, and 8 of the looks agree with the view. 4 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 4.
 
-**Corrections.** 20 of them set the printed part of a pronunciation the record spells out.
+**Corrections.** 34 of them set the printed part of a pronunciation the record spells out.
 
 | Corrected because Astra and                  | Pronunciations |
 | -------------------------------------------- | -------------: |
-| an earlier blind reading of an enlarged crop |             41 |
+| an earlier blind reading of an enlarged crop |            115 |
 | the first reading of the page                |             24 |
 | the third reading of the page                |             17 |
-| a further blind reading by Fable             |             11 |
+| a further blind reading by Fable             |             15 |
 | a further blind reading by Opus              |              1 |
+| the second reading of the page               |              1 |
 
 **Held.**
 
-| Held because                                                                                                                                                                            | Pronunciations | Entries                                                                                  |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: | ---------------------------------------------------------------------------------------- |
-| its syllables or stresses do not line up with the headword                                                                                                                              |             12 | Ambrosia, Caravan, Colophony, Defy, Elytrin, Fructose, Ischiatic, Literalize, and others |
-| it holds something other than a respelling                                                                                                                                              |              9 | A, Chamois, Form, Foulard, Gape, Put, Rowlock, To, and others                            |
-| Astra gives a reading that no other reader gives, and a further reading gives the pronunciation of the record                                                                           |              4 | Allwhere, Divertissement, Dreadful, Figurine                                             |
-| the crop cut to show the entry alone shows another headword of the same spelling                                                                                                        |              4 | Formal, Piligerous, Placate, Totear                                                      |
-| Astra gives a reading that no other reader gives                                                                                                                                        |              3 | Antisplenetic, Criosphinx, Microspectroscope                                             |
-| Astra and a reading of the page lack a mark that readers miss and the record has                                                                                                        |              3 | Meninges, Perjure, Supermaxillary                                                        |
-| Astra finds no pronunciation in the crop                                                                                                                                                |              2 | Amour propre, Orthodoxality                                                              |
-| Astra marks its reading uncertain and the page does not show it                                                                                                                         |              2 | Innocuous, Nepa                                                                          |
-| the page viewed enlarged does not show the reading                                                                                                                                      |              1 | Contentful                                                                               |
-| the record gives the entry's heading no pronunciation, and the one after it belongs to a later headword                                                                                 |              1 | Coordinate                                                                               |
-| the reading is that of an entry with the same headword                                                                                                                                  |              1 | Dog                                                                                      |
-| not read                                                                                                                                                                                |              1 | Rangle                                                                                   |
-| a view of the page in the pronunciation pass held this correction back: the readings of the crop and of the page divide between a short and a long i, and the print does not show which |              1 | Witen                                                                                    |
+| Held because                                                                                                                                                                            | Pronunciations | Entries                                                                                                        |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: | -------------------------------------------------------------------------------------------------------------- |
+| its syllables or stresses do not line up with the headword                                                                                                                              |             34 | Ambrosia, Balancereef, Balsamation, Balsamiferous, Breechcloth, Calamistration, Caravan, Colophony, and others |
+| it holds something other than a respelling                                                                                                                                              |             17 | A, Chamois, Form, Forte, Foulard, Gape, Magyar, Mainsail, and others                                           |
+| the crop cut to show the entry alone shows another headword of the same spelling                                                                                                        |              8 | Formal, Kytomiton, Orthoepist, Piligerous, Placate, Razure, Totear, Tragedienne                                |
+| the reading is that of an entry with the same headword                                                                                                                                  |              6 | Adversary, Alternate, Dog, Even, Indian, Quarter                                                               |
+| Astra gives a reading that no other reader gives, and a further reading gives the pronunciation of the record                                                                           |              5 | Allwhere, Divertissement, Dreadful, Figurine, Tupai                                                            |
+| Astra gives a reading that no other reader gives                                                                                                                                        |              4 | Antisplenetic, Cabezon, Criosphinx, Microspectroscope                                                          |
+| Astra and a reading of the page lack a mark that readers miss and the record has                                                                                                        |              4 | Meninges, Perjure, Repossess, Supermaxillary                                                                   |
+| Astra finds no pronunciation in the crop                                                                                                                                                |              2 | Amour propre, Orthodoxality                                                                                    |
+| the view of the page does not settle the mark                                                                                                                                           |              2 | Antilogarithm, Ton                                                                                             |
+| the page viewed enlarged does not show the reading                                                                                                                                      |              2 | Contentful, Lituite                                                                                            |
+| Astra marks its reading uncertain and the page does not show it                                                                                                                         |              2 | Innocuous, Nepa                                                                                                |
+| the record gives the entry's heading no pronunciation, and the one after it belongs to a later headword                                                                                 |              1 | Coordinate                                                                                                     |
+| not read                                                                                                                                                                                |              1 | Rangle                                                                                                         |
+| a view of the page in the pronunciation pass held this correction back: the readings of the crop and of the page divide between a short and a long i, and the print does not show which |              1 | Witen                                                                                                          |
 
 ## Not compared
 
