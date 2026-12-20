@@ -202,7 +202,7 @@ The [type-style pass](dictionary-audit-type-styles.md) compares the record's ita
 
 ### Open holds
 
-The [open register](dictionary-audit-holds.md) contains 513 unresolved fields: 112 evidence holds, 11 reading holds, and 390 structure holds, including Dolphin.
+The [open-holds register](dictionary-audit-holds.md) lists the unresolved fields, with their count by kind and the question each one waits on.
 
 ## Updating progress
 
