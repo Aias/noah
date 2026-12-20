@@ -50,7 +50,7 @@ test('Abandon renders its comparison without an isolated source separator', () =
 });
 
 test.each([
-  ['Ablen', 'Ab′let, Ab′len'],
+  ['Ablen', 'Ab′let (a\u0306b′le\u0306t), Ab′len'],
   ['Ablins', 'Ai′blins, A′blins'],
 ])('%s preserves punctuation between alternate headwords', (key, phrase) => {
   expect(rendered(key)('article header').text()).toContain(phrase);
