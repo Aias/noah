@@ -1,10 +1,10 @@
 # Pronunciations compared with the third page reading
 
-The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 2,389 pronunciations read, 173 are corrected to the print, 2,127 are confirmed and 89 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
+The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 2,457 pronunciations read, 184 are corrected to the print, 2,182 are confirmed and 91 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
 
 ## Method
 
-1. `compare.py` pairs each pronunciation of the third reading with its record entry by the pronunciation pass's own pairing, and folds both into the readers' notation. A pair that differs in a letter, a stress, a syllable break or a mark is a lead.
+1. `compare.py` pairs each pronunciation of the third reading with its record entry by the pronunciation pass's own pairing, and folds both into the readers' notation. A headword of a braced group pairs with the pronunciation set after it where the entry holds a single heading of its letters. A pair that differs in a letter, a stress, a syllable break or a mark is a lead.
 2. Leads whose only difference is a tick on a long vowel that the record has and the third reading lacks are set aside, for the reason given under the pilot below.
 3. The pass's crop placer cuts the entry's opening lines from the 1898 printing. Astra reads each crop blind at high reasoning effort, 16 crops a call, and marks each reading certain or uncertain.
 4. The pass's rule settles each row. The pronunciation changes where Astra and one other reading give the same letters, stresses and marks. The other reading can be a further blind reading of the crop by Opus or Fable, an earlier crop reading on file, or a reading of the page, the third reading included. A page reading does not count where the change would take away a mark of a kind readers miss. Accent weights come from the headword, as in the pass.
@@ -27,29 +27,33 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | A random sample of 300 leads                                               |   300 |        12 |       285 |    3 |
 | The other leads left by the filter                                         |   906 |        82 |       783 |   41 |
 | The record's own pronunciations that the existing-pronunciation audit read | 1,183 |        79 |     1,059 |   45 |
-| All                                                                        | 2,389 |       173 |     2,127 |   89 |
+| Leads on later pages or new to the record                                  |    54 |         4 |        50 |    0 |
+| Headwords of braced groups                                                 |    14 |         7 |         5 |    2 |
+| All                                                                        | 2,457 |       184 |     2,182 |   91 |
 
 - Among the filtered leads the sample did not hold, 82 of 906, 9.1% (7.4% to 11.1%) are record errors.
 - Among the record's own pronunciations that the existing-pronunciation audit read, 79 of 1,183, 6.7% (5.4% to 8.2%) are record errors.
+- Among the leads on later pages or new to the record, 4 of 54, 7.4% (2.9% to 17.6%) are record errors.
+- Among the headwords of braced groups, 7 of 14, 50.0% (26.8% to 73.2%) are record errors.
 
-71 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 67, the record's for 3, the third reading's for 1 and none of them for 0. To check the views, 8 of the same crops were also read by eye, and 8 of the looks agree with the view. 4 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 4.
+73 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 69, the record's for 3, the third reading's for 1 and none of them for 0. To check the views, 9 of the same crops were also read by eye, and 9 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
 
 **Corrections.** 34 of them set the printed part of a pronunciation the record spells out.
 
 | Corrected because Astra and                  | Pronunciations |
 | -------------------------------------------- | -------------: |
-| an earlier blind reading of an enlarged crop |            115 |
-| the first reading of the page                |             24 |
-| the third reading of the page                |             17 |
-| a further blind reading by Fable             |             15 |
+| an earlier blind reading of an enlarged crop |            116 |
+| the first reading of the page                |             30 |
+| the third reading of the page                |             18 |
+| a further blind reading by Fable             |             16 |
+| the second reading of the page               |              3 |
 | a further blind reading by Opus              |              1 |
-| the second reading of the page               |              1 |
 
 **Held.**
 
 | Held because                                                                                                                                                                            | Pronunciations | Entries                                                                                                        |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: | -------------------------------------------------------------------------------------------------------------- |
-| its syllables or stresses do not line up with the headword                                                                                                                              |             34 | Ambrosia, Balancereef, Balsamation, Balsamiferous, Breechcloth, Calamistration, Caravan, Colophony, and others |
+| its syllables or stresses do not line up with the headword                                                                                                                              |             35 | Ambrosia, Balancereef, Balsamation, Balsamiferous, Breechcloth, Calamistration, Caravan, Colophony, and others |
 | it holds something other than a respelling                                                                                                                                              |             17 | A, Chamois, Form, Forte, Foulard, Gape, Magyar, Mainsail, and others                                           |
 | the crop cut to show the entry alone shows another headword of the same spelling                                                                                                        |              8 | Formal, Kytomiton, Orthoepist, Piligerous, Placate, Razure, Totear, Tragedienne                                |
 | the reading is that of an entry with the same headword                                                                                                                                  |              6 | Adversary, Alternate, Dog, Even, Indian, Quarter                                                               |
@@ -62,10 +66,12 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | Astra marks its reading uncertain and the page does not show it                                                                                                                         |              2 | Innocuous, Nepa                                                                                                |
 | the record gives the entry's heading no pronunciation, and the one after it belongs to a later headword                                                                                 |              1 | Coordinate                                                                                                     |
 | not read                                                                                                                                                                                |              1 | Rangle                                                                                                         |
+| the print drops the second t of "stȧ-tĭs′tĭk", a misprint that the record's reading corrects                                                                                            |              1 | Statistical                                                                                                    |
 | a view of the page in the pronunciation pass held this correction back: the readings of the crop and of the page divide between a short and a long i, and the print does not show which |              1 | Witen                                                                                                          |
 
 ## Not compared
 
-- The 2,262 leads with only a tick the record has. Scaled from the sample, they hold about 12 record errors (2 to 64).
-- 1,778 headwords of braced groups on the 580 pages, such as Ai′gret under Aigrette. The pass pairs a braced group only where it opens a record of its own letters.
+- The 2,500 leads on the 600 pages with only a tick the record has. Scaled from the sample, they hold about 13 record errors (2 to 71).
+- 187 headwords of braced groups on the 600 pages that the pairing cannot place, because the record holds no braced heading of their letters or more than one, or the third reading gives more than one, such as Ab′let and Al-lan′toid.
+- 1,383 headwords of braced groups with a pronunciation in the third reading and none after the heading in the record. For 47 of them the record sets one pronunciation after the brace for the group. Whether the print gives the other 1,336 a pronunciation of their own, or the third reader carried the group's to each heading, is not checked.
 - Pronunciations where the record and the third reading share an error. These make no lead, so every rate above is a lower bound.
