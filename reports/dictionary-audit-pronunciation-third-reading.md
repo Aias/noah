@@ -36,7 +36,7 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 - Among the leads on later pages or new to the record, 4 of 54, 7.4% (2.9% to 17.6%) are record errors.
 - Among the headwords of braced groups, 7 of 14, 50.0% (26.8% to 73.2%) are record errors.
 
-73 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 69, the record's for 3, the third reading's for 1 and none of them for 0. To check the views, 9 of the same crops were also read by eye, and 9 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
+73 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 69, the record's for 3, the third reading's for 1 and none of them for 0. To check the views, 10 of the same crops were also read by eye, and 9 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
 
 **Corrections.** 34 of them set the printed part of a pronunciation the record spells out.
 
@@ -69,9 +69,38 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | the print drops the second t of "stȧ-tĭs′tĭk", a misprint that the record's reading corrects                                                                                            |              1 | Statistical                                                                                                    |
 | a view of the page in the pronunciation pass held this correction back: the readings of the crop and of the page divide between a short and a long i, and the print does not show which |              1 | Witen                                                                                                          |
 
+## Pronunciations added to braced headings
+
+The record holds many headwords in braced groups (`<div class="mhw">`), where the print sets two or more headwords for one definition, either under a curly brace or run on with commas. The headword pronunciation pass held back every entry with several headwords, so these headings kept no pronunciation where the print gives one. A random 60 of the 1,336 such headings on the third reading's 600 pages were viewed on the 1898 printing, and 59 are real omissions, 98% (91% to 100%). In 58 the print sets a pronunciation after the heading. In one the print sets it after the brace for the group, and the record has none. In the last, the record carries the group's pronunciation after another heading.
+
+Across the dictionary, both earlier page readings give a pronunciation for 3,224 braced headings that the record leaves without one. The ledger holds the 1,635 of them from the start of the record to Mistico, and the other 1,589 are outside it. Astra read each on an enlarged crop of the 1898 printing, and 1,381 are added after their heading, inside the group, as the record writes the braced groups that carry pronunciations. 72 are added after the brace of their group, where a view of the enlarged crop shows the print sets the group's pronunciation there. 182 are held.
+
+| Added because                                                                                                                                                                   | Pronunciations |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: |
+| both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                            |            852 |
+| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses |            592 |
+| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and a blind reading of the page gives its letters and stresses    |              9 |
+
+A view of the enlarged crop by a headless Opus call checked a random 20 of the additions across the dictionary, and 20 show the added reading. Views of the 100 where Astra marks its reading uncertain show the reading in 95, which are added, and the others are held.
+
+| Held because                                                                                          | Pronunciations |
+| ----------------------------------------------------------------------------------------------------- | -------------: |
+| its syllables or stresses do not line up with the headword                                            |             45 |
+| the further reading of the crop does not give Astra's reading                                         |             40 |
+| Astra finds no pronunciation in the crop                                                              |             26 |
+| the headword's own stress marks are unsound                                                           |             19 |
+| the crop cut to show the entry alone shows another headword of the same spelling                      |             13 |
+| the further readings by Fable and Opus find no pronunciation in the crop, which may show another line |             12 |
+| it holds something other than a respelling                                                            |              8 |
+| the page viewed enlarged does not show the reading                                                    |              5 |
+| no page reading gives the letters and stresses of the crop readings                                   |              5 |
+| the entry holds a later-additions span whose register pointer the addition would break                |              5 |
+| the record already sets one pronunciation for the group                                               |              4 |
+
 ## Not compared
 
 - The 2,500 leads on the 600 pages with only a tick the record has. Scaled from the sample, they hold about 13 record errors (2 to 71).
 - 187 headwords of braced groups on the 600 pages that the pairing cannot place, because the record holds no braced heading of their letters or more than one, or the third reading gives more than one, such as Ab′let and Al-lan′toid.
-- 1,383 headwords of braced groups with a pronunciation in the third reading and none after the heading in the record. For 47 of them the record sets one pronunciation after the brace for the group. Whether the print gives the other 1,336 a pronunciation of their own, or the third reader carried the group's to each heading, is not checked.
+- 2,274 braced headings across the dictionary that the earlier page readings do not give once each in the same place, most often because one reading starts a later line of the group without its ¶ mark.
+- 116 braced headings whose group has one pronunciation after the brace in the record, and 186 that a page reading gives no pronunciation.
 - Pronunciations where the record and the third reading share an error. These make no lead, so every rate above is a lower bound.
