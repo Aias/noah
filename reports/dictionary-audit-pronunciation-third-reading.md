@@ -73,28 +73,29 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 
 The record holds many headwords in braced groups (`<div class="mhw">`), where the print sets two or more headwords for one definition, either under a curly brace or run on with commas. The headword pronunciation pass held back every entry with several headwords, so these headings kept no pronunciation where the print gives one. A random 60 of the 1,336 such headings on the third reading's 600 pages were viewed on the 1898 printing, and 59 are real omissions, 98% (91% to 100%). In 58 the print sets a pronunciation after the heading. In one the print sets it after the brace for the group, and the record has none. In the last, the record carries the group's pronunciation after another heading.
 
-Across the dictionary, both earlier page readings give a pronunciation for 3,224 braced headings that the record leaves without one. The ledger holds the 1,635 of them from the start of the record to Mistico, and the other 1,589 are outside it. Astra read each on an enlarged crop of the 1898 printing, and 1,381 are added after their heading, inside the group, as the record writes the braced groups that carry pronunciations. 72 are added after the brace of their group, where a view of the enlarged crop shows the print sets the group's pronunciation there. 182 are held.
+Across the dictionary, both earlier page readings give a pronunciation for 3,224 braced headings that the record leaves without one. Astra read each on an enlarged crop of the 1898 printing, and 2,728 are added after their heading, inside the group, as the record writes the braced groups that carry pronunciations. 180 are added after the brace of their group, where a view of the enlarged crop shows the print sets the group's pronunciation there. 316 are held.
 
 | Added because                                                                                                                                                                   | Pronunciations |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: |
-| both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                            |            852 |
-| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses |            592 |
-| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and a blind reading of the page gives its letters and stresses    |              9 |
+| both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                            |          1,709 |
+| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses |          1,184 |
+| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and a blind reading of the page gives its letters and stresses    |             14 |
+| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Opus give it, mark for mark, and both blind readings of the page give its letters and stresses  |              1 |
 
-A view of the enlarged crop by a headless Opus call checked a random 20 of the additions across the dictionary, and 20 show the added reading. Views of the 100 where Astra marks its reading uncertain show the reading in 95, which are added, and the others are held.
+A view of the enlarged crop by a headless Opus call checked a random 40 of the additions across the dictionary, and 40 show the added reading. Views of the 189 where Astra marks its reading uncertain show the reading in 176, which are added, and the others are held.
 
 | Held because                                                                                          | Pronunciations |
 | ----------------------------------------------------------------------------------------------------- | -------------: |
-| its syllables or stresses do not line up with the headword                                            |             45 |
-| the further reading of the crop does not give Astra's reading                                         |             40 |
-| Astra finds no pronunciation in the crop                                                              |             26 |
-| the headword's own stress marks are unsound                                                           |             19 |
-| the crop cut to show the entry alone shows another headword of the same spelling                      |             13 |
-| the further readings by Fable and Opus find no pronunciation in the crop, which may show another line |             12 |
-| it holds something other than a respelling                                                            |              8 |
-| the page viewed enlarged does not show the reading                                                    |              5 |
+| its syllables or stresses do not line up with the headword                                            |             88 |
+| the further reading of the crop does not give Astra's reading                                         |             62 |
+| Astra finds no pronunciation in the crop                                                              |             58 |
+| the headword's own stress marks are unsound                                                           |             29 |
+| the crop cut to show the entry alone shows another headword of the same spelling                      |             20 |
+| the further readings by Fable and Opus find no pronunciation in the crop, which may show another line |             16 |
+| the page viewed enlarged does not show the reading                                                    |             13 |
+| it holds something other than a respelling                                                            |             11 |
+| the entry holds a later-additions span whose register pointer the addition would break                |             10 |
 | no page reading gives the letters and stresses of the crop readings                                   |              5 |
-| the entry holds a later-additions span whose register pointer the addition would break                |              5 |
 | the record already sets one pronunciation for the group                                               |              4 |
 
 ## Not compared
