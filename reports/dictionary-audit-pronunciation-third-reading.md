@@ -40,7 +40,7 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 - Among the headwords of braced groups, 16 of 62, 25.8% (16.6% to 37.9%) are record errors.
 - Among the leads that differ only by a tick the record has, 17 of 5,883, 0.3% (0.2% to 0.5%) are record errors.
 
-244 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 231, the record's for 4, the third reading's for 1 and none of them for 8. To check the views, 13 of the same crops were also read by eye, and 13 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
+244 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 231, the record's for 4, the third reading's for 1 and none of them for 8. To check the views, 15 of the same crops were also read by eye, and 15 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
 
 **Corrections.** 67 of them set the printed part of a pronunciation the record spells out.
 
