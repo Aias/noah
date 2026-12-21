@@ -1,6 +1,6 @@
 # Pronunciations compared with the third page reading
 
-The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 3,208 pronunciations read, 204 are corrected to the print, 2,892 are confirmed and 112 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
+The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 3,486 pronunciations read, 208 are corrected to the print, 3,161 are confirmed and 117 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
 
 ## Method
 
@@ -27,25 +27,25 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | A random sample of 300 leads                                               |   300 |        12 |       285 |    3 |
 | The other leads left by the filter                                         |   906 |        82 |       783 |   41 |
 | The record's own pronunciations that the existing-pronunciation audit read | 1,183 |        79 |     1,059 |   45 |
-| Leads on later pages or new to the record                                  |   772 |        21 |       730 |   21 |
-| Headwords of braced groups                                                 |    47 |        10 |        35 |    2 |
-| All                                                                        | 3,208 |       204 |     2,892 |  112 |
+| Leads on later pages or new to the record                                  | 1,048 |        25 |       997 |   26 |
+| Headwords of braced groups                                                 |    49 |        10 |        37 |    2 |
+| All                                                                        | 3,486 |       208 |     3,161 |  117 |
 
 - Among the filtered leads the sample did not hold, 82 of 906, 9.1% (7.4% to 11.1%) are record errors.
 - Among the record's own pronunciations that the existing-pronunciation audit read, 79 of 1,183, 6.7% (5.4% to 8.2%) are record errors.
-- Among the leads on later pages or new to the record, 21 of 772, 2.7% (1.8% to 4.1%) are record errors.
-- Among the headwords of braced groups, 10 of 47, 21.3% (12.0% to 34.9%) are record errors.
+- Among the leads on later pages or new to the record, 25 of 1,048, 2.4% (1.6% to 3.5%) are record errors.
+- Among the headwords of braced groups, 10 of 49, 20.4% (11.5% to 33.6%) are record errors.
 
-81 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 77, the record's for 3, the third reading's for 1 and none of them for 0. To check the views, 9 of the same crops were also read by eye, and 9 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
+84 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 79, the record's for 3, the third reading's for 1 and none of them for 1. To check the views, 9 of the same crops were also read by eye, and 9 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
 
 **Corrections.** 39 of them set the printed part of a pronunciation the record spells out.
 
 | Corrected because Astra and                  | Pronunciations |
 | -------------------------------------------- | -------------: |
 | an earlier blind reading of an enlarged crop |            118 |
-| the first reading of the page                |             40 |
+| the first reading of the page                |             42 |
+| a further blind reading by Fable             |             22 |
 | the third reading of the page                |             22 |
-| a further blind reading by Fable             |             20 |
 | the second reading of the page               |              3 |
 | a further blind reading by Opus              |              1 |
 
@@ -53,16 +53,16 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 
 | Held because                                                                                                                                                                            | Pronunciations | Entries                                                                                                        |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: | -------------------------------------------------------------------------------------------------------------- |
-| its syllables or stresses do not line up with the headword                                                                                                                              |             38 | Ambrosia, Balancereef, Balsamation, Balsamiferous, Breechcloth, Calamistration, Caravan, Colophony, and others |
-| it holds something other than a respelling                                                                                                                                              |             21 | A, Arbitrage, Chamois, Form, Forte, Forthwith, Foulard, Gape, and others                                       |
-| the crop cut to show the entry alone shows another headword of the same spelling                                                                                                        |             14 | Enterocele, Enterocoele, Formal, Intransigentes, Kytomiton, Orthoepist, Piligerous, Placate, and others        |
+| its syllables or stresses do not line up with the headword                                                                                                                              |             39 | Ambrosia, Balancereef, Balsamation, Balsamiferous, Breechcloth, Calamistration, Caravan, Colophony, and others |
+| it holds something other than a respelling                                                                                                                                              |             22 | A, Arbitrage, Chamois, Excerpt, Form, Forte, Forthwith, Foulard, and others                                    |
+| the crop cut to show the entry alone shows another headword of the same spelling                                                                                                        |             16 | Enterocele, Enterocoele, Formal, Intransigentes, Knife-edge, Kytomiton, Orthoepist, Piligerous, and others     |
 | Astra gives a reading that no other reader gives, and a further reading gives the pronunciation of the record                                                                           |             10 | Allwhere, Cremaillere, Divertissement, Dreadful, Figurine, Fraenulum, Ilvaite, Picaresque, and others          |
 | the reading is that of an entry with the same headword                                                                                                                                  |              6 | Adversary, Alternate, Dog, Even, Indian, Quarter                                                               |
 | Astra gives a reading that no other reader gives                                                                                                                                        |              5 | Anlace, Antisplenetic, Cabezon, Criosphinx, Microspectroscope                                                  |
 | Astra and a reading of the page lack a mark that readers miss and the record has                                                                                                        |              4 | Meninges, Perjure, Repossess, Supermaxillary                                                                   |
 | Astra finds no pronunciation in the crop                                                                                                                                                |              3 | Amour propre, Keraunograph, Orthodoxality                                                                      |
+| the page viewed enlarged does not show the reading                                                                                                                                      |              3 | Contentful, Gyrencephala, Lituite                                                                              |
 | the view of the page does not settle the mark                                                                                                                                           |              2 | Antilogarithm, Ton                                                                                             |
-| the page viewed enlarged does not show the reading                                                                                                                                      |              2 | Contentful, Lituite                                                                                            |
 | Astra marks its reading uncertain and the page does not show it                                                                                                                         |              2 | Innocuous, Nepa                                                                                                |
 | the record gives the entry's heading no pronunciation, and the one after it belongs to a later headword                                                                                 |              1 | Coordinate                                                                                                     |
 | both blind readings of the page give a hyphen or a semicolon that worn type has lost from the crop of the 1898 printing, as the pronunciation pass set it                               |              1 | Discouragement                                                                                                 |
@@ -76,17 +76,17 @@ The record holds many headwords in braced groups (`<div class="mhw">`), where th
 
 Across the dictionary, both earlier page readings give a pronunciation for 3,224 braced headings that the record leaves without one, where each reading gives the heading once in the same place. Pairing the headings that the readings give in other ways finds 1,079 more: a later line of a group that a reading starts without its ¶ mark, a heading run on after a comma or "or" on the same line, a line that a reading gives twice, and a column that the readers split at different lines. Another 7 have letters that the record holds under several braced headings, and the headings beside them on the page tell them apart. Astra read each on an enlarged crop of the 1898 printing, and 3,783 are added after their heading, inside the group, as the record writes the braced groups that carry pronunciations. 202 are added after the brace of their group, where a view of the enlarged crop shows the print sets the group's pronunciation there. 429 are held. 16 crops of the first pairing show the line after their heading, and cut again 14 of them give the pronunciation.
 
-The record sets some run-on groups in a `<div class="mhw">` with no curly brace, and the pairing above passes over them. Across the dictionary, 301 such headings have a pronunciation in both earlier page readings and a single heading of their letters in the record, and 262 of them are added after the heading.
+The record sets some run-on groups in a `<div class="mhw">` with no curly brace, and the pairing above passes over them. Across the dictionary, 304 such headings have a pronunciation in both earlier page readings and a single heading of their letters in the record, and 264 of them are added after the heading.
 
 | Added because                                                                                                                                                                                                             | Pronunciations |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: |
-| both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                                                                      |          2,566 |
-| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses                                           |          1,651 |
+| both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                                                                      |          2,567 |
+| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses                                           |          1,652 |
 | blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and a blind reading of the page gives its letters and stresses                                              |             26 |
 | both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark, and a headless Opus view of the crop chooses it over a further reading that differs |              3 |
 | blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Opus give it, mark for mark, and both blind readings of the page give its letters and stresses                                            |              1 |
 
-Headless Opus calls viewed the enlarged crops of a random sample of the additions that Astra marks certain, 40 from each batch of leads or all of a smaller batch, 335 in all. 334 show the added reading, and the other is held. Views of the 265 where Astra marks its reading uncertain show the reading in 253, which are added, and the others are held.
+Headless Opus calls viewed the enlarged crops of a random sample of the additions that Astra marks certain, 40 from each batch of leads or all of a smaller batch, 337 in all. 336 show the added reading, and the other is held. Views of the 265 where Astra marks its reading uncertain show the reading in 253, which are added, and the others are held.
 
 | Held because                                                                                                                                                                         | Pronunciations |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------: |
@@ -94,7 +94,7 @@ Headless Opus calls viewed the enlarged crops of a random sample of the addition
 | the further reading of the crop does not give Astra's reading                                                                                                                        |             89 |
 | Astra finds no pronunciation in the crop                                                                                                                                             |             71 |
 | the page line it was read from belongs to another heading of the same letters, a plain heading of this record or another, and the page readings give it none on its own group's line |             47 |
-| the headword's own stress marks are unsound                                                                                                                                          |             45 |
+| the headword's own stress marks are unsound                                                                                                                                          |             46 |
 | the crop cut to show the entry alone shows another headword of the same spelling                                                                                                     |             32 |
 | it holds something other than a respelling                                                                                                                                           |             15 |
 | the page viewed enlarged does not show the reading                                                                                                                                   |             13 |
@@ -127,8 +127,8 @@ The other 22 placeholders are not read: 13 whose letters the record holds under 
 
 ## Not compared
 
-- The 4,753 leads on the 900 pages with only a tick the record has. Scaled from the sample, they hold about 24 record errors (4 to 135).
-- -5 headwords of braced groups on the 900 pages that the pairing cannot place, because the record holds more than one heading of their letters, or sets the heading outside a braced group with a pronunciation after it that is not compared, or the page readings do not give it once each, such as Al-lan′toid and Al-chym′ic.
+- The 5,846 leads on the 1040 pages with only a tick the record has. Scaled from the sample, they hold about 30 record errors (5 to 166).
+- 31 headwords of braced groups on the 1040 pages that the pairing cannot place, because the record holds more than one heading of their letters, or sets the heading outside a braced group with a pronunciation after it that is not compared, or the page readings do not give it once each, such as Al-lan′toid and Al-chym′ic.
 - 1,563 braced headings across the dictionary with no pronunciation of their own or of their group. 395 are in Supplement entries and 28 in entries of other later sources, which the earlier page readings do not cover. 197 have letters that the record holds under several braced headings, where the page does not tell them apart. No earlier page reading gives 160 as a heading of its own, and the two readings give 127 in different places. A page reading gives 226 without a pronunciation, and for 8 the readings repeat a pronunciation of the group or the group holds a placeholder. The other 422 are held in the ledger.
 - 578 headings of run-on groups with no pronunciation of their own or of their group. 263 have letters that the record holds more than once, 90 are in Supplement entries or entries of other later sources, and no earlier page reading gives 146 as a heading of its own. A page reading gives 33 without a pronunciation, the two readings give 3 in different places, 42 are held in the ledger, and for the other 1 the readings repeat a pronunciation that the record sets after another heading of the group.
 - Pronunciations where the record and the third reading share an error. These make no lead, so every rate above is a lower bound.
