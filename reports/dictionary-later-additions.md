@@ -4,19 +4,19 @@
 
 ## Counts
 
-12,723 rows over 10,125 keys.
+12,735 rows over 10,131 keys.
 
 | category             | entry |  span |  total |
 | -------------------- | ----: | ----: | -----: |
 | `wordnet`            |    40 |    36 |     76 |
 | `gcide-editor`       |    60 |   129 |    189 |
-| `supplement-1913`    | 3,443 | 1,119 |  4,562 |
-| `later-unattributed` | 2,080 | 5,546 |  7,626 |
+| `supplement-1913`    | 3,443 | 1,120 |  4,563 |
+| `later-unattributed` | 2,080 | 5,557 |  7,637 |
 | `uncertain`          |    73 |   166 |    239 |
 | `modernized`         |     0 |    31 |     31 |
-| total                | 5,696 | 7,027 | 12,723 |
+| total                | 5,696 | 7,039 | 12,735 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 7,027 span rows, 6,927 have an `owner` pointer and 100 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 7,039 span rows, 6,939 have an `owner` pointer and 100 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -109,4 +109,4 @@ Four Gray whale span rows retire with the replaced modern compound text. The sep
 
 [Own-compounds-21-26](dictionary-audit-own-compounds-21-26.md) corrects seven retained-entry classifications, replaces Snap’s adjective survey fragment with its exact contiguous definition and supplement provenance, retires Parcel post’s replaced modern span, and moves three Red tape pointers to the same lexical containers after Red lead becomes a separate compound. Pack horse is printed main vocabulary and receives no later-addition entry row. All retained non-null pointers pass verification.
 
-Inserted-text-3 registers later text that the third reading and the pronunciation check found without a row. It adds rows for 24 later synonym lists that end their sense and for 11 other later passages that stay in place, such as Take's two 1913 Supplement senses (`supplement-1913`) and the later headings Glu-te′us and No′-man’sˊ-landˊ, and a `modernized` row for the "gluteus" that 16b80c1 returned to the printed "glutæus". Thallophyte's row of survey hunk 34609 crossed five elements and had no owner, so it is split into one row for each element. Galenical's row on the printed "containing" is removed, Ox-tongue's row on one word of a synonym list is reset to the whole list, and Travail's Supplement noun takes the category `supplement-1913`. Five later words inside printed clauses give way on 1898 strips already read, and their rows keep GCIDE's words in `later`. So do Rabbit's three rows and two new Rennet rows, where the printed sentence returns as a unit. The rows that marked Long-winded's and Coeducation's printed derivatives as later text are removed.
+Inserted-text-3 registers later text that the third reading and the pronunciation check found without a row. It adds rows for 24 later synonym lists that end their sense and for 11 other later passages that stay in place, such as Take's two 1913 Supplement senses (`supplement-1913`) and the later headings Glu-te′us and No′-man’sˊ-landˊ, and a `modernized` row for the "gluteus" that 16b80c1 returned to the printed "glutæus". Thallophyte's row of survey hunk 34609 crossed five elements and had no owner, so it is split into one row for each element. Galenical's row on the printed "containing" is removed, Ox-tongue's row on one word of a synonym list is reset to the whole list, and Travail's Supplement noun takes the category `supplement-1913`. Five later words inside printed clauses give way on 1898 strips already read, and their rows keep GCIDE's words in `later`. So do Rabbit's three rows and two new Rennet rows, where the printed sentence returns as a unit. The rows that marked Long-winded's and Coeducation's printed derivatives as later text are removed. Later synonym lists and clauses that move to the end of their senses get rows, and so does Acknowledgement's "an", which gives way. Potter's row ran from a later clause across printed words into a later synonym list, so it is reset to the clause. The later glosses that end the printed etymologies of Caliph, Krishna and Aeolic get rows and wait on holds that ask where later text inside an etymology belongs.
