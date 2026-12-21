@@ -44,27 +44,26 @@ Corrections include "(fẽr)" to "(fĭp′p’l)" under Fipple; "(să′chem)"
 
 ## Read again by another model family
 
-The page readings question none of the pronunciations below together, so no closer reading had covered them. On 2026-12-12 GPT-6.3-Astra, which belongs to another model family than the page readers, read 17,794 of them blind on an enlarged crop of the 1898 printing. 34 are corrected. The [ledger](dictionary-audit-pronunciation-existing-2.jsonl) has a row for each.
+The page readings question none of the pronunciations below together, so no closer reading had covered them. On 2026-12-12 GPT-6.3-Astra, which belongs to another model family than the page readers, read 17,794 of them blind on an enlarged crop of the 1898 printing. 177 are corrected. The [ledger](dictionary-audit-pronunciation-existing-2.jsonl) has a row for each.
 
 | How the record stands against the page readings                      | Entries |   Read | Corrected | Waits for another reading |
 | -------------------------------------------------------------------- | ------: | -----: | --------: | ------------------------: |
-| It sides with one page reading at every letter                       |   2,438 |  2,432 |         0 |                         7 |
-| Both page readings match it                                          |  14,281 | 14,234 |        34 |                        21 |
-| It has a mark of a kind readers miss that neither page reading gives |   1,132 |  1,128 |         0 |                         1 |
+| It sides with one page reading at every letter                       |   2,438 |  2,432 |       103 |                         7 |
+| Both page readings match it                                          |  14,281 | 14,234 |        38 |                        20 |
+| It has a mark of a kind readers miss that neither page reading gives |   1,132 |  1,128 |        36 |                         1 |
 
-A pronunciation changes only where Astra's reading and one other reading give the same letters, stresses and marks. The other reading is one of the two page readings, or a further blind reading of a taller crop by Opus. Where the change would take away a mark of a kind readers miss, such as the tick on a long vowel, or turn two dots below a vowel into one, a page reading does not count, because two readers can miss the same mark: Astra and a page reading both lack the tick that the print has under Bicaudate. The weight of an accent changes only where Astra and a further reading of the crop give the same weights.
+A pronunciation changes only where Astra's reading and one other reading give the same letters, stresses and marks. The other reading is one of the two page readings, or a further blind reading by Opus or Fable. Where the change would take away a mark of a kind readers miss, such as the tick on a long vowel, or turn two dots below a vowel into one, a page reading does not count, because two readers can miss the same mark: Astra and a page reading both lack the tick that the print has under Bicaudate. The weight of an accent changes only where Astra and a further reading of the crop give the same weights.
 
-Corrections include "(ăk-sĕs′sȧ-ry̆; 277)" to "(ăk-sĕs′sā̍-ry̆; 277)" under Accessary; "(-mā′jẽr)" to "(-māˊjẽr)" under Aid-major; "(ănˊȧ-kär′dĭ-ā′shŭs)" to "(ănˊȧ-kärˊdĭ-ā′shŭs)" under Anacardiaceous; "(băs′ĭl-lāˊrĭ-ē)" to "(băsˊĭl-lā′rĭ-ē)" under Bacillariae; "(rŏd′)" to "(rŏdˊ)" under Black Rod; "(ēˊbrĭ-ŭs)" to "(ē′brĭ-ŭs)" under Ebrious.
+Corrections include "(ăk-sĕs′sȧ-ry̆; 277)" to "(ăk-sĕs′sā̍-ry̆; 277)" under Accessary; "(-ȧ-ry̆)" to "(-ā̍-ry̆)" under Allodiary; "(ăn′īl-nĕs)" to "(ăn′ĭl-nĕs)" under Anileness; "(bălˊȧ-nĭf′ẽr-ŭs)" to "(bălˊȧ-nĭf′-ẽr-ŭs)" under Balaniferous; "(bī-spī′nōs)" to "(bī̍-spī′nōs)" under Bispinose; "(āˊlēt′)" to "(ā̍ˊlēt′)" under Elite.
 
 | Why the others stay                                                                                                                     | Entries |
 | --------------------------------------------------------------------------------------------------------------------------------------- | ------: |
-| Astra gives the same letters, stresses, marks and weights                                                                               |  11,953 |
-| Astra gives the same letters, stresses and marks                                                                                        |   5,526 |
-| The entry has changed since it was read                                                                                                 |     138 |
+| Astra gives the same letters, stresses, marks and weights                                                                               |  11,906 |
+| Astra gives the same letters, stresses and marks                                                                                        |   5,500 |
+| The entry has changed since it was read                                                                                                 |      87 |
 | Astra finds no pronunciation in the crop                                                                                                |      33 |
 | The correction waits for a view of the 1907 page that shows its line and confirms it                                                    |      30 |
-| The reading writes the light accent before m or l as an apostrophe where the record has a prime, a question of notation for the user    |      18 |
-| Astra gives a reading that no other reader gives, and a further reading gives the pronunciation of the record                           |      14 |
+| Astra gives a reading that no other reader gives, and a further reading gives the pronunciation of the record                           |      13 |
 | Astra gives the accents other weights, and no other reading does                                                                        |       9 |
 | The record prints only the end of the pronunciation and the crop shows a whole one, which belongs to another entry of the same spelling |       5 |
 | The reading moves the bar of the double o onto another letter                                                                           |       4 |
@@ -83,7 +82,7 @@ Corrections include "(ăk-sĕs′sȧ-ry̆; 277)" to "(ăk-sĕs′sā̍-ry�
 | The 1907 page prints the pronunciation the record gives                                                                                 |       1 |
 | The 1907 page appears to print the tilde the record has over the e                                                                      |       1 |
 
-29 readings that differ from the record wait for a further blind reading of the same crop by Fable or Opus, and 57 entries in the first table are not yet read.
+28 readings that differ from the record wait for a further blind reading of the same crop by Fable or Opus, and 57 entries in the first table are not yet read.
 
 ## Limits
 

@@ -1,10 +1,10 @@
 # Pronunciations after inflected forms
 
-The print gives a pronunciation after many plurals, verb forms and derived words inside an entry, as in "pl. Abaci (-sī)" and "Adulterated (-ā′tĕd)". The record had many of these as an empty placeholder and lacked many more. This pass adds 4,626 of them and replaces 2,206 placeholders. 3,650 of them needed a closer reading of an enlarged crop of the 1898 printing, cut around the line the form stands on and fused with the page readings as in the [headword pronunciation pass](dictionary-audit-pronunciation.md). The [ledger](dictionary-audit-pronunciation-forms.jsonl) has a row for each form that both readers pair with a printed pronunciation, added or not.
+The print gives a pronunciation after many plurals, verb forms and derived words inside an entry, as in "pl. Abaci (-sī)" and "Adulterated (-ā′tĕd)". The record had many of these as an empty placeholder and lacked many more. This pass adds 4,979 of them and replaces 2,264 placeholders. 3,650 of them needed a closer reading of an enlarged crop of the 1898 printing, cut around the line the form stands on and fused with the page readings as in the [headword pronunciation pass](dictionary-audit-pronunciation.md). The [ledger](dictionary-audit-pronunciation-forms.jsonl) has a row for each form that both readers pair with a printed pronunciation, added or not.
 
 ## Method
 
-1. **Collect the printed pairs.** In each reader's lines of an entry, a parenthesis that holds a respelling is paired with the word before it. A word broken across two lines is joined first. The first reader has 10,847 such pairs and the second 11,425.
+1. **Collect the printed pairs.** In each reader's lines of an entry, a parenthesis that holds a respelling is paired with the word before it. A word broken across two lines is joined first. The first reader has 11,541 such pairs and the second 12,157.
 2. **Pair them with the record's forms.** The record marks plurals, verb forms and derived words as elements of their own. Each is paired with the printed form that has the same letters, in order, in both readings.
 3. **Require agreement, and set aside what readers miss.** Both readings must give the same marks, and the reading must fall outside the cases where two agreeing readers are known to miss a mark. Those cases go to a closer reading.
 4. **Give each accent its weight.** A respelling with no accent needs none. A whole word with a single accent has the heavy one. A derived word that the record sets with its own accents lends its weights. Any other accent has no known weight, and the pronunciation waits.
@@ -13,13 +13,13 @@ Before anything was written, the same steps were run on 1,143 forms whose pronun
 
 ## A closer reading of what the page readings wrote
 
-The form pronunciations written from the two page readings alone are read again on an enlarged crop of the 1898 printing, cut around the form's own line. 3,163 have been read so far, and 19 wait. The closer reading confirms 3,148. Where it differs, a second closer reading is made, and the pronunciation changes only where the two closer readings agree with each other: 13 corrections so far. 2 still differ after two closer readings and stay as they are, and 0 wait for their second reading.
+The form pronunciations written from the two page readings alone are read again on an enlarged crop of the 1898 printing, cut around the form's own line. 3,574 have been read so far, and 19 wait. The closer reading confirms 3,559. Where it differs, a second closer reading is made, and the pronunciation changes only where the two closer readings agree with each other: 13 corrections so far. 2 still differ after two closer readings and stay as they are, and 0 wait for their second reading.
 
 95 form pronunciations written or corrected on Opus readings alone were read again blind by Fable, and 91 match. A taller crop of each of the other 4 was read by GPT-6.3-Astra, which belongs to another model family. In 4 of them Astra and Fable agree against the record, and the record takes their reading.
 
 ## Printed forms the record did not mark
 
-Both readers print 174 forms with a pronunciation that the record's entry does not carry as a form element. They are taken by kind, clearest first. 9 plurals that stood in their own plural group as bare text or with the cross-reference class are marked with the class that group uses everywhere else, and given their pronunciations. 24 compound headings are given the pronunciation the print sets after them, by the rules above; where the page readings leave the marks or the weight of an accent open, two closer readings settle them, one of the marks and weights and one of the weights alone. Where the record already gave a pronunciation that the page readings do not match, a closer reading of the 1898 printing confirms it or, with a second closer reading that agrees, corrects it: 3 corrected. A correction that would only take away a mark of a kind readers miss is held, and the record's pronunciation stands.
+Both readers print 188 forms with a pronunciation that the record's entry does not carry as a form element. They are taken by kind, clearest first. 12 plurals that stood in their own plural group as bare text or with the cross-reference class are marked with the class that group uses everywhere else, and given their pronunciations. 24 compound headings are given the pronunciation the print sets after them, by the rules above; where the page readings leave the marks or the weight of an accent open, two closer readings settle them, one of the marks and weights and one of the weights alone. Where the record already gave a pronunciation that the page readings do not match, a closer reading of the 1898 printing confirms it or, with a second closer reading that agrees, corrects it: 3 corrected. A correction that would only take away a mark of a kind readers miss is held, and the record's pronunciation stands.
 
 | Held                                                        | Forms |
 | ----------------------------------------------------------- | ----: |
@@ -41,14 +41,23 @@ Both readers print 174 forms with a pronunciation that the record's entry does n
 | The word stands in cross-reference markup                   |     1 |
 | It could not be built                                       |     1 |
 
+| Not yet taken                                                    | Forms |
+| ---------------------------------------------------------------- | ----: |
+| The record lacks the word                                        |     8 |
+| The record has the word in other markup, without a pronunciation |     4 |
+| Not a form: an etymology or another parenthesis                  |     1 |
+| The record has the word only inside other text                   |     1 |
+
 ## What waits
 
-| Reason                                                                               | Forms |
-| ------------------------------------------------------------------------------------ | ----: |
-| No two closer readings give the accents the same weights                             |     8 |
-| Astra gives no reading                                                               |     7 |
-| Only one reader has it                                                               |     5 |
-| Both readers agree, but the reading could hide a mark that readers are known to miss |     1 |
+| Reason                                                                                                                          | Forms |
+| ------------------------------------------------------------------------------------------------------------------------------- | ----: |
+| Only one reader has it                                                                                                          |    66 |
+| No two closer readings give the accents the same weights                                                                        |     8 |
+| Astra gives no reading                                                                                                          |     7 |
+| Both readers agree, but the reading could hide a mark that readers are known to miss                                            |     1 |
+| The form stands inside a span that the later-additions register lists as added after 1913, and the pronunciation would split it |     1 |
+| It could not be built                                                                                                           |     1 |
 
 ## Limits
 
@@ -58,7 +67,7 @@ Both readers print 174 forms with a pronunciation that the record's entry does n
 
 ## The record's own form pronunciations
 
-The record already had a pronunciation after 8,412 forms. 168 of them are questioned by both page readings in a letter, a stress or a mark that readers do not miss, as in the [audit of existing headword pronunciations](dictionary-audit-pronunciation-existing.md). Each was read again by Opus on an enlarged crop of the form's line in the 1898 printing, and by Fable where the Opus reading differs from the record. 58 are corrected where the two closer readings agree letter for letter and mark for mark, under the same rules as that audit: a mark of a kind readers miss stays where the record has it, a stressed vowel keeps its mark, and a pronunciation the record spells out is not shortened. The record's accent weights are kept where the stresses stand as they did. The [ledger](dictionary-audit-pronunciation-forms-existing.jsonl) has a row for each form read.
+The record already had a pronunciation after 9,646 forms. 168 of them are questioned by both page readings in a letter, a stress or a mark that readers do not miss, as in the [audit of existing headword pronunciations](dictionary-audit-pronunciation-existing.md). Each was read again by Opus on an enlarged crop of the form's line in the 1898 printing, and by Fable where the Opus reading differs from the record. 58 are corrected where the two closer readings agree letter for letter and mark for mark, under the same rules as that audit: a mark of a kind readers miss stays where the record has it, a stressed vowel keeps its mark, and a pronunciation the record spells out is not shortened. The record's accent weights are kept where the stresses stand as they did. The [ledger](dictionary-audit-pronunciation-forms-existing.jsonl) has a row for each form read.
 
 | Why the record stays                             | Forms |
 | ------------------------------------------------ | ----: |

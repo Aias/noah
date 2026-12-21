@@ -130,12 +130,12 @@ test('file proofs and ordered identities fail closed', async () => {
   const { directory, packet } = await fixture();
   expect((await preparePacket(packet, directory))[0]?.status).toBe('ready');
   packet.rules.sha256 = '0'.repeat(64);
-  expect(preparePacket(packet, directory)).rejects.toThrow('File proof mismatch');
+  await expect(preparePacket(packet, directory)).rejects.toThrow('File proof mismatch');
   packet.rules.sha256 = hash(Buffer.from('settled rules'));
   packet.assignedKeys.push('A');
-  expect(preparePacket(packet, directory)).rejects.toThrow('Duplicate assigned key');
+  await expect(preparePacket(packet, directory)).rejects.toThrow('Duplicate assigned key');
   packet.assignedKeys = ['B'];
-  expect(preparePacket(packet, directory)).rejects.toThrow('Dossiers do not exactly match');
+  await expect(preparePacket(packet, directory)).rejects.toThrow('Dossiers do not exactly match');
 });
 
 test('text gaps are held without treating delivery as inspection', async () => {
@@ -171,7 +171,7 @@ test('native crops need full inspected coverage and exact dimensions', async () 
     'incomplete print image preparation: leaf-a'
   );
   print.pieces[0].rect.height = 2;
-  expect(preparePacket(packet, directory)).rejects.toThrow('Scaled or invalid image piece');
+  await expect(preparePacket(packet, directory)).rejects.toThrow('Scaled or invalid image piece');
 });
 
 test('native JPEG frame dimensions can guard PNG crop coordinates', async () => {
@@ -185,7 +185,7 @@ test('native JPEG frame dimensions can guard PNG crop coordinates', async () => 
   print.file = await file('original.jpg', jpeg);
   expect((await preparePacket(packet, directory))[0]?.status).toBe('ready');
   print.nativeWidth = 3;
-  expect(preparePacket(packet, directory)).rejects.toThrow('Native image dimensions differ');
+  await expect(preparePacket(packet, directory)).rejects.toThrow('Native image dimensions differ');
 });
 
 test('print provenance is a distinct preparation obligation', async () => {
@@ -205,7 +205,7 @@ test('print identity mismatch fails; missing witness stays on its entry', async 
   const print = dossier?.images[1];
   if (!dossier || !print?.entryIdentity) throw new Error('fixture');
   print.entryIdentity.pageId = 'different-leaf';
-  expect(preparePacket(packet, directory)).rejects.toThrow('Mismatched entry identity');
+  await expect(preparePacket(packet, directory)).rejects.toThrow('Mismatched entry identity');
   print.entryIdentity.pageId = print.pageId;
   dossier.text = dossier.text.filter((evidence) => evidence.field !== 'gutenberg');
   dossier.images = dossier.images.filter((evidence) => evidence.role !== 'print');

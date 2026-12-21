@@ -1,15 +1,15 @@
 # Headword pronunciation pass
 
-The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,362 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,931 additions and 2,078 replacements needed a closer reading of an enlarged crop. 89,288 headwords now carry a whole pronunciation.
+The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,366 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,935 additions and 2,078 replacements needed a closer reading of an enlarged crop. 93,426 headwords now carry a whole pronunciation.
 
 A pronunciation is added from the page readings only where both readers give the same marks and the reading falls outside the cases where readers are known to miss a mark. 64 printed pronunciations stay out for now. Each has a row in its ledger that says why.
 
 | Pages     | Record lacked |  Added | Replaced | After a closer reading | Could hide a missed mark | Readers differ | Other held | Ledger                                           |
 | --------- | ------------: | -----: | -------: | ---------------------: | -----------------------: | -------------: | ---------: | ------------------------------------------------ |
 | 1–50      |           915 |    598 |        3 |                    313 |                        0 |              0 |          1 | [jsonl](dictionary-audit-pronunciation-2.jsonl)  |
-| 51–150    |           323 |    161 |        0 |                    159 |                        0 |              0 |          3 | [jsonl](dictionary-audit-pronunciation-3.jsonl)  |
-| 151–250   |         2,400 |  1,340 |        6 |                  1,048 |                        0 |              1 |          5 | [jsonl](dictionary-audit-pronunciation-4.jsonl)  |
-| 251–350   |         3,807 |  1,687 |      572 |                  1,545 |                        1 |              1 |          1 | [jsonl](dictionary-audit-pronunciation-5.jsonl)  |
+| 51–150    |           324 |    161 |        0 |                    160 |                        0 |              0 |          3 | [jsonl](dictionary-audit-pronunciation-3.jsonl)  |
+| 151–250   |         2,402 |  1,340 |        6 |                  1,050 |                        0 |              1 |          5 | [jsonl](dictionary-audit-pronunciation-4.jsonl)  |
+| 251–350   |         3,808 |  1,687 |      572 |                  1,546 |                        1 |              1 |          1 | [jsonl](dictionary-audit-pronunciation-5.jsonl)  |
 | 351–450   |         4,561 |  2,167 |      249 |                  2,141 |                        0 |              0 |          4 | [jsonl](dictionary-audit-pronunciation-6.jsonl)  |
 | 451–550   |         4,806 |  2,613 |       25 |                  2,163 |                        1 |              1 |          3 | [jsonl](dictionary-audit-pronunciation-7.jsonl)  |
 | 551–650   |         4,097 |  2,407 |       30 |                  1,655 |                        2 |              0 |          3 | [jsonl](dictionary-audit-pronunciation-8.jsonl)  |
@@ -23,7 +23,7 @@ A pronunciation is added from the page readings only where both readers give the
 | 1361–1460 |         3,758 |  2,299 |       10 |                  1,446 |                        1 |              0 |          2 | [jsonl](dictionary-audit-pronunciation-16.jsonl) |
 | 1461–1560 |         4,389 |  2,450 |        2 |                  1,934 |                        0 |              3 |          0 | [jsonl](dictionary-audit-pronunciation-17.jsonl) |
 | 1561–1681 |         5,808 |  3,741 |       18 |                  2,041 |                        0 |              1 |          7 | [jsonl](dictionary-audit-pronunciation-18.jsonl) |
-| Total     |        66,003 | 36,431 |    1,499 |                 28,009 |                        8 |             14 |         42 |                                                  |
+| Total     |        66,007 | 36,431 |    1,499 |                 28,013 |                        8 |             14 |         42 |                                                  |
 
 "Record lacked" counts entries that both readers pair with a printed entry, where the print has a pronunciation and the record had none or a damaged one.
 
@@ -50,7 +50,7 @@ A pronunciation is added from the page readings only where both readers give the
 | A stress or a section number differs                                |      71 |
 | The lengths differ in another way                                   |      43 |
 
-A mark differs in 1.5% of these entries. Many of the differences are the record's own slips: "clăm" for "klăm" under Clam, "ĭn-kûv′" under Incurve, "pĕr-ĕn′nĭ-yy̆" under Perennity. The 1,194 spelled-out forms are full respellings where the print has only the last syllables, as "ăk-kloi′" under Accloy for the printed "-kloi′". The record sets the printed part of 1,172 abbreviated pronunciations, headwords and forms together. The 1,159 whose respelling GCIDE spells out keep it on the same element as `data-full`, and readers see it on hover, tap or focus. A vowel the print drops is written ’, as in "-ĭz’m" and "-b’l".
+A mark differs in 1.5% of these entries. Many of the differences are the record's own slips: "clăm" for "klăm" under Clam, "ĭn-kûv′" under Incurve, "pĕr-ĕn′nĭ-yy̆" under Perennity. The 1,194 spelled-out forms are full respellings where the print has only the last syllables, as "ăk-kloi′" under Accloy for the printed "-kloi′". The record sets the printed part of 1,172 abbreviated pronunciations, headwords and forms together. The 1,201 whose respelling GCIDE spells out keep it on the same element as `data-full`, and readers see it on hover, tap or focus. A vowel the print drops is written ’, as in "-ĭz’m" and "-b’l".
 
 Of the 1,499 pronunciations that the page readings replace, 241 were bare placeholders. The other 1,258 had lost their vowels but kept their consonants, hyphens and stress marks. The new reading fits that surviving frame in 1,203 of them. The other 55 are mostly slips inside the damaged text.
 
@@ -83,15 +83,15 @@ The three errors were checked by eye on the crops. Déblai has ticked vowels und
 
 ## Closer reading
 
-The pronunciations held back above need marks that a reader of the whole column misses. For each, the entry's first lines were cut from the 1898 printing, enlarged three times, and read blind by Opus. The closer reading covers printed pages 1 to 1681. With the second closer reading described below, it adds 25,931 pronunciations and replaces 2,078 damaged ones.
+The pronunciations held back above need marks that a reader of the whole column misses. For each, the entry's first lines were cut from the 1898 printing, enlarged three times, and read blind by Opus. The closer reading covers printed pages 1 to 1681. With the second closer reading described below, it adds 25,935 pronunciations and replaces 2,078 damaged ones.
 
 The three readings are then fused letter by letter. All three must have the same letters, hyphens and stresses. A mark stands when the closer reading gives it and a page reader agrees, or when the closer reading shows one of the marks page readers miss: the tick, the line under n, the bar through th, or the other count of dots below. A mark that a page reader saw and the closer reading did not is left open.
 
 Before the pass ran, the closer reading was tried on 200 entries whose existing pronunciation has one of those marks. It saw 144 of 147 ticks and added none to 71 plain long vowels. The two page readers had both seen six of those ticks. A second closer reading of the same crops missed different ticks: only one was missed by both. Fused with the page readings, the result equals the record in 129 of 133 entries where the record and the print give the same form.
 
-| Outcome of 28,073 closer readings                                      | Entries |
+| Outcome of 28,077 closer readings                                      | Entries |
 | ---------------------------------------------------------------------- | ------: |
-| Added                                                                  |  25,931 |
+| Added                                                                  |  25,935 |
 | Replaced a damaged pronunciation                                       |   2,078 |
 | The entry has several headwords                                        |      32 |
 | Astra gives a reading that no earlier reader gave                      |      12 |
@@ -217,11 +217,15 @@ Every correction that changes a letter was viewed enlarged on the page. 6 that h
 | Both blind readings of the page give a hyphen or a semicolon that worn type has lost from the crop of the 1898 printing |              3 |
 | Astra and the second reading of the page give the same letters, stresses and marks                                      |              1 |
 
+## Pronunciations compared with the third page reading
+
+The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 9,805 read, 350 are corrected to the print, 9,226 are confirmed and 229 are held. It also adds 4,271 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 36 composite placeholders such as "(?; 277)" with the printed pronunciation.
+
 ## Limits and remaining work
 
 - 64 printed pronunciations are not yet in the record: 50 that could hide a missed mark or do not line up with the headword, and 14 where the readers differ. Most wait on the weight of an accent, on an entry that holds several headwords, or on a second reader for a reading that only one gives.
 - The pronunciations added from the page readings rest on two readings of one scan until the closer reading described above has reached them.
-- The pass covers the pronunciation after a headword. Pronunciations after inflected forms and plurals have a [pass of their own](dictionary-audit-pronunciation-forms.md). 118 headword pronunciations still hold a lost character.
+- The pass covers the pronunciation after a headword. Pronunciations after inflected forms and plurals have a [pass of their own](dictionary-audit-pronunciation-forms.md). 54 headword pronunciations still hold a lost character.
 - 0 pronunciations are held back under a headword whose own accents cannot be right. The [headword pass](dictionary-audit-headword.md) corrected most such headwords, and these are the ones whose accent weights two readings did not settle.
 - The pronunciations the record already had are the subject of a [separate audit](dictionary-audit-pronunciation-existing.md), which read again those that both page readings question.
 - The stress weights come from the record's headword wherever the accents line up with it. 0 pronunciations whose accents do not line up are still held back. Their weights have to be read from the page.
