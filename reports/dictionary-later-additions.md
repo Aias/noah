@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,113 rows over 10,112 keys.
+17,352 rows over 10,112 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
-| `wordnet`            |    40 |     50 |     90 |
-| `gcide-editor`       |    60 |    147 |    207 |
-| `supplement-1913`    | 3,443 |  3,736 |  7,179 |
-| `later-unattributed` | 2,079 |  7,249 |  9,328 |
-| `uncertain`          |    72 |    206 |    278 |
+| `wordnet`            |    34 |     69 |    103 |
+| `gcide-editor`       |    36 |    193 |    229 |
+| `supplement-1913`    | 3,488 |  4,540 |  8,028 |
+| `later-unattributed` | 2,069 |  6,668 |  8,737 |
+| `uncertain`          |    67 |    157 |    224 |
 | `modernized`         |     0 |     31 |     31 |
-| total                | 5,694 | 11,419 | 17,113 |
+| total                | 5,694 | 11,658 | 17,352 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,419 span rows, 11,357 have an `owner` pointer and 62 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,658 span rows, 11,645 have an `owner` pointer and 13 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -73,7 +73,7 @@ Reviewed entry rows bind source tags to the exact paragraphs supplying the curre
 - Entry-level trigram checks suffer from OCR errors and from entries whose print wording differs from ours.
 - Source restorations can remove a fragment, move its owner, or leave the same words elsewhere in the entry. Revalidate the retained registry after source edits. A relocation needs matching lexical context. A unique bare-word match can point at unrelated text.
 
-The original comparison covered A through W and omitted Gutenberg book 670. The expanded [print-source inventory](dictionary-print-reconciliation.md#re-examine-later-addition-classifications) records 497 entry classifications for priority re-examination against X through Z and the supplement. These are presence-based candidates. The inventory preserves the existing categories pending complete-content review. Yang also has a confirmed tag-provenance error: a separate lowercase GCIDE homograph supplied the editor tag, although the current record contains only the historical goose senses.
+The original comparison covered A through W and omitted Gutenberg book 670, the 1913 Supplement, so 1913 text that only the Supplement prints counted as later. [Supplement labels](#supplement-labels) corrects that. The expanded [print-source inventory](dictionary-print-reconciliation.md#re-examine-later-addition-classifications) records 497 entry classifications for priority re-examination against X through Z and the supplement. These are presence-based candidates. The inventory preserves the existing categories pending complete-content review. Yang also has a confirmed tag-provenance error: a separate lowercase GCIDE homograph supplied the editor tag, although the current record contains only the historical goose senses.
 
 ## Owner verification
 
@@ -88,6 +88,16 @@ The later-marks batch of 2026-12-21 measured the build over every owned span row
 The second later-marks batch (later-marks-b) wrote every span row in the exact form, 7,025 rows before and 11,439 after, since a run that crosses fields becomes one row for each. A converter found each row's words in its owner, took the exact run from the field and, for a marked row, took along the punctuation its removal must take: a bracket whose partner the run holds, a separator between two removed items or before a closing mark, a space before punctuation, a final period moved behind GCIDE's words, and 304 separator-only fields, such as the ", " between a removed compound heading and its removed definition. Where both page readings set other marks at a removal point, the converter shifted the run's edge to give them, at 341 points. The batch named the occurrence of the 22 rows whose words repeat in their owner, returned 74 runs that later-words-in-place had left out for the same reason, placed 13 rows that had no owner, and retired 5 rows. The [holds](dictionary-audit-holds.md) keep 235 removal points whose punctuation no rule or reading agreement settled, 89 rows that no field holds, and five rows on part of a quotation's author line.
 
 The third later-marks batch (later-marks-c) settled 109 of the 164 held removal points where both page readings agree or the view breaks, each once the 1898 printing confirmed the mark: 49 from strips already read and 60 from new GPT-6.3-Astra readings. At 93 points only a run’s edges changed. Blue’s run gives back the printed ", " after "Blue Monday", and Contortionist’s later clause takes the ";" GCIDE set for the printed period while its own final period stands for the printed one. At 16 the record takes the printed mark, as Elk’s comma after "(Cervus Canadensis)" and Ladin’s period before "]", and Medicament’s row keeps GCIDE’s comma in `later`. Eight more points already read as the 1898 printing. The batch also returned 16 runs that fb9cd94 (#33) took out of printed sentences, such as Hausen’s "; also called Beluga" and Acrylic’s two formulas, retired 4 rows whose text a recorded change replaced with the print, set Canteen’s row on its printed sense with GCIDE’s wording in `later`, and closed Forefinger’s hold. The [holds](dictionary-audit-holds.md) keep 115 removal points and 68 rows with no owner, of which 59 have words that stand across several fields.
+
+## Supplement labels
+
+The survey compared the record with Gutenberg books 660 to 669 and left out book 670, the 1913 Supplement. The page readings cover the main volume only, so batch 3 found Supplement senses absent from both and kept them as `later-unattributed`. The supplement-labels batch of 2026-12-21 aligns every `wordnet`, `gcide-editor`, `later-unattributed` and `uncertain` row, span or entry, with the Supplement entry headed by its key or by a headword of its homograph. A row counts as the Supplement's when its words lie in one run of at least five aligned words, in the order the Supplement sets them. That relabels 636 span rows and 45 entry rows as `supplement-1913`, and 596 runs in 188 entries and 40 whole entries stop being marked (the other 45 rows were `uncertain`, which is never marked). Another 35 rows mix the two, such as Body's "Also called fuselage." after the Supplement's definition, and are cut so that only GCIDE's words stay marked. GCIDE's words inside the 45 entries take 70 span rows, such as Black Friday's clause on 1929.
+
+A sense number that GCIDE gave a Supplement sense, such as Argonaut's "3.", stays marked, because the Supplement does not print it. Gutenberg's book 670 has slips of its own, and Peacock Throne's "(later Iran)" there is an editor's, since the 1913 text predates the name. The [holds](dictionary-audit-holds.md) list 31 entries where GCIDE reworded or dropped the Supplement's words.
+
+The batch also settles 55 of the 68 rows that had no owner. Those that hold Supplement text become one row for each field, and those that name later words beside printed text take the exact run, as both page readings show. The other 13 wait in the holds.
+
+`gutenberg-1913-supplement.jsonl` holds the text of book 670's entries, one line for each, with its headings and first paragraph number. `scripts/dictionary-later-additions.test.ts` fails when four or more words of a marked row stand together in its key's own Supplement entry.
 
 ## Display
 

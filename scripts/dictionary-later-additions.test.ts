@@ -190,3 +190,33 @@ test('later text a restoration keeps has a register row', () => {
       `${failures.length} kept later spans have no register row:\n${failures.join('\n')}`
     );
 });
+
+test('no marked row holds text of its 1913 Supplement entry', () => {
+  const letters = (text: string) => normalize(text).replace(/ /g, '');
+  const supplement = new Map<string, string[]>();
+  for (const row of reportRows('gutenberg-1913-supplement.jsonl')) {
+    if (row === null || typeof row !== 'object' || !('headings' in row) || !('text' in row))
+      continue;
+    const { headings, text } = row;
+    if (!Array.isArray(headings) || typeof text !== 'string') continue;
+    for (const heading of headings)
+      if (typeof heading === 'string')
+        supplement.set(letters(heading), [
+          ...(supplement.get(letters(heading)) ?? []),
+          normalize(text),
+        ]);
+  }
+  const failures = [...readLaterAdditions()].flatMap(([key, rows]) =>
+    rows.flatMap(({ owner, text }) => {
+      const words = normalize(text ?? '');
+      return words.trim().split(' ').length > 3 &&
+        supplement.get(letters(key))?.some((entry) => entry.includes(words))
+        ? [`${key} ${owner}: ${JSON.stringify(text)}`]
+        : [];
+    })
+  );
+  if (failures.length)
+    throw new Error(
+      `${failures.length} marked rows hold printed Supplement text:\n${failures.slice(0, 40).join('\n')}`
+    );
+});
