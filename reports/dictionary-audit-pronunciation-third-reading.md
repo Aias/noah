@@ -1,6 +1,6 @@
 # Pronunciations compared with the third page reading
 
-The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 9,973 pronunciations read, 485 are corrected to the print, 9,323 are confirmed and 165 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
+The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 10,018 pronunciations read, 532 are corrected to the print, 9,321 are confirmed and 165 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
 
 ## Method
 
@@ -23,35 +23,36 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 
 ## Results
 
-| Rows                                                                       |  Read | Corrected | Confirmed | Held |
-| -------------------------------------------------------------------------- | ----: | --------: | --------: | ---: |
-| A random sample of 300 leads                                               |   300 |        11 |       285 |    4 |
-| The other leads left by the filter                                         |   906 |        97 |       783 |   26 |
-| The record's own pronunciations that the existing-pronunciation audit read | 1,183 |       104 |     1,059 |   20 |
-| Leads on later pages or new to the record                                  | 1,425 |       101 |     1,297 |   27 |
-| Headwords of braced groups                                                 |    76 |        25 |        49 |    2 |
-| Leads that differ only by a tick the record has                            | 5,905 |        22 |     5,850 |   33 |
-| Placeholders and damaged respellings in the record                         |   178 |       125 |         0 |   53 |
-| All                                                                        | 9,973 |       485 |     9,323 |  165 |
+| Rows                                                                       |   Read | Corrected | Confirmed | Held |
+| -------------------------------------------------------------------------- | -----: | --------: | --------: | ---: |
+| A random sample of 300 leads                                               |    300 |        11 |       285 |    4 |
+| The other leads left by the filter                                         |    906 |        98 |       782 |   26 |
+| The record's own pronunciations that the existing-pronunciation audit read |  1,183 |       105 |     1,058 |   20 |
+| Leads on later pages or new to the record                                  |  1,425 |       103 |     1,295 |   27 |
+| Headwords of braced groups                                                 |     76 |        25 |        49 |    2 |
+| Leads that differ only by a tick the record has                            |  5,905 |        22 |     5,850 |   33 |
+| Placeholders and damaged respellings in the record                         |    178 |       125 |         0 |   53 |
+| Pronunciations that open holds asked the print for                         |     45 |        43 |         2 |    0 |
+| All                                                                        | 10,018 |       532 |     9,321 |  165 |
 
-- Among the filtered leads the sample did not hold, 97 of 906, 10.7% (8.9% to 12.9%) are record errors.
-- Among the record's own pronunciations that the existing-pronunciation audit read, 104 of 1,183, 8.8% (7.3% to 10.5%) are record errors.
-- Among the leads on later pages or new to the record, 101 of 1,425, 7.1% (5.9% to 8.5%) are record errors.
+- Among the filtered leads the sample did not hold, 98 of 906, 10.8% (9.0% to 13.0%) are record errors.
+- Among the record's own pronunciations that the existing-pronunciation audit read, 105 of 1,183, 8.9% (7.4% to 10.6%) are record errors.
+- Among the leads on later pages or new to the record, 103 of 1,425, 7.2% (6.0% to 8.7%) are record errors.
 - Among the headwords of braced groups, 25 of 76, 32.9% (23.4% to 44.1%) are record errors.
 - Among the leads that differ only by a tick the record has, 22 of 5,905, 0.4% (0.2% to 0.6%) are record errors.
 
 276 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 262, the record's for 4, the third reading's for 1 and none of them for 8. To check the views, 15 of the same crops were also read by eye, and 15 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
 
-**Corrections.** 71 of them set the printed part of a pronunciation the record spells out.
+**Corrections.** 115 of them set the printed part of a pronunciation the record spells out.
 
 | Corrected because Astra and                                                                                                                                                                                                                                                               | Pronunciations |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: |
-| an earlier blind reading of an enlarged crop                                                                                                                                                                                                                                              |            116 |
+| an earlier blind reading of an enlarged crop                                                                                                                                                                                                                                              |            117 |
+| the first reading of the page                                                                                                                                                                                                                                                             |            107 |
 | a further blind reading by Fable                                                                                                                                                                                                                                                          |             86 |
 | the third reading of the page                                                                                                                                                                                                                                                             |             63 |
-| the first reading of the page                                                                                                                                                                                                                                                             |             62 |
 | the placeholder is replaced with the printed pronunciation: both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                                                                          |             58 |
-| the placeholder is replaced with the printed pronunciation: blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses                                               |             51 |
+| the placeholder is replaced with the printed pronunciation: blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses                                               |             52 |
 | the pronunciation is corrected to the print: GPT-6.3-Astra and a further blind reading by Fable give its respellings, mark for mark, and a view of the enlarged page gives the italics of the words beside them                                                                           |             14 |
 | the second reading of the page                                                                                                                                                                                                                                                            |              9 |
 | the placeholder is replaced with the printed pronunciation: GPT-6.3-Astra and a further blind reading by Fable give its respellings, mark for mark, and a view of the enlarged page gives the italics of the words beside them                                                            |              6 |
