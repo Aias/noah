@@ -20,13 +20,13 @@ The letter case stays as the record has it. In 7 restored groups the print's let
 
 | Status          | Groups |
 | --------------- | -----: |
-| restored        |    492 |
+| restored        |    531 |
 | already printed |   1157 |
 | held            |      0 |
-| candidate       |    105 |
-| unpaired        |     43 |
+| candidate       |     77 |
+| unpaired        |     32 |
 
-The 492 restored groups stand in 432 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
+The 531 restored groups stand in 460 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
 
 | Landing                     | Keys                     | Groups | View gives the restored wording                                                                                             | Commit  |
 | --------------------------- | ------------------------ | -----: | --------------------------------------------------------------------------------------------------------------------------- | ------- |
@@ -40,6 +40,7 @@ The 492 restored groups stand in 432 entries. 8 of them needed the 1898 view bec
 | pronunciation-third-reading | Fasten and Out           |      2 | 2 of 2, from the views of landing 2 and rule 3                                                                              | dfd37f8 |
 | later-text-rulings          | Grindstone               |      1 | 1 of 1, from the views of landing 3 and rule 3                                                                              | 5593f96 |
 | later-marks-d               | Hop                      |      1 | 1 of 1, from two 1898 readings on file                                                                                      | f04c486 |
+| later-text-rulings-2        | outside the 447          |     38 | 37 of 37 viewed, Manilla read from Gutenberg's 1913 text                                                                    |         |
 
 ## Held
 
@@ -68,8 +69,18 @@ The count paired neither reading with 121 groups, and it leaves out the 51 group
 | a group that runs over definition text     |          3 |         0 |        0 |
 | not located in the page readings           |          3 |         5 |        0 |
 
-The planner then ran over every group of both pools at the searched places. Both readings set every name in full for 13 groups, which the ledger lists as already printed. Both readings set the same shortened wording for 22 groups, and a blind 1898 view confirms 21 of them, which are restored. Manilla stays a candidate: both page readings set "Manila cheroot or cigar", and the 1898 printing sets a different Manila entry there, so no 1898 view confirms the place the line search found.
+The planner then ran over every group of both pools at the searched places. Both readings set every name in full for 13 groups, which the ledger lists as already printed. Both readings set the same shortened wording for 22 groups, and a blind 1898 view confirms 21 of them, which are restored. Manilla had no 1898 view, because the 1898 printing sets a different Manila entry there, and it is restored with the groups read by hand below.
+
+## Groups outside the count, read by hand
+
+The 150 groups left open were read one by one against both page readings, Gutenberg's 1913 text and Gutenberg book 670 (the 1913 Supplement). Two of them, Hop's "Hop, skip (or step), and jump" and Oenanthic's "Œnanthic acid", went to the later-marks batch.
+
+The first landing restores 38 main-text headings in 34 entries that both page readings set shortened. A blind Opus 5.6 view of the 1898 line agrees on 37 of them. Manilla's rests on Gutenberg's 1913 text, because the 1898 printing sets a different Manila entry.
+
+- **Four names in four parts.** The print sets "Polar, or Polaric, opposition or contrast", "Voltaic or Galvanic circuit or circle", "To be, or To stand, a tiptoe or on tiptoe" and "To set, or To put, up, or down, one's staff". Each has two shared parts, so three names stand in `data-headword` and the fourth in `data-alias`.
+- **The printed order.** The record set Circle's "Voltaic circuit or Voltaic circle" and Let's "To let fly or To let drive" the other way round from the print, and its register rows marked the printed first name as later. Those rows are retired.
+- **Later names beside a shortened heading.** Where GCIDE added a name to a heading the print shortens, the printed parts take the printed form and the added name stays in full under an exact row: Graduated, Incandescent, Flag, Measure, Rack, Reach, Tenter and Logarithm.
 
 ## Remaining
 
-Of the 447 groups both readings show shortened, 446 are restored (99.8%), and 1 waits on another batch: Manner (left to sample-reading-3, whose step 1260 corrects this heading). Candidates outside that pool: 100 that neither reading finds as the record words them, 3 in braced-headed entries, 1 where the two readings differ. The sample tables above show their likely kinds. Unpaired groups, with no page reading of their own: 22 in entries the two readings do not both pair, 21 in braced-headed entries.
+Of the 447 groups both readings show shortened, 447 are restored (100.0%). Candidates outside that pool: 74 that neither reading finds as the record words them, 2 in braced-headed entries, 1 where the two readings differ. Unpaired groups, with no page reading of their own: 21 in entries the two readings do not both pair, 11 in braced-headed entries.
