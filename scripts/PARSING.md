@@ -8,20 +8,20 @@ The source is stored as JSON Lines, one `{"key", "html"}` object per line, sorte
 
 The parser reads the source as HTML with self-closing tags enabled. This matters for empty source wrappers such as `<div class="cs"/>`.
 
-| Source                                 | Normalized output                                                                  |
-| -------------------------------------- | ---------------------------------------------------------------------------------- |
-| `b`, `i`                               | `strong`, `em`                                                                     |
-| `div.q`                                | `blockquote`, including quotations nested in retained HTML                         |
-| Other `div`                            | `span`, because dictionary fragments are often inline                              |
-| `.er`                                  | A local `/entry/…` link                                                            |
-| Leading and trailing inline whitespace | Moved outside the element without removing word boundaries                         |
-| Attributes                             | `class`, local entry-link `href`, and positive integer cell `colspan` survive      |
-| Image attributes                       | Local illustration `src`, `alt`, and positive integer `width` and `height` survive |
-| Executable containers                  | `script`, `style`, `iframe`, `object`, `embed`, and `template` are removed         |
+| Source                                 | Normalized output                                                                           |
+| -------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `b`, `i`                               | `strong`, `em`                                                                              |
+| `div.q`                                | `blockquote`, including quotations nested in retained HTML                                  |
+| Other `div`                            | `span`, because dictionary fragments are often inline                                       |
+| `.er`                                  | A local `/entry/…` link                                                                     |
+| Leading and trailing inline whitespace | Moved outside the element without removing word boundaries                                  |
+| Attributes                             | `class`, local entry-link `href`, positive integer cell `colspan`, and `th` `scope` survive |
+| Image attributes                       | Local illustration `src`, `alt`, and positive integer `width` and `height` survive          |
+| Executable containers                  | `script`, `style`, `iframe`, `object`, `embed`, and `template` are removed                  |
 
 Verifier metadata (`.ver`) and GCIDE sense pointers such as `wryneck{1}` are omitted from lexical content. Character references are decoded. Unresolved replacement characters in the source remain visible. Empty tagged pronunciation fields and nodes made only of `?`, `#`, or replacement-character alternatives are unfilled fields and are omitted from display. When such a field also cites a pronunciation-guide section, as in `(?; 277)`, only the reference remains: `(277)`. The parser does not invent missing letters or pronunciations. Spaces before punctuation are closed without changing decimal notation, spaced ellipses, or preformatted tables.
 
-`scripts/source-typography.ts` preserves explicit table rows, cells, and spanning headers as native HTML tables. A malformed row remains in a spanning cell without assigning its text to guessed columns. Tables without cell boundaries retain their preformatted text and row breaks. Source exponent and subscript markers become `sup` and `sub`. Double breves and macrons on `oo` are encoded between the vowels so the mark spans both letters, following [Unicode's double-diacritic encoding](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/). In `.grk` text, a word-final σ becomes ς, and a comma written after α, η, or ω inside a word becomes that vowel's iota subscript, as in ζῷον.
+A table the source writes in native markup, as Paper's table of sizes, stays whole inside the note or definition that holds it. `scripts/source-typography.ts` preserves explicit table rows, cells, and spanning headers as native HTML tables. A malformed row remains in a spanning cell without assigning its text to guessed columns. Tables without cell boundaries retain their preformatted text and row breaks. Source exponent and subscript markers become `sup` and `sub`. Double breves and macrons on `oo` are encoded between the vowels so the mark spans both letters, following [Unicode's double-diacritic encoding](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/). In `.grk` text, a word-final σ becomes ς, and a comma written after α, η, or ω inside a word becomes that vowel's iota subscript, as in ζῷον.
 
 `scripts/build-fonts.py` generates the bundled Webster fonts. Every Old Standard face carries a glyph for each character the dictionary uses that Old Standard lacks, copied from pinned Noto donors (Music, Sans Symbols, Sans Symbols 2, Sans Math, Sans Phoenician and Serif), so symbols such as ☞, ♭, ⛢ and ⯉ never depend on a reader's system fonts. The Noto license is in `app/fonts/Noto-OFL.txt`. The build also draws marks Old Standard lacks: the vertical-line accent (U+030D), the double macron above (U+035E) and the double macron below (U+035F) that marks a voiced th. Besley's tabular zero is the bold zero centred in the tabular advance, like its other tabular digits, so bold sense numbers keep an even weight. Supplementary-plane characters map only through cmap formats that support them. Existing glyph outlines, metrics, and mappings remain unchanged when adding symbols.
 

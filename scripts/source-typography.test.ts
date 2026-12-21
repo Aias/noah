@@ -112,7 +112,7 @@ describe('source typography', () => {
     expect(prussia.text()).toContain('Abgeordnetenhaus');
   });
 
-  test.each(['Hindu calendar', 'Periodical', 'Solar'])('%s does not invent table cells', (key) => {
+  test.each(['Hindu calendar', 'Solar'])('%s does not invent table cells', (key) => {
     const $ = sourceDocument(key);
     expect($('table, td, th')).toHaveLength(0);
     expect($('pre.table').length).toBeGreaterThan(0);

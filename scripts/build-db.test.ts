@@ -54,6 +54,23 @@ describe('preprocess', () => {
     expect(result).toContain('href="/entry/test_ref"');
   });
 
+  test('keeps printed tables whole with their header scopes', () => {
+    const paper = cheerio.load(preprocess(sourceHtml('Paper')));
+    const packet = paper('tbody th[scope="row"]').filter(
+      (_, cell) => paper(cell).text() === 'Post, Packet'
+    );
+    expect(paper('tbody th[scope="row"]')).toHaveLength(42);
+    expect(packet.siblings('td').eq(1).text()).toBe('18½ × 11½');
+    const periodic = cheerio.load(preprocess(sourceHtml('Periodical')));
+    expect(periodic('caption').text()).toStartWith('TABLE OF THE PERIODIC LAW');
+    expect(periodic('thead th[scope="col"]').eq(6).text()).toBe('VI.RH2RO3');
+    expect(periodic('tbody th[scope="row"]')).toHaveLength(12);
+    const law = parseEntry('Periodical', sourceHtml('Periodical')).homographs[0].content.find(
+      (block) => block.kind === 'compound' && block.headwords[0] === 'Periodic law'
+    );
+    expect(law && text(law.content)).toContain('unknown elements. TABLE OF THE PERIODIC LAW');
+  });
+
   test.each(['#', '?', '�'])('omits an unwrapped unknown conjugation field: %s', (marker) => {
     const html = `<div class="vmorph"><div class="conjf">Given</div>(${marker});</div>`;
     expect(plain(preprocess(html))).toBe('Given;');
