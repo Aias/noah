@@ -1,8 +1,8 @@
 # Headword pronunciation pass
 
-The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,366 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,935 additions and 2,078 replacements needed a closer reading of an enlarged crop. 93,636 headwords now carry a whole pronunciation.
+The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,367 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,936 additions and 2,078 replacements needed a closer reading of an enlarged crop. 93,637 headwords now carry a whole pronunciation.
 
-A pronunciation is added from the page readings only where both readers give the same marks and the reading falls outside the cases where readers are known to miss a mark. 64 printed pronunciations stay out for now. Each has a row in its ledger that says why.
+A pronunciation is added from the page readings only where both readers give the same marks and the reading falls outside the cases where readers are known to miss a mark. 63 printed pronunciations stay out for now. Each has a row in its ledger that says why.
 
 | Pages     | Record lacked |  Added | Replaced | After a closer reading | Could hide a missed mark | Readers differ | Other held | Ledger                                           |
 | --------- | ------------: | -----: | -------: | ---------------------: | -----------------------: | -------------: | ---------: | ------------------------------------------------ |
@@ -17,13 +17,13 @@ A pronunciation is added from the page readings only where both readers give the
 | 751–850   |         4,209 |  2,488 |       14 |                  1,704 |                        0 |              1 |          2 | [jsonl](dictionary-audit-pronunciation-10.jsonl) |
 | 851–960   |         4,903 |  2,737 |       13 |                  2,148 |                        1 |              1 |          3 | [jsonl](dictionary-audit-pronunciation-11.jsonl) |
 | 961–1060  |         5,007 |  2,835 |        5 |                  2,164 |                        0 |              2 |          1 | [jsonl](dictionary-audit-pronunciation-12.jsonl) |
-| 1061–1160 |         5,262 |  2,742 |       18 |                  2,496 |                        2 |              3 |          1 | [jsonl](dictionary-audit-pronunciation-13.jsonl) |
+| 1061–1160 |         5,262 |  2,742 |       18 |                  2,497 |                        2 |              2 |          1 | [jsonl](dictionary-audit-pronunciation-13.jsonl) |
 | 1161–1260 |         3,523 |  1,195 |      505 |                  1,822 |                        0 |              0 |          1 | [jsonl](dictionary-audit-pronunciation-14.jsonl) |
 | 1261–1360 |         4,140 |  2,614 |       20 |                  1,505 |                        0 |              0 |          1 | [jsonl](dictionary-audit-pronunciation-15.jsonl) |
 | 1361–1460 |         3,758 |  2,299 |       10 |                  1,446 |                        1 |              0 |          2 | [jsonl](dictionary-audit-pronunciation-16.jsonl) |
 | 1461–1560 |         4,389 |  2,450 |        2 |                  1,934 |                        0 |              3 |          0 | [jsonl](dictionary-audit-pronunciation-17.jsonl) |
 | 1561–1681 |         5,808 |  3,741 |       18 |                  2,041 |                        0 |              1 |          7 | [jsonl](dictionary-audit-pronunciation-18.jsonl) |
-| Total     |        66,007 | 36,431 |    1,499 |                 28,013 |                        8 |             14 |         42 |                                                  |
+| Total     |        66,007 | 36,431 |    1,499 |                 28,014 |                        8 |             13 |         42 |                                                  |
 
 "Record lacked" counts entries that both readers pair with a printed entry, where the print has a pronunciation and the record had none or a damaged one.
 
@@ -83,7 +83,7 @@ The three errors were checked by eye on the crops. Déblai has ticked vowels und
 
 ## Closer reading
 
-The pronunciations held back above need marks that a reader of the whole column misses. For each, the entry's first lines were cut from the 1898 printing, enlarged three times, and read blind by Opus. The closer reading covers printed pages 1 to 1681. With the second closer reading described below, it adds 25,935 pronunciations and replaces 2,078 damaged ones.
+The pronunciations held back above need marks that a reader of the whole column misses. For each, the entry's first lines were cut from the 1898 printing, enlarged three times, and read blind by Opus. The closer reading covers printed pages 1 to 1681. With the second closer reading described below, it adds 25,936 pronunciations and replaces 2,078 damaged ones.
 
 The three readings are then fused letter by letter. All three must have the same letters, hyphens and stresses. A mark stands when the closer reading gives it and a page reader agrees, or when the closer reading shows one of the marks page readers miss: the tick, the line under n, the bar through th, or the other count of dots below. A mark that a page reader saw and the closer reading did not is left open.
 
@@ -91,10 +91,10 @@ Before the pass ran, the closer reading was tried on 200 entries whose existing 
 
 | Outcome of 28,077 closer readings                                      | Entries |
 | ---------------------------------------------------------------------- | ------: |
-| Added                                                                  |  25,935 |
+| Added                                                                  |  25,936 |
 | Replaced a damaged pronunciation                                       |   2,078 |
 | The entry has several headwords                                        |      32 |
-| Astra gives a reading that no earlier reader gave                      |      12 |
+| Astra gives a reading that no earlier reader gave                      |      11 |
 | Astra finds no pronunciation printed after the headword                |       8 |
 | The weights read on the page leave a whole word without a heavy accent |       5 |
 | It holds something other than a respelling                             |       3 |
@@ -136,7 +136,7 @@ The reader is told only the headword. Where two entries with the same headword s
 
 **Held pronunciations read again.** A held-back pronunciation is written where two closer readings give it letter for letter and mark for mark, the rules above take it against the page readings, and it builds against the headword as it now stands, with its accent weights read from the page where they do not line up with the headword's. 170 already had the readings they needed and had been held only by the pipeline of their day: a headword corrected since, an earlier reading written with accent weights, a mark the markup now takes, or a row that no later fuse took up. 654 more are settled by a further closer reading by Fable, made blind on an enlarged crop of the 1898 printing, that agrees with an earlier closer reading. 262 are settled by a further Opus reading, of the first lines of the entry or of the thickness of the accents alone, that agrees with an earlier one. 548 of these take their accent weights from two readings of the page.
 
-**Held pronunciations read by another model family.** On 2026-12-12 GPT-6.3-Astra read every pronunciation that was still held back, blind, on an enlarged crop of the 1898 printing. Astra belongs to another model family than the page readers and the earlier closer readers, so it does not share their habits. On 80 pronunciations that were already settled, 40 of them hard ones, it had given all 80 letter for letter and mark for mark. A held-back pronunciation is now written where Astra's reading equals, letter for letter and mark for mark, a reading that an earlier reader gave it, from the page or from a crop. Astra decides between readers who differ, and no reading is preferred for having one mark more. Where Astra gives a reading of its own, or none, the pronunciation stays held and its ledger row has Astra's reading. In 29 of them, accent weights aside, only one earlier reading was the same as Astra's, and two others agreed on something else. All 29 were checked by eye, and the print has Astra's reading. 423 are settled this way and 64 stay held.
+**Held pronunciations read by another model family.** On 2026-12-12 GPT-6.3-Astra read every pronunciation that was still held back, blind, on an enlarged crop of the 1898 printing. Astra belongs to another model family than the page readers and the earlier closer readers, so it does not share their habits. On 80 pronunciations that were already settled, 40 of them hard ones, it had given all 80 letter for letter and mark for mark. A held-back pronunciation is now written where Astra's reading equals, letter for letter and mark for mark, a reading that an earlier reader gave it, from the page or from a crop. Astra decides between readers who differ, and no reading is preferred for having one mark more. Where Astra gives a reading of its own, or none, the pronunciation stays held and its ledger row has Astra's reading. In 29 of them, accent weights aside, only one earlier reading was the same as Astra's, and two others agreed on something else. All 29 were checked by eye, and the print has Astra's reading. 424 are settled this way and 63 stay held.
 
 Neither the page readers nor the closer readers are right by default. 132 pronunciations, 118 after a headword and 14 after a form, had been held because only a page reader saw a mark, such as the tick on a long vowel, that the closer readings lack. Astra sides with the closer readings in 115 of them, with the page reader in 13, and in 4 it agrees with neither on every mark.
 
@@ -148,7 +148,7 @@ Astra's accent weights were measured before any of them counted. On 60 pronuncia
 | The closer reading has other letters or stresses                                                                                                           |      64 |          2 |
 | A closer reading saw a mark that the two that agree did not                                                                                                |      46 |          1 |
 | No closer reading shows the entry                                                                                                                          |      26 |         18 |
-| No two closer readings agree on every letter and mark                                                                                                      |      27 |          6 |
+| No two closer readings agree on every letter and mark                                                                                                      |      28 |          5 |
 | The pronunciation has fewer syllables than the headword and no hyphen before it                                                                            |      27 |          4 |
 | No two closer readings give the accents the same weights                                                                                                   |      30 |          0 |
 | It holds something other than a respelling                                                                                                                 |      26 |          3 |
@@ -219,11 +219,11 @@ Every correction that changes a letter was viewed enlarged on the page. 6 that h
 
 ## Pronunciations compared with the third page reading
 
-The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 9,973 read, 479 are corrected to the print, 9,323 are confirmed and 171 are held. It also adds 4,469 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 53 composite placeholders such as "(?; 277)" with the printed pronunciation.
+The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 9,973 read, 485 are corrected to the print, 9,323 are confirmed and 165 are held. It also adds 4,469 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 53 composite placeholders such as "(?; 277)" with the printed pronunciation.
 
 ## Limits and remaining work
 
-- 64 printed pronunciations are not yet in the record: 50 that could hide a missed mark or do not line up with the headword, and 14 where the readers differ. Most wait on the weight of an accent, on an entry that holds several headwords, or on a second reader for a reading that only one gives.
+- 63 printed pronunciations are not yet in the record: 50 that could hide a missed mark or do not line up with the headword, and 13 where the readers differ. Most wait on the weight of an accent, on an entry that holds several headwords, or on a second reader for a reading that only one gives.
 - The pronunciations added from the page readings rest on two readings of one scan until the closer reading described above has reached them.
 - The pass covers the pronunciation after a headword. Pronunciations after inflected forms and plurals have a [pass of their own](dictionary-audit-pronunciation-forms.md). 26 headword pronunciations still hold a lost character.
 - 0 pronunciations are held back under a headword whose own accents cannot be right. The [headword pass](dictionary-audit-headword.md) corrected most such headwords, and these are the ones whose accent weights two readings did not settle.

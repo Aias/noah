@@ -44,17 +44,17 @@ Corrections include "(fẽr)" to "(fĭp′p’l)" under Fipple; "(să′chem)"
 
 ## Read again by another model family
 
-The page readings question none of the pronunciations below together, so no closer reading had covered them. On 2026-12-12 GPT-6.3-Astra, which belongs to another model family than the page readers, read 17,794 of them blind on an enlarged crop of the 1898 printing. 175 are corrected. The [ledger](dictionary-audit-pronunciation-existing-2.jsonl) has a row for each.
+The page readings question none of the pronunciations below together, so no closer reading had covered them. On 2026-12-12 GPT-6.3-Astra, which belongs to another model family than the page readers, read 17,794 of them blind on an enlarged crop of the 1898 printing. 174 are corrected. The [ledger](dictionary-audit-pronunciation-existing-2.jsonl) has a row for each.
 
 | How the record stands against the page readings                      | Entries |   Read | Corrected | Waits for another reading |
 | -------------------------------------------------------------------- | ------: | -----: | --------: | ------------------------: |
 | It sides with one page reading at every letter                       |   2,438 |  2,432 |       101 |                         7 |
 | Both page readings match it                                          |  14,281 | 14,234 |        38 |                        20 |
-| It has a mark of a kind readers miss that neither page reading gives |   1,132 |  1,128 |        36 |                         1 |
+| It has a mark of a kind readers miss that neither page reading gives |   1,132 |  1,128 |        35 |                         1 |
 
 A pronunciation changes only where Astra's reading and one other reading give the same letters, stresses and marks. The other reading is one of the two page readings, or a further blind reading by Opus or Fable. Where the change would take away a mark of a kind readers miss, such as the tick on a long vowel, or turn two dots below a vowel into one, a page reading does not count, because two readers can miss the same mark: Astra and a page reading both lack the tick that the print has under Bicaudate. The weight of an accent changes only where Astra and a further reading of the crop give the same weights.
 
-Corrections include "(ăk-sĕs′sȧ-ry̆; 277)" to "(ăk-sĕs′sā̍-ry̆; 277)" under Accessary; "(-ȧ-ry̆)" to "(-ā̍-ry̆)" under Allodiary; "(ăn′īl-nĕs)" to "(ăn′ĭl-nĕs)" under Anileness; "(bălˊȧ-nĭf′ẽr-ŭs)" to "(bălˊȧ-nĭf′-ẽr-ŭs)" under Balaniferous; "(bĭs′to͞o-ry̆)" to "(bĭs′too͝-ry̆)" under Bistoury; "(grēn′roomˊ)" to "(grēn′roo͞mˊ)" under Greenroom.
+Corrections include "(ăk-sĕs′sȧ-ry̆; 277)" to "(ăk-sĕs′sā̍-ry̆; 277)" under Accessary; "(-ȧ-ry̆)" to "(-ā̍-ry̆)" under Allodiary; "(ăn′īl-nĕs)" to "(ăn′ĭl-nĕs)" under Anileness; "(bălˊȧ-nĭf′ẽr-ŭs)" to "(bălˊȧ-nĭf′-ẽr-ŭs)" under Balaniferous; "(-bŭmp′)" to "(-bŭmpˊ)" under Bitterbump; "(-swa̤rd’)" to "(-swa̤rdˊ)" under Greensward.
 
 | Why the others stay                                                                                                                                                                           | Entries |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------: |
@@ -79,6 +79,7 @@ Corrections include "(ăk-sĕs′sȧ-ry̆; 277)" to "(ăk-sĕs′sā̍-ry�
 | The 1907 page prints the whole pronunciation the record gives, and the reading gives only its end                                                                                             |       1 |
 | The 1907 page at this size does not show whether the i bears a macron and tick or a breve                                                                                                     |       1 |
 | The 1907 page prints ōs without a final e, as the record does                                                                                                                                 |       1 |
+| Gemini Neon, standing in GPT-6.3-Astra's place for letters and marks, and Astra's reading of a taller band give the record's earlier pronunciation, and a view of that band shows it, certain |       1 |
 | The weight of the accent is not clear on the 1907 page at this size                                                                                                                           |       1 |
 | The 1907 page prints the pronunciation the record gives                                                                                                                                       |       1 |
 | The 1907 page appears to print the tilde the record has over the e                                                                                                                            |       1 |
