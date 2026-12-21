@@ -21,11 +21,12 @@ The letter case stays as the record has it. In 7 restored groups the print's let
 | Status             | Groups |
 | ------------------ | -----: |
 | restored           |    548 |
-| already printed    |   1192 |
+| already printed    |   1191 |
 | later names marked |     46 |
+| separated          |     12 |
 | held               |      0 |
-| candidate          |     10 |
-| unpaired           |      1 |
+| candidate          |      0 |
+| unpaired           |      0 |
 
 The 548 restored groups stand in 474 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
 
@@ -41,8 +42,9 @@ The 548 restored groups stand in 474 entries. 8 of them needed the 1898 view bec
 | pronunciation-third-reading | Fasten and Out           |      2 | 2 of 2, from the views of landing 2 and rule 3                                                                              | dfd37f8 |
 | later-text-rulings          | Grindstone               |      1 | 1 of 1, from the views of landing 3 and rule 3                                                                              | 5593f96 |
 | later-marks-d               | Hop                      |      1 | 1 of 1, from two 1898 readings on file                                                                                      | f04c486 |
-| later-text-rulings-2        | outside the 447          |     38 | 37 of 37 viewed, Manilla read from Gutenberg's 1913 text                                                                    |         |
-| later-text-rulings-2        | outside the 447          |     17 | Gutenberg book 670, no 1898 page                                                                                            |         |
+| later-text-rulings-2        | outside the 447          |     38 | 37 of 37 viewed, Manilla read from Gutenberg's 1913 text                                                                    | b974ff8 |
+| later-text-rulings-2        | outside the 447          |     17 | Gutenberg book 670, no 1898 page                                                                                            | f8630b4 |
+| later-text-rulings-2        | outside the 447          |     12 | separated, not shortened                                                                                                    |         |
 
 ## Held
 
@@ -85,10 +87,12 @@ The first landing restores 38 main-text headings in 34 entries that both page re
 
 The second landing restores 17 headings of the 1913 Supplement in 14 entries, which no page reading covers. Gutenberg book 670 sets each one shortened, and archive.org's text of the 1913 printing agrees on 14 of them. Its search does not reach the other 3, which rest on Gutenberg's text alone: Gapeseed, Grolier, Hallstattian. Wagering contract, which the register had marked as later text, is a Supplement compound.
 
-35 groups stand as printed. All fours, Fine, Geometrical, Heliocentrical, Louvre and Dongola set shortened parts without their complete names, which they gain in `data-headword`. Two parts keep the printed word alone, because the complete name is a compound of another entry (Go's To go on all fours and Longitude's Heliocentric longitude). Gripe's heading had taken in the article that opens its definition, "a miser; a niggard."
+34 groups stand as printed. All fours, Fine, Geometrical, Heliocentrical, Louvre and Dongola set shortened parts without their complete names, which they gain in `data-headword`. Two parts keep the printed word alone, because the complete name is a compound of another entry (Go's To go on all fours and Longitude's Heliocentric longitude). Gripe's heading had taken in the article that opens its definition, "a miser; a niggard."
 
 In 46 groups GCIDE added a name the print lacks, such as "Kept woman, " beside the printed "Kept mistress". The name stays in full under an exact register row. 33 of them had such rows, and the landing sets exact rows for the other 13.
 
+The third landing separates 12 groups that were no alternative headings at all. The record had closed the heading only after a later compound, so everything from "Flying machine" to "Flying torch" stood in one heading of twelve names with their definitions inside it. Each compound now has its own heading, as both page readings set it: Fern, Field, Flat, Flying, Fly, Foot, Function, Hold, Ill, Parallel, Proper and Slight. No other heading in the record runs over a definition.
+
 ## Remaining
 
-Of the 447 groups both readings show shortened, 447 are restored (100.0%). Candidates outside that pool: 10 that neither reading finds as the record words them. Unpaired groups, with no page reading of their own: 1 in entries the two readings do not both pair, 0 in braced-headed entries.
+Of the 447 groups both readings show shortened, 447 are restored (100.0%). Candidates outside that pool: none. Unpaired groups, with no page reading of their own: none.
