@@ -1,6 +1,6 @@
 # Pronunciations compared with the third page reading
 
-The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 9,677 pronunciations read, 295 are corrected to the print, 9,207 are confirmed and 175 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
+The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 9,663 pronunciations read, 281 are corrected to the print, 9,207 are confirmed and 175 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
 
 ## Method
 
@@ -31,8 +31,8 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | Leads on later pages or new to the record                                  | 1,285 |        44 |     1,209 |   32 |
 | Headwords of braced groups                                                 |    59 |        14 |        41 |    4 |
 | Leads that differ only by a tick the record has                            | 5,880 |        17 |     5,830 |   33 |
-| Placeholders and damaged respellings in the record                         |    64 |        51 |         0 |   13 |
-| All                                                                        | 9,677 |       295 |     9,207 |  175 |
+| Placeholders and damaged respellings in the record                         |    50 |        37 |         0 |   13 |
+| All                                                                        | 9,663 |       281 |     9,207 |  175 |
 
 - Among the filtered leads the sample did not hold, 81 of 906, 8.9% (7.3% to 11.0%) are record errors.
 - Among the record's own pronunciations that the existing-pronunciation audit read, 77 of 1,183, 6.5% (5.2% to 8.1%) are record errors.
@@ -40,7 +40,7 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 - Among the headwords of braced groups, 14 of 59, 23.7% (14.7% to 36.0%) are record errors.
 - Among the leads that differ only by a tick the record has, 17 of 5,880, 0.3% (0.2% to 0.5%) are record errors.
 
-152 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 141, the record's for 4, the third reading's for 1 and none of them for 6. To check the views, 9 of the same crops were also read by eye, and 9 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
+138 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 127, the record's for 4, the third reading's for 1 and none of them for 6. To check the views, 9 of the same crops were also read by eye, and 9 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
 
 **Corrections.** 40 of them set the printed part of a pronunciation the record spells out.
 
@@ -50,8 +50,8 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | the first reading of the page                                                                                                                                                                                                                          |             49 |
 | a further blind reading by Fable                                                                                                                                                                                                                       |             39 |
 | the third reading of the page                                                                                                                                                                                                                          |             35 |
-| the placeholder is replaced with the printed pronunciation: blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses            |             31 |
-| the placeholder is replaced with the printed pronunciation: both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                                       |             20 |
+| the placeholder is replaced with the printed pronunciation: blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses            |             23 |
+| the placeholder is replaced with the printed pronunciation: both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                                       |             14 |
 | the second reading of the page                                                                                                                                                                                                                         |              4 |
 | a further blind reading by Opus                                                                                                                                                                                                                        |              1 |
 | the respelling in the definition is corrected to the print: both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give the heavy accent where the record kept the transcription's double quote |              1 |
@@ -124,17 +124,17 @@ Headless Opus calls viewed the enlarged crops of a random sample of the addition
 
 ## Placeholders replaced with the printed pronunciation
 
-A composite placeholder such as "(?; 277)" or "(? or ?)" stands where the conversion lost a printed pronunciation and kept only its frame, and the [restoration rule](../.agents/skills/dictionary-audit/references/sources-and-lexical-behavior.md) brings it back from the print where the print is legible. Both earlier page readings give a pronunciation at 60 of the 82 composite placeholders in the record, and Astra read each on an enlarged crop of the 1898 printing. 33 are replaced where Astra and both page readings give the same pronunciation mark for mark, or where a further blind reading by Fable gives Astra's reading and both page readings give its letters and stresses. The guide number stays, as in Confidante's "(kŏn′fĭ-dănt′; 277)". Views of 31 of them by a headless Opus call show the reading in 31. 27 are held.
+A composite placeholder such as "(?; 277)" or "(? or ?)" stands where the conversion lost a printed pronunciation and kept only its frame, and the [restoration rule](../.agents/skills/dictionary-audit/references/sources-and-lexical-behavior.md) brings it back from the print where the print is legible. Both earlier page readings give a pronunciation at 60 of the 82 composite placeholders in the record, and Astra read each on an enlarged crop of the 1898 printing. 47 are replaced where Astra and both page readings give the same pronunciation mark for mark, or where a further blind reading by Fable gives Astra's reading and both page readings give its letters and stresses. The guide number stays, as in Confidante's "(kŏn′fĭ-dănt′; 277)". Views of 45 of them by a headless Opus call show the reading in 45. 13 are held.
 
 | Replaced because                                                                                                                                                                | Pronunciations |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: |
-| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses |             21 |
-| both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                            |             12 |
+| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses |             29 |
+| both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                            |             18 |
 
 | Held because                                                                                               | Pronunciations |
 | ---------------------------------------------------------------------------------------------------------- | -------------: |
-| the further reading of the crop does not give Astra's reading                                              |             13 |
-| its syllables or stresses do not line up with the headword                                                 |             11 |
+| the further reading of the crop does not give Astra's reading                                              |              5 |
+| its syllables or stresses do not line up with the headword                                                 |              5 |
 | Astra finds no pronunciation in the crop                                                                   |              1 |
 | a placeholder is replaced only where both page readings give the letters and stresses of the crop readings |              1 |
 | it holds something other than a respelling                                                                 |              1 |
