@@ -76,6 +76,9 @@ The user's rulings of 2026-12-21 settle these classes:
 - **Later words that end a printed sentence.** Later words that follow the last printed word of a printed sentence with no mark between them, as Nickel's "of atomic number 28", give way to the print once the 1898 printing confirms the page readings. The register keeps them in the row's `later` field.
 - **A reference that ends in a label.** Where later text moves behind a printed reference that ends in a spelled-out part-of-speech label, as Objective's "See under Object, noun", the label takes a period.
 - **Later compounds before a printed quotation.** Whole later compounds that stand between a printed compound and the quotations the print sets after it move behind those quotations, as under Mouth.
+- **Later text stays separable.** Text added after 1913 may stand in a definition, and every piece of it is marked in the later-additions register, so that a reader can be shown the 1913 text alone or the 1913 text with the digitization's additions. Later text is appended or inserted in a way that lets it be taken out again without rewriting what is left.
+- **Later text at the end of a printed etymology.** It stays there. A later bracket that stands in front of a printed definition moves behind that definition.
+- **Moved text.** Printed text moves unchanged. Later text that moves may change its capital letter and other minor formatting to read rightly at its new place.
 - **Gemini Neon as an outside reader.** Gemini Neon may stand in GPT-6.3-Astra's place as the blind reader from another model family, for letters and marks only. Its accent weights are set aside.
 
 Evidence still decides each correction. Two certain readings settle what the print shows. A reference current in 1913 can settle which of two readings is right, for example Liddell–Scott–Jones (LSJ) for a Greek word or the Authorized Version for a Bible citation, and the edit records that reference.
