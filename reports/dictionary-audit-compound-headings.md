@@ -28,17 +28,17 @@ The letter case stays as the record has it. In 7 restored groups the print's let
 
 The 491 restored groups stand in 431 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
 
-| Landing                     | Keys                     | Groups | View gives the restored wording                                                                                             | Commit      |
-| --------------------------- | ------------------------ | -----: | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 1                           | A to E                   |     95 | 40 of 40                                                                                                                    | 51262f9     |
-| 2                           | F to H                   |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held                                                               | dbbfa60     |
-| 3                           | I to O                   |     78 | 40 of 40, the first draw's Manner waits for the sample reading's step 1260                                                  | c7f6b69     |
-| 4                           | P to R                   |     77 | 40 of 40, Ray grass read from a crop two lines lower, below a figure caption                                                | 870bc13     |
-| 5                           | S to Z                   |    104 | 40 of 40, Turn read from a crop joining the column foot to the next column's head, and Spirit viewed at its corrected place | eacc1f6     |
-| 6                           | outside the 447          |     44 | 44 of 44, every group viewed as its second witness, and Steam engine read from a crop below a figure                        | ffeee8b     |
-| inserted-text-3             | held groups and Circular |      6 | 4 of 4 viewed, See read in the rule-3 view, Polar set from the 1913 printing                                                | f07bb06     |
-| pronunciation-third-reading | Fasten and Out           |      2 | 2 of 2, from the views of landing 2 and rule 3                                                                              | dfd37f8     |
-| later-text-rulings          | Grindstone               |      1 | 1 of 1, from the views of landing 3 and rule 3                                                                              | this commit |
+| Landing                     | Keys                     | Groups | View gives the restored wording                                                                                             | Commit  |
+| --------------------------- | ------------------------ | -----: | --------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1                           | A to E                   |     95 | 40 of 40                                                                                                                    | 51262f9 |
+| 2                           | F to H                   |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held                                                               | dbbfa60 |
+| 3                           | I to O                   |     78 | 40 of 40, the first draw's Manner waits for the sample reading's step 1260                                                  | c7f6b69 |
+| 4                           | P to R                   |     77 | 40 of 40, Ray grass read from a crop two lines lower, below a figure caption                                                | 870bc13 |
+| 5                           | S to Z                   |    104 | 40 of 40, Turn read from a crop joining the column foot to the next column's head, and Spirit viewed at its corrected place | eacc1f6 |
+| 6                           | outside the 447          |     44 | 44 of 44, every group viewed as its second witness, and Steam engine read from a crop below a figure                        | ffeee8b |
+| inserted-text-3             | held groups and Circular |      6 | 4 of 4 viewed, See read in the rule-3 view, Polar set from the 1913 printing                                                | f07bb06 |
+| pronunciation-third-reading | Fasten and Out           |      2 | 2 of 2, from the views of landing 2 and rule 3                                                                              | dfd37f8 |
+| later-text-rulings          | Grindstone               |      1 | 1 of 1, from the views of landing 3 and rule 3                                                                              | 5593f96 |
 
 ## Held
 
