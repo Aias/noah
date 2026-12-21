@@ -6,7 +6,6 @@ import { type DictionaryEntry, LATER_TITLE, type LexicalBlock } from '../app/lib
 import { LATER_ADDITIONS_FILE } from './dictionary-source';
 
 const MARKED_CATEGORIES = new Set(['wordnet', 'gcide-editor', 'later-unattributed']);
-const LABEL = /^(?:\d+|\p{L})$/u;
 const LOAD_OPTIONS: CheerioOptions = {
   xml: { xmlMode: false, recognizeSelfClosing: true, encodeEntities: 'utf8' },
 };
@@ -69,7 +68,8 @@ function stream($: cheerio.CheerioAPI) {
         offset += char.length;
       }
     } else if ('children' in node) {
-      const inline = node.type === 'tag' && (node.name === 'sub' || node.name === 'sup');
+      const inline =
+        node.type === 'tag' && (node.name === 'sub' || node.name === 'sup') && !node.attribs.class;
       const gap = () => {
         if (inline) return;
         text += ' ';
@@ -96,11 +96,9 @@ export function words(html: string): string[] {
 }
 
 function matchEnd(owned: ReadonlyArray<Token>, from: number, span: ReadonlyArray<string>): number {
-  let to = from;
-  for (const word of span)
-    if (owned[to]?.word === word) to++;
-    else if (!LABEL.test(word)) return from;
-  return to;
+  return span.every((word, index) => owned[from + index]?.word === word)
+    ? from + span.length
+    : from;
 }
 
 function escapeHtml(text: string): string {
@@ -110,6 +108,8 @@ function escapeHtml(text: string): string {
 function* blockSlots(blocks: ReadonlyArray<LexicalBlock>, path: string): Generator<Slot> {
   for (const [index, block] of blocks.entries()) {
     const at = `${path}/${index}`;
+    if (block.kind === 'sense')
+      yield { path: `${at}/number`, text: block.number, flag: () => (block.numberLater = true) };
     if ('html' in block)
       yield {
         path: at,
@@ -152,7 +152,7 @@ function* entrySlots(entry: DictionaryEntry): Generator<Slot> {
 export function markLaterAdditions(
   entry: DictionaryEntry,
   rows: ReadonlyArray<LaterAddition>
-): void {
+): LaterAddition[] {
   if (rows.some((row) => row.scope === 'entry')) entry.later = true;
   const slots = [...entrySlots(entry)].map((slot) => {
     const $ = cheerio.load('html' in slot ? slot.html : escapeHtml(slot.text), LOAD_OPTIONS, false);
@@ -163,11 +163,15 @@ export function markLaterAdditions(
   );
   const covered = new Set<Token>();
   const ranges = new Map<Text, Array<[number, number]>>();
-  const groups = new Map<string, number>();
-  for (const { scope, owner, text } of rows)
-    if (scope === 'span' && owner !== null && text !== null)
-      groups.set(`${owner}\n${text}`, (groups.get(`${owner}\n${text}`) ?? 0) + 1);
-  for (const [group, count] of groups) {
+  const groups = new Map<string, LaterAddition[]>();
+  const placed = new Map<string, Token[]>();
+  for (const row of rows)
+    if (row.scope === 'span' && row.owner !== null && row.text !== null)
+      groups.set(`${row.owner}\n${row.text}`, [
+        ...(groups.get(`${row.owner}\n${row.text}`) ?? []),
+        row,
+      ]);
+  for (const [group, { length: count }] of groups) {
     const [path, text] = group.split('\n');
     const owner = path.replace(/\/alternateHeadwords(?:\/\d+)?$/, '/header');
     const span = words(text);
@@ -183,6 +187,7 @@ export function markLaterAdditions(
       from = to - 1;
     }
     if (matches.length !== count) continue;
+    placed.set(group, []);
     for (const [start, end] of matches) {
       const first = tokens.indexOf(start);
       const last = tokens.indexOf(end);
@@ -194,6 +199,7 @@ export function markLaterAdditions(
         const to =
           index === last ? token.end : next.slot === token.slot ? next.start : origins.length;
         covered.add(token);
+        placed.get(group)?.push(token);
         for (const origin of origins.slice(from, to)) {
           if (origin)
             ranges.set(origin.node, [
@@ -204,10 +210,14 @@ export function markLaterAdditions(
       }
     }
   }
+  const flagged = new Set<number>();
   for (const [index, { slot, $ }] of slots.entries()) {
     if ('flag' in slot) {
       const own = tokens.filter((token) => token.slot === index);
-      if (own.length && own.every((token) => covered.has(token))) slot.flag();
+      if (own.length && own.every((token) => covered.has(token))) {
+        slot.flag();
+        flagged.add(index);
+      }
       continue;
     }
     let touched = false;
@@ -237,4 +247,9 @@ export function markLaterAdditions(
       });
     if (touched) slot.write($.html());
   }
+  return [...groups].flatMap(([group, members]) =>
+    placed.get(group)?.some(({ slot }) => !('flag' in slots[slot].slot) || flagged.has(slot))
+      ? []
+      : members
+  );
 }

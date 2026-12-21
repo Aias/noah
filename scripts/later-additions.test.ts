@@ -33,10 +33,11 @@ function entry(): DictionaryEntry {
 
 const span = (text: string, owner: string) => ({ scope: 'span' as const, text, owner });
 
-test('marks registered spans across markup, labels and plain-text fields', () => {
+test('marks registered spans across markup, sense numbers and plain-text fields', () => {
   const marked = entry();
-  markLaterAdditions(marked, [
-    span('2. a diarist.', '/homographs/0/content/0'),
+  const unmarked = markLaterAdditions(marked, [
+    span('1.', '/homographs/0/content/0/number'),
+    span('a diarist.', '/homographs/0/content/0'),
     span('journalist', '/homographs/0/header/0'),
     span('journal. Mickle', '/homographs/0/content/0/content/0'),
     span('The journal of the day. Addison.', '/homographs/0/content/0'),
@@ -45,6 +46,8 @@ test('marks registered spans across markup, labels and plain-text fields', () =>
   const sense = homograph.content[0];
   if (sense.kind !== 'sense') throw new Error('Expected a sense');
   const [definition, quotation] = sense.content;
+  expect(unmarked).toEqual([]);
+  expect(sense.numberLater).toBe(true);
   expect('html' in definition && definition.html).toBe(
     'One who keeps a <i><span class="later" title="Added after 1913">journal</span></i><span class="later" title="Added after 1913">. Mickle</span>. <span class="later" title="Added after 1913">a diarist</span>.'
   );
@@ -52,8 +55,13 @@ test('marks registered spans across markup, labels and plain-text fields', () =>
   expect(homograph.header.map((part) => 'text' in part && part.later)).toEqual([true, undefined]);
 });
 
-test('leaves a span unmarked when its owner repeats the words more often than the register', () => {
+test('returns the spans it cannot place instead of marking a guess', () => {
   const marked = entry();
-  markLaterAdditions(marked, [span('journal', '/homographs/0/content/0')]);
+  const rows = [
+    span('journal', '/homographs/0/content/0'),
+    span('2.', '/homographs/0/content/0'),
+    span('ist', '/homographs/0/header/1'),
+  ];
+  expect(markLaterAdditions(marked, rows)).toEqual(rows);
   expect(JSON.stringify(marked)).not.toContain('later');
 });

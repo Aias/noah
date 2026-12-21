@@ -4,19 +4,19 @@
 
 ## Counts
 
-12,752 rows over 10,128 keys.
+12,725 rows over 10,112 keys.
 
 | category             | entry |  span |  total |
 | -------------------- | ----: | ----: | -----: |
 | `wordnet`            |    40 |    36 |     76 |
-| `gcide-editor`       |    60 |   130 |    190 |
+| `gcide-editor`       |    60 |   128 |    188 |
 | `supplement-1913`    | 3,443 | 1,126 |  4,569 |
-| `later-unattributed` | 2,080 | 5,567 |  7,647 |
+| `later-unattributed` | 2,080 | 5,542 |  7,622 |
 | `uncertain`          |    73 |   166 |    239 |
 | `modernized`         |     0 |    31 |     31 |
-| total                | 5,696 | 7,056 | 12,752 |
+| total                | 5,696 | 7,029 | 12,725 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 7,056 span rows, 6,960 have an `owner` pointer and 96 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 7,029 span rows, 6,933 have an `owner` pointer and 96 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -81,11 +81,13 @@ Classification batch 2 locates 856 of the 1,068 rows that had no owner, appendin
 
 The ownership reconciliation at source revision `452e7b9` relocates four spans in Cart, Corn, and Out after confirming their context. It clears 148 stale pointers whose locations remain unconfirmed, retaining their classification and original text for review. Those rows are included in the 1,145 unresolved locations above. For example, Dollar's removed sense-2 word "formerly" must not be reassigned to the same word in Trade dollar.
 
+The later-marks batch of 2026-12-21 measured the build over every owned span row of a marked category. Before it, 404 of 5,452 rows marked nothing: 279 sense numbers and letters the build did not read, 83 rows whose words repeat in their owner, and 42 others. The build now reads sense numbers. It matches every word of a row, where it had skipped one-letter and numeric words and so marked the article "a" for GCIDE's "(a)". It reads an exponent as a word of its own, as the owner test does. The batch points 45 rows at the node that holds their words as often as the register has rows, 27 of them at a sense's `number`, sets 8 rows to the record's words, and retires 27. Eighteen named GCIDE's repeated words in compound headings that the record now prints once (51262f9, dbbfa60, c7f6b69, 870bc13, eacc1f6 and ffeee8b on the third-reading branch). Eight named pronunciations that both blind readings print, which the survey took for additions because Gutenberg's text lost them. Pepper's "chili pepper;" left the record in 298fef2. Thirty rows still mark nothing, and each has a hold.
+
 ## Display
 
 The site and the macOS dictionary mark the register's `wordnet`, `gcide-editor` and `later-unattributed` text as added after 1913, under the user's ruling of 2026-12-13. `scripts/later-additions.ts` applies the marks when the database is built, so `src/dict.jsonl` stays free of them. A span row marks its words inside its owner, with a tinted `<span class="later">` around inline text and a `data-later` flag on a headword or quotation whose words it covers in full. An entry row puts "Added after 1913" under the entry's title. `supplement-1913` text is printed and `uncertain` text is unsettled, so neither is marked. Later words GCIDE set inside printed text stay in place under ordinary span rows, under the user's ruling of 2026-12-21, so hiding the marked words gives the 1913 text and showing them gives the digitization's additions. A row with `later` keeps GCIDE's wording for a place where the record sets the printed words, and it marks nothing.
 
-A span stays unmarked when its owner holds its words more often than the register has rows for them. Allure's "it" occurs twice in its owning sense, and one row cannot say which is GCIDE's. A lone sense number or letter, such as Aconitic's "1.", is also unmarked, because the numbering stays as GCIDE has it. A mark runs from a row's first word to its last, so punctuation GCIDE set before or after its words stays unmarked, as the commas around Cheap-john's "shoddy" do, and the 1913 view keeps such a mark.
+A span row marks text only where its owner holds its words exactly as often as the register has rows for them, and the build prints a warning for each row it cannot place. Miserly's synonym list sets "avaricious" twice, and one row cannot say which is GCIDE's. Each such row has a hold in the [holds](dictionary-audit-holds.md). A headword or quotation author line takes a mark only as a whole, so a row that covers part of one marks nothing. A sense number or letter GCIDE added, such as Aconitic's "1." or the "(a)" GCIDE gave Honor's printed definition, is marked on the number, and its row points at the sense's `number`. A mark runs from a row's first word to its last, so punctuation GCIDE set before or after its words stays unmarked, as the commas around Cheap-john's "shoddy" do, and the 1913 view keeps such a mark.
 
 ## Using the file
 
