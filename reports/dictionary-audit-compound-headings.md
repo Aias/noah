@@ -20,13 +20,13 @@ The letter case stays as the record has it. In 7 restored groups the print's let
 
 | Status          | Groups |
 | --------------- | -----: |
-| restored        |    490 |
+| restored        |    491 |
 | already printed |   1156 |
-| held            |      1 |
+| held            |      0 |
 | candidate       |    107 |
 | unpaired        |     43 |
 
-The 490 restored groups stand in 430 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
+The 491 restored groups stand in 431 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
 
 | Landing                     | Keys                     | Groups | View gives the restored wording                                                                                             | Commit      |
 | --------------------------- | ------------------------ | -----: | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -37,15 +37,18 @@ The 490 restored groups stand in 430 entries. 8 of them needed the 1898 view bec
 | 5                           | S to Z                   |    104 | 40 of 40, Turn read from a crop joining the column foot to the next column's head, and Spirit viewed at its corrected place | eacc1f6     |
 | 6                           | outside the 447          |     44 | 44 of 44, every group viewed as its second witness, and Steam engine read from a crop below a figure                        | ffeee8b     |
 | inserted-text-3             | held groups and Circular |      6 | 4 of 4 viewed, See read in the rule-3 view, Polar set from the 1913 printing                                                | f07bb06     |
-| pronunciation-third-reading | Fasten and Out           |      2 | 2 of 2, from the views of landing 2 and rule 3                                                                              | this commit |
+| pronunciation-third-reading | Fasten and Out           |      2 | 2 of 2, from the views of landing 2 and rule 3                                                                              | dfd37f8     |
+| later-text-rulings          | Grindstone               |      1 | 1 of 1, from the views of landing 3 and rule 3                                                                              | this commit |
 
 ## Held
 
-- Grindstone (To hold one’s nose to the grindstone / To bring one's nose to the grindstone), hold `inserted-text-2-Grindstone-later-compounds-before-a-printed-quotation`. Both page readings and a blind Opus view of the 1898 line read "To hold, put, or bring one's nose to the grindstone". The printed heading gives "To put one's nose to the grindstone" back to the printed compound, and GCIDE's later compound of that name stands under the open hold.
+No group is held.
 
 Inserted-text-3 settled five held groups. Elevator's and See's register rows marked GCIDE's repeated words, and See's also the printed "him, or me, etc.", so they are removed. Peach's row retired with fb9cd94, which had taken its words out of the record, and Tandem's became the row of its Supplement sense. Polar's record follows the 1913 printing, which sets "Polar body, cell, or globule (Biol.), a minute cell which separates ..." (Gutenberg's 1913 text and archive.org's scan), so the heading takes that shortened form and keeps the name Polar globule. Circular's joining "or" stood inside its second column, as GCIDE 0.53 marks it, so its search name was "or circular letter". The heading now reads "Circular note or letter" with the "or" between the columns.
 
 Under the ruling of 2026-12-21 that compound names follow the print, Fasten's heading reads "To fasten a charge, or a crime, upon one" with the names To fasten a charge upon one and To fasten a crime upon one, and Out's reads "Out upon or on!" with the names Out upon and Out on. The search names that only the record's earlier headings gave, "to fasten a charge upon", "to fasten a crime upon", "out upon!" and "out on!", go.
+
+Under the ruling of 2026-12-21 that later compounds standing before a printed quotation follow it, GCIDE's To put one's nose to the grindstone and To keep one's nose to the grindstone follow Sir T. North's quotation. Grindstone's heading then reads "To hold, put, or bring one's nose to the grindstone" with the names To hold, To put and To bring one's nose to the grindstone. GCIDE's later compound keeps its own name, so To put one's nose to the grindstone names two compounds of the entry.
 
 ## Outside the 447
 
@@ -66,4 +69,4 @@ The planner then ran over every group of both pools at the searched places. Both
 
 ## Remaining
 
-Of the 447 groups both readings show shortened, 445 are restored (99.6%), 1 is held, and 1 waits on another batch: Manner (left to sample-reading-3, whose step 1260 corrects this heading). Candidates outside that pool: 102 that neither reading finds as the record words them, 3 in braced-headed entries, 1 where the two readings differ. The sample tables above show their likely kinds. Unpaired groups, with no page reading of their own: 22 in entries the two readings do not both pair, 21 in braced-headed entries.
+Of the 447 groups both readings show shortened, 446 are restored (99.8%), and 1 waits on another batch: Manner (left to sample-reading-3, whose step 1260 corrects this heading). Candidates outside that pool: 102 that neither reading finds as the record words them, 3 in braced-headed entries, 1 where the two readings differ. The sample tables above show their likely kinds. Unpaired groups, with no page reading of their own: 22 in entries the two readings do not both pair, 21 in braced-headed entries.
