@@ -1,6 +1,6 @@
 # Pronunciations compared with the third page reading
 
-The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 3,486 pronunciations read, 208 are corrected to the print, 3,161 are confirmed and 117 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
+The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 3,486 pronunciations read, 203 are corrected to the print, 3,161 are confirmed and 122 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
 
 ## Method
 
@@ -14,9 +14,9 @@ The [third blind reading](dictionary-audit-sample-reading.md) of the printed pag
 
 ## What the pilot measured
 
-On the 580 pages, 32,754 pronunciations of the third reading pair with a whole pronunciation in the record, and 3,272 of them (10.0%) are leads. Astra read a random 300 leads, and each contradiction was viewed on the page. 13 are record errors: 13 of 300, 4.3% (2.5% to 7.3%).
+On the 580 pages, 32,754 pronunciations of the third reading pair with a whole pronunciation in the record, and 3,272 of them (10.0%) are leads. Astra read a random 300 leads, and each contradiction was viewed on the page. 12 are record errors: 12 of 300, 4.0% (2.3% to 6.9%).
 
-In 2,262 leads the only difference is a tick that the record has. The third reader misses ticks at page scale, and Astra gave the record's reading for 194 of the 195 such leads in the sample. Setting them aside leaves 1,010 leads, 31% of the cost, and keeps 12 of the 13 errors. The one lost is Dictyogen, whose wrong letter the third reading shares with the record, so its lead showed only the tick.
+In 2,262 leads the only difference is a tick that the record has. The third reader misses ticks at page scale, and Astra gave the record's reading for 194 of the 195 such leads in the sample. Setting them aside leaves 1,010 leads, 31% of the cost, and keeps 11 of the 12 errors. The one lost is Dictyogen, whose wrong letter the third reading shares with the record, so its lead showed only the tick.
 
 All 13 contradictions that Astra marked certain in the sample were record errors. Both that it marked uncertain, Nepa and Supermaxillary, were misreadings.
 
@@ -24,26 +24,26 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 
 | Rows                                                                       |  Read | Corrected | Confirmed | Held |
 | -------------------------------------------------------------------------- | ----: | --------: | --------: | ---: |
-| A random sample of 300 leads                                               |   300 |        12 |       285 |    3 |
-| The other leads left by the filter                                         |   906 |        82 |       783 |   41 |
-| The record's own pronunciations that the existing-pronunciation audit read | 1,183 |        79 |     1,059 |   45 |
-| Leads on later pages or new to the record                                  | 1,048 |        25 |       997 |   26 |
+| A random sample of 300 leads                                               |   300 |        11 |       285 |    4 |
+| The other leads left by the filter                                         |   906 |        81 |       783 |   42 |
+| The record's own pronunciations that the existing-pronunciation audit read | 1,183 |        77 |     1,059 |   47 |
+| Leads on later pages or new to the record                                  | 1,048 |        24 |       997 |   27 |
 | Headwords of braced groups                                                 |    49 |        10 |        37 |    2 |
-| All                                                                        | 3,486 |       208 |     3,161 |  117 |
+| All                                                                        | 3,486 |       203 |     3,161 |  122 |
 
-- Among the filtered leads the sample did not hold, 82 of 906, 9.1% (7.4% to 11.1%) are record errors.
-- Among the record's own pronunciations that the existing-pronunciation audit read, 79 of 1,183, 6.7% (5.4% to 8.2%) are record errors.
-- Among the leads on later pages or new to the record, 25 of 1,048, 2.4% (1.6% to 3.5%) are record errors.
+- Among the filtered leads the sample did not hold, 81 of 906, 8.9% (7.3% to 11.0%) are record errors.
+- Among the record's own pronunciations that the existing-pronunciation audit read, 77 of 1,183, 6.5% (5.2% to 8.1%) are record errors.
+- Among the leads on later pages or new to the record, 24 of 1,048, 2.3% (1.5% to 3.4%) are record errors.
 - Among the headwords of braced groups, 10 of 49, 20.4% (11.5% to 33.6%) are record errors.
 
-84 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 79, the record's for 3, the third reading's for 1 and none of them for 1. To check the views, 9 of the same crops were also read by eye, and 9 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
+89 corrections and uncertain contradictions were viewed on the page. The view showed Astra's reading for 79, the record's for 3, the third reading's for 1 and none of them for 6. To check the views, 9 of the same crops were also read by eye, and 9 of the looks agree with the view. 5 more corrections were looked at by eye where the readings on file disagree, and the page shows Astra's reading in 5.
 
-**Corrections.** 39 of them set the printed part of a pronunciation the record spells out.
+**Corrections.** 38 of them set the printed part of a pronunciation the record spells out.
 
 | Corrected because Astra and                  | Pronunciations |
 | -------------------------------------------- | -------------: |
-| an earlier blind reading of an enlarged crop |            118 |
-| the first reading of the page                |             42 |
+| an earlier blind reading of an enlarged crop |            114 |
+| the first reading of the page                |             41 |
 | a further blind reading by Fable             |             22 |
 | the third reading of the page                |             22 |
 | the second reading of the page               |              3 |
@@ -59,6 +59,7 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | Astra gives a reading that no other reader gives, and a further reading gives the pronunciation of the record                                                                           |             10 | Allwhere, Cremaillere, Divertissement, Dreadful, Figurine, Fraenulum, Ilvaite, Picaresque, and others          |
 | the reading is that of an entry with the same headword                                                                                                                                  |              6 | Adversary, Alternate, Dog, Even, Indian, Quarter                                                               |
 | Astra gives a reading that no other reader gives                                                                                                                                        |              5 | Anlace, Antisplenetic, Cabezon, Criosphinx, Microspectroscope                                                  |
+| the page viewed enlarged sets the vowel upright with no mark, not the italic letter the correction set, and a mark lost from one impression waits for the second printing               |              5 | Backhander, Bur fish, Disjunct, Pusillanimously, Rebuttal                                                      |
 | Astra and a reading of the page lack a mark that readers miss and the record has                                                                                                        |              4 | Meninges, Perjure, Repossess, Supermaxillary                                                                   |
 | Astra finds no pronunciation in the crop                                                                                                                                                |              3 | Amour propre, Keraunograph, Orthodoxality                                                                      |
 | the page viewed enlarged does not show the reading                                                                                                                                      |              3 | Contentful, Gyrencephala, Lituite                                                                              |
