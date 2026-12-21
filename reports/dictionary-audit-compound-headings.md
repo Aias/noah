@@ -20,18 +20,19 @@ The letter case stays as the record has it. In 1 restored groups the print's let
 
 | Status          | Groups |
 | --------------- | -----: |
-| restored        |    179 |
+| restored        |    257 |
 | already printed |   1133 |
 | held            |      8 |
-| candidate       |    405 |
+| candidate       |    327 |
 | unpaired        |     72 |
 
-The 179 restored groups stand in 162 entries. 6 of them needed the 1898 view because the print's joining words differ from the record's.
+The 257 restored groups stand in 231 entries. 7 of them needed the 1898 view because the print's joining words differ from the record's.
 
-| Landing | Keys   | Groups | View gives the restored wording                               | Commit      |
-| ------- | ------ | -----: | ------------------------------------------------------------- | ----------- |
-| 1       | A to E |     95 | 40 of 40                                                      | 51262f9     |
-| 2       | F to H |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held | this commit |
+| Landing | Keys   | Groups | View gives the restored wording                                            | Commit      |
+| ------- | ------ | -----: | -------------------------------------------------------------------------- | ----------- |
+| 1       | A to E |     95 | 40 of 40                                                                   | 51262f9     |
+| 2       | F to H |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held              | dbbfa60     |
+| 3       | I to O |     78 | 40 of 40, the first draw's Manner waits for the sample reading's step 1260 | this commit |
 
 ## Held
 
@@ -46,4 +47,4 @@ The 179 restored groups stand in 162 entries. 6 of them needed the 1898 view bec
 
 ## Remaining
 
-Of the 447 groups both readings show shortened, 179 are restored (40.0%), 8 are held and 260 remain for later landings. Candidates outside that pool: 121 that neither reading finds as the record words them, 23 shortened in one reading only, 1 where the two readings differ. Unpaired groups, with no page reading of their own: 50 in braced-headed entries, 22 in entries the two readings do not both pair.
+Of the 447 groups both readings show shortened, 257 are restored (57.5%), 8 are held and 182 remain for later landings. Candidates outside that pool: 121 that neither reading finds as the record words them, 23 shortened in one reading only, 1 where the two readings differ. Unpaired groups, with no page reading of their own: 50 in braced-headed entries, 22 in entries the two readings do not both pair.
