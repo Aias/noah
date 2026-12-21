@@ -112,7 +112,7 @@ describe('source typography', () => {
     expect(prussia.text()).toContain('Abgeordnetenhaus');
   });
 
-  test.each(['Hindu calendar', 'Solar'])('%s does not invent table cells', (key) => {
+  test.each(['Hindu calendar', 'Type'])('%s does not invent table cells', (key) => {
     const $ = sourceDocument(key);
     expect($('table, td, th')).toHaveLength(0);
     expect($('pre.table').length).toBeGreaterThan(0);
@@ -127,9 +127,9 @@ describe('source typography', () => {
   });
 
   test('preserves row boundaries when cell boundaries are unavailable', () => {
-    const $ = sourceDocument('Law');
-    expect($('pre.table .row')).toHaveLength(6);
-    expect($('pre.table').text()).toContain('Nep. \n');
+    const $ = sourceDocument('Type');
+    expect($('pre.table .row')).toHaveLength(19);
+    expect($('pre.table').text()).toContain('Great primer . . . abcdefghijklmnopqrstuvwxyz \n');
     expect($('td')).toHaveLength(0);
   });
 
