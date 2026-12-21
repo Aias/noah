@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,131 rows over 10,113 keys.
+17,093 rows over 10,110 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
 | `wordnet`            |    40 |     50 |     90 |
-| `gcide-editor`       |    60 |    161 |    221 |
+| `gcide-editor`       |    60 |    149 |    209 |
 | `supplement-1913`    | 3,443 |  3,709 |  7,152 |
-| `later-unattributed` | 2,079 |  7,268 |  9,347 |
-| `uncertain`          |    72 |    218 |    290 |
+| `later-unattributed` | 2,079 |  7,245 |  9,324 |
+| `uncertain`          |    72 |    215 |    287 |
 | `modernized`         |     0 |     31 |     31 |
-| total                | 5,694 | 11,437 | 17,131 |
+| total                | 5,694 | 11,399 | 17,093 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,437 span rows, 11,348 have an `owner` pointer and 89 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,399 span rows, 11,331 have an `owner` pointer and 68 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -86,6 +86,8 @@ The ownership reconciliation at source revision `452e7b9` relocates four spans i
 The later-marks batch of 2026-12-21 measured the build over every owned span row of a marked category. Before it, 407 of 5,452 rows marked nothing: 279 sense numbers and letters the build did not read, 83 rows whose words repeat in their owner, and 45 others. The build now reads sense numbers. The batch points 45 rows at the node that holds them, 27 of them at a sense's `number`, sets 8 rows to the record's words, and retires 27. Eighteen named GCIDE's repeated words in compound headings that the record now prints once (51262f9, dbbfa60, c7f6b69, 870bc13, eacc1f6 and ffeee8b on the third-reading branch). Eight named pronunciations that both blind readings print, which the survey took for additions because Gutenberg's text lost them. Pepper's "chili pepper;" left the record in 298fef2. Thirty rows still marked nothing, and each had a hold.
 
 The second later-marks batch (later-marks-b) wrote every span row in the exact form, 7,025 rows before and 11,439 after, since a run that crosses fields becomes one row for each. A converter found each row's words in its owner, took the exact run from the field and, for a marked row, took along the punctuation its removal must take: a bracket whose partner the run holds, a separator between two removed items or before a closing mark, a space before punctuation, a final period moved behind GCIDE's words, and 304 separator-only fields, such as the ", " between a removed compound heading and its removed definition. Where both page readings set other marks at a removal point, the converter shifted the run's edge to give them, at 341 points. The batch named the occurrence of the 22 rows whose words repeat in their owner, returned 74 runs that later-words-in-place had left out for the same reason, placed 13 rows that had no owner, and retired 5 rows. The [holds](dictionary-audit-holds.md) keep 235 removal points whose punctuation no rule or reading agreement settled, 89 rows that no field holds, and five rows on part of a quotation's author line.
+
+The third later-marks batch (later-marks-c) settled 109 of the 164 held removal points where both page readings agree or the view breaks, each once the 1898 printing confirmed the mark: 49 from strips already read and 60 from new GPT-6.3-Astra readings. At 93 points only a run’s edges changed. Blue’s run gives back the printed ", " after "Blue Monday", and Contortionist’s later clause takes the ";" GCIDE set for the printed period while its own final period stands for the printed one. At 16 the record takes the printed mark, as Elk’s comma after "(Cervus Canadensis)" and Ladin’s period before "]", and Medicament’s row keeps GCIDE’s comma in `later`. Eight more points already read as the 1898 printing. The batch also returned 16 runs that fb9cd94 (#33) took out of printed sentences, such as Hausen’s "; also called Beluga" and Acrylic’s two formulas, retired 4 rows whose text a recorded change replaced with the print, set Canteen’s row on its printed sense with GCIDE’s wording in `later`, and closed Forefinger’s hold. The [holds](dictionary-audit-holds.md) keep 115 removal points and 68 rows with no owner, of which 59 have words that stand across several fields.
 
 ## Display
 
