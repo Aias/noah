@@ -20,21 +20,22 @@ The letter case stays as the record has it. In 7 restored groups the print's let
 
 | Status          | Groups |
 | --------------- | -----: |
-| restored        |    438 |
-| already printed |   1133 |
+| restored        |    482 |
+| already printed |   1156 |
 | held            |      8 |
-| candidate       |    146 |
-| unpaired        |     72 |
+| candidate       |    108 |
+| unpaired        |     43 |
 
-The 438 restored groups stand in 387 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
+The 482 restored groups stand in 425 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
 
-| Landing | Keys   | Groups | View gives the restored wording                                                                                             | Commit      |
-| ------- | ------ | -----: | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 1       | A to E |     95 | 40 of 40                                                                                                                    | 51262f9     |
-| 2       | F to H |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held                                                               | dbbfa60     |
-| 3       | I to O |     78 | 40 of 40, the first draw's Manner waits for the sample reading's step 1260                                                  | c7f6b69     |
-| 4       | P to R |     77 | 40 of 40, Ray grass read from a crop two lines lower, below a figure caption                                                | 870bc13     |
-| 5       | S to Z |    104 | 40 of 40, Turn read from a crop joining the column foot to the next column's head, and Spirit viewed at its corrected place | this commit |
+| Landing | Keys            | Groups | View gives the restored wording                                                                                             | Commit      |
+| ------- | --------------- | -----: | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 1       | A to E          |     95 | 40 of 40                                                                                                                    | 51262f9     |
+| 2       | F to H          |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held                                                               | dbbfa60     |
+| 3       | I to O          |     78 | 40 of 40, the first draw's Manner waits for the sample reading's step 1260                                                  | c7f6b69     |
+| 4       | P to R          |     77 | 40 of 40, Ray grass read from a crop two lines lower, below a figure caption                                                | 870bc13     |
+| 5       | S to Z          |    104 | 40 of 40, Turn read from a crop joining the column foot to the next column's head, and Spirit viewed at its corrected place | eacc1f6     |
+| 6       | outside the 447 |     44 | 44 of 44, every group viewed as its second witness, and Steam engine read from a crop below a figure                        | this commit |
 
 ## Held
 
@@ -47,6 +48,23 @@ The 438 restored groups stand in 387 entries. 8 of them needed the 1898 view bec
 - See (God you see / God him see / God me see), hold `compound-headings-1-See-repeated-names-row`. The printed heading keeps the names him and me and drops the repeated words "God" and "see" and the first "or", so the row's words no longer stand in the record and the owner check fails it.
 - Tandem (Tandem bicycle / Tandem tricycle), hold `compound-headings-1-Tandem-row-without-owner`. The restored heading passes the lexical and name checks. The owner check counts the row without an owner as bad, so the entry is held under the skill's owner-check rule.
 
+## Outside the 447
+
+The count found 83 groups in one reading only. That reading sets 23 of them shortened, and the other reading has no line the count paired. A blind Opus view of each group's line in the 1898 printing gives the shortened wording for all 23, so 23 are restored with the view as their second witness. The one reading that pairs the other 60 sets every name in full.
+
+The count paired neither reading with 121 groups, and it leaves out the 51 groups in braced-headed entries. A line search over each group's column, the column before it and the six after it found the lines of both readings that best match the group's words. A random 30 of each pool (seed 20261226) were read by hand against both readings:
+
+| Kind                                       | Of the 121 | Of the 51 | Restored |
+| ------------------------------------------ | ---------: | --------: | -------: |
+| as printed                                 |          3 |        15 |        0 |
+| a shortening the pattern misses            |          6 |         8 |       11 |
+| shortened, with the names in another order |          2 |         0 |        0 |
+| names the print lacks                      |         13 |         2 |        0 |
+| a group that runs over definition text     |          3 |         0 |        0 |
+| not located in the page readings           |          3 |         5 |        0 |
+
+The planner then ran over every group of both pools at the searched places. Both readings set every name in full for 13 groups, which the ledger lists as already printed. Both readings set the same shortened wording for 22 groups, and a blind 1898 view confirms 21 of them, which are restored. Manilla stays a candidate: both page readings set "Manila cheroot or cigar", and the 1898 printing sets a different Manila entry there, so no 1898 view confirms the place the line search found.
+
 ## Remaining
 
-Of the 447 groups both readings show shortened, 438 are restored (98.0%), 8 are held and 1 remain for later landings. Candidates outside that pool: 121 that neither reading finds as the record words them, 23 shortened in one reading only, 1 where the two readings differ. Unpaired groups, with no page reading of their own: 50 in braced-headed entries, 22 in entries the two readings do not both pair.
+Of the 447 groups both readings show shortened, 438 are restored (98.0%), 8 are held, and 1 waits on another batch: Manner (left to sample-reading-3, whose step 1260 corrects this heading). Candidates outside that pool: 103 that neither reading finds as the record words them, 3 in braced-headed entries, 1 where the two readings differ. The sample tables above show their likely kinds. Unpaired groups, with no page reading of their own: 22 in entries the two readings do not both pair, 21 in braced-headed entries.

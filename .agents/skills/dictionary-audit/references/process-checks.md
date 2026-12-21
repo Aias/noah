@@ -316,6 +316,8 @@ When a blind view gives no answer for a heading, look at the crop before reading
 
 A heading that breaks at the foot of a column needs the head of the next column in the same crop (Turn's "To turn / one's goods or money"). Check that a count's place is the heading itself and not the same words in running text: the count paired Spirit's "Spirits of wine" with sense 12's "the spirits, or spirit, of wine". Comparing the words after the names with the record's catches such a pairing, provided the comparison also runs where the record's own group text does not split into names.
 
+A group the entry pairing leaves unplaced can still be a printed shortening. Search its column, the column before and the six after in both readings for the lines that best match its words, and restore it only where both readings set the same shortened wording and a blind view of its 1898 line agrees (Sothic's "Sothiac, or Sothic, year"). Where the 1898 printing sets a different entry, as for Manila, the view cannot confirm a searched place, so leave the group a candidate. A group that one reading alone shows shortened takes the 1898 view as its second witness.
+
 ## Readings the readers leave open
 
 When the readers do not settle a field, hand it to the person through the review queue instead of holding it for a later reading. This covers a character every reader marks unreadable, readers who still differ after a second printing, and a question about how the record represents what the print shows.
