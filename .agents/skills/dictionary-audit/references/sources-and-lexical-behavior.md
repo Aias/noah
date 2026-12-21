@@ -73,6 +73,7 @@ The user's rulings of 2026-12-21 settle these classes:
 - **Printed tables.** A table the print sets returns whole in table markup, and the application gains a component to show it. Paper's table of sizes and Periodical's periodic-law table are the first.
 - **The New International as witness.** The 1915 New International may stand as witness where the 1907 Supplement page cannot be fetched, as for Wen's rune, the Latin letter wynn ƿ (U+01BF).
 - **Later words inside a printed etymology.** A later word or gloss that stands between printed words of a printed etymology gives way to the print once the 1898 printing confirms the page readings, as a later word inside a printed clause of a sense does. The register keeps it in the row's `later` field.
+- **Gemini Neon as an outside reader.** Gemini Neon may stand in GPT-6.3-Astra's place as the blind reader from another model family, for letters and marks only. Its accent weights are set aside.
 
 Evidence still decides each correction. Two certain readings settle what the print shows. A reference current in 1913 can settle which of two readings is right, for example Liddell–Scott–Jones (LSJ) for a Greek word or the Authorized Version for a Bible citation, and the edit records that reference.
 
