@@ -14,32 +14,36 @@ The pool comes from the pronunciation track's count (part I, stage 4), which pai
 3. Where the print joins the names with a word the record lacks, or sets them in a way the shared-word pattern does not cover, the two readings and a blind Opus view of the group's line in the 1898 printing settle the heading. Finger's "Finger bowl or glass" gains its printed "or", and Go's "To go (well, ill, or hard) with" sets its shared opening in a column with an empty `data-headword`.
 4. Before each landing a blind Opus view of an enlarged 1898 crop reads 40 random groups of the landing, located by the record's words before and after the heading. The view has to give the restored wording. The checks also compare every changed entry's compounds, headwords and search names before and after, run `gone.ts` over the whole record, and run the owner check of the later-additions register on every changed entry.
 
-The letter case stays as the record has it. No restored group differs from the print in letter case.
+The letter case stays as the record has it. In 1 restored groups the print's letter case differs, and the ledger notes it under `caseNote`.
 
 ## Results
 
 | Status          | Groups |
 | --------------- | -----: |
-| restored        |     95 |
+| restored        |    179 |
 | already printed |   1133 |
-| held            |      5 |
-| candidate       |    492 |
+| held            |      8 |
+| candidate       |    405 |
 | unpaired        |     72 |
 
-The 95 restored groups stand in 87 entries. 2 of them needed the 1898 view because the print's joining words differ from the record's.
+The 179 restored groups stand in 162 entries. 6 of them needed the 1898 view because the print's joining words differ from the record's.
 
-| Landing | Keys   | Groups | View gives the restored wording | Commit      |
-| ------- | ------ | -----: | ------------------------------- | ----------- |
-| 1       | A to E |     95 | 40 of 40                        | this commit |
+| Landing | Keys   | Groups | View gives the restored wording                               | Commit      |
+| ------- | ------ | -----: | ------------------------------------------------------------- | ----------- |
+| 1       | A to E |     95 | 40 of 40                                                      | 51262f9     |
+| 2       | F to H |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held | this commit |
 
 ## Held
 
 - Elevator (Elevator head / Elevator leg / Elevator boot), hold `compound-headings-1-Elevator-repeated-head-rows`. Both page readings read "Elevator head, leg, and boot", and the restored heading passes every other check. The owner check fails row 11023, whose words the printed heading no longer holds.
+- Fasten (To fasten a charge upon / To fasten a crime upon), hold `compound-headings-1-Fasten-printed-one`. Both page readings and a blind Opus view of the 1898 line read "upon one" before ", to make his guilt certain". The record's heading lacks "one".
 - Grindstone (To hold one’s nose to the grindstone / To bring one's nose to the grindstone), hold `inserted-text-2-Grindstone-later-compounds-before-a-printed-quotation`. Both page readings and a blind Opus view of the 1898 line read "To hold, put, or bring one's nose to the grindstone". The printed heading gives "To put one's nose to the grindstone" back to the printed compound, and GCIDE's later compound of that name stands under the open hold.
 - Out (Out upon! / Out on!), hold `compound-headings-1-Out-marks`. Both page readings and a blind Opus view of the 1898 line read "Out upon or on" before "equivalent to “shame upon!”". Restoring the printed text with plain names drops the two search names, which gone.ts reports as lost.
+- Peach (Guinea peach / Sierra Leone peach), hold `compound-headings-1-Peach-row-without-owner`. Both page readings print "Guinea, or Sierra Leone, peach", and the restored heading passes the lexical and name checks. The owner check counts the row without an owner as bad, so the entry is held under the skill's owner-check rule.
 - Polar (Polar body / Polar cell / Polar globule), hold `compound-headings-1-Polar-rewritten-compound`. The register marks the heading later-unattributed (survey hunk 27866). The blind view of the 1898 line could not find the record's definition words, because the printed definition differs.
 - See (God you see / God him see / God me see), hold `compound-headings-1-See-repeated-names-row`. The printed heading keeps the names him and me and drops the repeated words "God" and "see" and the first "or", so the row's words no longer stand in the record and the owner check fails it.
+- Tandem (Tandem bicycle / Tandem tricycle), hold `compound-headings-1-Tandem-row-without-owner`. The restored heading passes the lexical and name checks. The owner check counts the row without an owner as bad, so the entry is held under the skill's owner-check rule.
 
 ## Remaining
 
-Of the 447 groups both readings show shortened, 95 are restored (21.3%), 5 are held and 347 remain for later landings. Candidates outside that pool: 121 that neither reading finds as the record words them, 23 shortened in one reading only, 1 where the two readings differ. Unpaired groups, with no page reading of their own: 50 in braced-headed entries, 22 in entries the two readings do not both pair.
+Of the 447 groups both readings show shortened, 179 are restored (40.0%), 8 are held and 260 remain for later landings. Candidates outside that pool: 121 that neither reading finds as the record words them, 23 shortened in one reading only, 1 where the two readings differ. Unpaired groups, with no page reading of their own: 50 in braced-headed entries, 22 in entries the two readings do not both pair.
