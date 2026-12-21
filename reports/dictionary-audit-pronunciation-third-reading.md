@@ -99,6 +99,25 @@ Headless Opus calls viewed the enlarged crops of 136 additions that Astra marks 
 | the record already sets one pronunciation for the group                                |              8 |
 | no page reading gives the letters and stresses of the crop readings                    |              8 |
 
+## Placeholders replaced with the printed pronunciation
+
+A composite placeholder such as "(?; 277)" or "(? or ?)" stands where the conversion lost a printed pronunciation and kept only its frame, and the [restoration rule](../.agents/skills/dictionary-audit/references/sources-and-lexical-behavior.md) brings it back from the print where the print is legible. Both earlier page readings give a pronunciation at 59 of the 81 composite placeholders in the record, and Astra read each on an enlarged crop of the 1898 printing. 32 are replaced where Astra and both page readings give the same pronunciation mark for mark, or where a further blind reading by Fable gives Astra's reading and both page readings give its letters and stresses. The guide number stays, as in Confidante's "(kŏn′fĭ-dănt′; 277)". Views of 31 of them by a headless Opus call show the reading in 31. 27 are held.
+
+| Replaced because                                                                                                                                                                | Pronunciations |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: |
+| blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses |             20 |
+| both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                            |             12 |
+
+| Held because                                                                                               | Pronunciations |
+| ---------------------------------------------------------------------------------------------------------- | -------------: |
+| the further reading of the crop does not give Astra's reading                                              |             13 |
+| its syllables or stresses do not line up with the headword                                                 |             11 |
+| Astra finds no pronunciation in the crop                                                                   |              1 |
+| a placeholder is replaced only where both page readings give the letters and stresses of the crop readings |              1 |
+| it holds something other than a respelling                                                                 |              1 |
+
+The other 22 placeholders are not read: 13 whose letters the record holds under several headings where the page line names no other heading of the group, 4 that a page reading gives without a whole pronunciation, 4 that the two readings give in different places, and Mephistophelian, whose heading the braced pairing already holds.
+
 ## Not compared
 
 - The 2,500 leads on the 600 pages with only a tick the record has. Scaled from the sample, they hold about 13 record errors (2 to 71).
