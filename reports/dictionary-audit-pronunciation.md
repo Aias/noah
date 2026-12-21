@@ -219,7 +219,7 @@ Every correction that changes a letter was viewed enlarged on the page. 6 that h
 
 ## Pronunciations compared with the third page reading
 
-The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 8,332 read, 215 are corrected to the print, 7,970 are confirmed and 147 are held. It also adds 4,249 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 32 composite placeholders such as "(?; 277)" with the printed pronunciation.
+The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 9,001 read, 215 are corrected to the print, 8,634 are confirmed and 152 are held. It also adds 4,249 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 32 composite placeholders such as "(?; 277)" with the printed pronunciation.
 
 ## Limits and remaining work
 
