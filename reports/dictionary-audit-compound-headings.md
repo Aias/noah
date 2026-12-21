@@ -20,33 +20,31 @@ The letter case stays as the record has it. In 7 restored groups the print's let
 
 | Status          | Groups |
 | --------------- | -----: |
-| restored        |    482 |
+| restored        |    488 |
 | already printed |   1156 |
-| held            |      8 |
-| candidate       |    108 |
+| held            |      3 |
+| candidate       |    107 |
 | unpaired        |     43 |
 
-The 482 restored groups stand in 425 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
+The 488 restored groups stand in 429 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
 
-| Landing | Keys            | Groups | View gives the restored wording                                                                                             | Commit      |
-| ------- | --------------- | -----: | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 1       | A to E          |     95 | 40 of 40                                                                                                                    | 51262f9     |
-| 2       | F to H          |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held                                                               | dbbfa60     |
-| 3       | I to O          |     78 | 40 of 40, the first draw's Manner waits for the sample reading's step 1260                                                  | c7f6b69     |
-| 4       | P to R          |     77 | 40 of 40, Ray grass read from a crop two lines lower, below a figure caption                                                | 870bc13     |
-| 5       | S to Z          |    104 | 40 of 40, Turn read from a crop joining the column foot to the next column's head, and Spirit viewed at its corrected place | eacc1f6     |
-| 6       | outside the 447 |     44 | 44 of 44, every group viewed as its second witness, and Steam engine read from a crop below a figure                        | this commit |
+| Landing         | Keys                     | Groups | View gives the restored wording                                                                                             | Commit      |
+| --------------- | ------------------------ | -----: | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 1               | A to E                   |     95 | 40 of 40                                                                                                                    | 51262f9     |
+| 2               | F to H                   |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held                                                               | dbbfa60     |
+| 3               | I to O                   |     78 | 40 of 40, the first draw's Manner waits for the sample reading's step 1260                                                  | c7f6b69     |
+| 4               | P to R                   |     77 | 40 of 40, Ray grass read from a crop two lines lower, below a figure caption                                                | 870bc13     |
+| 5               | S to Z                   |    104 | 40 of 40, Turn read from a crop joining the column foot to the next column's head, and Spirit viewed at its corrected place | eacc1f6     |
+| 6               | outside the 447          |     44 | 44 of 44, every group viewed as its second witness, and Steam engine read from a crop below a figure                        | ffeee8b     |
+| inserted-text-3 | held groups and Circular |      6 | 4 of 4 viewed, See read in the rule-3 view, Polar set from the 1913 printing                                                | this commit |
 
 ## Held
 
-- Elevator (Elevator head / Elevator leg / Elevator boot), hold `compound-headings-1-Elevator-repeated-head-rows`. Both page readings read "Elevator head, leg, and boot", and the restored heading passes every other check. The owner check fails row 11023, whose words the printed heading no longer holds.
 - Fasten (To fasten a charge upon / To fasten a crime upon), hold `compound-headings-1-Fasten-printed-one`. Both page readings and a blind Opus view of the 1898 line read "upon one" before ", to make his guilt certain". The record's heading lacks "one".
 - Grindstone (To hold one’s nose to the grindstone / To bring one's nose to the grindstone), hold `inserted-text-2-Grindstone-later-compounds-before-a-printed-quotation`. Both page readings and a blind Opus view of the 1898 line read "To hold, put, or bring one's nose to the grindstone". The printed heading gives "To put one's nose to the grindstone" back to the printed compound, and GCIDE's later compound of that name stands under the open hold.
 - Out (Out upon! / Out on!), hold `compound-headings-1-Out-marks`. Both page readings and a blind Opus view of the 1898 line read "Out upon or on" before "equivalent to “shame upon!”". Restoring the printed text with plain names drops the two search names, which gone.ts reports as lost.
-- Peach (Guinea peach / Sierra Leone peach), hold `compound-headings-1-Peach-row-without-owner`. Both page readings print "Guinea, or Sierra Leone, peach", and the restored heading passes the lexical and name checks. The owner check counts the row without an owner as bad, so the entry is held under the skill's owner-check rule.
-- Polar (Polar body / Polar cell / Polar globule), hold `compound-headings-1-Polar-rewritten-compound`. The register marks the heading later-unattributed (survey hunk 27866). The blind view of the 1898 line could not find the record's definition words, because the printed definition differs.
-- See (God you see / God him see / God me see), hold `compound-headings-1-See-repeated-names-row`. The printed heading keeps the names him and me and drops the repeated words "God" and "see" and the first "or", so the row's words no longer stand in the record and the owner check fails it.
-- Tandem (Tandem bicycle / Tandem tricycle), hold `compound-headings-1-Tandem-row-without-owner`. The restored heading passes the lexical and name checks. The owner check counts the row without an owner as bad, so the entry is held under the skill's owner-check rule.
+
+Inserted-text-3 settled five held groups. Elevator's and See's register rows marked GCIDE's repeated words, and See's also the printed "him, or me, etc.", so they are removed. Peach's row retired with fb9cd94, which had taken its words out of the record, and Tandem's became the row of its Supplement sense. Polar's record follows the 1913 printing, which sets "Polar body, cell, or globule (Biol.), a minute cell which separates ..." (Gutenberg's 1913 text and archive.org's scan), so the heading takes that shortened form and keeps the name Polar globule. Circular's joining "or" stood inside its second column, as GCIDE 0.53 marks it, so its search name was "or circular letter". The heading now reads "Circular note or letter" with the "or" between the columns.
 
 ## Outside the 447
 
@@ -67,4 +65,4 @@ The planner then ran over every group of both pools at the searched places. Both
 
 ## Remaining
 
-Of the 447 groups both readings show shortened, 438 are restored (98.0%), 8 are held, and 1 waits on another batch: Manner (left to sample-reading-3, whose step 1260 corrects this heading). Candidates outside that pool: 103 that neither reading finds as the record words them, 3 in braced-headed entries, 1 where the two readings differ. The sample tables above show their likely kinds. Unpaired groups, with no page reading of their own: 22 in entries the two readings do not both pair, 21 in braced-headed entries.
+Of the 447 groups both readings show shortened, 443 are restored (99.1%), 3 are held, and 1 waits on another batch: Manner (left to sample-reading-3, whose step 1260 corrects this heading). Candidates outside that pool: 102 that neither reading finds as the record words them, 3 in braced-headed entries, 1 where the two readings differ. The sample tables above show their likely kinds. Unpaired groups, with no page reading of their own: 22 in entries the two readings do not both pair, 21 in braced-headed entries.
