@@ -1,6 +1,6 @@
 # Headword pronunciation pass
 
-The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,366 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,935 additions and 2,078 replacements needed a closer reading of an enlarged crop. 93,374 headwords now carry a whole pronunciation.
+The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,366 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,935 additions and 2,078 replacements needed a closer reading of an enlarged crop. 93,376 headwords now carry a whole pronunciation.
 
 A pronunciation is added from the page readings only where both readers give the same marks and the reading falls outside the cases where readers are known to miss a mark. 64 printed pronunciations stay out for now. Each has a row in its ledger that says why.
 
@@ -219,7 +219,7 @@ Every correction that changes a letter was viewed enlarged on the page. 6 that h
 
 ## Pronunciations compared with the third page reading
 
-The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 9,611 read, 242 are corrected to the print, 9,207 are confirmed and 162 are held. It also adds 4,254 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 32 composite placeholders such as "(?; 277)" with the printed pronunciation.
+The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 9,613 read, 244 are corrected to the print, 9,207 are confirmed and 162 are held. It also adds 4,255 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 33 composite placeholders such as "(?; 277)" with the printed pronunciation.
 
 ## Limits and remaining work
 
