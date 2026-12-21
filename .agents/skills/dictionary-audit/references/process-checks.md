@@ -407,6 +407,10 @@ Before every landing, compare resolved search names with `bun .context/dictionar
 
 Before calling text later, compare it with the 1913 Supplement as well as the main volume. The page readings show the main volume only, so "absent from both readings" says nothing about a Supplement sense. `reports/gutenberg-1913-supplement.jsonl` holds the Supplement's text by heading. Align the words in order and require a run of at least five, because shared short phrases match by chance: Fuze's "or" also stands in "Bickford fuse or fuze".
 
+When an edit rewrites a definition, decide each of its register rows by hand and compare the entry's 1913 view with the page reading. Matching old rows to new fields by equal text can mark a printed word: GCIDE's second "To sow seed into;" in Inseminate had the same words as the restored sense, so its old row hid the printed "To sow;". The register test passed, because it checks placement and punctuation, not which words are missing.
+
+Before marking an entry's text as copied from the entry its printed pointer names, find that text in the other record. Wich looks like a copy of Wick, but the Wick record lacks the village entry, so a mark would hide the only copy of a printed entry.
+
 A script that a landing runs more than once may recompute a count in a report, but it does not edit the report's sentences. A find-and-replace whose new text contains the text it searches for adds the sentence again on every run: one such edit repeated a sentence 525 times in `reports/dictionary-later-additions.md`. Make a one-time change to a sentence by hand, outside the landing script.
 
 Reuse validated comparison exports and viewers while their input digests match. Preserve source manifests, witness locators, native evidence for unresolved readings, decision records, and regeneration inputs. After checking active service ownership, remove only inactive reproducible databases or captures and record actual deletion receipts. Shared native scans and active packets remain read-only. Final runtime and affected-entry verification remain required.

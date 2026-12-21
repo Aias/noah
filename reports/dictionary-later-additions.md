@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,352 rows over 10,112 keys.
+17,335 rows over 10,113 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
 | `wordnet`            |    34 |     69 |    103 |
-| `gcide-editor`       |    36 |    193 |    229 |
+| `gcide-editor`       |    36 |    191 |    227 |
 | `supplement-1913`    | 3,488 |  4,540 |  8,028 |
-| `later-unattributed` | 2,069 |  6,668 |  8,737 |
+| `later-unattributed` | 2,069 |  6,653 |  8,722 |
 | `uncertain`          |    67 |    157 |    224 |
 | `modernized`         |     0 |     31 |     31 |
-| total                | 5,694 | 11,658 | 17,352 |
+| total                | 5,694 | 11,641 | 17,335 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,658 span rows, 11,645 have an `owner` pointer and 13 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,641 span rows, 11,631 have an `owner` pointer and 10 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -98,6 +98,12 @@ A sense number that GCIDE gave a Supplement sense, such as Argonaut's "3.", stay
 The batch also settles 55 of the 68 rows that had no owner. Those that hold Supplement text become one row for each field, and those that name later words beside printed text take the exact run, as both page readings show. The other 13 wait in the holds.
 
 `gutenberg-1913-supplement.jsonl` holds the text of book 670's entries, one line for each, with its headings and first paragraph number. `scripts/dictionary-later-additions.test.ts` fails when four or more words of a marked row stand together in its key's own Supplement entry.
+
+## Divided senses
+
+GCIDE cut some printed senses in two and gave the second part a number of its own. Where a sense is whole again, a row with `later` keeps GCIDE's form of the text around the cut, with its number and mark: Lukewarm's row has "tepid; not ardent" as `text` and "tepid. 2. Not ardent" in `later`. Such a row is never marked. GCIDE's own words keep their marked rows inside the sense, as "hence, " does in Mascotte, or after it, as Miscible's chemical definition does. The number rows are retired to `dictionary-audit-classification-2-retired.jsonl`.
+
+Hodometer, Migraine and Osmosis open with the printed pointer, and every field of the copy behind it has a row.
 
 ## Display
 
