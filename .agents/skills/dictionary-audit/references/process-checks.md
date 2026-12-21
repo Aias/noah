@@ -311,6 +311,8 @@ Where the shared words close a heading, the restored markup sets them once in a 
 
 Before restoring a group, compare the words each reading sets right after the names with the record's words after its last name. A printed word the names lack otherwise passes as part of the text that follows: Fasten's print reads "To fasten a charge, or a crime, upon one", and the record's names end at "upon". Words inside the group after the last name, such as "etc." or Condition's "(that)", count on the record's side. A sense letter GCIDE set after the heading, as in Impose's "(a)", and a later field label such as Malpighian's "(Anat.)" stand outside the heading and leave it as printed.
 
+When a blind view gives no answer for a heading, look at the crop before reading the silence as a disagreement. A figure caption beside the column adds lines to a page reading's count, so the cut for the heading's line can stop above it (Ray grass, below the "Sting Ray" caption). Cut the same line lower and view it again.
+
 ## Readings the readers leave open
 
 When the readers do not settle a field, hand it to the person through the review queue instead of holding it for a later reading. This covers a character every reader marks unreadable, readers who still differ after a second printing, and a question about how the record represents what the print shows.
