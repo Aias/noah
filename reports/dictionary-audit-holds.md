@@ -42,6 +42,8 @@ The `pronunciation-third-reading` batch closes five form rows of the abbreviated
 
 The `later-marks` batch adds 27. Twenty-one register rows, standing for 23, wait on which occurrence of a repeated word is GCIDE's: Miserly's synonym list sets "avaricious" twice, and Mon- sets "one" four times where GCIDE added two. The build marks a span row only where its owner holds the row's words as often as the register has rows for them, so these wait on a register that names the occurrence or the exact position. Eat's and Low's rows are respellings that Gutenberg's text lost, so a page reading may show them printed first. Three rows cover part of a quotation's author line, which the build marks only whole. Graduated's two rows wait on the record printing its heading as Gutenberg's 1913 text sets it, and Gunny cloth's row appears to name the printed headings. One row lists 13 bare repeats of printed pronunciations in 12 entries for removal: the pronunciation-forms batch added each printed pronunciation in front of a respelling GCIDE had filled in as bare text.
 
+The `printed-tables` batch closes two rows of group 12, Paper's table of sizes and Periodical's periodic-law table, which return whole in table markup under the ruling of 2026-12-21 on printed tables ([report](dictionary-audit-printed-tables.md)).
+
 ## Questions for the person
 
 The holds sweep of 2026-11-21 tested every open row against the record on `closer-readings-resume` and the two blind page readings, and closed two whose answer was already in the record: Ship's "To take ship" and Island's "īgland", both restored by page-reading batch 10. The 295 open rows group by the single ruling that would settle them, largest first. Each row's `reason` gives its own evidence.
