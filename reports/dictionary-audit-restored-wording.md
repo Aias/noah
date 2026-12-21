@@ -66,7 +66,7 @@ The other differences needed no change.
 - **A neighbouring entry holds the text, 39 entries.** The record keeps it under its own key, such as Bangue beside Bang, Breast's "A torus" under Breast, or the Ariel gazelle under Ariel gazelle.
 - **The 1913 Supplement's text stands in place of the main text, 28 entries.** The record carried the revision that the Supplement printed, and the main definition, which the 1913 printing also kept, was missing. 26 now have their main entry back, as listed above. Autodynamic and Piña cloth keep a hold: the readings disagree on one punctuation mark in Autodynamic, and the 1913 printing respells Piña cloth's heading and pronunciation.
 - **The 1913 printing differs, 4 entries.** Gutenberg agrees with the record or lacks the passage in Offshoot, Pyramid, Pastor and Ure.
-- **Held, 2 entries.** The print sets Kangaroo rat under both Kangaroo and Rat, and a second copy would leave its search name ambiguous. Wich's "A variant of 1st Wick" would link to the candle wick, because the record keeps the village Wick under the key Wich.
+- **Held, 1 entry.** The print sets Kangaroo rat under both Kangaroo and Rat, and a second copy would leave its search name ambiguous.
 
 ## Divided senses
 
@@ -81,3 +81,9 @@ The ruling of December 21, 2026 returns a printed sense that GCIDE had cut in tw
 GCIDE's added words stay in the sense where taking them out leaves the print, as in Mascotte's "hence, anything that brings good luck; especially, an animal kept by a group". Miscible's chemical definition follows the printed one, because its words do not fit inside it. Both page readings support 31 of the entries. Walk-over rests on one page reading and Gutenberg's 1913 text, Lightweight and Side line on the 1913 Supplement, and Lancet fish on the page reading of Lancet. Gutenberg lacks Boeotian's "or its inhabitants" and Newsroom's "are", and archive.org's text of the 1913 printing has both.
 
 The print sets only a pointer under Hodometer ("See Odometer."), Migraine ("[F.] Same as Megrim.") and Osmosis ("[NL.] Osmose."). Each pointer opens its entry again, and GCIDE's copy of the entry it names follows, marked as later.
+
+## Wick and Handfast
+
+The village entry "Wick, or Wich" stands first under Wick, ahead of the candle wick and the verb, and Wich reads "A variant of 1st Wick." GCIDE had set the village under Wich. Its example is the printed "Greenwich", where the record and Gutenberg typed "Greenwick".
+
+Handfast reads "in order to cohabitation, before the celebration of marriage". The record and Gutenberg share an added "permit", and neither page reading, the 1898 printing nor archive.org's text of the 1913 printing has it.
