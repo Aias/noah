@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,335 rows over 10,113 keys.
+17,325 rows over 10,105 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
 | `wordnet`            |    34 |     69 |    103 |
 | `gcide-editor`       |    36 |    191 |    227 |
 | `supplement-1913`    | 3,488 |  4,540 |  8,028 |
-| `later-unattributed` | 2,069 |  6,653 |  8,722 |
+| `later-unattributed` | 2,069 |  6,643 |  8,712 |
 | `uncertain`          |    67 |    157 |    224 |
 | `modernized`         |     0 |     31 |     31 |
-| total                | 5,694 | 11,641 | 17,335 |
+| total                | 5,694 | 11,631 | 17,325 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,641 span rows, 11,631 have an `owner` pointer and 10 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,631 span rows, 11,621 have an `owner` pointer and 10 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -88,6 +88,8 @@ The later-marks batch of 2026-12-21 measured the build over every owned span row
 The second later-marks batch (later-marks-b) wrote every span row in the exact form, 7,025 rows before and 11,439 after, since a run that crosses fields becomes one row for each. A converter found each row's words in its owner, took the exact run from the field and, for a marked row, took along the punctuation its removal must take: a bracket whose partner the run holds, a separator between two removed items or before a closing mark, a space before punctuation, a final period moved behind GCIDE's words, and 304 separator-only fields, such as the ", " between a removed compound heading and its removed definition. Where both page readings set other marks at a removal point, the converter shifted the run's edge to give them, at 341 points. The batch named the occurrence of the 22 rows whose words repeat in their owner, returned 74 runs that later-words-in-place had left out for the same reason, placed 13 rows that had no owner, and retired 5 rows. The [holds](dictionary-audit-holds.md) keep 235 removal points whose punctuation no rule or reading agreement settled, 89 rows that no field holds, and five rows on part of a quotation's author line.
 
 The third later-marks batch (later-marks-c) settled 109 of the 164 held removal points where both page readings agree or the view breaks, each once the 1898 printing confirmed the mark: 49 from strips already read and 60 from new GPT-6.3-Astra readings. At 93 points only a run’s edges changed. Blue’s run gives back the printed ", " after "Blue Monday", and Contortionist’s later clause takes the ";" GCIDE set for the printed period while its own final period stands for the printed one. At 16 the record takes the printed mark, as Elk’s comma after "(Cervus Canadensis)" and Ladin’s period before "]", and Medicament’s row keeps GCIDE’s comma in `later`. Eight more points already read as the 1898 printing. The batch also returned 16 runs that fb9cd94 (#33) took out of printed sentences, such as Hausen’s "; also called Beluga" and Acrylic’s two formulas, retired 4 rows whose text a recorded change replaced with the print, set Canteen’s row on its printed sense with GCIDE’s wording in `later`, and closed Forefinger’s hold. The [holds](dictionary-audit-holds.md) keep 115 removal points and 68 rows with no owner, of which 59 have words that stand across several fields.
+
+The held-marks batch of 2026-12-21 settled 58 of the 66 removal points that no page reading had covered. Opus 5.6 read each one blind on the 1898 page and again on the 1895 or 1907 page, and a point counted as settled once both readings were certain and gave the same text. 36 points already read as the print does. Vacuum tube stands in the 1898 printing alone, so its two points were read there at two enlargements. The points beside the tables of Bode’s law and the periodic law close because no marked run stands at them. 11 rows had marked printed text and are retired, among them Decimal’s fractions, Type’s diagram of sizes, Fetishistic’s two other headings and the Icelandic "ā" in On’s etymology. The survey had taken the fractions for later text because Gutenberg’s typists lost them. In 8 entries the run’s edge moved, as in Imbecile, where the "; —" before GCIDE’s clause is marked with it. The [holds](dictionary-audit-holds.md) keep 8 points where a reading was not certain and 10 from the earlier batches.
 
 ## Supplement labels
 
