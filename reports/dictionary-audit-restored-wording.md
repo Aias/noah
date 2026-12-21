@@ -87,3 +87,11 @@ The print sets only a pointer under Hodometer ("See Odometer."), Migraine ("[F.]
 The village entry "Wick, or Wich" stands first under Wick, ahead of the candle wick and the verb, and Wich reads "A variant of 1st Wick." GCIDE had set the village under Wich. Its example is the printed "Greenwich", where the record and Gutenberg typed "Greenwick".
 
 Handfast reads "in order to cohabitation, before the celebration of marriage". The record and Gutenberg share an added "permit", and neither page reading, the 1898 printing nor archive.org's text of the 1913 printing has it.
+
+## Inspire and Eupnoea
+
+Inspire quotes "Come, Holy Ghost, our souls inspire." from Keble after the lines from Dryden. Gutenberg's typists passed over the quotation. Both page readings, the 1898 printing and archive.org's text of the 1913 printing have it.
+
+Eupnoea takes the printed heading "Eup-nœ′a" and the printed "dyspnœa" in its definition, where the record and Gutenberg had æ. The spellings eupnæa and eupnaea still find it.
+
+Pen keeps "A female swan." The 1895 and 1898 printings have "The male of the domestic swan", and archive.org's text of the 1913 printing reads as the record does, so the publisher corrected the definition for 1913.
