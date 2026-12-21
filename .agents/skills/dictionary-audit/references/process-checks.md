@@ -313,6 +313,8 @@ Before restoring a group, compare the words each reading sets right after the na
 
 When a blind view gives no answer for a heading, look at the crop before reading the silence as a disagreement. A figure caption beside the column adds lines to a page reading's count, so the cut for the heading's line can stop above it (Ray grass, below the "Sting Ray" caption). Cut the same line lower and view it again.
 
+A heading that breaks at the foot of a column needs the head of the next column in the same crop (Turn's "To turn / one's goods or money"). Check that a count's place is the heading itself and not the same words in running text: the count paired Spirit's "Spirits of wine" with sense 12's "the spirits, or spirit, of wine". Comparing the words after the names with the record's catches such a pairing, provided the comparison also runs where the record's own group text does not split into names.
+
 ## Readings the readers leave open
 
 When the readers do not settle a field, hand it to the person through the review queue instead of holding it for a later reading. This covers a character every reader marks unreadable, readers who still differ after a second printing, and a question about how the record represents what the print shows.

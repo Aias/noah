@@ -14,26 +14,27 @@ The pool comes from the pronunciation track's count (part I, stage 4), which pai
 3. Where the print joins the names with a word the record lacks, or sets them in a way the shared-word pattern does not cover, the two readings and a blind Opus view of the group's line in the 1898 printing settle the heading. Finger's "Finger bowl or glass" gains its printed "or", and Go's "To go (well, ill, or hard) with" sets its shared opening in a column with an empty `data-headword`.
 4. Before each landing a blind Opus view of an enlarged 1898 crop reads 40 random groups of the landing, located by the record's words before and after the heading. The view has to give the restored wording. The checks also compare every changed entry's compounds, headwords and search names before and after, run `gone.ts` over the whole record, and run the owner check of the later-additions register on every changed entry.
 
-The letter case stays as the record has it. In 5 restored groups the print's letter case differs, and the ledger notes it under `caseNote`.
+The letter case stays as the record has it. In 7 restored groups the print's letter case differs, and the ledger notes it under `caseNote`.
 
 ## Results
 
 | Status          | Groups |
 | --------------- | -----: |
-| restored        |    334 |
+| restored        |    438 |
 | already printed |   1133 |
 | held            |      8 |
-| candidate       |    250 |
+| candidate       |    146 |
 | unpaired        |     72 |
 
-The 334 restored groups stand in 300 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
+The 438 restored groups stand in 387 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
 
-| Landing | Keys   | Groups | View gives the restored wording                                              | Commit      |
-| ------- | ------ | -----: | ---------------------------------------------------------------------------- | ----------- |
-| 1       | A to E |     95 | 40 of 40                                                                     | 51262f9     |
-| 2       | F to H |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held                | dbbfa60     |
-| 3       | I to O |     78 | 40 of 40, the first draw's Manner waits for the sample reading's step 1260   | c7f6b69     |
-| 4       | P to R |     77 | 40 of 40, Ray grass read from a crop two lines lower, below a figure caption | this commit |
+| Landing | Keys   | Groups | View gives the restored wording                                                                                             | Commit      |
+| ------- | ------ | -----: | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 1       | A to E |     95 | 40 of 40                                                                                                                    | 51262f9     |
+| 2       | F to H |     84 | 40 of 40, the first draw's Fasten read "upon one" and is held                                                               | dbbfa60     |
+| 3       | I to O |     78 | 40 of 40, the first draw's Manner waits for the sample reading's step 1260                                                  | c7f6b69     |
+| 4       | P to R |     77 | 40 of 40, Ray grass read from a crop two lines lower, below a figure caption                                                | 870bc13     |
+| 5       | S to Z |    104 | 40 of 40, Turn read from a crop joining the column foot to the next column's head, and Spirit viewed at its corrected place | this commit |
 
 ## Held
 
@@ -48,4 +49,4 @@ The 334 restored groups stand in 300 entries. 8 of them needed the 1898 view bec
 
 ## Remaining
 
-Of the 447 groups both readings show shortened, 334 are restored (74.7%), 8 are held and 105 remain for later landings. Candidates outside that pool: 121 that neither reading finds as the record words them, 23 shortened in one reading only, 1 where the two readings differ. Unpaired groups, with no page reading of their own: 50 in braced-headed entries, 22 in entries the two readings do not both pair.
+Of the 447 groups both readings show shortened, 438 are restored (98.0%), 8 are held and 1 remain for later landings. Candidates outside that pool: 121 that neither reading finds as the record words them, 23 shortened in one reading only, 1 where the two readings differ. Unpaired groups, with no page reading of their own: 50 in braced-headed entries, 22 in entries the two readings do not both pair.
