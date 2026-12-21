@@ -1,6 +1,6 @@
 # Pronunciations compared with the third page reading
 
-The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 9,805 pronunciations read, 422 are corrected to the print, 9,226 are confirmed and 157 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
+The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 9,806 pronunciations read, 424 are corrected to the print, 9,226 are confirmed and 156 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
 
 ## Method
 
@@ -28,15 +28,15 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | A random sample of 300 leads                                               |   300 |        11 |       285 |    4 |
 | The other leads left by the filter                                         |   906 |        97 |       783 |   26 |
 | The record's own pronunciations that the existing-pronunciation audit read | 1,183 |       104 |     1,059 |   20 |
-| Leads on later pages or new to the record                                  | 1,315 |        66 |     1,223 |   26 |
+| Leads on later pages or new to the record                                  | 1,316 |        67 |     1,223 |   26 |
 | Headwords of braced groups                                                 |    62 |        16 |        43 |    3 |
 | Leads that differ only by a tick the record has                            | 5,883 |        17 |     5,833 |   33 |
-| Placeholders and damaged respellings in the record                         |   156 |       111 |         0 |   45 |
-| All                                                                        | 9,805 |       422 |     9,226 |  157 |
+| Placeholders and damaged respellings in the record                         |   156 |       112 |         0 |   44 |
+| All                                                                        | 9,806 |       424 |     9,226 |  156 |
 
 - Among the filtered leads the sample did not hold, 97 of 906, 10.7% (8.9% to 12.9%) are record errors.
 - Among the record's own pronunciations that the existing-pronunciation audit read, 104 of 1,183, 8.8% (7.3% to 10.5%) are record errors.
-- Among the leads on later pages or new to the record, 66 of 1,315, 5.0% (4.0% to 6.3%) are record errors.
+- Among the leads on later pages or new to the record, 67 of 1,316, 5.1% (4.0% to 6.4%) are record errors.
 - Among the headwords of braced groups, 16 of 62, 25.8% (16.6% to 37.9%) are record errors.
 - Among the leads that differ only by a tick the record has, 17 of 5,883, 0.3% (0.2% to 0.5%) are record errors.
 
@@ -59,7 +59,9 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | the placeholder is replaced with the printed pronunciation: GPT-6.3-Astra and a further blind reading by Fable give its respellings, mark for mark, and a view of the enlarged page gives the italics of the words beside them                         |              3 |
 | a further blind reading by Opus                                                                                                                                                                                                                        |              1 |
 | the respelling in the definition is corrected to the print: both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give the heavy accent where the record kept the transcription's double quote |              1 |
+| a printed pronunciation the record lacked is added: both blind readings of the page and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark                                                               |              1 |
 | a printed pronunciation the record lacked is added: blind readings of an enlarged crop of the 1898 printing by GPT-6.3-Astra and by Fable give it, mark for mark, and both blind readings of the page give its letters and stresses                    |              1 |
+| the placeholder is replaced with the printed pronunciation: both blind readings of the page, the third reading and a blind reading of an enlarged crop of the 1898 printing by GPT-6.3-Astra give it, mark for mark, and a view of the crop shows it   |              1 |
 
 **Held.**
 
@@ -89,7 +91,6 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | both blind readings of the page give a hyphen or a semicolon that worn type has lost from the crop of the 1898 printing, as the pronunciation pass set it                               |              1 | Discouragement                                                                                                     |
 | the blind Fable reading of the crop weighs an accent differently from Astra                                                                                                             |              1 | Grantor                                                                                                            |
 | the record spells the word differently from the print                                                                                                                                   |              1 | Hyperopia                                                                                                          |
-| waits: a register row of this entry has no owner, so the owner check fails on any change to it                                                                                          |              1 | Manoeuvre                                                                                                          |
 | the view of the page is not sure what follows the word                                                                                                                                  |              1 | Polyhedron                                                                                                         |
 | the print drops the second t of "stȧ-tĭs′tĭk", a misprint that the record's reading corrects                                                                                            |              1 | Statistical                                                                                                        |
 | a view of the page in the pronunciation pass held this correction back: the readings of the crop and of the page divide between a short and a long i, and the print does not show which |              1 | Witen                                                                                                              |
@@ -154,8 +155,8 @@ The other 22 placeholders are not read: 13 whose letters the record holds under 
 
 ## Not compared
 
-- The 1 leads not read on the 1300 pages with only a tick the record has. Scaled from the sample, they hold about 0 record errors (0 to 0).
-- 103 headwords of braced groups on the 1300 pages that the pairing cannot place, because the record holds more than one heading of their letters, or sets the heading outside a braced group with a pronunciation after it that is not compared, or the page readings do not give it once each, such as Al-lan′toid and Al-chym′ic.
+- The 23 leads not read on the 1536 pages with only a tick the record has. Scaled from the sample, they hold about 0 record errors (0 to 1).
+- 178 headwords of braced groups on the 1536 pages that the pairing cannot place, because the record holds more than one heading of their letters, or sets the heading outside a braced group with a pronunciation after it that is not compared, or the page readings do not give it once each, such as Al-lan′toid and Al-chym′ic.
 - 1,362 braced headings across the dictionary with no pronunciation of their own or of their group. 395 are in Supplement entries and 28 in entries of other later sources, which the earlier page readings do not cover. 196 have letters that the record holds under several braced headings, where the page does not tell them apart. No earlier page reading gives 155 as a heading of its own, and the two readings give 119 in different places. A page reading gives 222 without a pronunciation, and for 10 the readings repeat a pronunciation of the group or the group holds a placeholder. The other 237 are held in the ledger.
 - 556 headings of run-on groups with no pronunciation of their own or of their group. 266 have letters that the record holds more than once, 90 are in Supplement entries or entries of other later sources, and no earlier page reading gives 147 as a heading of its own. A page reading gives 33 without a pronunciation, the two readings give 3 in different places, 16 are held in the ledger, and for the other 1 the readings repeat a pronunciation that the record sets after another heading of the group.
 - Pronunciations where the record and the third reading share an error. These make no lead, so every rate above is a lower bound.
