@@ -44,7 +44,7 @@ The 548 restored groups stand in 474 entries. 8 of them needed the 1898 view bec
 | later-marks-d               | Hop                      |      1 | 1 of 1, from two 1898 readings on file                                                                                      | f04c486 |
 | later-text-rulings-2        | outside the 447          |     38 | 37 of 37 viewed, Manilla read from Gutenberg's 1913 text                                                                    | b974ff8 |
 | later-text-rulings-2        | outside the 447          |     17 | Gutenberg book 670, no 1898 page                                                                                            | f8630b4 |
-| later-text-rulings-2        | outside the 447          |     12 | separated, not shortened                                                                                                    |         |
+| later-text-rulings-2        | outside the 447          |     12 | separated, not shortened                                                                                                    | af48cb8 |
 
 ## Held
 
