@@ -4,19 +4,19 @@
 
 ## Counts
 
-12,676 rows over 10,104 keys.
+12,696 rows over 10,114 keys.
 
 | category             | entry |  span |  total |
 | -------------------- | ----: | ----: | -----: |
 | `wordnet`            |    40 |    36 |     76 |
 | `gcide-editor`       |    60 |   129 |    189 |
-| `supplement-1913`    | 3,443 | 1,116 |  4,559 |
-| `later-unattributed` | 2,080 | 5,502 |  7,582 |
+| `supplement-1913`    | 3,443 | 1,117 |  4,560 |
+| `later-unattributed` | 2,080 | 5,521 |  7,601 |
 | `uncertain`          |    73 |   167 |    240 |
 | `modernized`         |     0 |    30 |     30 |
-| total                | 5,696 | 6,980 | 12,676 |
+| total                | 5,696 | 7,000 | 12,696 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 6,980 span rows, 6,878 have an `owner` pointer and 102 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 7,000 span rows, 6,899 have an `owner` pointer and 101 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -108,3 +108,5 @@ The Bench mark vocabulary-pointer span is retired with its complete-unit restora
 Four Gray whale span rows retire with the replaced modern compound text. The separate whole Gray whale record remains classified and unchanged.
 
 [Own-compounds-21-26](dictionary-audit-own-compounds-21-26.md) corrects seven retained-entry classifications, replaces Snap’s adjective survey fragment with its exact contiguous definition and supplement provenance, retires Parcel post’s replaced modern span, and moves three Red tape pointers to the same lexical containers after Red lead becomes a separate compound. Pack horse is printed main vocabulary and receives no later-addition entry row. All retained non-null pointers pass verification.
+
+Inserted-text-3 registers later text that the third reading and the pronunciation check found without a row. It adds rows for 16 later synonym lists that end their sense. Thallophyte's row of survey hunk 34609 crossed five elements and had no owner, so it is split into one row for each element. Galenical's row on the printed "containing" is removed, and Travail's Supplement noun takes the category `supplement-1913`.
