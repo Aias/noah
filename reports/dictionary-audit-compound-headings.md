@@ -18,15 +18,16 @@ The letter case stays as the record has it. In 7 restored groups the print's let
 
 ## Results
 
-| Status          | Groups |
-| --------------- | -----: |
-| restored        |    531 |
-| already printed |   1157 |
-| held            |      0 |
-| candidate       |     77 |
-| unpaired        |     32 |
+| Status             | Groups |
+| ------------------ | -----: |
+| restored           |    548 |
+| already printed    |   1192 |
+| later names marked |     46 |
+| held               |      0 |
+| candidate          |     10 |
+| unpaired           |      1 |
 
-The 531 restored groups stand in 460 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
+The 548 restored groups stand in 474 entries. 8 of them needed the 1898 view because the print's joining words differ from the record's.
 
 | Landing                     | Keys                     | Groups | View gives the restored wording                                                                                             | Commit  |
 | --------------------------- | ------------------------ | -----: | --------------------------------------------------------------------------------------------------------------------------- | ------- |
@@ -41,6 +42,7 @@ The 531 restored groups stand in 460 entries. 8 of them needed the 1898 view bec
 | later-text-rulings          | Grindstone               |      1 | 1 of 1, from the views of landing 3 and rule 3                                                                              | 5593f96 |
 | later-marks-d               | Hop                      |      1 | 1 of 1, from two 1898 readings on file                                                                                      | f04c486 |
 | later-text-rulings-2        | outside the 447          |     38 | 37 of 37 viewed, Manilla read from Gutenberg's 1913 text                                                                    |         |
+| later-text-rulings-2        | outside the 447          |     17 | Gutenberg book 670, no 1898 page                                                                                            |         |
 
 ## Held
 
@@ -81,6 +83,12 @@ The first landing restores 38 main-text headings in 34 entries that both page re
 - **The printed order.** The record set Circle's "Voltaic circuit or Voltaic circle" and Let's "To let fly or To let drive" the other way round from the print, and its register rows marked the printed first name as later. Those rows are retired.
 - **Later names beside a shortened heading.** Where GCIDE added a name to a heading the print shortens, the printed parts take the printed form and the added name stays in full under an exact row: Graduated, Incandescent, Flag, Measure, Rack, Reach, Tenter and Logarithm.
 
+The second landing restores 17 headings of the 1913 Supplement in 14 entries, which no page reading covers. Gutenberg book 670 sets each one shortened, and archive.org's text of the 1913 printing agrees on 14 of them. Its search does not reach the other 3, which rest on Gutenberg's text alone: Gapeseed, Grolier, Hallstattian. Wagering contract, which the register had marked as later text, is a Supplement compound.
+
+35 groups stand as printed. All fours, Fine, Geometrical, Heliocentrical, Louvre and Dongola set shortened parts without their complete names, which they gain in `data-headword`. Two parts keep the printed word alone, because the complete name is a compound of another entry (Go's To go on all fours and Longitude's Heliocentric longitude). Gripe's heading had taken in the article that opens its definition, "a miser; a niggard."
+
+In 46 groups GCIDE added a name the print lacks, such as "Kept woman, " beside the printed "Kept mistress". The name stays in full under an exact register row. 33 of them had such rows, and the landing sets exact rows for the other 13.
+
 ## Remaining
 
-Of the 447 groups both readings show shortened, 447 are restored (100.0%). Candidates outside that pool: 74 that neither reading finds as the record words them, 2 in braced-headed entries, 1 where the two readings differ. Unpaired groups, with no page reading of their own: 21 in entries the two readings do not both pair, 11 in braced-headed entries.
+Of the 447 groups both readings show shortened, 447 are restored (100.0%). Candidates outside that pool: 10 that neither reading finds as the record words them. Unpaired groups, with no page reading of their own: 1 in entries the two readings do not both pair, 0 in braced-headed entries.
