@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,324 rows over 10,104 keys.
+16,806 rows over 10,104 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
 | `wordnet`            |    34 |     69 |    103 |
 | `gcide-editor`       |    36 |    191 |    227 |
-| `supplement-1913`    | 3,488 |  4,540 |  8,028 |
-| `later-unattributed` | 2,069 |  6,642 |  8,711 |
-| `uncertain`          |    67 |    157 |    224 |
-| `modernized`         |     0 |     31 |     31 |
-| total                | 5,694 | 11,630 | 17,324 |
+| `supplement-1913`    | 3,488 |  4,270 |  7,758 |
+| `later-unattributed` | 2,069 |  6,393 |  8,462 |
+| `uncertain`          |    67 |    156 |    223 |
+| `modernized`         |     0 |     33 |     33 |
+| total                | 5,694 | 11,112 | 16,806 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,630 span rows, 11,621 have an `owner` pointer and 9 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,112 span rows, 11,103 have an `owner` pointer and 9 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -106,6 +106,12 @@ The batch also settles 55 of the 68 rows that had no owner. Those that hold Supp
 GCIDE cut some printed senses in two and gave the second part a number of its own. Where a sense is whole again, a row with `later` keeps GCIDE's form of the text around the cut, with its number and mark: Lukewarm's row has "tepid; not ardent" as `text` and "tepid. 2. Not ardent" in `later`. Such a row is never marked. GCIDE's own words keep their marked rows inside the sense, as "hence, " does in Mascotte, or after it, as Miscible's chemical definition does. The number rows are retired to `dictionary-audit-classification-2-retired.jsonl`.
 
 Hodometer, Migraine and Osmosis open with the printed pointer, and every field of the copy behind it has a row.
+
+## Supplement homographs
+
+A 1913 Supplement entry stands as a homograph of its own, under the heading, part of speech and numbers the Supplement prints. The supplement-homographs batches take such entries out of the printed homographs GCIDE had set them in. Acclamation's "3. In parliamentary usage" is now a second noun without a number, and the printed senses 1 and 2 stay. The printed homograph gets its printed numbers back, so the row on a number that GCIDE gave a sense is retired to `dictionary-audit-classification-2-retired.jsonl`. A number the Supplement prints has a `supplement-1913` row, because GCIDE did not add it.
+
+The key's printed homographs come first, then the Supplement's in the Supplement's order, then any that only GCIDE has. The site resolves a printed "2d Ball" by position, so a homograph set between the printed ones would send that reference to the wrong entry. The first batch moves 421 entries' senses and puts 52 entries that already had a Supplement homograph in this order, as Assign, Mill and Tout, with Dodger, Radio- and Visa, whose first homograph was GCIDE's own. The entries still to move are in the hold `supplement-homographs-pool`.
 
 ## Display
 

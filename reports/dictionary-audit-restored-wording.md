@@ -95,3 +95,7 @@ Inspire quotes "Come, Holy Ghost, our souls inspire." from Keble after the lines
 Eupnoea takes the printed heading "Eup-nœ′a" and the printed "dyspnœa" in its definition, where the record and Gutenberg had æ. The spellings eupnæa and eupnaea still find it.
 
 Pen keeps "A female swan." The 1895 and 1898 printings have "The male of the domestic swan", and archive.org's text of the 1913 printing reads as the record does, so the publisher corrected the definition for 1913.
+
+## Supplement spellings
+
+Wash's dry stream bed lies "at the bottom of a cañon", where GCIDE had "canyon", and Cowpea gives the synonym as "V. Catjang", where GCIDE wrote out "Vigna". Gutenberg's book 670 and archive.org's text of the 1913 printing both have the printed forms.
