@@ -159,3 +159,9 @@ A heading with one printed pronunciation has it once in the record. In Curtsy, N
 The page prints a pronunciation after "Es′kar" and none after "Es′ker", and it prints Pretense and Pretence with one pronunciation after their brace. Obdured is "(ŏb-dūrd′)", and the last accent of "Angostura bark" is light.
 
 Locke's "A dictionary containing a natural history requires too many hands" stands once in the dictionary, under Hand, sense 7, where the page prints it. The entry titled "Front/Back Matter" is not in the dictionary, because it belongs to the sample project of Apple's Dictionary Development Kit and no printing has it.
+
+## Entries filed under the wrong name
+
+Obiter dictum stands inside Obiter and Snatch block inside Snatch, as the page prints them. Lateen sail stands only inside Lateen. Palæographer and Palæographic are one entry with the printed "See Paleographer, Paleographic, etc.", and the cone of silver amalgam is sense 2 of Piña.
+
+Admitted, Lamellar, Dreinte, Dreynte and Zuñis take their first printed heading as key in place of a later one, such as Admittedly. The last four regain their printed pronunciations. Every former name still finds its entry.

@@ -27,7 +27,7 @@ All nine X through Z rows are present. Both page readings of the 1895 print give
 
 Supplement-headings checks each of the 4,825 Supplement paragraphs against the homographs of its key, not only against the list of keys. It adds 16 records that the dictionary lacked. An earlier decision had removed eleven of them because it held that Gutenberg prints no separate entry: Anchor watch, Bank discount, Bell's palsy, Low steel, Open-hearth steel, Parallel vise, Shear steel, Soil pipe, Toe drop, Uncut velvet and Warp knitting. The Supplement prints each one. GCIDE had filed the other five inside another entry: Direct action, Floating charge, Monosaccharide, Trisaccharide and Tetrazine.
 
-26 paragraphs open with a compound that stays among the printed compounds of its key. 22 restate the printed entry and add no definition, and wait on one hold (`supplement-headings-restated-entries`). Alcornoque and Granite State keep their holds.
+26 paragraphs open with a compound that stays among the printed compounds of its key. 22 restate the printed entry and add no meaning, use, form or fact, so they have no homograph. The [resolved row](dictionary-audit-resolved-holds.jsonl) `supplement-headings-restated-entries` keeps their paragraphs, with those of Banshie, Tectonics and Tenosynovitis. Alcornoque and Granite State keep their holds.
 
 ## Supplement entries under an existing key
 
