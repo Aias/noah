@@ -109,6 +109,25 @@ pre {
   @apply block text-sm;
 }
 
+.illustration {
+  @apply isolate mx-auto my-3 w-fit max-w-full min-w-40 bg-background p-2 text-foreground;
+  color-scheme: light;
+}
+
+.illustration img {
+  @apply mx-auto mix-blend-multiply;
+}
+
+.illustration figcaption {
+  @apply mt-1 w-0 min-w-full text-center text-sm text-pretty;
+}
+
+@media (width >= 40rem) {
+  .illustration:not([data-full-width]) {
+    @apply float-right clear-right mt-1 mr-0 ml-4;
+  }
+}
+
 .pr-abbreviated {
   @apply relative cursor-help rounded-sm underline decoration-dotted underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring;
 }

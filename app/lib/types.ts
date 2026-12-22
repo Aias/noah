@@ -17,7 +17,8 @@ export type InlineBlock =
       kind: 'text' | 'definition' | 'etymology' | 'forms' | 'usage' | 'label';
       html: InlineHTML;
     }
-  | { kind: 'note' | 'synonyms'; html: InlineHTML; ownerSense?: string };
+  | { kind: 'note' | 'synonyms'; html: InlineHTML; ownerSense?: string }
+  | { kind: 'figure'; html: InlineHTML; wide: boolean };
 
 export interface Quotation {
   kind: 'quotation';

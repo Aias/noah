@@ -47,7 +47,40 @@ img:not(.inline) {
 }
 
 .homograph {
+  display: flow-root;
   margin-bottom: 2em;
+}
+
+figure {
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 10em;
+  max-width: 100%;
+  margin: 0.75em auto;
+  padding: 0.5em;
+  background: Canvas;
+  color: CanvasText;
+  color-scheme: light;
+}
+
+figure img {
+  margin: 0 auto;
+}
+
+figcaption {
+  width: 0;
+  min-width: 100%;
+  margin-top: 0.25em;
+  font-size: 0.875em;
+  text-align: center;
+}
+
+@media (min-width: 30em) {
+  figure:not(.wide) {
+    float: right;
+    clear: right;
+    margin: 0.25em 0 0.5em 1em;
+  }
 }
 
 .header {

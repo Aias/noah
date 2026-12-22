@@ -91,3 +91,51 @@ The crops are unchanged. Their bounds are pixels of a scan of 2399 × 3371 pixel
 | `type-specimen-small-pica.png`     | Pica        | 1082 | [n129](https://archive.org/download/webstersinternat02websuoft/page/n129.jpg?scale=1) | (930, 2646), (1544, 2694)  |
 | `type-specimen-great-primer.png`   | Primer      | 1137 | [n184](https://archive.org/download/webstersinternat02websuoft/page/n184.jpg?scale=1) | (1520, 2564), (2098, 2638) |
 | `type-specimen-script.png`         | Script      | 1293 | [n340](https://archive.org/download/webstersinternat02websuoft/page/n340.jpg?scale=1) | (170, 2442), (723, 2509)   |
+
+## Captioned pictures
+
+These pictures are cut from _Webster’s International Dictionary_ (1898), [Internet Archive scan](https://archive.org/details/webstersinternat00port), whose engravings match the 1907 and 1895 volumes and keep more of their fine lines. Bounds are left, top, right and bottom in the page image. Neighboring text inside the bounds is erased, the paper is evened to white, and the ink is saved in 16 grays at the size of the scan. The entry gives each image its printed size on the same scale as the type specimens, and sets its caption as text.
+
+| File                         | Owner                               | Printed page | Scan page | Bounds                 |
+| ---------------------------- | ----------------------------------- | ------------ | --------- | ---------------------- |
+| `hawfinch.png`               | Hawfinch, entry                     | 675          | n792      | 1334, 2464, 1725, 2669 |
+| `coopers-hawk.png`           | Hawk, noun 1                        | 675          | n792      | 1176, 2822, 1732, 3129 |
+| `hawk-owl.png`               | Hawk, noun 1, compound Hawk owl (a) | 675          | n792      | 2220, 354, 2550, 987   |
+| `hawkbill.png`               | Hawksbill, entry                    | 675          | n792      | 2197, 1654, 2554, 1862 |
+| `tobacco-hawk-moth.png`      | Hawk moth, entry                    | 675          | n792      | 1960, 2216, 2557, 2756 |
+| `palanquin.png`              | Palanquin, entry                    | 1031         | n1148     | 1216, 1620, 1747, 1899 |
+| `pale-heraldry.png`          | Pale, noun, sense 5                 | 1031         | n1148     | 2324, 2572, 2573, 2834 |
+| `lattice-window.png`         | Lattice, noun, sense 1              | 833          | n950      | 2336, 1452, 2578, 1801 |
+| `lattice-heraldry.png`       | Lattice, noun, sense 2              | 833          | n950      | 2325, 1935, 2575, 2189 |
+| `copepod.png`                | Copepoda, entry                     | 321          | n438      | 625, 2981, 885, 3446   |
+| `galago.png`                 | Galago, entry                       | 608          | n725      | 815, 2060, 1117, 2574  |
+| `galeate-corolla.png`        | Galeated, sense 2                   | 608          | n725      | 1738, 1330, 1963, 1692 |
+| `oak-galls.png`              | Gall, noun 2                        | 608          | n725      | 2570, 1422, 2794, 1766 |
+| `prairie-chicken.png`        | Prairie, compound Prairie chicken   | 1124         | n1241     | 1486, 518, 1945, 951   |
+| `prairie-dog.png`            | Prairie, compound Prairie dog       | 1124         | n1241     | 1472, 1062, 1941, 1263 |
+| `prairie-hawk.png`           | Prairie, compound Prairie hawk      | 1124         | n1241     | 1736, 1448, 1949, 1967 |
+| `pratincole.png`             | Pratincole, entry                   | 1124         | n1241     | 2392, 3338, 2765, 3571 |
+| `stereography.png`           | Stereography, entry                 | 1411         | n1528     | 2276, 1656, 2553, 1977 |
+| `congo-snake.png`            | Congo snake, entry                  | 303          | n420      | 554, 738, 872, 1140    |
+| `conic-sections.png`         | Conical, compound Conic section     | 303          | n420      | 1998, 1270, 2556, 1462 |
+| `shears-hoist.png`           | Shears, sense 2 (b)                 | 1325         | n1442     | 1400, 3270, 1713, 3618 |
+| `corys-shearwater.png`       | Shearwater, entry                   | 1325         | n1442     | 1748, 550, 2400, 953   |
+| `sheatfish.png`              | Sheatfish, entry                    | 1325         | n1442     | 1944, 1132, 2536, 1432 |
+| `sheathbill.png`             | Sheathbill, entry                   | 1325         | n1442     | 1748, 2003, 2224, 2351 |
+| `sheathed-stalk.png`         | Sheathed, sense 2                   | 1325         | n1442     | 2420, 2934, 2551, 3342 |
+| `field-gun-carriage.png`     | Gun, compound Gun carriage          | 658          | n775      | 1160, 2246, 1960, 2654 |
+| `casemate-gun-carriage.png`  | Gun, compound Gun carriage          | 658          | n775      | 1220, 2822, 1924, 3139 |
+| `septicidal-dehiscence.png`  | Septicidal, entry                   | 1312         | n1429     | 2652, 1828, 2793, 2163 |
+| `septifragal-dehiscence.png` | Septifragal, entry                  | 1312         | n1429     | 2630, 2512, 2791, 2811 |
+| `sharks.png`                 | Shark, noun 1, sense 1              | 1324         | n1441     | 352, 1156, 1051, 1633  |
+| `sharpie.png`                | Sharpie, entry                      | 1324         | n1441     | 2192, 332, 2779, 832   |
+| `extinguisher.png`           | Extinguisher, entry                 | 532          | n649      | 1040, 472, 1123, 666   |
+| `extrados.png`               | Extrados, entry                     | 532          | n649      | 2610, 340, 2808, 600   |
+| `tinean.png`                 | Tinean, entry                       | 1511         | n1628     | 594, 882, 885, 1328    |
+| `puffer.png`                 | Puffer, sense 3 (a)                 | 1160         | n1277     | 1368, 314, 1912, 586   |
+| `puffin.png`                 | Puffin, sense 1                     | 1160         | n1277     | 1582, 758, 1918, 1226  |
+| `pug-mill.png`               | Pug, noun 1, compound Pug mill      | 1160         | n1277     | 1364, 1928, 1904, 2222 |
+| `pug-dog.png`                | Pug, noun 3, sense 7                | 1160         | n1277     | 1590, 2584, 1911, 2927 |
+| `codling-moth.png`           | Codling, compound Codling moth      | 274          | n391      | 511, 2535, 1120, 2852  |
+| `coenurus.png`               | Coenurus, entry                     | 274          | n391      | 1616, 2982, 1954, 3137 |
+| `coenenchyma.png`            | Coenenchyma, entry                  | 274          | n391      | 1771, 1813, 1964, 2288 |

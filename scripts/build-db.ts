@@ -32,7 +32,7 @@ const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
 const BUILD_META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
 const PROGRESS_EVERY = 10000;
 // Bump when parser/build output semantics change to force a rebuild.
-const PARSER_VERSION = 48;
+const PARSER_VERSION = 49;
 
 interface BuildMetadata {
   parserVersion: number;
@@ -178,7 +178,7 @@ function parseContent($: cheerio.CheerioAPI, nodes: ReadonlyArray<AnyNode>): Lex
     return continuation ?? contentTarget(compound?.scope ?? main);
   }
 
-  function addHtml(kind: InlineBlock['kind'], html: string): void {
+  function addHtml(kind: Exclude<InlineBlock['kind'], 'figure'>, html: string): void {
     if (!html) return;
     const blocks = target();
     const previous = blocks[blocks.length - 1];
@@ -361,6 +361,17 @@ function parseContent($: cheerio.CheerioAPI, nodes: ReadonlyArray<AnyNode>): Lex
       container.push({ kind: 'section', content });
       if (container === scope.content) scope.senses = [];
       continuation = trailingContent(content);
+      return;
+    }
+    if (isTag(node, 'figure')) {
+      const blocks = target();
+      const wide = Number($(node).children('img').attr('width')) > 320;
+      const first = wide ? -1 : blocks.findIndex((block) => block.kind !== 'figure');
+      blocks.splice(first < 0 ? blocks.length : first, 0, {
+        kind: 'figure',
+        html: getHtml($, node),
+        wide,
+      });
       return;
     }
     if (hasClass(node, 'q')) {
