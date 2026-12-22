@@ -27,20 +27,20 @@ Corrections include "(fẽr)" to "(fĭp′p’l)" under Fipple; "(să′chem)"
 
 ## What stayed
 
-| Reason                                                              | Entries |
-| ------------------------------------------------------------------- | ------: |
-| The readings confirm the record                                     |     508 |
-| The three readings do not share their letters and stresses          |      93 |
-| The record spells out what the print abbreviates                    |      65 |
-| Its syllables or stresses do not line up with the headword          |      55 |
-| The readings do not agree on the mark that differs                  |      48 |
-| The readings do not agree on a mark of the other form               |      32 |
-| It holds something other than a respelling                          |      22 |
-| The entry has several headwords or has changed since it was read    |       6 |
-| The entry is not paired with its printed entry for certain          |       5 |
-| The readings show no mark on a stressed vowel that the record marks |       4 |
-| The crop did not show the entry                                     |       3 |
-| The headword's own stress marks are unsound                         |       2 |
+| Reason                                                                | Entries |
+| --------------------------------------------------------------------- | ------: |
+| The readings confirm the record                                       |     508 |
+| The three readings do not share their letters and stresses            |      93 |
+| The print gives part of the respelling, and the record sets that part |      65 |
+| Its syllables or stresses do not line up with the headword            |      55 |
+| The readings do not agree on the mark that differs                    |      48 |
+| The readings do not agree on a mark of the other form                 |      32 |
+| It holds something other than a respelling                            |      22 |
+| The entry has several headwords or has changed since it was read      |       6 |
+| The entry is not paired with its printed entry for certain            |       5 |
+| The readings show no mark on a stressed vowel that the record marks   |       4 |
+| The crop did not show the entry                                       |       3 |
+| The headword's own stress marks are unsound                           |       2 |
 
 ## Read again by another model family
 

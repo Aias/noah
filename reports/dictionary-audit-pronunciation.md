@@ -50,7 +50,7 @@ A pronunciation is added from the page readings only where both readers give the
 | A stress or a section number differs                                |      71 |
 | The lengths differ in another way                                   |      43 |
 
-A mark differs in 1.5% of these entries. Many of the differences are the record's own slips: "clăm" for "klăm" under Clam, "ĭn-kûv′" under Incurve, "pĕr-ĕn′nĭ-yy̆" under Perennity. The 1,194 spelled-out forms are full respellings where the print has only the last syllables, as "ăk-kloi′" under Accloy for the printed "-kloi′". The record sets the printed part of 1,172 abbreviated pronunciations, headwords and forms together. The 1,286 whose respelling GCIDE spells out keep it on the same element as `data-full`, and readers see it on hover, tap or focus. A vowel the print drops is written ’, as in "-ĭz’m" and "-b’l".
+A mark differs in 1.5% of these entries. Many of the differences are the record's own slips: "clăm" for "klăm" under Clam, "ĭn-kûv′" under Incurve, "pĕr-ĕn′nĭ-yy̆" under Perennity. The 1,194 spelled-out forms are full respellings where the print has only the last syllables, as "ăk-kloi′" under Accloy for the printed "-kloi′". The record sets only the printed part of an abbreviated pronunciation. 1,396 of them, headwords and forms together, keep GCIDE's whole respelling on the same element as `data-full`, and readers see it on hover, tap or focus. A vowel the print drops is written ’, as in "-ĭz’m" and "-b’l".
 
 Of the 1,499 pronunciations that the page readings replace, 241 were bare placeholders. The other 1,258 had lost their vowels but kept their consonants, hyphens and stress marks. The new reading fits that surviving frame in 1,203 of them. The other 55 are mostly slips inside the damaged text.
 
@@ -219,7 +219,7 @@ Every correction that changes a letter was viewed enlarged on the page. 6 that h
 
 ## Pronunciations compared with the third page reading
 
-The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 10,032 read, 576 are corrected to the print, 9,316 are confirmed and 140 are held. It also adds 4,548 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 57 composite placeholders such as "(?; 277)" with the printed pronunciation.
+The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 10,032 read, 578 are corrected to the print, 9,316 are confirmed and 138 are held. It also adds 4,548 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 57 composite placeholders such as "(?; 277)" with the printed pronunciation.
 
 ## Pronunciations compared with the book's key
 
@@ -228,7 +228,8 @@ The book prints a key to its symbols on page lv, and `scripts/dictionary-pronunc
 - 66 fields take the printed italic type of a vowel, and 64 that of an "or" between two respellings.
 - 23 take a printed symbol in place of one that the key lacks, as in Adunque's "(ȧ-dŭṉk′)", or in place of a placeholder, as in Curari's "(kū̍-rā′rē̍)".
 - 18 take a printed ticked macron that the page readings gave as another mark. 13 of them cite the section of the guide that shows the error: § 135 gives "-ture" and "-sure" a ū̍, and § 48 gives "-age" an ā̍.
-- 60 correct a misprint. The page prints a symbol that the key lacks, as in Carry's "(căr′ry̆)" and Balearic's "(bălˊē̍-ăr′ik)", and the record takes the one that the key requires, "(kăr′ry̆)" and "(bălˊē̍-ăr′ĭk)". The ledger rows with `pronunciation-key-misprint` under `ruling` have the printed form, the printings that show it and the related word that gives the mark.
+- 117 correct a misprint. The page prints a symbol that the key lacks, as in Carry's "(căr′ry̆)" and Balearic's "(bălˊē̍-ăr′ik)", and the record takes the one that the key requires, "(kăr′ry̆)" and "(bălˊē̍-ăr′ĭk)". The ledger rows with `pronunciation-key-misprint` under `ruling` have the printed form, the printings that show it and the related word that gives the mark.
+- 9 take a symbol that the page prints in place of another symbol of the key, as in Writhen's "(rīt͟h′’n)" and the italic a of Alchemical's "(-ĭ-kal)".
 
 Every number that a pronunciation cites is a section of the guide. The guide also has a synopsis of words that authorities pronounce differently, and for 40 of its words, ten from each of four pages drawn at random, the record has the same letters, marks and accents.
 

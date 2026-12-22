@@ -24,3 +24,9 @@ test('keeps the whole respelling of an abbreviated pronunciation', () => {
   );
   expect(parseEntry('Accloy', raw).homographs[0].pronunciation).toBe('-kloi\u2032');
 });
+
+test('places the double diacritic of a whole respelling between the two vowels', () => {
+  const raw = `<h2 class="hw">Bar′wood</h2><div class="pr" data-full="(ba&amp;#x308;r&amp;#x2032;woo&amp;#x35D;d)">(-woo&#x35D;d)</div>`;
+  const $ = cheerio.load(preprocess(raw));
+  expect($('.pr-full').text()).toBe('(ba\u0308r\u2032wo\u035dod)');
+});
