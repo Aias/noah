@@ -102,4 +102,18 @@ Wash's dry stream bed lies "at the bottom of a cañon", where GCIDE had "canyon"
 
 ## Headings that differ between printings
 
-Mesocœle takes the 1907 heading "Mes′o-cœle", which archive.org's text of the 1913 printing shares, in place of the 1898 heading "Mesˊo-cœ′le". Epicœle takes the ligature of the 1907 heading. Thalamocœle's heading sets its heavier accent on the third syllable, as the 1898 printing does. The [printing variants](dictionary-printing-variants.jsonl) give the text of each printing.
+Mesocœle takes the 1907 heading "Mes′o-cœle", which archive.org's text of the 1913 printing shares, in place of the 1898 heading "Mesˊo-cœ′le". Epicœle takes the ligature of the 1907 heading.
+
+In volume 2 the 1913 printing makes the same change to "-cœle", and Neurocœle, Procœle, Prosocœle, Pseudocœle, Schizocœle, Syringocœle and Thalamocœle take its headings, such as "Neu′ro-cœle" for the 1898 heading "Neuˊro-cœ′le". Schizocœle's heading loses its ‖ mark with the change. The [printing variants](dictionary-printing-variants.jsonl) give the text of each printing.
+
+## Text reworded for the 1913 printing
+
+Short circuit, Yellow spot and Boomdas follow the 1913 printing, whose words differ from the earlier printings on file. In each, archive.org's text of the 1913 printing agrees with Gutenberg's.
+
+| Entry           | Earlier printings                                                                                                                           | 1913 printing                                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Short circuit   | A circuit closed or made continuous so that a current may pass, especially such a circuit having a low resistance.                          | A circuit formed or closed by a conductor of relatively low resistance because shorter or of relatively great conductivity.           |
+| Yellow spot (a) | A small yellowish depression in the center of the retina where vision is most acute; — called also _fovea centralis_. See _Illust._ of Eye. | A small yellowish spot with a central pit, the _fovea centralis_, in the center of the retina where vision is most accurate. See Eye. |
+| Boomdas         | [Native name.]                                                                                                                              | [D. _boom_ tree + _das_ badger.]                                                                                                      |
+
+-graph keeps "as, autograph, cryptograph, telegraph, phonograph, chronograph", which the 1898, 1907 and 1913 printings share. Gutenberg's typists set "crystograph" and "photograph" there.

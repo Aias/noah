@@ -1,6 +1,6 @@
 # Pronunciations compared with the third page reading
 
-The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 10,027 pronunciations read, 558 are corrected to the print, 9,320 are confirmed and 149 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
+The [third blind reading](dictionary-audit-sample-reading.md) of the printed pages writes out every pronunciation again. This batch compares those pronunciations with the record and has GPT-6.3-Astra (Astra) read crops of the 1898 printing where they differ. Astra also reads the record's own pronunciations that the [existing-pronunciation audit](dictionary-audit-pronunciation-existing.md) settled from the page readings and a closer reading by Claude alone. Of 10,031 pronunciations read, 566 are corrected to the print, 9,316 are confirmed and 149 are held. The [ledger](dictionary-audit-pronunciation-third-reading.jsonl) has a row for each, with the record's value, every reading, the view of the page where one was made, and the rule.
 
 ## Method
 
@@ -30,15 +30,16 @@ All 13 contradictions that Astra marked certain in the sample were record errors
 | The record's own pronunciations that the existing-pronunciation audit read |  1,183 |       106 |     1,058 |   19 |
 | Leads on later pages or new to the record                                  |  1,425 |       105 |     1,295 |   25 |
 | Headwords of braced groups                                                 |     76 |        25 |        49 |    2 |
-| Leads that differ only by a tick the record has                            |  5,905 |        22 |     5,850 |   33 |
+| Leads that differ only by a tick the record has                            |  5,905 |        26 |     5,846 |   33 |
 | Placeholders and damaged respellings in the record                         |    178 |       138 |         0 |   40 |
 | Pronunciations that open holds asked the print for                         |     52 |        50 |         2 |    0 |
 | Pronunciations set against both readings of the 1907 page                  |      2 |         2 |         0 |    0 |
-| All                                                                        | 10,027 |       558 |     9,320 |  149 |
+| Pronunciations the publisher changed for the 1913 printing                 |      4 |         4 |         0 |    0 |
+| All                                                                        | 10,031 |       566 |     9,316 |  149 |
 
-- Among the filtered leads the sample did not hold, 99 of 906, 10.9% (9.1% to 13.1%) are record errors.
+- Among the filtered leads the sample did not hold, 98 of 906, 10.8% (9.0% to 13.0%) are record errors.
 - Among the record's own pronunciations that the existing-pronunciation audit read, 106 of 1,183, 9.0% (7.5% to 10.7%) are record errors.
-- Among the leads on later pages or new to the record, 105 of 1,425, 7.4% (6.1% to 8.8%) are record errors.
+- Among the leads on later pages or new to the record, 103 of 1,425, 7.2% (6.0% to 8.7%) are record errors.
 - Among the headwords of braced groups, 25 of 76, 32.9% (23.4% to 44.1%) are record errors.
 - Among the leads that differ only by a tick the record has, 22 of 5,905, 0.4% (0.2% to 0.6%) are record errors.
 
@@ -124,22 +125,30 @@ Where the readers differ only in the weight of an accent, one more blind Opus 5.
 
 ## Pronunciations the publisher changed
 
-The publisher changed these pronunciations between printings. The record follows the 1907 printing under the [ruling on changed printings](../.agents/skills/dictionary-audit/references/sources-and-lexical-behavior.md#editorial-rulings), except where archive.org's text of the 1913 printing has the older form, as for Exemplarity. The [printing variants](dictionary-printing-variants.jsonl) list 236 places in 213 entries where the audit found different text in two printings, with the text of each printing, the year the record follows and the ledger row that settled it.
+The publisher changed these pronunciations between printings. The record follows the 1907 printing under the [ruling on changed printings](../.agents/skills/dictionary-audit/references/sources-and-lexical-behavior.md#editorial-rulings), except where archive.org's text of the 1913 printing has the older form, as for Exemplarity. No 1907 pages of volume 2 are on file, so its entries follow the 1913 text, which shows their letters and accents. The marks of their unchanged vowels come from the 1898 printing, and a 1907 or 1913 page can check them. The [printing variants](dictionary-printing-variants.jsonl) list 243 places in 212 entries where the audit found different text in two printings, with the text of each printing, the year the record follows and the ledger row that settled it.
 
-| Entry       | 1898                      | 1907               | Followed |
-| ----------- | ------------------------- | ------------------ | -------: |
-| Amperometer | (äɴˊpâr′ mēˊtẽr)          | (äɴˊpâr′mēˊtẽr)    |     1907 |
-| Clavier     | (klȧ-fēr′)                | (klȧ-vēr′)         |     1907 |
-| Cop-rose    | (kŏp′rōzˊ)                | (kōp′rōzˊ)         |     1907 |
-| Enterocele  | (ĕn-tĕr′ō̍-sēl or ĕn′tẽr-) | (ĕn′tẽr-ō̍-sēlˊ)    |     1907 |
-| Enterocoele | (ĕnˊtē̍-rō̍-sē′lē̍)          | (ĕn′tẽr-ō̍-sēlˊ)    |     1907 |
-| Epicoele    | (ĕpˊĭ-sē′lē̍)              | (ĕp′ĭ-sēl)         |     1907 |
-| Exemplarity | (ĕgzˊĕm-plăr′ĭ-ty̆)        | (ĕgs-ĕm-plăr′ĭ-ty̆) |     1898 |
-| Gilly       | (jĭl′ly̆)                  | (gĭl′ly̆)           |     1907 |
-| Illtreat    | (īlˊtrēt′)                | (ĭlˊtrēt′)         |     1907 |
-| Ilvaite     | (ĭl′vȧ-ĭt)                | (ĭl′vȧ-īt)         |     1907 |
-| Mesocoelia  | (mĕsˊō̍-sē′lē̍)             | (mĕs′ō-sēl)        |     1907 |
-| Myelocoele  | (-lō̍-sē′lē̍)               | (mī′ē̍-lō̍-sēlˊ)     |     1907 |
+| Entry        | 1898                      | 1907               | 1913             | Followed |
+| ------------ | ------------------------- | ------------------ | ---------------- | -------: |
+| Amperometer  | (äɴˊpâr′ mēˊtẽr)          | (äɴˊpâr′mēˊtẽr)    |                  |     1907 |
+| Clavier      | (klȧ-fēr′)                | (klȧ-vēr′)         |                  |     1907 |
+| Cop-rose     | (kŏp′rōzˊ)                | (kōp′rōzˊ)         |                  |     1907 |
+| Enterocele   | (ĕn-tĕr′ō̍-sēl or ĕn′tẽr-) | (ĕn′tẽr-ō̍-sēlˊ)    |                  |     1907 |
+| Enterocoele  | (ĕnˊtē̍-rō̍-sē′lē̍)          | (ĕn′tẽr-ō̍-sēlˊ)    |                  |     1907 |
+| Epicoele     | (ĕpˊĭ-sē′lē̍)              | (ĕp′ĭ-sēl)         |                  |     1907 |
+| Exemplarity  | (ĕgzˊĕm-plăr′ĭ-ty̆)        | (ĕgs-ĕm-plăr′ĭ-ty̆) |                  |     1898 |
+| Gilly        | (jĭl′ly̆)                  | (gĭl′ly̆)           |                  |     1907 |
+| Illtreat     | (īlˊtrēt′)                | (ĭlˊtrēt′)         |                  |     1907 |
+| Ilvaite      | (ĭl′vȧ-ĭt)                | (ĭl′vȧ-īt)         |                  |     1907 |
+| Mesocoelia   | (mĕsˊō̍-sē′lē̍)             | (mĕs′ō-sēl)        |                  |     1907 |
+| Myelocoele   | (-lō̍-sē′lē̍)               | (mī′ē̍-lō̍-sēlˊ)     |                  |     1907 |
+| Neurocoele   | (nūˊrō̍-sē′lē̍)             |                    | (nū′rō̍-sēl)      |     1913 |
+| Optocoelia   | (ŏpˊtō̍-sē′lē̍)             |                    | (ŏp′tō̍-sēl)      |     1913 |
+| Procoele     | (-sē′lē̍)                  |                    | (-sēl′)          |     1913 |
+| Prosocoele   | (prŏsˊō̍-sē′lē̍)            |                    | (prŏs′ō̍-sēl)     |     1913 |
+| Pseudocoele  | (-sē′lē̍)                  |                    | (sū′dō̍-sēl)      |     1913 |
+| Schizocoele  | (-sē′lē̍)                  |                    | (-sēl)           |     1913 |
+| Syringocoele | (sĭ-rĭṉˊgō̍-sē′lē̍)         |                    | (sĭ-rĭṉ′gō̍-sēl)  |     1913 |
+| Thalamocoele | (thălˊȧ-mō̍-sē′lē̍)         |                    | (thăl′ȧ-mō̍-sēlˊ) |     1913 |
 
 ## Pronunciations added to braced headings
 
