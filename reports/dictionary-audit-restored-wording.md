@@ -126,6 +126,8 @@ Printed-labels compares the part of speech of each homograph with the label that
 
 Label-marks gives the Supplement entry Puttee its printed "n.", which the record lacked.
 
+Label-details corrects the labels that stand inside an entry, each read on an enlarged crop as well as in both page readings. 10 references name the part of speech that the page prints, such as "See Sink, v. i." at Sig and "See Ventose, a." at Ventosity. 28 homographs take the printed verb forms or their labels. At Electroplate, Interrogate, Uplift and Wilt the typists had skipped from the first label to the last form, so "imperfect and past participle" stood before the present participle, and Telephone had no forms at all. Collimate, Constuprate and Spice called the present participle a past one. Seven verbs, such as Chide and Minute, had their forms in an etymology element, where each form was a reference. They are verb forms again, so a search finds them. Caulk is one entry, "v. t. & n.", as the page prints it. Consignature and Ross lose a typed repeat of "; 135)" and "; 115)" that had kept the label out of the heading.
+
 ## Marks that the print lacks
 
 The ‖ before a heading flags a foreign word. Seven more English entries lose one that neither page reading nor Gutenberg has: Akinesic, Anæsthetic, Anæsthetize, Antaphrodisiac, Antacid, Dead beat and Fructiferous. Anilinism, Knockout and "Floating charge, Lien, etc.", from the Supplement, lose one that Gutenberg lacks. Homeless, Intern and Jawbone lose it from entries that only GCIDE has.
