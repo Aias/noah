@@ -187,7 +187,7 @@ describe('ordered lexical content', () => {
     'Abler',
     'Abluent',
     'Accentuation',
-    'Admittedly',
+    'Admitted',
     'Apotheosis',
     'Bookful',
     'Canadian',

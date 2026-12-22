@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,674 rows over 10,546 keys.
+17,708 rows over 10,546 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
 | `wordnet`            |    36 |     63 |     99 |
 | `gcide-editor`       |    37 |    188 |    225 |
-| `supplement-1913`    | 3,495 |  4,484 |  7,979 |
-| `later-unattributed` | 2,077 |  7,042 |  9,119 |
+| `supplement-1913`    | 3,494 |  4,479 |  7,973 |
+| `later-unattributed` | 2,077 |  7,082 |  9,159 |
 | `uncertain`          |    64 |    151 |    215 |
 | `modernized`         |     0 |     37 |     37 |
-| total                | 5,709 | 11,965 | 17,674 |
+| total                | 5,708 | 12,000 | 17,708 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,965 span rows, 11,957 have an `owner` pointer and 8 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 12,000 span rows, 11,992 have an `owner` pointer and 8 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -152,3 +152,5 @@ Inserted-text-3 registers later text that the third reading and the pronunciatio
 Form-respellings settles the 24 entries that match no page and had no row, or only an `uncertain` one. 15 are GCIDE's own entries for a word that the page prints as a compound or under another spelling, such as Gum tree, Kinfolk and Papaya, and take an entry row by the source tags of their paragraph. Toxine takes one too, because neither page reading nor the text search of the 1913 printing has it. Kaaba is printed with only "See Caaba.", so its `uncertain` row gives way to rows for the copy that GCIDE set there. Puttee's `supplement-1913` row gives way to rows in the same manner. The other seven are printed words that need no row, such as Obiter dictum under Obiter.
 
 Element-table replaces the row that marked Element's whole table. The table of the 1907 printing stands there, and nine rows mark what is not in it or in the printed note: GCIDE's sentences on isotopes, its rows for Astatine, Europium, Einsteinium and Fermium, its carbon-12 column, its remark at Glucinum, and the caption's label, which is the audit's own. Two `modernized` rows keep its names for Aluminium and Cæsium.
+
+Small-fixes marks GCIDE's part of 37 labels that no printed label had been compared with. 20 have "n." or "a." in the 1913 Supplement, and "proper" is marked. 17 have no printed label or belong to GCIDE's own entries, and the whole label is marked. GCIDE's pronunciation, label and plural of Obiter dictum are marked too, and so is Lateen's "pertaining to a lateen sail". Eight rows are retired. Six covered Supplement entries that only restate the main entry, or a sense that has rejoined Piña, and two covered words that the page prints or replaces, in Jasperize and Palæographer.

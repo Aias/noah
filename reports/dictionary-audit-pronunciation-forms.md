@@ -56,8 +56,6 @@ Both readers print 188 forms with a pronunciation that the record's entry does n
 | No two closer readings give the accents the same weights                                                                        |     8 |
 | Both readers agree, but the reading could hide a mark that readers are known to miss                                            |     1 |
 | The form stands inside a span that the later-additions register lists as added after 1913, and the pronunciation would split it |     1 |
-| A closer reading gives the marks, but the weight of an accent is not known                                                      |     1 |
-| The type of the page is broken                                                                                                  |     1 |
 | It could not be built                                                                                                           |     1 |
 
 ## Limits
