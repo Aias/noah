@@ -228,7 +228,7 @@ The book prints a key to its symbols on page lv, and `scripts/dictionary-pronunc
 - 66 fields take the printed italic type of a vowel, and 64 that of an "or" between two respellings.
 - 23 take a printed symbol in place of one that the key lacks, as in Adunque's "(ȧ-dŭṉk′)", or in place of a placeholder, as in Curari's "(kū̍-rā′rē̍)".
 - 18 take a printed ticked macron that the page readings gave as another mark. 13 of them cite the section of the guide that shows the error: § 135 gives "-ture" and "-sure" a ū̍, and § 48 gives "-age" an ā̍.
-- 60 are printed with a symbol that the key lacks. The record has them as the page prints them, and a [hold](dictionary-audit-holds.md) asks whether to correct them.
+- 60 correct a misprint. The page prints a symbol that the key lacks, as in Carry's "(căr′ry̆)" and Balearic's "(bălˊē̍-ăr′ik)", and the record takes the one that the key requires, "(kăr′ry̆)" and "(bălˊē̍-ăr′ĭk)". The ledger rows with `pronunciation-key-misprint` under `ruling` have the printed form, the printings that show it and the related word that gives the mark.
 
 Every number that a pronunciation cites is a section of the guide. The guide also has a synopsis of words that authorities pronounce differently, and for 40 of its words, ten from each of four pages drawn at random, the record has the same letters, marks and accents.
 
