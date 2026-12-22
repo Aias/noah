@@ -27,6 +27,9 @@ describe('dictionary headword keys', () => {
     ['Chow-chow', 'Chowchow', 'Consisting of several kinds mingled together'],
     ['Imprison ment', 'Imprisonment', 'The act of imprisoning'],
     ['Re sign', 'Resign', 'To sign back'],
+    ['Bluenoser', 'Bluenose', 'A nickname for a Nova Scotian'],
+    ['Carburettor', 'Carburetor', 'An apparatus in which coal gas'],
+    ['Stovine', 'Stovain', 'A substance, C14H22O2NCl'],
   ])('resolves %s through corrected key %s', (oldKey, key, definition) => {
     expect(source.has(oldKey)).toBe(false);
     const $ = cheerio.load(entrySource(key), { xml: false }, false);
@@ -52,6 +55,9 @@ describe('dictionary headword keys', () => {
 
   test.each([
     '-min',
+    '-lin',
+    '-rid',
+    '-sane',
     '-tin',
     '-retted',
     '-zin',
