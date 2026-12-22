@@ -82,12 +82,12 @@ describe('conservation projection', () => {
   test('keeps expected normalization visible as a candidate', () => {
     const snapshot = snapshotEntry(
       'Example',
-      `${heading}<span class="pr">(?)</span>`,
+      `${heading}<span class="def">Same as Term{2}.</span>`,
       () => undefined
     );
-    expect(snapshot.rawToPreprocess?.classification).toBe('placeholder');
-    expect(snapshot.rawToPreprocess?.before).toContain('(?)');
-    expect(snapshot.rawToPreprocess?.after).not.toContain('(?)');
+    expect(snapshot.rawToPreprocess?.classification).toBe('unclassified');
+    expect(snapshot.rawToPreprocess?.before).toContain('{2}');
+    expect(snapshot.rawToPreprocess?.after).not.toContain('{2}');
   });
 });
 

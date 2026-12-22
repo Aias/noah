@@ -20,7 +20,7 @@ export interface SemanticProjection {
 export interface TextCandidate {
   before: string;
   after: string;
-  classification: 'whitespace' | 'placeholder' | 'unclassified';
+  classification: 'whitespace' | 'unclassified';
 }
 
 export interface EntrySnapshot {
@@ -67,11 +67,7 @@ function decodedText(html: string): string {
 function textCandidate(before: string, after: string): TextCandidate | null {
   if (before === after) return null;
   const classification =
-    before.replace(/\s+/gu, '') === after.replace(/\s+/gu, '')
-      ? 'whitespace'
-      : before.replace(/\(\s*[?#�]\s*\)/gu, '') === after
-        ? 'placeholder'
-        : 'unclassified';
+    before.replace(/\s+/gu, '') === after.replace(/\s+/gu, '') ? 'whitespace' : 'unclassified';
   return { before, after, classification };
 }
 

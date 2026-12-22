@@ -50,7 +50,7 @@ function isTextCandidate(value: unknown): value is TextCandidate | null {
     (isObject(value) &&
       typeof value.before === 'string' &&
       typeof value.after === 'string' &&
-      ['whitespace', 'placeholder', 'unclassified'].includes(String(value.classification)))
+      ['whitespace', 'unclassified'].includes(String(value.classification)))
   );
 }
 

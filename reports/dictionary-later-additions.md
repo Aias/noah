@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,708 rows over 10,546 keys.
+17,691 rows over 10,538 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
 | `wordnet`            |    36 |     63 |     99 |
-| `gcide-editor`       |    37 |    188 |    225 |
-| `supplement-1913`    | 3,494 |  4,479 |  7,973 |
-| `later-unattributed` | 2,077 |  7,082 |  9,159 |
-| `uncertain`          |    64 |    151 |    215 |
+| `gcide-editor`       |    37 |    186 |    223 |
+| `supplement-1913`    | 3,492 |  4,479 |  7,971 |
+| `later-unattributed` | 2,078 |  7,074 |  9,152 |
+| `uncertain`          |    64 |    145 |    209 |
 | `modernized`         |     0 |     37 |     37 |
-| total                | 5,708 | 12,000 | 17,708 |
+| total                | 5,707 | 11,984 | 17,691 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 12,000 span rows, 11,992 have an `owner` pointer and 8 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,984 span rows, 11,984 have an `owner` pointer and 0 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -154,3 +154,5 @@ Form-respellings settles the 24 entries that match no page and had no row, or on
 Element-table replaces the row that marked Element's whole table. The table of the 1907 printing stands there, and nine rows mark what is not in it or in the printed note: GCIDE's sentences on isotopes, its rows for Astatine, Europium, Einsteinium and Fermium, its carbon-12 column, its remark at Glucinum, and the caption's label, which is the audit's own. Two `modernized` rows keep its names for Aluminium and Cæsium.
 
 Small-fixes marks GCIDE's part of 37 labels that no printed label had been compared with. 20 have "n." or "a." in the 1913 Supplement, and "proper" is marked. 17 have no printed label or belong to GCIDE's own entries, and the whole label is marked. GCIDE's pronunciation, label and plural of Obiter dictum are marked too, and so is Lateen's "pertaining to a lateen sail". Eight rows are retired. Six covered Supplement entries that only restate the main entry, or a sense that has rejoined Piña, and two covered words that the page prints or replaces, in Jasperize and Palæographer.
+
+Stray-marks retires 25 rows. Six marked fractions and words that the printed page has. Eight had no owner, because a later correction had reworded or moved their words. The other 11 named words that give way to the printed clause, sentences of Pellagra that one row now covers, the repeated entry Candle power, and marks that this batch takes out. Fabric, Hausen and Morin regain three runs of later words, each with a row, and so does Installation's later sense. Blindside is `later-unattributed`, because the Supplement has no such entry.
