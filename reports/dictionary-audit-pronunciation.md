@@ -1,6 +1,6 @@
 # Headword pronunciation pass
 
-The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,367 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,936 additions and 2,078 replacements needed a closer reading of an enlarged crop. 93,724 headwords now carry a whole pronunciation.
+The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,367 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,936 additions and 2,078 replacements needed a closer reading of an enlarged crop. 93,731 headwords now carry a whole pronunciation.
 
 A pronunciation is added from the page readings only where both readers give the same marks and the reading falls outside the cases where readers are known to miss a mark. 63 printed pronunciations stay out for now. Each has a row in its ledger that says why.
 
@@ -42,15 +42,15 @@ A pronunciation is added from the page readings only where both readers give the
 
 | Result                                                              | Entries |
 | ------------------------------------------------------------------- | ------: |
-| The markup built from the readings is the record's own              |  10,897 |
-| Same marks, with the record writing italics or a weight differently |     115 |
+| The markup built from the readings is the record's own              |  10,899 |
+| Same marks, with the record writing italics or a weight differently |     113 |
 | The record spells out what the print abbreviates                    |   1,194 |
 | A mark differs                                                      |     185 |
 | A letter differs                                                    |      96 |
 | A stress or a section number differs                                |      71 |
 | The lengths differ in another way                                   |      43 |
 
-A mark differs in 1.5% of these entries. Many of the differences are the record's own slips: "clăm" for "klăm" under Clam, "ĭn-kûv′" under Incurve, "pĕr-ĕn′nĭ-yy̆" under Perennity. The 1,194 spelled-out forms are full respellings where the print has only the last syllables, as "ăk-kloi′" under Accloy for the printed "-kloi′". The record sets the printed part of 1,172 abbreviated pronunciations, headwords and forms together. The 1,280 whose respelling GCIDE spells out keep it on the same element as `data-full`, and readers see it on hover, tap or focus. A vowel the print drops is written ’, as in "-ĭz’m" and "-b’l".
+A mark differs in 1.5% of these entries. Many of the differences are the record's own slips: "clăm" for "klăm" under Clam, "ĭn-kûv′" under Incurve, "pĕr-ĕn′nĭ-yy̆" under Perennity. The 1,194 spelled-out forms are full respellings where the print has only the last syllables, as "ăk-kloi′" under Accloy for the printed "-kloi′". The record sets the printed part of 1,172 abbreviated pronunciations, headwords and forms together. The 1,286 whose respelling GCIDE spells out keep it on the same element as `data-full`, and readers see it on hover, tap or focus. A vowel the print drops is written ’, as in "-ĭz’m" and "-b’l".
 
 Of the 1,499 pronunciations that the page readings replace, 241 were bare placeholders. The other 1,258 had lost their vowels but kept their consonants, hyphens and stress marks. The new reading fits that surviving frame in 1,203 of them. The other 55 are mostly slips inside the damaged text.
 
@@ -219,13 +219,24 @@ Every correction that changes a letter was viewed enlarged on the page. 6 that h
 
 ## Pronunciations compared with the third page reading
 
-The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 10,032 read, 569 are corrected to the print, 9,316 are confirmed and 147 are held. It also adds 4,548 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 57 composite placeholders such as "(?; 277)" with the printed pronunciation.
+The [comparison with the third page reading](dictionary-audit-pronunciation-third-reading.md) has Astra read the pronunciations where the third blind reading of the printed pages differs from the record, and the record's own pronunciations that the existing-pronunciation audit settled without a reader from another model family. Of 10,032 read, 576 are corrected to the print, 9,316 are confirmed and 140 are held. It also adds 4,548 printed pronunciations to headings of braced groups, which this pass held back as entries with several headwords, and replaces 57 composite placeholders such as "(?; 277)" with the printed pronunciation.
+
+## Pronunciations compared with the book's key
+
+The book prints a key to its symbols on page lv, and `scripts/dictionary-pronunciation-key.test.ts` compares every respelling with it. The [ledger](dictionary-audit-pronunciation-key.jsonl) has a row for each field that the comparison corrects or questions.
+
+- 66 fields take the printed italic type of a vowel, and 64 that of an "or" between two respellings.
+- 23 take a printed symbol in place of one that the key lacks, as in Adunque's "(ȧ-dŭṉk′)", or in place of a placeholder, as in Curari's "(kū̍-rā′rē̍)".
+- 18 take a printed ticked macron that the page readings gave as another mark. 13 of them cite the section of the guide that shows the error: § 135 gives "-ture" and "-sure" a ū̍, and § 48 gives "-age" an ā̍.
+- 60 are printed with a symbol that the key lacks. The record has them as the page prints them, and a [hold](dictionary-audit-holds.md) asks whether to correct them.
+
+Every number that a pronunciation cites is a section of the guide. The guide also has a synopsis of words that authorities pronounce differently, and for 40 of its words, ten from each of four pages drawn at random, the record has the same letters, marks and accents.
 
 ## Limits and remaining work
 
 - 63 printed pronunciations are not yet in the record: 50 that could hide a missed mark or do not line up with the headword, and 13 where the readers differ. Most wait on the weight of an accent, on an entry that holds several headwords, or on a second reader for a reading that only one gives.
 - The pronunciations added from the page readings rest on two readings of one scan until the closer reading described above has reached them.
-- The pass covers the pronunciation after a headword. Pronunciations after inflected forms and plurals have a [pass of their own](dictionary-audit-pronunciation-forms.md). 18 headword pronunciations still hold a lost character.
+- The pass covers the pronunciation after a headword. Pronunciations after inflected forms and plurals have a [pass of their own](dictionary-audit-pronunciation-forms.md). 14 headword pronunciations still hold a lost character.
 - 0 pronunciations are held back under a headword whose own accents cannot be right. The [headword pass](dictionary-audit-headword.md) corrected most such headwords, and these are the ones whose accent weights two readings did not settle.
 - The pronunciations the record already had are the subject of a [separate audit](dictionary-audit-pronunciation-existing.md), which read again those that both page readings question.
 - The stress weights come from the record's headword wherever the accents line up with it. 0 pronunciations whose accents do not line up are still held back. Their weights have to be read from the page.
