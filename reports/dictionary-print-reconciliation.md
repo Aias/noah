@@ -215,6 +215,40 @@ Both page readings pair 1,724 of the record's 1,797 alternative-heading groups. 
 
 [Column-foot lines](dictionary-audit-column-foot-lines.md) checks the foot of every column on the 1,536 dictionary pages, and no candidate is left. Its test needs recognized words, which 63 columns lack at the foot. On 60 of them the crop runs to the foot of the page and cannot cut the last line, and the other three end in a picture.
 
+### Restore the front and back matter
+
+The printed book has introductory matter before page 1 and an appendix after page 1681, and the record has neither. The owner ruled on 2026-12-21 that both belong in the dictionary for completeness, after the transcription of the entries. No section has been started. The table follows the contents page of the 1907 printing (volume 1, scan n12).
+
+| Section                                                            | Printed pages  |
+| ------------------------------------------------------------------ | -------------- |
+| Preface                                                            | iii            |
+| Memoir of Noah Webster                                             | vii            |
+| Prefaces to the editions of 1828, 1847 and 1864                    | xii, xiii, xvi |
+| List of authors quoted                                             | xix            |
+| A brief history of the English language                            | xxix-xliv      |
+| Indo-Germanic roots in English                                     | xlv-liii       |
+| Explanatory notes on the revised etymologies                       | liv            |
+| Guide to pronunciation                                             | lv-lxxxviii    |
+| Orthography                                                        | lxxxix-xcvi    |
+| Abbreviations used in this work, and explanatory notes             | xcvii, xcviii  |
+| The metric system of weights and measures                          | 1682           |
+| Names of noted fictitious persons and places                       | 1685-1716      |
+| Prefatory remarks to the gazetteer and the biographical dictionary | 1717-1720      |
+| Pronouncing gazetteer                                              | 1721-1816      |
+| Pronouncing biographical dictionary                                | 1817-1872      |
+| Scripture proper names                                             | 1873-1880      |
+| Greek and Latin proper names                                       | 1881-1900      |
+| Common English Christian names                                     | from 1901      |
+| Quotations, words, phrases and proverbs from foreign languages     | 1907-1918      |
+| Abbreviations and contractions used in writing and printing        | 1919-1923      |
+| Arbitrary signs used in writing and printing                       | 1924-1928      |
+| A classified selection of pictorial illustrations                  | 1929-2011      |
+
+- **Printing:** the introductory pages on file are of the 1907 printing and the appendix pages of the 1895 printing. No page of the 1913 printing is open, so each section names the printing it is taken from.
+- **Order:** the guide to pronunciation comes first. It explains the marks of every respelling, and the figures inside a pronunciation, such as "277", are the numbers of its sections.
+- **Form:** each section is a page of its own on the site, and the macOS dictionary has a place for front matter (`DCSDictionaryFrontMatterReferenceID`).
+- **Use before then:** a section serves as evidence for the entries now, as the key to the symbols does.
+
 ### Open holds
 
 The [open-holds register](dictionary-audit-holds.md) lists the unresolved fields, with their count by kind and the question each one waits on.
