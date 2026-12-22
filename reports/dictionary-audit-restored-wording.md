@@ -99,3 +99,7 @@ Pen keeps "A female swan." The 1895 and 1898 printings have "The male of the dom
 ## Supplement spellings
 
 Wash's dry stream bed lies "at the bottom of a cañon", where GCIDE had "canyon", and Cowpea gives the synonym as "V. Catjang", where GCIDE wrote out "Vigna". Iris opens with "Inner circle of an ocellated color spot" and Strike's bowling sense with "Act of leveling", each without GCIDE's "the". Rent reads "Called also economic, or Ricardian, rent", where GCIDE had "economic rent, or Ricardian rent". Brush's definition opens again with "In Australia", and GCIDE's "Land covered with brush" follows it, marked. Gutenberg's book 670 and archive.org's text of the 1913 printing both have the printed forms. Gutenberg's "oscillated color spot" in Iris is a typing error.
+
+## Headings that differ between printings
+
+Mesocœle takes the 1907 heading "Mes′o-cœle", which archive.org's text of the 1913 printing shares, in place of the 1898 heading "Mesˊo-cœ′le". Epicœle takes the ligature of the 1907 heading. Thalamocœle's heading sets its heavier accent on the third syllable, as the 1898 printing does. The [printing variants](dictionary-printing-variants.jsonl) give the text of each printing.
