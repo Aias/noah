@@ -19,7 +19,7 @@ The [ledger](dictionary-audit-supplement-records.jsonl) gives each new record's 
 
 Two more printed entries without a record sit inside these rows' paragraphs, because Gutenberg runs a heading without a pronunciation into the entry above: Granite State inside Granger railroads, and Moving picture after Movie. Moving picture is restored by the 1913 printing's text search, and Granite State is held.
 
-The rewordings are Adrenaline, Aleppo boil, Domine, Pyjamas, Xanthine, Yawl's second sense, Futhorc, Radio, X rays and Nobel prizes, where the record carries a later GCIDE wording, and Consolation game, which the record files inside Race. They are left for the definition work.
+The rewordings are Adrenaline, Aleppo boil, Domine, Pyjamas, Xanthine, Yawl's second sense, Futhorc, Radio, X rays and Nobel prizes, where the record carries a later GCIDE wording. They are left for the definition work. Consolation game, which GCIDE filed inside Race, has a record of its own since structure-holds.
 
 All nine X through Z rows are present. Both page readings of the 1895 print give the record's spelling where Gutenberg mistyped four headwords: Yak′a-mik, Yal′lah, Young′er and Zo-öph′o-rus. Zärthe shares the record Zaerthe with Zaer′the because both keys spell the umlaut ae. Y- is printed as its own entry but is filed as the second entry of I-, and is held.
 
@@ -31,7 +31,7 @@ The index counts a supplement entry present whenever its headword matches a key,
 - **Aerostation** has no wording in the printings at hand. The 1913 printing's text search shows it, and it is restored.
 - **Telemeter** follows the printed homograph as one of its own. The 1907 printing sets its words as an added sense, "[Add.] 2.", of the main entry.
 - **Wing** ("(Aëronautics) Any surface used primarily for supporting a flying machine in flight …") is restored by the 1913 printing's text search. The New International's Addenda reword it.
-- **Trustee process** is held for a decision. The decision on compounds in their own records removed a Trustee process record because Gutenberg prints no separate entry, but the 1913 Supplement does print one.
+- **Trustee process** has its record again. The decision on compounds in their own records had removed it because Gutenberg prints no separate entry, but the 1913 Supplement does print one, and the 1915 New International has its words.
 
 A scan of the headings Gutenberg runs into the paragraphs of matched index entries finds four more Supplement entries with no record:
 
@@ -54,14 +54,13 @@ A supplement entry with no record takes the 1900 Supplement in the 1907 Merriam 
 
 ## Holds
 
-| Hold                                                   | Entries                                    |
-| ------------------------------------------------------ | ------------------------------------------ |
-| The printings disagree with Gutenberg                  | Alcornoque                                 |
-| No printing at hand sets the entry as Gutenberg has it | Granite State                              |
-| A printed entry filed inside another record            | Y- inside I-, Consolation game inside Race |
-| Key-matched supplement entries                         | Trustee process                            |
+| Hold                                                   | Entries       |
+| ------------------------------------------------------ | ------------- |
+| The printings disagree with Gutenberg                  | Alcornoque    |
+| No printing at hand sets the entry as Gutenberg has it | Granite State |
+| A printed entry filed inside another record            | Y- inside I-  |
 
-The 1913 printing on archive.org (`rbanms.webstersrevisedu0000noah`) would settle these, but its scan is restricted and cannot be borrowed. Its public full-text search shows a few lines around a phrase, and the entries it settles are restored, as the next section describes. The two filed entries need headwords moved, which the pronunciation pass owns until it finishes.
+The 1913 printing on archive.org (`rbanms.webstersrevisedu0000noah`) would settle these, but its scan is restricted and cannot be borrowed. Its public full-text search shows a few lines around a phrase, and the entries it settles are restored, as the next section describes. The filed entry needs its headword moved, which the pronunciation pass owns until it finishes.
 
 ## The 1913 printing's text search
 

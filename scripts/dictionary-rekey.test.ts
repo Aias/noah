@@ -21,6 +21,12 @@ describe('dictionary headword keys', () => {
     ["Alectryom'achy", 'Alectryomachy', 'Cockfighting'],
     ['Hypognatous', 'Hypognathous', 'Having the maxilla, or lower jaw'],
     ['Plec-tognathous', 'Plectognathous', 'Of or pertaining to the Plectognathi'],
+    ['Aardvark', 'Aard-vark', 'An edentate mammal, of the genus Orycteropus'],
+    ['Allfours', 'All fours', 'A game at cards'],
+    ['Buzzsaw', 'Buzz saw', 'A circular saw'],
+    ['Chow-chow', 'Chowchow', 'Consisting of several kinds mingled together'],
+    ['Imprison ment', 'Imprisonment', 'The act of imprisoning'],
+    ['Re sign', 'Resign', 'To sign back'],
   ])('resolves %s through corrected key %s', (oldKey, key, definition) => {
     expect(source.has(oldKey)).toBe(false);
     const $ = cheerio.load(entrySource(key), { xml: false }, false);

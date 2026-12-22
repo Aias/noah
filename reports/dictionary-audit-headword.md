@@ -62,7 +62,7 @@ The pronunciation pass took accent weights from the headings, and 26 pronunciati
 - **Capitals, ligatures and marks over letters.** "æg″i-lops" to "Æg″i-lops", "æ-ol″ic" to "Æ-ol″ic", "æ′ti-ol″o-gy" to "Æ′ti-ol″o-gy"; "ae″gis" to "Æ″gis", "an′aes-the″sis" to "An′æs-the″sis", "Beau′se′ant″" to "Beau′sé′ant″", "cae-su″ra" to "Cæ-su″ra".
 - **Accents the print does not have.** "Black″guard′" to "Black″guard", "Bow″sprit′" to "Bow″sprit", "Cel″lu-loid′" to "Cel″lu-loid", "Chank″" to "Chank".
 
-51 of the changes touch the spelling itself: a hyphen, a space or a letter, as "Aard″-vark′" under the key Aardvark and "All′ fours″" under Allfours. The keys are unchanged. Whether a key should follow its headword is a question in the review queue.
+51 of the changes touch the spelling itself: a hyphen, a space or a letter, as "Aard″-vark′" under the key Aardvark and "All′ fours″" under Allfours. Structure-holds gives 45 of these keys the printed spelling and moves two of the entries, Allfours and "Re sign", into All fours and Resign. Finial, Crossbill, Ribband and Ruba-dub keep their keys, because the printed hyphen divides syllables or another heading of the entry has the key's spelling.
 
 ## The comma after the headword
 

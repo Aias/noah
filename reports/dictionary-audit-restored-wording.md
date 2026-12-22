@@ -110,6 +110,10 @@ Supplement-holds settles the Supplement's wording of 34 more entries. The 1915 N
 
 It also returns seven printed entries that the Supplement's had replaced: Axminster carpet, Bairam, Gallium, Hot-short, Kinetoscope, Kodak and Mithgarthr. Each was read on the 1907 page beside the 1898 one. Kinetoscope's printed sense is "An instrument for producing curves by the combination of circular movements", and Kodak's is "A kind of portable camera." Both stand in the main vocabulary of the 1913 printing, as its text search shows, and Gutenberg's typists left them out. Squeegee's noun opens with the printed "Same as Squilgee.", and the definition that GCIDE copied from Squilgee follows it, marked.
 
+Structure-holds applies the standing rulings to the holds that asked where a text belongs. The adjective Confident and the intransitive verb Flutter have their headings and first senses again, and their other senses return from the ends of Confidence and Flutist. The Supplement entries Odometer, Interne, Consolation game and Trustee process stand on their own. Cosmology and Media open with their printed definitions, Poison ivy and Intervention have theirs whole, and GCIDE's text follows each, marked. The text search of the 1913 printing shows the wording of the older pages in A ("a in far"), Hont, Job ("Odd jobs") and Unthrone, the "of" that Earth's electrical sense lacked, Sciascope's second form "Sci-as′co-py", Ophite's "O-phit′ic", and Stomatoplasty's label.
+
+54 keys take the printed spelling, such as Aard-vark, Buzz saw and Anti-. An earlier spelling that a reader might type stays a search name. A key that only held a typing slip, such as "Imprison ment" or "Tracer/y", keeps none. Allfours joins All fours, "Re sign" joins Resign, and Chow-chow, which repeated Chowchow, is removed after its compound returned there.
+
 ## Headings that differ between printings
 
 Mesocœle takes the 1907 heading "Mes′o-cœle", which archive.org's text of the 1913 printing shares, in place of the 1898 heading "Mesˊo-cœ′le". Epicœle takes the ligature of the 1907 heading.
