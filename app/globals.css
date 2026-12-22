@@ -2,6 +2,17 @@
 @import 'shadcn/tailwind.css';
 @import './source-typography.css';
 
+@custom-variant dark {
+  :root[data-theme='dark'] & {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme='auto'] & {
+      @slot;
+    }
+  }
+}
+
 :root {
   color-scheme: light dark;
   --background: light-dark(oklch(98% 0.009 85), oklch(21.58% 0.0097 53.5));
@@ -110,12 +121,11 @@ pre {
 }
 
 .illustration {
-  @apply isolate mx-auto my-3 w-fit max-w-full min-w-40 bg-background p-2 text-foreground;
-  color-scheme: light;
+  @apply isolate mx-auto my-3 w-fit max-w-full min-w-40 bg-background;
 }
 
 .illustration img {
-  @apply mx-auto mix-blend-multiply;
+  @apply mx-auto mix-blend-multiply dark:opacity-85 dark:mix-blend-screen dark:invert;
 }
 
 .illustration figcaption {

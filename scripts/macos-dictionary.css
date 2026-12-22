@@ -57,14 +57,19 @@ figure {
   min-width: 10em;
   max-width: 100%;
   margin: 0.75em auto;
-  padding: 0.5em;
-  background: Canvas;
-  color: CanvasText;
-  color-scheme: light;
 }
 
 figure img {
   margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  figure img {
+    filter: invert(1);
+    mix-blend-mode: screen;
+    opacity: 0.85;
+  }
 }
 
 figcaption {
