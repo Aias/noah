@@ -114,6 +114,10 @@ Structure-holds applies the standing rulings to the holds that asked where a tex
 
 54 keys take the printed spelling, such as Aard-vark, Buzz saw and Anti-. An earlier spelling that a reader might type stays a search name. A key that only held a typing slip, such as "Imprison ment" or "Tracer/y", keeps none. Allfours joins All fours, "Re sign" joins Resign, and Chow-chow, which repeated Chowchow, is removed after its compound returned there.
 
+## Marks that the print lacks
+
+The ‖ before a heading flags a foreign word. Seven more English entries lose one that neither page reading nor Gutenberg has: Akinesic, Anæsthetic, Anæsthetize, Antaphrodisiac, Antacid, Dead beat and Fructiferous. Anilinism, Knockout and "Floating charge, Lien, etc.", from the Supplement, lose one that Gutenberg lacks. Homeless, Intern and Jawbone lose it from entries that only GCIDE has.
+
 ## Headings that differ between printings
 
 Mesocœle takes the 1907 heading "Mes′o-cœle", which archive.org's text of the 1913 printing shares, in place of the 1898 heading "Mesˊo-cœ′le". Epicœle takes the ligature of the 1907 heading.

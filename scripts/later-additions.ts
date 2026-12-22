@@ -85,7 +85,11 @@ function* blockFields(blocks: ReadonlyArray<LexicalBlock>, path: string): Genera
     if ('html' in block) yield { path: at, html: block.html, write: (html) => (block.html = html) };
     if (block.kind === 'quotation')
       for (const [author, text] of block.authors.entries())
-        yield { path: `${at}/authors/${author}`, text, flag: () => (block.later = true) };
+        yield {
+          path: `${at}/authors/${author}`,
+          html: escapeHtml(text),
+          write: (html) => (block.authorsHtml = { ...block.authorsHtml, [author]: html }),
+        };
     if (block.kind === 'compound')
       yield { path: at, html: block.headwordHtml, write: (html) => (block.headwordHtml = html) };
     if ('content' in block) yield* blockFields(block.content, `${at}/content`);

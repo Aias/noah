@@ -170,6 +170,10 @@ th {
   color: var(--muted-foreground);
 }
 
+.quotation-author .later {
+  color: inherit;
+}
+
 .later-entry {
   color: var(--muted-foreground);
   font-size: 0.875em;

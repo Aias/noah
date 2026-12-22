@@ -27,13 +27,13 @@ The user ruled on 2026-12-21 that text added after 1913 stays in the record, mar
 
 | Disposition       | Rows | Meaning                                                                                                  |
 | ----------------- | ---: | -------------------------------------------------------------------------------------------------------- |
-| Returned in place | 1036 | The words stand where GCIDE set them, marked by 1,099 rows, one for each run.                            |
+| Returned in place | 1037 | The words stand where GCIDE set them, marked by 1,100 rows, one for each run.                            |
 | Rewording         |   96 | GCIDE's words take the place of printed words, a printed capital or a printed mark, so the print stands. |
-| Left out          |   43 | The words cannot stand in place beside the printed text, or the build cannot mark them there.            |
+| Left out          |   42 | The words cannot stand in place beside the printed text, or the build cannot mark them there.            |
 
-Rewording and left-out rows keep GCIDE's wording in `later`. The 43 left out are these:
+Rewording and left-out rows keep GCIDE's wording in `later`. The 42 left out are these:
 
-- **6 of the 80 runs that repeat a word of their owner.** later-marks-b returned the other 74 in 67 entries, such as Sarracenia's four "Sarracenia" and Krameria's second "Kramer", under exact rows that name the occurrence, and checked that deleting each gives back the entry byte for byte. Indeterminate, Nitric and Stringy lost the printed words around their runs, Martin's two runs end on a space inside the markup of a printed name, and Knit's "(Comus)" stands in an author line.
+- **5 of the 80 runs that repeat a word of their owner.** later-marks-b returned 74 in 67 entries, such as Sarracenia's four "Sarracenia" and Krameria's second "Kramer", under exact rows that name the occurrence, and checked that deleting each gives back the entry byte for byte. Indeterminate, Nitric and Stringy lost the printed words around their runs, and Martin's two runs end on a space inside the markup of a printed name. Later-text-marks returned Knit's "(Comus)", which stands in a quotation's credit.
 - **21 repeat a word the print sets once between commas.** Mange's GCIDE wording "(Psoroptes equi or Dermatodectes equi)" cannot stand beside the printed commas of "(Psoroptes, or Dermatodectes, equi)".
 - **7 come with a change GCIDE made to the printed words beside them**, such as Obscurity's synonym label before printed synonyms and Palm Sunday's "the" for the printed "our Savior’s".
 - **3 stand in compound headings**, which follow the print.
@@ -62,12 +62,13 @@ The landings also found rows that were wrong before this batch. 41 register row 
 
 ## Landings and cost
 
-| Landing | Commit        | Keys                    | Returned | Marked rows | Rewording | Left out |
-| ------- | ------------- | ----------------------- | -------: | ----------: | --------: | -------: |
-| 1       | `506b8c8`     | -graph to Forget-me-not |      330 |         346 |        36 |       27 |
-| 2       | `fd0d3db`     | Foster to Moccasin      |      316 |         325 |        31 |       44 |
-| 3       | `5cba77e`     | Mocha to Zirconia       |      316 |         321 |        29 |       46 |
-| 4       | holds         | Powwow                  |        0 |           1 |         0 |        0 |
-| 5       | later-marks-b | repeated words          |       74 |         106 |         0 |      -74 |
+| Landing | Commit           | Keys                    | Returned | Marked rows | Rewording | Left out |
+| ------- | ---------------- | ----------------------- | -------: | ----------: | --------: | -------: |
+| 1       | `506b8c8`        | -graph to Forget-me-not |      330 |         346 |        36 |       27 |
+| 2       | `fd0d3db`        | Foster to Moccasin      |      316 |         325 |        31 |       44 |
+| 3       | `5cba77e`        | Mocha to Zirconia       |      316 |         321 |        29 |       46 |
+| 4       | holds            | Powwow                  |        0 |           1 |         0 |        0 |
+| 5       | later-marks-b    | repeated words          |       74 |         106 |         0 |      -74 |
+| 6       | later-text-marks | Knit                    |        1 |           1 |         0 |       -1 |
 
 Part 1 was undone once before it landed, when the register test failed on Aard-wolf. Part 2 was undone once, when `gone.ts` reported the Luny ambiguity and the test failed on Glutton's kept text. The fix chose, among equivalent places for a run, the one whose text a ledger declares kept. Pepper's split was undone in the holds landing. The batch made no model reading or proofreading calls, because a script checks every change against the record before it and against the build. The work ran from 17:11Z to 18:05Z on 2026-12-21, and the session meter stood at all=49 at the start and before each of the four landings.

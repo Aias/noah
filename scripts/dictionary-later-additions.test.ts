@@ -107,10 +107,10 @@ function printedView(entry: DictionaryEntry) {
       if (block.kind === 'sense')
         if (block.numberLater) remove(`${at}/number`);
         else kept += block.number;
-      if (block.kind === 'quotation' && block.later) remove(at);
-      else if (block.kind === 'quotation')
-        kept += block.html.replace(/<[^>]*>/g, '') + block.authors.join('');
-      else if ('html' in block) html(block.html, at);
+      if ('html' in block) html(block.html, at);
+      if (block.kind === 'quotation')
+        for (const [author, text] of block.authors.entries())
+          html(block.authorsHtml?.[author] ?? text, `${at}/authors/${author}`);
       if (block.kind === 'compound') html(block.headwordHtml, at);
       if ('content' in block) blocks(block.content, `${at}/content`);
     }

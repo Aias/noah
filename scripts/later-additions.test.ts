@@ -22,7 +22,11 @@ function entry(): DictionaryEntry {
             number: '1.',
             content: [
               { kind: 'definition', html: 'One who keeps a <i>journal</i>. Mickle. a diarist.' },
-              { kind: 'quotation', html: 'The journal of the day.', authors: ['Addison.'] },
+              {
+                kind: 'quotation',
+                html: 'The journal of the day.',
+                authors: ['Addison.', 'Beau. & Fl. (Philaster).'],
+              },
             ],
           },
         ],
@@ -47,6 +51,7 @@ test('marks exact fragments across markup, sense numbers and plain-text fields',
     span('journalist', '/homographs/0/header/0'),
     span('journal. Mickle', definitionPath),
     span('Addison.', '/homographs/0/content/0/content/1/authors/0'),
+    span(' (Philaster)', '/homographs/0/content/0/content/1/authors/1'),
   ]);
   const [homograph] = marked.homographs;
   const sense = homograph.content[0];
@@ -57,7 +62,10 @@ test('marks exact fragments across markup, sense numbers and plain-text fields',
   expect('html' in definition && definition.html).toBe(
     'One who keeps a <i><span class="later" title="Added after 1913">journal</span></i><span class="later" title="Added after 1913">. Mickle</span>. <span class="later" title="Added after 1913">a diarist</span>.'
   );
-  expect(quotation.kind === 'quotation' && quotation.later).toBe(true);
+  expect(quotation.kind === 'quotation' && quotation.authorsHtml).toEqual({
+    0: '<span class="later" title="Added after 1913">Addison.</span>',
+    1: 'Beau. &amp; Fl.<span class="later" title="Added after 1913"> (Philaster)</span>.',
+  });
   expect(homograph.header.map((part) => 'text' in part && part.later)).toEqual([true, undefined]);
 });
 

@@ -268,7 +268,7 @@ Lessons of the exact-form conversion (later-marks-b):
 - **Combining marks belong to the letter before them.** Ay's and On's "ā" is "a" with a combining macron, and a run that stops before the macron leaves it printed.
 - **GCIDE's mark in place of a printed one is not a run's edge.** Capsulated's "box;" stands where the print ends "box.", so removing the later words leaves the semicolon, and no run can give back the period. Hold such points for a reading.
 - **Locate an owner-null row by letters when hyphenation differs.** Prearrange's "Also spelled prearrange.]" stands as "pre-arrange" in the record. A survey hunk's context does not place a lone word: Parade's "a" belongs to a sense the record words differently.
-- **A pure insertion returns only where an exact row can name it.** A run inside a quotation's author line (Knit's "(Comus)") cannot be marked, and a run that ends on a space the field's text drops (Martin's " urbica ") does not delete cleanly from the field's text. [Later additions](../../../../reports/dictionary-later-additions.md#display) describes what each category shows.
+- **A pure insertion returns only where an exact row can name it.** A run that ends on a space the field's text drops (Martin's " urbica ") does not delete cleanly from the field's text. [Later additions](../../../../reports/dictionary-later-additions.md#display) describes what each category shows.
 
 Lessons of the follow-up (later-marks-c):
 

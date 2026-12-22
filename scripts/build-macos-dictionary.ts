@@ -103,7 +103,7 @@ function renderContent(
       if (block.kind === 'section')
         return `<div class="section">${renderContent(block.content, entryId, entriesBySlug)}</div>`;
       if (block.kind === 'quotation')
-        return `<blockquote class="q"${block.later ? LATER_ATTRIBUTES : ''}>${contentHtml(block.html, entryId, entriesBySlug)}${block.authors.map((author) => ` <span class="quotation-author">— ${escapeXml(author)}</span>`).join('')}</blockquote>`;
+        return `<blockquote class="q">${contentHtml(block.html, entryId, entriesBySlug)}${block.authors.map((author, i) => ` <span class="quotation-author">— ${block.authorsHtml?.[i] ? contentHtml(block.authorsHtml[i], entryId, entriesBySlug) : escapeXml(author)}</span>`).join('')}</blockquote>`;
       const body = contentHtml(block.html, entryId, entriesBySlug);
       if (['etymology', 'forms', 'note', 'synonyms', 'usage'].includes(block.kind))
         return `<div class="${block.kind}">${body}</div>`;
