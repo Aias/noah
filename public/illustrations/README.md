@@ -53,3 +53,11 @@ The unchanged 202 × 390 pixel crop of the 2320 × 3256 pixel scan is bounded by
 `ionic-type-specimen.png` is the heavy-faced type specimen following _Ionic type_ in _Webster’s International Dictionary_ (1907), printed page 787, [Internet Archive scan n892](https://archive.org/download/webstersinternat01webs/page/n892.jpg?scale=1).
 
 The unchanged 341 × 33 pixel crop of the 2399 × 3371 pixel scan is bounded by (854, 2424) and (1195, 2457). It preserves the complete sentence “This is Nonpareil Ionic.” The pointing hand is outside the crop and remains separate in the entry. This is a related-edition facsimile specimen, not a digital typeface or a claim about physical point size.
+
+## Type
+
+`type-faces.png`, `type-sizes.png` and `type-point-system.png` are the type specimens under _Type_ in _Webster’s International Dictionary_, Volume II (1895), printed page 1558, [Internet Archive scan n605](https://archive.org/download/webstersinternat02websuoft/page/n605.jpg?scale=1). They show ten typefaces, each name in its own face, then the alphabet in fourteen sizes, then the body of each size in the point system.
+
+The unchanged crops of the 2320 × 3256 pixel scan are bounded by (862, 1900) and (1545, 2164), by (862, 2483) and (1545, 3046), and by (1584, 735) and (2222, 1715), respectively. The entry gives each image two thirds of its pixel size, which keeps the page's proportion between a specimen and the text around it. The diagram's printed caption is text in the entry.
+
+The audit's page readings used the same scan. The audit's sources list one copy of this volume in the 1907 printing, at HathiTrust, which refuses scripted downloads. The text search of the scanned 1913 printing finds the same blocks: face names, alphabets and diagram labels.

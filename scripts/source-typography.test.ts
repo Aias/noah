@@ -112,8 +112,8 @@ describe('source typography', () => {
     expect(prussia.text()).toContain('Abgeordnetenhaus');
   });
 
-  test.each(['Hindu calendar', 'Type'])('%s does not invent table cells', (key) => {
-    const $ = sourceDocument(key);
+  test('Hindu calendar does not invent table cells', () => {
+    const $ = sourceDocument('Hindu calendar');
     expect($('table, td, th')).toHaveLength(0);
     expect($('pre.table').length).toBeGreaterThan(0);
   });
@@ -127,9 +127,12 @@ describe('source typography', () => {
   });
 
   test('preserves row boundaries when cell boundaries are unavailable', () => {
-    const $ = sourceDocument('Type');
-    expect($('pre.table .row')).toHaveLength(19);
-    expect($('pre.table').text()).toContain('Great primer . . . abcdefghijklmnopqrstuvwxyz \n');
+    const $ = cheerio.load(
+      '<div class="table"><div class="row">Agate . . abc </div><div class="row">Pica . abc </div></div>'
+    );
+    normalizeSourceTypography($);
+    expect($('pre.table .row')).toHaveLength(2);
+    expect($('pre.table').text()).toBe('Agate . . abc \nPica . abc \n');
     expect($('td')).toHaveLength(0);
   });
 

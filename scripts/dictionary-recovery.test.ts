@@ -39,13 +39,15 @@ describe('dictionary extraction recovery', () => {
     expect(JSON.stringify(verb.content)).not.toContain('The measure of a thing');
   });
 
-  test('keeps the Alternate angles diagram with its compound definition', () => {
-    const entry = parseEntry('Alternate', entrySource('Alternate'));
-    const angles = entry.homographs[0]?.content.find(
-      (block) => block.kind === 'compound' && block.headwords.includes('Alternate angles')
+  test.each([
+    ['Alternate', 'Alternate angles', 'alternate-angles'],
+    ['Type', 'Point system of type bodies', 'type-point-system'],
+  ])('%s keeps the %s diagram with its compound definition', (key, name, image) => {
+    const compound = parseEntry(key, entrySource(key)).homographs[0]?.content.find(
+      (block) => block.kind === 'compound' && block.headwords.includes(name)
     );
-    if (angles?.kind !== 'compound') throw new Error('Missing Alternate angles compound');
-    expect(JSON.stringify(angles.content)).toContain('/illustrations/alternate-angles.png');
+    if (compound?.kind !== 'compound') throw new Error(`Missing ${name} compound`);
+    expect(JSON.stringify(compound.content)).toContain(`/illustrations/${image}.png`);
   });
 
   test.each([
