@@ -6,30 +6,49 @@ import { type DictionaryEntry, LATER_TITLE, type LexicalBlock } from '../app/lib
 import { LATER_ADDITIONS_FILE } from './dictionary-source';
 
 const MARKED_CATEGORIES = new Set(['wordnet', 'gcide-editor', 'later-unattributed']);
-const LABEL = /^(?:\d+|\p{L})$/u;
 const LOAD_OPTIONS: CheerioOptions = {
   xml: { xmlMode: false, recognizeSelfClosing: true, encodeEntities: 'utf8' },
 };
+
+export interface Occurrence {
+  index: number;
+  count: number;
+  before: string;
+  after: string;
+}
 
 export interface LaterAddition {
   scope: 'entry' | 'span';
   text: string | null;
   owner: string | null;
+  occurrence?: Occurrence;
 }
 
-type Slot = { path: string } & (
+type Field = { path: string } & (
   | { html: string; write: (html: string) => void }
   | { text: string; flag: () => void }
 );
 
-interface Token {
-  word: string;
-  start: number;
-  end: number;
-  slot: number;
+function occurrenceOf(value: unknown): Occurrence | undefined {
+  if (
+    value !== null &&
+    typeof value === 'object' &&
+    'index' in value &&
+    typeof value.index === 'number' &&
+    'count' in value &&
+    typeof value.count === 'number' &&
+    'before' in value &&
+    typeof value.before === 'string' &&
+    'after' in value &&
+    typeof value.after === 'string'
+  )
+    return { index: value.index, count: value.count, before: value.before, after: value.after };
 }
 
-export function readLaterAdditions(): Map<string, LaterAddition[]> {
+export function readLaterAdditions(
+  include = (row: { category: string; later: boolean }) =>
+    MARKED_CATEGORIES.has(row.category) && !row.later
+): Map<string, LaterAddition[]> {
   const rows = new Map<string, LaterAddition[]>();
   for (const line of readFileSync(LATER_ADDITIONS_FILE, 'utf8').split('\n')) {
     if (!line) continue;
@@ -40,201 +59,127 @@ export function readLaterAdditions(): Map<string, LaterAddition[]> {
       !('key' in row && typeof row.key === 'string') ||
       !('category' in row && typeof row.category === 'string') ||
       !('scope' in row && (row.scope === 'entry' || row.scope === 'span')) ||
-      'later' in row ||
-      !MARKED_CATEGORIES.has(row.category)
+      !include({ category: row.category, later: 'later' in row })
     )
       continue;
     const text = 'text' in row && typeof row.text === 'string' ? row.text : null;
     const owner = 'owner' in row && typeof row.owner === 'string' ? row.owner : null;
-    rows.set(row.key, [...(rows.get(row.key) ?? []), { scope: row.scope, text, owner }]);
+    const occurrence = 'occurrence' in row ? occurrenceOf(row.occurrence) : undefined;
+    rows.set(row.key, [
+      ...(rows.get(row.key) ?? []),
+      { scope: row.scope, text, owner, ...(occurrence && { occurrence }) },
+    ]);
   }
   return rows;
-}
-
-function stream($: cheerio.CheerioAPI) {
-  let text = '';
-  const origins: Array<{ node: Text; start: number; end: number } | null> = [];
-  const visit = (node: AnyNode) => {
-    if (node.type === 'text') {
-      let offset = 0;
-      for (const char of node.data) {
-        for (const piece of char
-          .normalize('NFKD')
-          .toLowerCase()
-          .replace('æ', 'ae')
-          .replace('œ', 'oe')) {
-          text += piece;
-          origins.push({ node, start: offset, end: offset + char.length });
-        }
-        offset += char.length;
-      }
-    } else if ('children' in node) {
-      const inline = node.type === 'tag' && (node.name === 'sub' || node.name === 'sup');
-      const gap = () => {
-        if (inline) return;
-        text += ' ';
-        origins.push(null);
-      };
-      gap();
-      for (const child of node.children) visit(child);
-      gap();
-    }
-  };
-  for (const node of $.root().contents()) visit(node);
-  return { text, origins };
-}
-
-const tokenize = (text: string) =>
-  [...text.matchAll(/[\p{L}\p{N}]+/gu)].map((match) => ({
-    word: match[0],
-    start: match.index,
-    end: match.index + match[0].length,
-  }));
-
-export function words(html: string): string[] {
-  return tokenize(stream(cheerio.load(html, LOAD_OPTIONS, false)).text).map(({ word }) => word);
-}
-
-function matchEnd(owned: ReadonlyArray<Token>, from: number, span: ReadonlyArray<string>): number {
-  let to = from;
-  for (const word of span)
-    if (owned[to]?.word === word) to++;
-    else if (!LABEL.test(word)) return from;
-  return to;
 }
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function* blockSlots(blocks: ReadonlyArray<LexicalBlock>, path: string): Generator<Slot> {
+function* blockFields(blocks: ReadonlyArray<LexicalBlock>, path: string): Generator<Field> {
   for (const [index, block] of blocks.entries()) {
     const at = `${path}/${index}`;
-    if ('html' in block)
-      yield {
-        path: at,
-        html: block.html,
-        write: (html) => (block.html = html),
-      };
+    if (block.kind === 'sense')
+      yield { path: `${at}/number`, text: block.number, flag: () => (block.numberLater = true) };
+    if ('html' in block) yield { path: at, html: block.html, write: (html) => (block.html = html) };
     if (block.kind === 'quotation')
-      for (const author of block.authors)
-        yield {
-          path: `${at}/authors`,
-          text: author,
-          flag: () => (block.later = true),
-        };
+      for (const [author, text] of block.authors.entries())
+        yield { path: `${at}/authors/${author}`, text, flag: () => (block.later = true) };
     if (block.kind === 'compound')
-      yield {
-        path: `${at}/headwords`,
-        html: block.headwordHtml,
-        write: (html) => (block.headwordHtml = html),
-      };
-    if ('content' in block) yield* blockSlots(block.content, `${at}/content`);
+      yield { path: at, html: block.headwordHtml, write: (html) => (block.headwordHtml = html) };
+    if ('content' in block) yield* blockFields(block.content, `${at}/content`);
   }
 }
 
-function* entrySlots(entry: DictionaryEntry): Generator<Slot> {
+function* entryFields(entry: DictionaryEntry): Generator<Field> {
   for (const [index, homograph] of entry.homographs.entries()) {
     for (const [part, header] of homograph.header.entries()) {
       const path = `/homographs/${index}/header/${part}`;
       if ('html' in header)
-        yield {
-          path,
-          html: header.html,
-          write: (html) => (header.html = html),
-        };
+        yield { path, html: header.html, write: (html) => (header.html = html) };
       else yield { path, text: header.text, flag: () => (header.later = true) };
     }
-    yield* blockSlots(homograph.content, `/homographs/${index}/content`);
+    yield* blockFields(homograph.content, `/homographs/${index}/content`);
   }
+}
+
+function load(html: string) {
+  const $ = cheerio.load(html, LOAD_OPTIONS, false);
+  const nodes: Text[] = [];
+  const visit = (node: AnyNode) => {
+    if (node.type === 'text') nodes.push(node);
+    else if ('children' in node) node.children.forEach(visit);
+  };
+  $.root()
+    .contents()
+    .each((_, node) => visit(node));
+  return { $, nodes, text: nodes.map(({ data }) => data).join('') };
+}
+
+function locate(text: string, exact: string, occurrence?: Occurrence): number | undefined {
+  const starts: number[] = [];
+  for (let at = text.indexOf(exact); at !== -1; at = text.indexOf(exact, at + 1)) starts.push(at);
+  if (!occurrence) return starts.length === 1 ? starts[0] : undefined;
+  const fits = starts.filter(
+    (at) =>
+      text.slice(0, at).endsWith(occurrence.before) &&
+      text.startsWith(occurrence.after, at + exact.length)
+  );
+  return fits.length === 1
+    ? fits[0]
+    : starts.length === occurrence.count
+      ? starts[occurrence.index]
+      : undefined;
 }
 
 export function markLaterAdditions(
   entry: DictionaryEntry,
   rows: ReadonlyArray<LaterAddition>
-): void {
+): LaterAddition[] {
   if (rows.some((row) => row.scope === 'entry')) entry.later = true;
-  const slots = [...entrySlots(entry)].map((slot) => {
-    const $ = cheerio.load('html' in slot ? slot.html : escapeHtml(slot.text), LOAD_OPTIONS, false);
-    return { slot, $, ...stream($) };
+  const spans = rows.filter((row) => row.scope === 'span');
+  if (!spans.length) return [];
+  const fields = new Map([...entryFields(entry)].map((field) => [field.path, field]));
+  const loaded = new Map<string, ReturnType<typeof load> & { ranges: Array<[number, number]> }>();
+  const unplaced = spans.filter(({ owner, text, occurrence }) => {
+    const field = fields.get(owner ?? '');
+    if (!field || !text) return true;
+    if ('flag' in field) {
+      if (field.text === text) field.flag();
+      return field.text !== text;
+    }
+    const own = loaded.get(field.path) ?? { ...load(field.html), ranges: [] };
+    loaded.set(field.path, own);
+    const at = locate(own.text, text, occurrence);
+    if (at !== undefined) own.ranges.push([at, at + text.length]);
+    return at === undefined;
   });
-  const tokens: Token[] = slots.flatMap((item, slot) =>
-    tokenize(item.text).map((token) => ({ ...token, slot }))
-  );
-  const covered = new Set<Token>();
-  const ranges = new Map<Text, Array<[number, number]>>();
-  const groups = new Map<string, number>();
-  for (const { scope, owner, text } of rows)
-    if (scope === 'span' && owner !== null && text !== null)
-      groups.set(`${owner}\n${text}`, (groups.get(`${owner}\n${text}`) ?? 0) + 1);
-  for (const [group, count] of groups) {
-    const [path, text] = group.split('\n');
-    const owner = path.replace(/\/alternateHeadwords(?:\/\d+)?$/, '/header');
-    const span = words(text);
-    const owned = tokens.filter(({ slot }) => {
-      const at = slots[slot].slot.path;
-      return at === owner || at.startsWith(`${owner}/`);
-    });
-    const matches: Array<[Token, Token]> = [];
-    for (let from = 0; from < owned.length; from++) {
-      const to = matchEnd(owned, from, span);
-      if (to === from) continue;
-      matches.push([owned[from], owned[to - 1]]);
-      from = to - 1;
-    }
-    if (matches.length !== count) continue;
-    for (const [start, end] of matches) {
-      const first = tokens.indexOf(start);
-      const last = tokens.indexOf(end);
-      for (let index = first; index <= last; index++) {
-        const token = tokens[index];
-        const { origins } = slots[token.slot];
-        const next = tokens[index + 1];
-        const from = index > first && tokens[index - 1].slot !== token.slot ? 0 : token.start;
-        const to =
-          index === last ? token.end : next.slot === token.slot ? next.start : origins.length;
-        covered.add(token);
-        for (const origin of origins.slice(from, to)) {
-          if (origin)
-            ranges.set(origin.node, [
-              ...(ranges.get(origin.node) ?? []),
-              [origin.start, origin.end],
-            ]);
-        }
+  for (const [path, { $, nodes, ranges }] of loaded) {
+    const field = fields.get(path);
+    if (!field || !('write' in field) || !ranges.length) continue;
+    const runs = ranges
+      .sort(([a], [b]) => a - b)
+      .reduce<Array<[number, number]>>((merged, [from, to]) => {
+        const previous = merged.at(-1);
+        if (previous && from <= previous[1]) previous[1] = Math.max(previous[1], to);
+        else merged.push([from, to]);
+        return merged;
+      }, []);
+    let start = 0;
+    for (const node of nodes) {
+      const end = start + node.data.length;
+      let html = '';
+      let cursor = 0;
+      for (const [from, to] of runs.filter(([from, to]) => from < end && to > start)) {
+        const [cut, stop] = [Math.max(from, start) - start, Math.min(to, end) - start];
+        html += `${escapeHtml(node.data.slice(cursor, cut))}<span class="later" title="${LATER_TITLE}">${escapeHtml(node.data.slice(cut, stop))}</span>`;
+        cursor = stop;
       }
+      if (cursor) $(node).replaceWith(html + escapeHtml(node.data.slice(cursor)));
+      start = end;
     }
+    field.write($.html());
   }
-  for (const [index, { slot, $ }] of slots.entries()) {
-    if ('flag' in slot) {
-      const own = tokens.filter((token) => token.slot === index);
-      if (own.length && own.every((token) => covered.has(token))) slot.flag();
-      continue;
-    }
-    let touched = false;
-    $.root()
-      .find('*')
-      .addBack()
-      .contents()
-      .each((_, node) => {
-        const list = node.type === 'text' ? ranges.get(node) : undefined;
-        if (node.type !== 'text' || !list) return;
-        const runs = list
-          .sort(([a], [b]) => a - b)
-          .reduce<Array<[number, number]>>((merged, [from, to]) => {
-            const previous = merged.at(-1);
-            if (previous && from <= previous[1]) previous[1] = Math.max(previous[1], to);
-            else merged.push([from, to]);
-            return merged;
-          }, []);
-        let html = '';
-        let cursor = 0;
-        for (const [from, to] of runs) {
-          html += `${escapeHtml(node.data.slice(cursor, from))}<span class="later" title="${LATER_TITLE}">${escapeHtml(node.data.slice(from, to))}</span>`;
-          cursor = to;
-        }
-        $(node).replaceWith(html + escapeHtml(node.data.slice(cursor)));
-        touched = true;
-      });
-    if (touched) slot.write($.html());
-  }
+  return unplaced;
 }

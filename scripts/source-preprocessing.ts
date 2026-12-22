@@ -183,6 +183,8 @@ export function loadPreprocessedDocument(
         (hasClass(el, 'td') || hasClass(el, 'th') || el.tagName === 'td' || el.tagName === 'th')
       )
         continue;
+      if (normalizedName === 'scope' && el.tagName === 'th' && /^(?:col|row)$/.test(attributeValue))
+        continue;
       if (normalizedName === 'href' && typeof attributeValue === 'string') {
         if (attributeValue.startsWith('/entry/')) continue;
       }

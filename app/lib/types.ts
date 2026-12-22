@@ -30,6 +30,7 @@ export interface Sense {
   kind: 'sense';
   id?: string;
   number: string;
+  numberLater?: boolean;
   content: ReadonlyArray<LexicalBlock>;
 }
 

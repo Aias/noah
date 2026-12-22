@@ -87,7 +87,11 @@ function ContentView({
       <ol key={i} className="mt-2 space-y-4">
         {group.senses.map((sense, j) => (
           <li key={j} id={sense.id} className="flex gap-2">
-            <span className="shrink-0 text-right font-bold text-muted-foreground tabular-nums">
+            <span
+              className="shrink-0 text-right font-bold text-muted-foreground tabular-nums"
+              data-later={sense.numberLater}
+              title={sense.numberLater ? LATER_TITLE : undefined}
+            >
               {sense.number}
             </span>
             <div className="min-w-0 flex-1">

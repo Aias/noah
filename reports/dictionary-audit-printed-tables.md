@@ -1,0 +1,71 @@
+# Printed tables
+
+Six printed tables in five entries stand whole in native table markup, where the print sets them: Paper's table of trade names and sizes, Periodical's table of the periodic law, Bode's law under Law, the table of indices and numbers in Logarithm's note, and Solar's tables of the major planets and the periodic comets. The record lacked Paper's table, kept only the title, heads and group I column of Periodical's, and set the other four in GCIDE's preformatted text. The owner's ruling of 21 December 2026 on printed tables settles them, and the two holds that waited on it are closed. Five other entries keep GCIDE's tables, each with a hold that names its question. The [ledger](dictionary-audit-printed-tables.jsonl) has a row for each of the ten entries with its readings, and for each restored table its markup, the markup it replaces and the register rows it changes.
+
+## Markup
+
+Each table uses `table`, a `caption` where the print sets a title, `thead`, `tbody`, `th` with `scope="col"` for a column head and `scope="row"` for the first cell of a row, and `td`. The record writes the print's characters as it does elsewhere: ½, ¼ and ¾ as fractions, × between sizes, formulas in `<div class="chform">` so their digits become subscripts, and the dash the periodic table sets for an empty place. Paper's empty cells keep the print's ". . .", and Solar's keep its dots. The dot leaders after Paper's trade names and Solar's planets, and the braces after the series numbers, around group VIII's pairs and after Logarithm's numbers, are layout, so the record leaves them out. An element cell sets the symbol over its weight, as `Li<br/>7`, and a group VIII cell sets its pair in four lines, as `Fe<br/>56<br/>Ni<br/>58.5`. Group VIII's head spans its two columns, and a series with a single dash or nothing in group VIII sets one cell across both. Solar's inclination head spans two columns over a row with the print's units, ° and ′, and each inclination splits into its degrees and minutes. Logarithm's row heads follow the numbers, as the print sets them. A title or head the print sets in small capitals takes plain capitals, as Paper's "TRADE NAME.", Periodical's "SERIES." and Solar's "I. — MAJOR PLANETS." do.
+
+The parser already carried a native table whole inside a note and inside a compound's definition. The page's `InlineHtml` and the macOS build already put HTML that holds a table in a block wrapper, which scrolls sideways on a narrow page. Only `scope` was lost, because the attribute whitelist in `scripts/source-preprocessing.ts` dropped it. The whitelist keeps `scope="col"` and `scope="row"` on `th`. Two tests in `scripts/build-db.test.ts` check the restored tables. Periodical and Solar left the list of entries whose GCIDE tables stay preformatted in `scripts/source-typography.test.ts`, and Type, whose tables stay preformatted, took Law's place in the test of preformatted row boundaries. The application needed no new component, because the existing block wrapper and the table rules in `app/globals.css` show every table, as the page check below confirms.
+
+## Placement
+
+- Paper's table closes the noun's first note, after "But paper makers vary the size somewhat.", and the note "In the manufacture of books" follows it. The note stays one block, so no register owner moves.
+- Periodical's table follows "The gaps in the table indicate the probable existence of unknown elements." inside Periodic law's definition, and the printed note "A similar relation had been enunciated in a crude way by Newlands" follows it. GCIDE's partial table is removed. GCIDE's later compound "Periodic table, Periodic table of the elements (Chem.)" stood between the printed definition and the partial table. It moves behind the printed note, before Periodic star, as later compounds move behind the printed quotation of the compound before them. Its register row, from survey hunk 27113, covered the compound and the partial table together. It now covers the compound alone, at owner `/homographs/0/content/10`.
+- Bode's table stands inside Bode's law's definition, after "as follows: —", and the sentence "where each distance (line third) is the sum of 4 and a multiple of 3 … the true distances being given in the lower line." follows it inside the definition. GCIDE had closed the definition before its table and set that sentence outside it.
+- Logarithm's table stands inside the note, after "thus," and before "Hence,", where GCIDE set its two rows.
+- Solar's two tables stand inside the note that announces them, after "are exhibited in the following tables: —". GCIDE set them after the note as a field of their own, so Solar telegraph and Solar time each move one place up, from `/homographs/1/content/20` and `/homographs/1/content/21`. No register row stands in Solar.
+
+## Transcription
+
+Every cell rests on at least two readings that agree, and no cell is held.
+
+| Table                  | Rows | Columns                                                                           | Readings compared                                                                     | Cells read from a crop |
+| ---------------------- | ---: | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------: |
+| Paper                  |   42 | trade name, printing, writing, drawing                                            | both page readings of page-reading-12, the sample reading, the 1898 strip             |                      2 |
+| Periodical             |   12 | series, groups I to VII, group VIII in two                                        | both page readings of page-reading-13, the sample reading, 19 strips of the 1898 leaf |                      0 |
+| Bode's law             |    6 | the nine planets                                                                  | both page readings of page-reading-10, the sample reading                             |                      0 |
+| Logarithm              |    2 | five numbers and a row head                                                       | both page readings of page-reading-11, the sample reading                             |                      0 |
+| Solar, major planets   |   10 | symbol, name, distance, period, eccentricity, inclination in two, diameter        | both page readings of page-reading-16, GPT-6.3-Astra on crops of both printings       |                     16 |
+| Solar, periodic comets |   13 | name, period, greatest and least distance, inclination in two, perihelion passage | both page readings of page-reading-16, an enlarged crop of the head row               |                      2 |
+
+In page-reading-12 and page-reading-13 the Sonnet file of each table's column is a byte-for-byte copy of the Fable file, so it counts once. The same holds for the columns of page-reading-7, -10, -11, -16 and -17.
+
+All four readings of Paper's table set the 42 trade names alike and agree on 124 of the 126 size cells. GPT-6.3-Astra read enlarged crops of the two other cells' rows from both printings, in one call:
+
+- Post, Packet, writing: Opus and the sample reading read 18½ × 11½, Fable read 18½ × 11¼, and the 1898 strip left the last fraction open. Astra reads 18½ × 11½ in both printings, certain in the 1898 printing.
+- Pott, or Pot, writing: three readings read 15½ × 12½, and the 1898 strip left the last fraction open. Astra reads 15½ × 12½ in both printings, certain.
+
+Archive.org's text of the 1913 printing has Paper's table, with rows such as "Royal, Double Super", and the periodic table's title. Its OCR garbles the fractions, so it shows only that the 1913 printing keeps both tables.
+
+Both page readings and the sample reading of Periodical's table agree on the title, the bracketed line under it, the heads, the formulas and every series. Each series also agrees with at least two 1898 strips. The two strips that set series 12 run on into the note below the table and set the series itself alike. The one uncertain cell is the sample reading's "2[?]8" for Bi's weight, which the other readings set as 208. No cell needed a crop reading.
+
+All three readings of Bode's table agree on its 54 cells. GCIDE set Mercury's distance as 5.9 where the print sets 3.9, and closed the rule under the second row with "—-". All three readings of Logarithm's table agree on its 12 cells, and the print sets "1,000" where GCIDE set "1000", with a period after each row head. Archive.org's text of the 1913 printing keeps both: "where each distance (line third) is the sum of 4 and a" after Bode's table, and "0 1 2 3 4 Indices or logarithms." in Logarithm's. The later-additions register had marked Bode's table and Logarithm's "1000" as later text. The print sets both, so those two rows moved to the [retired rows](dictionary-audit-classification-2-retired.jsonl) with their reasons.
+
+Both page readings of Solar agree on every figure of both tables, and the record matched them. The Fable reading leaves out the symbol column and runs the dots of the Sun's empty cells into the leaders after its name, and the Opus reading leaves Neptune's second sign open. GPT-6.3-Astra read enlarged crops of the planets table from both printings, in one call. It sets every sign, figure, unit and dotted cell as the Opus reading and the record have them, and Neptune's signs as ♆ and ⯉, in both printings alike. The 16 cells the Fable reading lacks rest on the Opus reading and Astra's: nine symbols, the Sun's five dotted cells and the two units. The comets table's units rest on the Opus reading, which sets them over Encke's figures, and on an enlarged crop of its head row. Halley's perihelion passage keeps the record's 1835.9 where the print sets 1885.9, under the [decision](dictionary-audit-decisions.md) that rules the printed year a misprint.
+
+## Page check
+
+The database built from each landing has one table in Paper, Periodical, Law and Logarithm and two in Solar, with 46 header cells with `scope` in Paper's and 21 in Periodical's, and no later-text mark inside any table. The macOS dictionary source sets Paper's and Periodical's tables each in a `div`, and its XML is well formed. A development server and an isolated headless browser showed the five entries at 390 and 1440 pixels wide, and the page itself never overflows.
+
+| Table                | At 390 pixels                   | At 1440 pixels                                |
+| -------------------- | ------------------------------- | --------------------------------------------- |
+| Paper                | scrolls, 428 pixels wide in 335 | fits                                          |
+| Periodical           | scrolls, 524 in 358             | fits                                          |
+| Bode's law           | scrolls, 493 in 358             | fits                                          |
+| Logarithm            | fits                            | fits                                          |
+| Solar, major planets | scrolls, 645 in 358             | scrolls by 5 pixels, 645 wide in a 640 column |
+
+The trade names, series numbers, planets and comets stand in bold as row heads, the formulas show their subscripts, and Solar's signs show in the page's fonts.
+
+## Held
+
+Five entries keep GCIDE's table markup, each with a hold in group 12.
+
+- **Element** (`page-reading-7-Element-table`). The print on file sets 75 elements over two pages, each with its symbol and one atomic weight, and all three page readings agree on every cell. The ledger holds that transcription. The 1913 printing revised the table: archive.org's text of it shows two columns of weights, on oxygen 16 and on hydrogen 1, and an argon row the earlier page lacks. The record's table is a partial copy of the 1913 one. Its first 15 rows carry both weights, Argon's as the 1913 printing sets them, and its other 65 rows set only a name and a symbol. It also adds astatine, einsteinium and fermium and a third column on carbon 12, all later. The register marks the whole table later, which covers the 1913 rows as well. The rows of the 1913 table wait on a reading of its page.
+- **Type** (`printed-tables-2-Type-specimens`). The print sets specimens: ten faces, each name in its own face, fourteen sizes, each alphabet in its own size and cut shorter as the size grows, and a captioned diagram of the point system. A table of text cannot show them, so the question is their form. The register marks the diagram's labels as later, although the print sets them, and that row goes with whichever form returns.
+- **Hindu calendar, Legislature and Perpetual calendar** (`printed-tables-2-Hindu-calendar-table`, `printed-tables-2-Legislature-table`, `printed-tables-2-Perpetual-calendar-table`). These are 1913 Supplement tables, and no printed page of them is at hand. The downloaded pages of the 1907 printing's supplement do not reach them. Archive.org's text of the 1913 printing shows Legislature's table with cells the record leaves empty, such as Austria's upper house, the Herrenhaus.
+
+## Remaining
+
+How many printed tables the record lacks altogether is unknown, because no pass has searched the page readings for tables.

@@ -32,7 +32,7 @@ const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
 const BUILD_META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
 const PROGRESS_EVERY = 10000;
 // Bump when parser/build output semantics change to force a rebuild.
-const PARSER_VERSION = 45;
+const PARSER_VERSION = 48;
 
 interface BuildMetadata {
   parserVersion: number;
@@ -767,7 +767,8 @@ function writeDatabase(sourceData: Map<string, string>, keys: ReadonlyArray<stri
         if (rawHtml === undefined) continue;
 
         const entry = parseEntry(key, rawHtml, references.resolve);
-        markLaterAdditions(entry, laterAdditions.get(key) ?? []);
+        for (const { owner, text } of markLaterAdditions(entry, laterAdditions.get(key) ?? []))
+          console.warn(`Later text in "${key}" at ${owner} marks nothing: ${text}`);
         insert.run({
           $key: entry.key,
           $normalizedKey: normalizeLookup(decodeEntryKey(entry.key)),
