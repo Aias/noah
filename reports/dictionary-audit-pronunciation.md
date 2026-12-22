@@ -245,6 +245,8 @@ The page often prints only the end of a respelling, as in Harbingered's "(-jẽr
 
 Two random samples of 40 fields were compared with enlarged crops of both printings. The letters and marks of all 80 match. Of the 30 forms with an accent, 29 have the printed weight. The other is Backsettler, whose accent the two readers weigh differently, and its row is open. The heading of Overcarking also waits, because one reader is not certain of its first accent.
 
+The [ledger of whole respellings](dictionary-audit-pronunciation-whole-respellings.jsonl) has a row for each of 36 abbreviated fields whose `data-full` opens differently from a related word on the page. 29 take the syllables of the related word, as Harbinger takes "här′" from Harberous. The other 7 stay as they are. Clotheshorse, Clothesline and Gaper follow one of the two respellings that the page prints for Clothes and Gape. Depraver agrees with Deprave, and Radiate-veined agrees with the adjective Radiate. Distillate and Statuesque have an extra alternative that GCIDE gives. The ledger also has the accent weights of Headfirst, "(hĕdˊfẽrst′)", and the corrected headings of Heliocentrical and the adjective Linsey-woolsey.
+
 ## Limits and remaining work
 
 - 63 printed pronunciations are not yet in the record: 50 that could hide a missed mark or do not line up with the headword, and 13 where the readers differ. Most wait on the weight of an accent, on an entry that holds several headwords, or on a second reader for a reading that only one gives.

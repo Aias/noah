@@ -80,3 +80,4 @@ The print sets a comma after the headword, or after its pronunciation, before th
 - The page readers do not tell a heavy accent from a light one. A headword whose accents are in the right places with the wrong weights is found only when the weights cannot be right together. A word with one heavy and one light accent exchanged would not be found.
 - Where the two weight readings differ, or the thickness reading was not certain and differs, the headword stays as it is.
 - Run-on headwords inside an entry, such as derived words after a dash, are not covered.
+- The pass treats two heavy accents in one word as an error, and it gave 469 of these headwords a light accent and a heavy one. Some compounds print two heavy accents. GPT-6.3-Astra and Opus 5.6 read both accents of Lignum-vitae, Linsey-woolsey and Merry-andrew as heavy on the 1898 printing, and the record follows them. The other changed headwords of this kind have not been read again.
