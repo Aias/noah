@@ -71,7 +71,10 @@ describe('preprocess', () => {
     expect(law && text(law.content)).toContain('unknown elements. TABLE OF THE PERIODIC LAW');
   });
 
-  test('sets the printed tables of Law, Logarithm and Solar in table markup', () => {
+  test('sets the printed tables of Element, Law, Logarithm and Solar in table markup', () => {
+    const element = cheerio.load(preprocess(sourceHtml('Element')));
+    expect(element('caption').text()).toBe('THE ELEMENTS.[From the 1907 printing.]');
+    expect(element('tbody th[scope="row"]')).toHaveLength(79);
     const law = cheerio.load(preprocess(sourceHtml('Law')));
     expect(law('thead th[scope="col"]')).toHaveLength(9);
     expect(law('tbody tr').last().children().first().text()).toBe('3.9');
@@ -742,12 +745,14 @@ test('keeps an explicitly scoped compound and its continuation in its numbered s
   });
 });
 
-test('keeps Agreement synonyms after both subsenses and Amethyst compounds in sense one', () => {
+test('names the sense of Agreement synonyms and keeps Amethyst compounds in sense one', () => {
   const agreement = parseEntry('Agreement', sourceHtml('Agreement')).homographs[0];
   const third = agreement.content.find((block) => block.kind === 'sense' && block.number === '3.');
   if (third?.kind !== 'sense') throw new Error('Missing Agreement sense three');
   expect(third.content.filter((block) => block.kind === 'sense')).toHaveLength(2);
-  expect(third.content.some((block) => block.kind === 'synonyms')).toBe(true);
+  expect(agreement.content.find((block) => block.kind === 'synonyms')).toMatchObject({
+    ownerSense: '3.',
+  });
 
   const amethyst = parseEntry('Amethyst', sourceHtml('Amethyst')).homographs[0];
   const first = amethyst.content.find((block) => block.kind === 'sense' && block.number === '1.');
@@ -936,17 +941,27 @@ test('retains mixed compound heading spans without widening their emphasis', () 
   );
 });
 
-test('references an earlier note owner without changing source order', () => {
+test.each([
+  ['note', 'note'],
+  ['syn', 'synonyms'],
+])('names an earlier owner of a %s without changing source order', (className, kind) => {
   const blocks = content(
-    '<div class="sn">1.</div><div class="def">First.</div><div class="sn">2.</div><div class="def">Second.</div><div class="sn">3.</div><div class="def">Third.</div><div class="note" data-scope="sense:2">About the second meaning.</div>'
+    `<div class="sn">1.</div><div class="def">First.</div><div class="sn">2.</div><div class="def">Second.</div><div class="sn">3.</div><div class="def">Third.</div><div class="${className}" data-scope="sense:2">About the second meaning.</div>`
   );
-  expect(blocks.map((block) => block.kind)).toEqual(['sense', 'sense', 'sense', 'note']);
-  expect(blocks[3]).toEqual({
-    kind: 'note',
-    html: 'About the second meaning.',
-    ownerSense: '2.',
-  });
+  expect(blocks.map((block) => block.kind).slice(0, 3)).toEqual(['sense', 'sense', 'sense']);
+  expect(blocks.slice(3)).toMatchObject([
+    { kind, html: 'About the second meaning.', ownerSense: '2.' },
+  ]);
   expect(text(blocks)).toBe('1.First.2.Second.3.Third.About the second meaning.');
+});
+
+test('sets a closing synonym list and its usage below the senses', () => {
+  const blocks = content(
+    '<div class="sn">1.</div><div class="def">First.</div><div class="syn">Of the first.</div><div class="sn">2.</div><div class="sd">(a)</div><div class="def">Second.</div><div class="syn" data-scope="sense">Of the second.</div><div class="syn">Of the word.</div><div class="usage">Comparison.</div>'
+  );
+  expect(blocks.map((block) => block.kind)).toEqual(['sense', 'sense', 'synonyms', 'usage']);
+  expect(text(blocks.slice(0, 1))).toBe('1.First.Of the first.');
+  expect(text(blocks.slice(1, 2))).toBe('2.(a)Second.Of the second.');
 });
 
 test('retains separators around unknown alternate-header pronunciations', () => {

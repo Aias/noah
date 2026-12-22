@@ -14,10 +14,10 @@ export type HeaderPart =
 
 export type InlineBlock =
   | {
-      kind: 'text' | 'definition' | 'etymology' | 'forms' | 'synonyms' | 'usage' | 'label';
+      kind: 'text' | 'definition' | 'etymology' | 'forms' | 'usage' | 'label';
       html: InlineHTML;
     }
-  | { kind: 'note'; html: InlineHTML; ownerSense?: string };
+  | { kind: 'note' | 'synonyms'; html: InlineHTML; ownerSense?: string };
 
 export interface Quotation {
   kind: 'quotation';

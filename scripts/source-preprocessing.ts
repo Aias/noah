@@ -165,16 +165,10 @@ export function loadPreprocessedDocument(
         continue;
       if (
         normalizedName === 'data-scope' &&
-        (attributeValue === 'homograph' || attributeValue === 'sense') &&
-        (hasClass(el, 'syn') ||
-          hasClass(el, 'note') ||
-          (hasClass(el, 'cs') && attributeValue === 'sense'))
-      )
-        continue;
-      if (
-        normalizedName === 'data-scope' &&
-        hasClass(el, 'note') &&
-        /^sense:\d+$/.test(attributeValue)
+        (hasClass(el, 'cs')
+          ? attributeValue === 'sense'
+          : (hasClass(el, 'syn') || hasClass(el, 'note')) &&
+            /^(?:homograph|sense(?::\d+)?)$/.test(attributeValue))
       )
         continue;
       if (

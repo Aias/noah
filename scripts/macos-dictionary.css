@@ -37,6 +37,15 @@ a {
   color: inherit;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+img:not(.inline) {
+  display: block;
+}
+
 .homograph {
   margin-bottom: 2em;
 }

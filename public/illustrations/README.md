@@ -53,3 +53,41 @@ The unchanged 202 × 390 pixel crop of the 2320 × 3256 pixel scan is bounded by
 `ionic-type-specimen.png` is the heavy-faced type specimen following _Ionic type_ in _Webster’s International Dictionary_ (1907), printed page 787, [Internet Archive scan n892](https://archive.org/download/webstersinternat01webs/page/n892.jpg?scale=1).
 
 The unchanged 341 × 33 pixel crop of the 2399 × 3371 pixel scan is bounded by (854, 2424) and (1195, 2457). It preserves the complete sentence “This is Nonpareil Ionic.” The pointing hand is outside the crop and remains separate in the entry. This is a related-edition facsimile specimen, not a digital typeface or a claim about physical point size.
+
+## Type
+
+`type-faces.png`, `type-sizes.png` and `type-point-system.png` are the type specimens under _Type_ in _Webster’s International Dictionary_, Volume II (1895), printed page 1558, [Internet Archive scan n605](https://archive.org/download/webstersinternat02websuoft/page/n605.jpg?scale=1). They show ten typefaces, each name in its own face, then the alphabet in fourteen sizes, then the body of each size in the point system.
+
+The unchanged crops of the 2320 × 3256 pixel scan are bounded by (862, 1900) and (1545, 2164), by (862, 2483) and (1545, 3046), and by (1584, 735) and (2222, 1715), respectively. The entry gives each image two thirds of its pixel size, which keeps the page's proportion between a specimen and the text around it. The diagram's printed caption is text in the entry.
+
+The audit's page readings used the same scan. The audit's sources list one copy of this volume in the 1907 printing, at HathiTrust, which refuses scripted downloads. The text search of the scanned 1913 printing finds the same blocks: face names, alphabets and diagram labels.
+
+## Lines that name their own type
+
+Each image is a line of _Webster’s International Dictionary_ set in the type that it names, such as “This line is printed in minion type.” Pages 31 to 926 are in Volume I, in the 1907 printing, and pages 981 to 1293 are in Volume II, in the 1895 printing. The audit's page readings used the same scans.
+
+The crops are unchanged. Their bounds are pixels of a scan of 2399 × 3371 pixels in Volume I and 2320 × 3256 pixels in Volume II, or 2346 × 3250 pixels for n28. The rules between the columns are about 700 pixels apart in both volumes, so the entry gives each image two thirds of its pixel size, as under _Type_. The pointing hand before a line is text in the entry. Diamond's line runs over to a second line of the column and takes two crops.
+
+| Image                              | Entry       | Page | Scan                                                                                  | Bounds                     |
+| ---------------------------------- | ----------- | ---- | ------------------------------------------------------------------------------------- | -------------------------- |
+| `type-specimen-agate.png`          | Agate       | 31   | [n136](https://archive.org/download/webstersinternat01webs/page/n136.jpg?scale=1)     | (190, 2742), (707, 2778)   |
+| `type-specimen-bold-faced.png`     | Bold-faced  | 163  | [n268](https://archive.org/download/webstersinternat01webs/page/n268.jpg?scale=1)     | (853, 598), (1373, 630)    |
+| `type-specimen-bourgeois.png`      | Bourgeois   | 171  | [n276](https://archive.org/download/webstersinternat01webs/page/n276.jpg?scale=1)     | (199, 2560), (766, 2605)   |
+| `type-specimen-brevier.png`        | Brevier     | 180  | [n285](https://archive.org/download/webstersinternat01webs/page/n285.jpg?scale=1)     | (330, 1039), (818, 1076)   |
+| `type-specimen-brilliant.png`      | Brilliant   | 182  | [n287](https://archive.org/download/webstersinternat01webs/page/n287.jpg?scale=1)     | (265, 988), (605, 1011)    |
+| `type-specimen-clarendon.png`      | Clarendon   | 262  | [n367](https://archive.org/download/webstersinternat01webs/page/n367.jpg?scale=1)     | (244, 1657), (734, 1694)   |
+| `type-specimen-diamond-first.png`  | Diamond     | 406  | [n511](https://archive.org/download/webstersinternat01webs/page/n511.jpg?scale=1)     | (916, 2914), (1267, 2940)  |
+| `type-specimen-diamond-second.png` | Diamond     | 406  | [n511](https://archive.org/download/webstersinternat01webs/page/n511.jpg?scale=1)     | (852, 2937), (951, 2956)   |
+| `type-specimen-emerald.png`        | Emerald     | 484  | [n589](https://archive.org/download/webstersinternat01webs/page/n589.jpg?scale=1)     | (1623, 524), (2197, 555)   |
+| `type-specimen-english.png`        | English     | 493  | [n598](https://archive.org/download/webstersinternat01webs/page/n598.jpg?scale=1)     | (184, 2556), (803, 2614)   |
+| `type-specimen-extended.png`       | Extend      | 531  | [n636](https://archive.org/download/webstersinternat01webs/page/n636.jpg?scale=1)     | (187, 1348), (640, 1382)   |
+| `type-specimen-german-text.png`    | German      | 622  | [n727](https://archive.org/download/webstersinternat01webs/page/n727.jpg?scale=1)     | (1676, 1908), (2061, 1948) |
+| `type-specimen-gothic.png`         | Gothic      | 640  | [n745](https://archive.org/download/webstersinternat01webs/page/n745.jpg?scale=1)     | (1683, 2257), (2022, 2289) |
+| `type-specimen-long-primer.png`    | Long primer | 867  | [n972](https://archive.org/download/webstersinternat01webs/page/n972.jpg?scale=1)     | (1606, 1086), (2193, 1131) |
+| `type-specimen-minion.png`         | Minion      | 926  | [n1031](https://archive.org/download/webstersinternat01webs/page/n1031.jpg?scale=1)   | (1666, 699), (2144, 736)   |
+| `type-specimen-nonpareil.png`      | Nonpareil   | 981  | [n28](https://archive.org/download/webstersinternat02websuoft/page/n28.jpg?scale=1)   | (177, 867), (750, 900)     |
+| `type-specimen-pearl.png`          | Pearl       | 1055 | [n102](https://archive.org/download/webstersinternat02websuoft/page/n102.jpg?scale=1) | (894, 306), (1363, 331)    |
+| `type-specimen-pica.png`           | Pica        | 1082 | [n129](https://archive.org/download/webstersinternat02websuoft/page/n129.jpg?scale=1) | (985, 2425), (1545, 2479)  |
+| `type-specimen-small-pica.png`     | Pica        | 1082 | [n129](https://archive.org/download/webstersinternat02websuoft/page/n129.jpg?scale=1) | (930, 2646), (1544, 2694)  |
+| `type-specimen-great-primer.png`   | Primer      | 1137 | [n184](https://archive.org/download/webstersinternat02websuoft/page/n184.jpg?scale=1) | (1520, 2564), (2098, 2638) |
+| `type-specimen-script.png`         | Script      | 1293 | [n340](https://archive.org/download/webstersinternat02websuoft/page/n340.jpg?scale=1) | (170, 2442), (723, 2509)   |

@@ -112,8 +112,8 @@ describe('source typography', () => {
     expect(prussia.text()).toContain('Abgeordnetenhaus');
   });
 
-  test.each(['Hindu calendar', 'Type'])('%s does not invent table cells', (key) => {
-    const $ = sourceDocument(key);
+  test('Hindu calendar does not invent table cells', () => {
+    const $ = sourceDocument('Hindu calendar');
     expect($('table, td, th')).toHaveLength(0);
     expect($('pre.table').length).toBeGreaterThan(0);
   });
@@ -124,13 +124,6 @@ describe('source typography', () => {
     expect($('pre').text()).toContain('\n 1 Tishri');
     expect($('pre').text()).toContain('5661');
     expect($('pre').text()).toContain('5696');
-  });
-
-  test('preserves row boundaries when cell boundaries are unavailable', () => {
-    const $ = sourceDocument('Type');
-    expect($('pre.table .row')).toHaveLength(19);
-    expect($('pre.table').text()).toContain('Great primer . . . abcdefghijklmnopqrstuvwxyz \n');
-    expect($('td')).toHaveLength(0);
   });
 
   test('does not interpret transliteration markers as table rows', () => {
