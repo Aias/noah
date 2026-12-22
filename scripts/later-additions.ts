@@ -98,12 +98,12 @@ function* blockFields(blocks: ReadonlyArray<LexicalBlock>, path: string): Genera
 
 function* entryFields(entry: DictionaryEntry): Generator<Field> {
   for (const [index, homograph] of entry.homographs.entries()) {
-    for (const [part, header] of homograph.header.entries()) {
-      const path = `/homographs/${index}/header/${part}`;
-      if ('html' in header)
-        yield { path, html: header.html, write: (html) => (header.html = html) };
-      else yield { path, text: header.text, flag: () => (header.later = true) };
-    }
+    for (const [part, header] of homograph.header.entries())
+      yield {
+        path: `/homographs/${index}/header/${part}`,
+        html: 'text' in header ? escapeHtml(header.text) : header.html,
+        write: (html) => (header.html = html),
+      };
     yield* blockFields(homograph.content, `/homographs/${index}/content`);
   }
 }

@@ -124,6 +124,8 @@ Nine homographs move to the key that the page prints. The noun Skim was filed as
 
 Printed-labels compares the part of speech of each homograph with the label that both page readings print, and then reads the printed label itself on an enlarged crop, without the record or the readings in view. 370 homographs take the printed label. 62 had "transitive verb" for a printed "v. i.", such as Creep, Slide and Think, and 42 had the reverse, such as Upbraid and Cajole. 57 adjectives were called nouns, such as Pulpy and Euclidian, and 43 nouns were called adjectives, such as Heritage and Promise. 109 had no label, such as Capitol, Notion and Visitor. Most of these are typing errors: of the 363 that Gutenberg's 1913 text has, it sets a wrong label in 241 and none in 101. Magnetize's verb form is "present participle and verbal noun" again, where the typists had "prep. & adv.", and the references to Laud at Laud and Laudable and to Slide at Slidder and Sliddery name the verb as the page does. Three homographs keep their label because the printed one contradicts the definition: Pliancy has a printed "a.", and Stenostome and Rachiodont have a printed "n."
 
+Label-marks gives the Supplement entry Puttee its printed "n.", which the record lacked.
+
 ## Marks that the print lacks
 
 The ‖ before a heading flags a foreign word. Seven more English entries lose one that neither page reading nor Gutenberg has: Akinesic, Anæsthetic, Anæsthetize, Antaphrodisiac, Antacid, Dead beat and Fructiferous. Anilinism, Knockout and "Floating charge, Lien, etc.", from the Supplement, lose one that Gutenberg lacks. Homeless, Intern and Jawbone lose it from entries that only GCIDE has.

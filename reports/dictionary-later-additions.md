@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,182 rows over 10,153 keys.
+17,645 rows over 10,531 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
 | `wordnet`            |    34 |     63 |     97 |
 | `gcide-editor`       |    33 |    185 |    218 |
 | `supplement-1913`    | 3,496 |  4,483 |  7,979 |
-| `later-unattributed` | 2,067 |  6,568 |  8,635 |
+| `later-unattributed` | 2,067 |  7,031 |  9,098 |
 | `uncertain`          |    65 |    153 |    218 |
 | `modernized`         |     0 |     35 |     35 |
-| total                | 5,695 | 11,487 | 17,182 |
+| total                | 5,695 | 11,950 | 17,645 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,487 span rows, 11,479 have an `owner` pointer and 8 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,950 span rows, 11,942 have an `owner` pointer and 8 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -119,9 +119,9 @@ Some Supplement text had no row. A search of the record for each book 670 paragr
 
 ## Display
 
-The site and the macOS dictionary mark the register's `wordnet`, `gcide-editor` and `later-unattributed` text as added after 1913, under the user's ruling of 2026-12-13. `scripts/later-additions.ts` applies the marks when the database is built, so `src/dict.jsonl` stays free of them. A span row marks its run inside its field, with a tinted `<span class="later">` around inline text and a `data-later` flag on a headword or quotation whose words it covers in full. An entry row puts "Added after 1913" under the entry's title. `supplement-1913` text is printed and `uncertain` text is unsettled, so neither is marked. Later words GCIDE set inside printed text stay in place under ordinary span rows, under the user's ruling of 2026-12-21, so hiding the marked words gives the 1913 text and showing them gives the digitization's additions. A row with `later` keeps GCIDE's wording for a place where the record sets the printed words, and it marks nothing.
+The site and the macOS dictionary mark the register's `wordnet`, `gcide-editor` and `later-unattributed` text as added after 1913, under the user's ruling of 2026-12-13. `scripts/later-additions.ts` applies the marks when the database is built, so `src/dict.jsonl` stays free of them. A span row marks its run inside its field, with a tinted `<span class="later">` around inline text and a `data-later` flag on a quotation whose words it covers in full. An entry row puts "Added after 1913" under the entry's title. `supplement-1913` text is printed and `uncertain` text is unsettled, so neither is marked. Later words GCIDE set inside printed text stay in place under ordinary span rows, under the user's ruling of 2026-12-21, so hiding the marked words gives the 1913 text and showing them gives the digitization's additions. A row with `later` keeps GCIDE's wording for a place where the record sets the printed words, and it marks nothing.
 
-A span row marks exactly its `text` in its field, and the build prints a warning for each row it cannot place. Miserly's synonym list sets "avaricious" twice, and the row's `occurrence` names GCIDE's. A header part and a sense number take a mark only as a whole, so a row on one covers it in full. A row on a quotation's author line marks its exact words, as Breathe's "[The Lay of the Last Minstrel]" after the printed "Sir W. Scott", and the quotation takes its own row where its words are later too. A sense number or letter GCIDE added, such as Aconitic's "1." or the "(a)" GCIDE gave Honor's printed definition, is marked on the number. A marked run carries the punctuation its removal must take, so hiding the marked text gives the printed punctuation.
+A span row marks exactly its `text` in its field, and the build prints a warning for each row it cannot place. Miserly's synonym list sets "avaricious" twice, and the row's `occurrence` names GCIDE's. A row on a heading or a part of speech marks its exact words. 462 labels say more than the printed one, and GCIDE's word is marked in each: "proper" in "proper noun" where the page prints "n.", or "predicative" in "past participle and predicative adjective" where it prints "p. p. & a." A sense number takes a mark only as a whole, so a row on one covers it in full. A row on a quotation's author line marks its exact words, as Breathe's "[The Lay of the Last Minstrel]" after the printed "Sir W. Scott", and the quotation takes its own row where its words are later too. A sense number or letter GCIDE added, such as Aconitic's "1." or the "(a)" GCIDE gave Honor's printed definition, is marked on the number. A marked run carries the punctuation its removal must take, so hiding the marked text gives the printed punctuation.
 
 ## Using the file
 

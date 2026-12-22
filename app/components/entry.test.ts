@@ -46,6 +46,38 @@ test('a credit marks its later words inside the author link', () => {
   expect(credit.find('.later').text()).toBe(' (Aeneid, vi. 417)');
 });
 
+test('a label marks its later word', () => {
+  const $ = cheerio.load(
+    renderToStaticMarkup(
+      createElement(EntryView, {
+        entry: {
+          key: 'Brazilian',
+          slug: 'brazilian',
+          homographs: [
+            {
+              headword: 'Bra-zil′ian',
+              alternateHeadwords: [],
+              pronunciation: null,
+              partOfSpeech: 'proper adjective',
+              header: [
+                { kind: 'headword', text: 'Bra-zil′ian' },
+                {
+                  kind: 'partOfSpeech',
+                  text: 'proper adjective',
+                  html: '<span class="later">proper </span>adjective',
+                },
+              ],
+              content: [],
+            },
+          ],
+        },
+      })
+    )
+  );
+  expect($('header').text()).toBe('Bra-zil′ian proper adjective');
+  expect($('header .later').text()).toBe('proper ');
+});
+
 test('A per se keeps its etymology on the compound line', () => {
   const $ = rendered('A');
   const heading = $('strong')

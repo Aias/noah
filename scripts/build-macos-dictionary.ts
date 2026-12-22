@@ -76,7 +76,7 @@ function renderHeader(
       const space = index > 0 && !/^[,.;:!?)]/.test(value) ? ' ' : '';
       if ('text' in part) {
         const tag = part.kind === 'headword' ? 'h2' : 'span';
-        return `${space}<${tag} class="${part.kind}"${part.later ? LATER_ATTRIBUTES : ''}>${escapeXml(part.text)}</${tag}>`;
+        return `${space}<${tag} class="${part.kind}">${part.html ? contentHtml(part.html, entryId, entriesBySlug) : escapeXml(part.text)}</${tag}>`;
       }
       const tag =
         part.kind === 'forms' || /<(?:table|pre|div|blockquote)\b/.test(part.html) ? 'div' : 'span';
