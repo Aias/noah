@@ -1,6 +1,6 @@
 # Printed tables
 
-Six printed tables in five entries stand whole in native table markup, where the print sets them: Paper's table of trade names and sizes, Periodical's table of the periodic law, Bode's law under Law, the table of indices and numbers in Logarithm's note, and Solar's tables of the major planets and the periodic comets. The record lacked Paper's table, kept only the title, heads and group I column of Periodical's, and set the other four in GCIDE's preformatted text. The owner's ruling of 21 December 2026 on printed tables settles them, and the two holds that waited on it are closed. Four other entries keep GCIDE's tables, each with a hold that names its question. The [ledger](dictionary-audit-printed-tables.jsonl) has a row for each of the ten entries with its readings, and for each restored table its markup, the markup it replaces and the register rows it changes.
+Seven printed tables in six entries stand whole in native table markup, where the print sets them: Paper's table of trade names and sizes, Periodical's table of the periodic law, Bode's law under Law, the table of indices and numbers in Logarithm's note, Solar's tables of the major planets and the periodic comets, and Element's table of the elements. The record lacked Paper's table, kept only the title, heads and group I column of Periodical's, and set the other five in GCIDE's preformatted text. The owner's rulings of 21 and 22 December 2026 settle them, and the three holds on these tables are closed. Three other entries keep GCIDE's tables, each with a hold that names its question. The [ledger](dictionary-audit-printed-tables.jsonl) has a row for each of the ten entries with its readings, and for each restored table its markup, the markup it replaces and the register rows it changes.
 
 ## Markup
 
@@ -58,6 +58,14 @@ The database built from each landing has one table in Paper, Periodical, Law and
 
 The trade names, series numbers, planets and comets stand in bold as row heads, the formulas show their subscripts, and Solar's signs show in the page's fonts.
 
+## Element
+
+Element's table is that of the 1907 printing: 75 rows from Aluminium to Zirconium, each with a symbol and one atomic weight. Its caption adds "[From the 1907 printing.]" to the printed title. The owner's ruling of 22 December 2026 asked first for the table of the 1913 printing, which has other weights in two columns, on oxygen 16 and on hydrogen 1. That page is closed, and its public text search shows a few lines around a name. It gives both weights of 24 rows that the record lacked, such as Gold's 197.2 and 195.7. With the record's own 15, Aluminium to Chromium, 39 rows are known whole. The text has lost both weights of nine rows (Cobalt, Columbium, Helium, Iron, Krypton, Magnesium, Osmium, Titanium and Tungsten) and one weight of Lead, Lithium, Oxygen, Rubidium and Thulium. In the rows of Gadolinium, Rhodium and Ytterbium the weight on hydrogen 1 fits only as a rounded number, so they do not count. The other rows are garbled or do not come up. A table with weights from both printings would mix two scales and two sets of measurements, so the complete older table stands.
+
+All three page readings of the 1907 scan agree on every cell. Crops of both pages show the same 75 rows, the italics of the Latin names and the small capitals of the names after "See". The three "See" rows have no weight in print. The [ledger](dictionary-audit-printed-tables.jsonl) keeps the 1913 rows with the search and the words that show each one, and the [printing variants](dictionary-printing-variants.jsonl) show the change at Copper to Erbium.
+
+GCIDE's own words stay in the table, marked as later: the rows Astatine, Europium, Einsteinium and Fermium (whose symbol GCIDE typed as iron's "Fe"), the head "C=12.000" with carbon's 12.000, and "(now Beryllium)" after Glucinum. So do its sentences on isotopes in the note above the table. Without the marked words the note and the table read as printed. GCIDE's reference "(see Beryllium)" at Columbium is an error and is gone. The 1913 text shows Erbium and Fluorine on consecutive lines, so Europium between them is GCIDE's. The eight other rows that GCIDE's table has and the 1907 table lacks are elements known by 1913, and they leave with the partial copy.
+
 ## Type specimens
 
 Type's three blocks of specimens are not tables of text, and the owner's ruling of 22 December 2026 shows them as crops of the printed page. The ten face names stand each in its own face, from "Old English. Black Letter." to "Typewriter. Script." The alphabets stand in fourteen sizes from Brilliant to Great primer, and the page cuts them shorter from Small pica on: to x, v, s, o and n. The diagram of the point system has 21 bars, from 1 American to 20 Paragon. GCIDE had set all fourteen alphabets from a to z and the diagram as loose labels with a stroke for each bar.
@@ -74,9 +82,8 @@ The Brilliant line is legible at both widths. On the dark theme the crops keep t
 
 ## Held
 
-Four entries keep GCIDE's table markup, each with a hold in group 12.
+Three entries keep GCIDE's table markup, each with a hold in group 12.
 
-- **Element** (`page-reading-7-Element-table`). The print on file sets 75 elements over two pages, each with its symbol and one atomic weight, and all three page readings agree on every cell. The ledger holds that transcription. The 1913 printing revised the table: archive.org's text of it shows two columns of weights, on oxygen 16 and on hydrogen 1, and an argon row the earlier page lacks. The record's table is a partial copy of the 1913 one. Its first 15 rows carry both weights, Argon's as the 1913 printing sets them, and its other 65 rows set only a name and a symbol. It also adds astatine, einsteinium and fermium and a third column on carbon 12, all later. The register marks the whole table later, which covers the 1913 rows as well. The rows of the 1913 table wait on a reading of its page.
 - **Hindu calendar, Legislature and Perpetual calendar** (`printed-tables-2-Hindu-calendar-table`, `printed-tables-2-Legislature-table`, `printed-tables-2-Perpetual-calendar-table`). These are 1913 Supplement tables, and no printed page of them is at hand. The downloaded pages of the 1907 printing's supplement do not reach them. Archive.org's text of the 1913 printing shows Legislature's table with cells the record leaves empty, such as Austria's upper house, the Herrenhaus.
 
 ## Remaining

@@ -71,7 +71,10 @@ describe('preprocess', () => {
     expect(law && text(law.content)).toContain('unknown elements. TABLE OF THE PERIODIC LAW');
   });
 
-  test('sets the printed tables of Law, Logarithm and Solar in table markup', () => {
+  test('sets the printed tables of Element, Law, Logarithm and Solar in table markup', () => {
+    const element = cheerio.load(preprocess(sourceHtml('Element')));
+    expect(element('caption').text()).toBe('THE ELEMENTS.[From the 1907 printing.]');
+    expect(element('tbody th[scope="row"]')).toHaveLength(79);
     const law = cheerio.load(preprocess(sourceHtml('Law')));
     expect(law('thead th[scope="col"]')).toHaveLength(9);
     expect(law('tbody tr').last().children().first().text()).toBe('3.9');

@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,665 rows over 10,546 keys.
+17,674 rows over 10,546 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
 | `wordnet`            |    36 |     63 |     99 |
 | `gcide-editor`       |    37 |    188 |    225 |
 | `supplement-1913`    | 3,495 |  4,484 |  7,979 |
-| `later-unattributed` | 2,077 |  7,033 |  9,110 |
-| `uncertain`          |    64 |    153 |    217 |
-| `modernized`         |     0 |     35 |     35 |
-| total                | 5,709 | 11,956 | 17,665 |
+| `later-unattributed` | 2,077 |  7,042 |  9,119 |
+| `uncertain`          |    64 |    151 |    215 |
+| `modernized`         |     0 |     37 |     37 |
+| total                | 5,709 | 11,965 | 17,674 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,956 span rows, 11,948 have an `owner` pointer and 8 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,965 span rows, 11,957 have an `owner` pointer and 8 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -150,3 +150,5 @@ Inserted-text-3 registers later text that the third reading and the pronunciatio
 [Later-words-in-place](dictionary-audit-later-words-in-place.md) applies the user's ruling of 2026-12-21 that later words stay in place and marked where taking them out keeps the printed text. Earlier batches had taken GCIDE's words out of printed clauses, sentence ends and etymologies and left 1,175 rows with `later`. For 962 of them the words return to the record where GCIDE set them, and each becomes one marked span row for each run, 993 rows in all, whose `text` is the run's words. 96 rows keep `later` because GCIDE's words take the place of printed words, a printed capital or a printed mark. 117 keep it because the words cannot stand in place or cannot be marked. Of these, 80 stand in their owner more often than the register has rows for them, 21 repeat a word the print sets once between commas, 3 sit in compound headings, and 7 come with a change GCIDE made to the printed words beside them. The other 6 fail single checks, among them Luny's "and looney", which would make that search name ambiguous. Rows with `later` whose printed stretch a returned run now divides take the record's words for that stretch. Palometa's row ran across the printed period after "pompano" and is split there. The batch closes 17 holds on later words in an etymology or at the end of a printed sentence and gives 5 others new questions.
 
 Form-respellings settles the 24 entries that match no page and had no row, or only an `uncertain` one. 15 are GCIDE's own entries for a word that the page prints as a compound or under another spelling, such as Gum tree, Kinfolk and Papaya, and take an entry row by the source tags of their paragraph. Toxine takes one too, because neither page reading nor the text search of the 1913 printing has it. Kaaba is printed with only "See Caaba.", so its `uncertain` row gives way to rows for the copy that GCIDE set there. Puttee's `supplement-1913` row gives way to rows in the same manner. The other seven are printed words that need no row, such as Obiter dictum under Obiter.
+
+Element-table replaces the row that marked Element's whole table. The table of the 1907 printing stands there, and nine rows mark what is not in it or in the printed note: GCIDE's sentences on isotopes, its rows for Astatine, Europium, Einsteinium and Fermium, its carbon-12 column, its remark at Glucinum, and the caption's label, which is the audit's own. Two `modernized` rows keep its names for Aluminium and Cæsium.
