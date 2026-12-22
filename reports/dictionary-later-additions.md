@@ -4,19 +4,19 @@
 
 ## Counts
 
-16,800 rows over 10,104 keys.
+16,815 rows over 10,104 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
 | `wordnet`            |    34 |     69 |    103 |
-| `gcide-editor`       |    36 |    191 |    227 |
-| `supplement-1913`    | 3,488 |  4,212 |  7,700 |
-| `later-unattributed` | 2,069 |  6,445 |  8,514 |
+| `gcide-editor`       |    36 |    189 |    225 |
+| `supplement-1913`    | 3,488 |  4,246 |  7,734 |
+| `later-unattributed` | 2,069 |  6,428 |  8,497 |
 | `uncertain`          |    67 |    156 |    223 |
 | `modernized`         |     0 |     33 |     33 |
-| total                | 5,694 | 11,106 | 16,800 |
+| total                | 5,694 | 11,121 | 16,815 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,106 span rows, 11,097 have an `owner` pointer and 9 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,121 span rows, 11,112 have an `owner` pointer and 9 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -111,9 +111,9 @@ Hodometer, Migraine and Osmosis open with the printed pointer, and every field o
 
 A 1913 Supplement entry stands as a homograph of its own, under the heading, part of speech and numbers the Supplement prints. The supplement-homographs batches take such entries out of the printed homographs GCIDE had set them in. Acclamation's "3. In parliamentary usage" is now a second noun without a number, and the printed senses 1 and 2 stay. The printed homograph gets its printed numbers back, so the row on a number that GCIDE gave a sense is retired to `dictionary-audit-classification-2-retired.jsonl`. A number the Supplement prints has a `supplement-1913` row, because GCIDE did not add it.
 
-The key's printed homographs come first, then the Supplement's in the Supplement's order, then any that only GCIDE has. The site resolves a printed "2d Ball" by position, so a homograph set between the printed ones would send that reference to the wrong entry. Two batches move the senses of 474 entries. 52 entries that already had a Supplement homograph take the same order, as Assign, Mill and Tout do, and so do Dodger, Radio- and Visa, whose first homograph was GCIDE's own. The entries still to move are in the hold `supplement-homographs-pool`.
+The key's printed homographs come first, then the Supplement's in the Supplement's order, then any that only GCIDE has. The site resolves a printed "2d Ball" by position, so a homograph set between the printed ones would send that reference to the wrong entry. Three batches move the senses of 553 entries. 52 entries that already had a Supplement homograph take the same order, as Assign, Mill and Tout do, and so do Dodger, Radio- and Visa, whose first homograph was GCIDE's own. The entries still to move are in the hold `supplement-homographs-pool`.
 
-GCIDE's own words inside a Supplement entry have rows of their own category, so a moved homograph with its marked text taken out reads as its book 670 paragraph. Par's golf sense keeps "If par for one hole is 5, a bogey is 6" marked, for example, and Reichstag its "[archaic]".
+GCIDE's own words inside a Supplement entry have rows of their own category, so a moved homograph with its marked text taken out reads as its book 670 paragraph. Par's golf sense keeps "If par for one hole is 5, a bogey is 6" marked, for example, and Reichstag its "[archaic]". Where GCIDE had merged the two entries into one definition, each homograph has its own wording: Pelisse's printed noun ends with "a lady's outer garment", and its Supplement noun is "A lady's or child's long outer garment".
 
 ## Display
 
