@@ -8,7 +8,9 @@ export function normalizeSourceTypography($: CheerioAPI): void {
     if (previous?.type === 'text' && /\S$/.test(previous.data)) previous.data += ' ';
     if (next?.type === 'text' && /^\S/.test(next.data)) next.data = ' ' + next.data;
   });
-  $('*')
+  $.root()
+    .find('*')
+    .addBack()
     .contents()
     .each((_, node) => {
       if (node.type === 'text') node.data = node.data.replace(/oo([\u035d\u035e])/g, 'o$1o');

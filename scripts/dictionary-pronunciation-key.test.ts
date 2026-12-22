@@ -15,7 +15,7 @@ const SYMBOLS = [
   'y\u0306',
   'n\u0331',
   'oo[\u035e\u035d]|o[\u035e\u035d]o|ou|oi|ch|t\u035fh|_[ae]_',
-  '[bdfhjklmnrstvyzN]|[gpw](?!h)',
+  '[bdfhjklmnrstvzN]|[gpw](?!h)|y(?=[aeiou_\u2019])',
   '[\u2032\u02ca\u2019-]',
 ];
 const RESPELLING = new RegExp(`^(?:(?:${SYMBOLS.join('|')})(?![\u0300-\u036f]))+$`, 'u');

@@ -23,7 +23,7 @@ export interface Quotation {
   kind: 'quotation';
   html: InlineHTML;
   authors: ReadonlyArray<string>;
-  later?: boolean;
+  authorsHtml?: Record<number, InlineHTML>;
 }
 
 export interface Sense {

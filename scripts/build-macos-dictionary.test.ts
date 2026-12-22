@@ -115,7 +115,12 @@ describe('macOS dictionary source', () => {
                 kind: 'sense',
                 number: '1.',
                 content: [
-                  { kind: 'quotation', html: 'A quiet café.', authors: ['Pope.', 'Shak.'] },
+                  {
+                    kind: 'quotation',
+                    html: 'A quiet café.',
+                    authors: ['Pope.', 'Shak. (Lear).'],
+                    authorsHtml: { 1: 'Shak.<span class="later"> (Lear)</span>.' },
+                  },
                 ],
               },
             ],
@@ -127,7 +132,7 @@ describe('macOS dictionary source', () => {
       entriesBySlug
     );
     expect(xml).toContain(
-      '<strong>1.</strong> <div><blockquote class="q">A quiet caf&#xe9;. <span class="quotation-author">— Pope.</span> <span class="quotation-author">— Shak.</span></blockquote></div>'
+      '<strong>1.</strong> <div><blockquote class="q">A quiet caf&#xe9;. <span class="quotation-author">— Pope.</span> <span class="quotation-author">— Shak.<span class="later"> (Lear)</span>.</span></blockquote></div>'
     );
   });
 

@@ -116,23 +116,21 @@ export function QuotationView({
   linkAuthors?: boolean;
 }) {
   return (
-    <blockquote
-      className="q"
-      data-later={quotation.later}
-      title={quotation.later ? LATER_TITLE : undefined}
-    >
+    <blockquote className="q">
       <InlineHtml html={quotation.html} />
       {quotation.authors.map((author, i) => {
         const { slug } = quotationAuthor(author, entryKey);
+        const html = quotation.authorsHtml?.[i];
+        const credit = html ? <InlineHtml html={html} /> : author;
         return (
           <span key={i} className="quotation-author">
             —{' '}
             {linkAuthors && slug ? (
               <Link href={`/authors/${slug}`} className="hover:underline">
-                {author}
+                {credit}
               </Link>
             ) : (
-              author
+              credit
             )}
           </span>
         );

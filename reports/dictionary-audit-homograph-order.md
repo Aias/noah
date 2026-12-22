@@ -35,7 +35,7 @@ Exchange takes the printed order and loses its stray mark. It also takes three c
 
 The pass closes 46 holds: the 42 differences in homograph order that page-reading batches 5 to 18 recorded, and Exchange's four corrections. Distress and Flake already stood in the printed order. Flake's third noun is the Supplement's and follows the two printed nouns.
 
-Ten stray marks stand before entries that the main vocabulary lacks: Homeless, Intern, Jawbone, Knockabout, Laager, Manicure, Media, Meld, Minuscule and Ping-pong. The page readings do not cover these entries, so each has a question in the review queue and a hold. The Gutenberg text of the Supplement has Knockabout, Laager, Manicure, Meld and Ping-pong without the mark. Genre and Pacifico keep a ‖ that their printed entries have.
+Ten stray marks stand before entries that the main vocabulary lacks: Homeless, Intern, Jawbone, Knockabout, Laager, Manicure, Media, Meld, Minuscule and Ping-pong. The page readings do not cover these entries, so each had a question in the review queue and a hold. Homeless, Intern and Jawbone are entries that only GCIDE has, of English words, and lose theirs. Media's entry is printed with its mark, and the mark is removed from the others. The Gutenberg text of the Supplement has Knockabout, Laager, Manicure, Meld and Ping-pong without the mark. Genre and Pacifico keep a ‖ that their printed entries have.
 
 ## Limits
 

@@ -127,6 +127,10 @@ pre {
   @apply rounded-sm bg-muted box-decoration-clone text-muted-foreground;
 }
 
+.quotation-author .later {
+  color: inherit;
+}
+
 table {
   @apply text-sm;
 }

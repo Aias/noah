@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,064 rows over 10,121 keys.
+17,141 rows over 10,136 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
-| `wordnet`            |    34 |     65 |     99 |
+| `wordnet`            |    34 |     63 |     97 |
 | `gcide-editor`       |    33 |    185 |    218 |
-| `supplement-1913`    | 3,491 |  4,429 |  7,920 |
-| `later-unattributed` | 2,069 |  6,504 |  8,573 |
-| `uncertain`          |    66 |    155 |    221 |
-| `modernized`         |     0 |     33 |     33 |
-| total                | 5,693 | 11,371 | 17,064 |
+| `supplement-1913`    | 3,489 |  4,475 |  7,964 |
+| `later-unattributed` | 2,068 |  6,540 |  8,608 |
+| `uncertain`          |    66 |    153 |    219 |
+| `modernized`         |     0 |     35 |     35 |
+| total                | 5,690 | 11,451 | 17,141 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,371 span rows, 11,363 have an `owner` pointer and 8 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,451 span rows, 11,443 have an `owner` pointer and 8 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -77,7 +77,7 @@ The original comparison covered A through W and omitted Gutenberg book 670, the 
 
 ## Owner verification
 
-`scripts/dictionary-later-additions.test.ts` builds every entry with every span row of every category and fails on a row that places nowhere: an owner that names no field, a run its field does not hold, a run that repeats with no `occurrence` to pick one, or a header part, sense number or author line the row does not cover in full. A second test removes every marked run from every entry and fails on what the removal leaves: empty brackets, a space before punctuation or inside a bracket, two separators, two periods, an entry that opens with punctuation, or one that ends on a separator or a dangling "or" or "and". Both pass over the rows an open hold names by `key` and `owner`. Printed origin still requires review.
+`scripts/dictionary-later-additions.test.ts` builds every entry with every span row of every category and fails on a row that places nowhere: an owner that names no field, a run its field does not hold, a run that repeats with no `occurrence` to pick one, or a header part or sense number the row does not cover in full. A second test removes every marked run from every entry and fails on what the removal leaves: empty brackets, a space before punctuation or inside a bracket, two separators, two periods, an entry that opens with punctuation, or one that ends on a separator or a dangling "or" or "and". Both pass over the rows an open hold names by `key` and `owner`. Printed origin still requires review.
 
 Classification batch 2 locates 856 of the 1,068 rows that had no owner, appending how to each row's `evidence`. Fifty-nine match the words on one or both sides of their survey hunk, and four spans of four or more words occur once in the record. For 337 rows that cover a whole section, the survey wrote the headword in front of the section's text, and for 49 of them an inflection bracket in its own notation as well, so the row now holds the section's words without them and points at the section. For 213 rows that name a heading only the record has, the row now holds the record's syllabified headword, such as "Ai′blins" for the survey's "Aiblins,", and points at that headword. Sixty-nine rows that ran across several run-in compounds, senses or a synonym line become 159 rows, one at each content item, because no single parsed node holds such a run: a parsed compound, for one, repeats its heading. Eight rows in which the survey wrote "Ω" for Greek now hold the record's Greek. For 109 rows whose words the record holds with differences only in notation, GCIDE's sense references such as "{2}", or at most two words, the row now holds the record's words. Twenty-six rows that held GCIDE's WordNet sense markers, such as "[wns = 2]", beside text become rows of the text alone, and 20 are located without GCIDE's sense references in braces. Eleven rows of run-in derivatives, such as "Aggressively, — Aggressiveness,", now hold the record's syllabified forms and labels. A short span found only without its context, such as Dollar's "formerly", stays unresolved. Seventy-five unresolved rows retire because the record no longer holds their text: PR #33 (Reconcile drifted dictionary text with the 1913 print) removed a phrase of 51 of them from that key's record when it restored the printed wording, such as Exercisable's example about stock options, and the other 24 held only a WordNet sense marker, which that PR removed everywhere. [Their ledger](dictionary-audit-classification-2-retired.jsonl) keeps each row whole.
 
@@ -121,7 +121,7 @@ Some Supplement text had no row. A search of the record for each book 670 paragr
 
 The site and the macOS dictionary mark the register's `wordnet`, `gcide-editor` and `later-unattributed` text as added after 1913, under the user's ruling of 2026-12-13. `scripts/later-additions.ts` applies the marks when the database is built, so `src/dict.jsonl` stays free of them. A span row marks its run inside its field, with a tinted `<span class="later">` around inline text and a `data-later` flag on a headword or quotation whose words it covers in full. An entry row puts "Added after 1913" under the entry's title. `supplement-1913` text is printed and `uncertain` text is unsettled, so neither is marked. Later words GCIDE set inside printed text stay in place under ordinary span rows, under the user's ruling of 2026-12-21, so hiding the marked words gives the 1913 text and showing them gives the digitization's additions. A row with `later` keeps GCIDE's wording for a place where the record sets the printed words, and it marks nothing.
 
-A span row marks exactly its `text` in its field, and the build prints a warning for each row it cannot place. Miserly's synonym list sets "avaricious" twice, and the row's `occurrence` names GCIDE's. A header part, a sense number and a quotation author line take a mark only as a whole: a row on one covers it in full, and a row on an author line marks the whole quotation. A sense number or letter GCIDE added, such as Aconitic's "1." or the "(a)" GCIDE gave Honor's printed definition, is marked on the number. A marked run carries the punctuation its removal must take, so hiding the marked text gives the printed punctuation.
+A span row marks exactly its `text` in its field, and the build prints a warning for each row it cannot place. Miserly's synonym list sets "avaricious" twice, and the row's `occurrence` names GCIDE's. A header part and a sense number take a mark only as a whole, so a row on one covers it in full. A row on a quotation's author line marks its exact words, as Breathe's "[The Lay of the Last Minstrel]" after the printed "Sir W. Scott", and the quotation takes its own row where its words are later too. A sense number or letter GCIDE added, such as Aconitic's "1." or the "(a)" GCIDE gave Honor's printed definition, is marked on the number. A marked run carries the punctuation its removal must take, so hiding the marked text gives the printed punctuation.
 
 ## Using the file
 

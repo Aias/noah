@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { parseEntry } from '../../scripts/build-db';
 import { readDictionarySource } from '../../scripts/dictionary-source';
-import { EntryView } from './entry';
+import { EntryView, QuotationView } from './entry';
 
 const source = readDictionarySource();
 
@@ -25,6 +25,25 @@ test.each([
   ['Crab', '(Naut.) To drift'],
 ])('%s preserves inline word and punctuation boundaries', (key, phrase) => {
   expect(rendered(key)('article').text().replace(/\s+/g, ' ')).toContain(phrase);
+});
+
+test('a credit marks its later words inside the author link', () => {
+  const $ = cheerio.load(
+    renderToStaticMarkup(
+      createElement(QuotationView, {
+        entryKey: 'Obscene',
+        quotation: {
+          kind: 'quotation',
+          html: 'A girdle foul with grease.',
+          authors: ['Dryden (Aeneid, vi. 417).'],
+          authorsHtml: { 0: 'Dryden<span class="later"> (Aeneid, vi. 417)</span>.' },
+        },
+      })
+    )
+  );
+  const credit = $('.quotation-author a[href="/authors/john_dryden"]');
+  expect(credit.text()).toBe('Dryden (Aeneid, vi. 417).');
+  expect(credit.find('.later').text()).toBe(' (Aeneid, vi. 417)');
 });
 
 test('A per se keeps its etymology on the compound line', () => {
