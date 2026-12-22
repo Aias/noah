@@ -17,7 +17,7 @@ About 23,000 headwords had a whole pronunciation before the [pronunciation pass]
 | Both readers have other letters, hyphens or stresses |     419 |
 | One reader has other letters, hyphens or stresses    |      80 |
 
-The last four rows, 1,314 entries, were read again. A mark of a kind readers miss is no evidence against the record, and a pronunciation that the record spells out where the print abbreviates is a question for the review queue.
+The last four rows, 1,314 entries, were read again. A mark of a kind readers miss is no evidence against the record, and a respelling that the print abbreviates has [its own section](dictionary-audit-pronunciation.md#respellings-that-the-page-abbreviates).
 
 ## Rule
 

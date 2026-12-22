@@ -50,7 +50,7 @@ A pronunciation is added from the page readings only where both readers give the
 | A stress or a section number differs                                |      71 |
 | The lengths differ in another way                                   |      43 |
 
-A mark differs in 1.5% of these entries. Many of the differences are the record's own slips: "clăm" for "klăm" under Clam, "ĭn-kûv′" under Incurve, "pĕr-ĕn′nĭ-yy̆" under Perennity. The 1,194 spelled-out forms are full respellings where the print has only the last syllables, as "ăk-kloi′" under Accloy for the printed "-kloi′". The record sets only the printed part of an abbreviated pronunciation. 1,396 of them, headwords and forms together, keep GCIDE's whole respelling on the same element as `data-full`, and readers see it on hover, tap or focus. A vowel the print drops is written ’, as in "-ĭz’m" and "-b’l".
+A mark differs in 1.5% of these entries. Many of the differences are the record's own slips: "clăm" for "klăm" under Clam, "ĭn-kûv′" under Incurve, "pĕr-ĕn′nĭ-yy̆" under Perennity. The 1,194 spelled-out forms are full respellings where the print has only the last syllables, as "ăk-kloi′" under Accloy for the printed "-kloi′". The record sets only the printed part of an abbreviated pronunciation. 2,169 of them, headwords and forms together, have the whole respelling on the same element as `data-full`, and readers see it on hover, tap or focus. A vowel the print drops is written ’, as in "-ĭz’m" and "-b’l".
 
 Of the 1,499 pronunciations that the page readings replace, 241 were bare placeholders. The other 1,258 had lost their vowels but kept their consonants, hyphens and stress marks. The new reading fits that surviving frame in 1,203 of them. The other 55 are mostly slips inside the damaged text.
 
@@ -232,6 +232,18 @@ The book prints a key to its symbols on page lv, and `scripts/dictionary-pronunc
 - 9 take a symbol that the page prints in place of another symbol of the key, as in Writhen's "(rīt͟h′’n)" and the italic a of Alchemical's "(-ĭ-kal)".
 
 Every number that a pronunciation cites is a section of the guide. The guide also has a synopsis of words that authorities pronounce differently, and for 40 of its words, ten from each of four pages drawn at random, the record has the same letters, marks and accents.
+
+## Respellings that the page abbreviates
+
+The page often prints only the end of a respelling, as in Harbingered's "(-jẽrd)", where GCIDE has the whole one. The [ledger](dictionary-audit-pronunciation-short-forms.jsonl) has a row for each of 845 fields where a page reading gives less than GCIDE does.
+
+- 773 fields take the printed part and keep the whole respelling as `data-full`. Two blind readings of the page give it for 428, and a blind Opus 5.6 reading of an enlarged crop gives it for 345, which include every form with an accent.
+- 6 of these forms also take another accent weight, as Expurgated does in "(-gāˊtĕd)". GPT-6.3-Astra and Opus 5.6 both read it from the same crop. Their readings also correct the first accent of the headings Lignum-vitae, Linsey-woolsey and Merry-andrew, and the accent of Dogmatical.
+- 52 whole respellings differ from GCIDE's. In some the page prints another letter or mark, such as the macron of Oeillade's "īl′-". In the others a related word gives the hidden syllables, or the heading gives the weight of their accents. Retract's "(rē̍-trăkt′)" corrects Retractate's "(rē̍-trākt′āt)".
+- 71 fields stay as they are, because the page prints the whole respelling, the record already has the printed part, or the page does not print the heading.
+- Tundra is held, because the word above it on the page gives a first syllable other than GCIDE's.
+
+Two random samples of 40 fields were compared with enlarged crops of both printings. The letters and marks of all 80 match. Of the 30 forms with an accent, 29 have the printed weight. The other is Backsettler, whose accent the two readers weigh differently, and its row is open. The heading of Overcarking also waits, because one reader is not certain of its first accent.
 
 ## Limits and remaining work
 
