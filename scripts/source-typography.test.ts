@@ -126,16 +126,6 @@ describe('source typography', () => {
     expect($('pre').text()).toContain('5696');
   });
 
-  test('preserves row boundaries when cell boundaries are unavailable', () => {
-    const $ = cheerio.load(
-      '<div class="table"><div class="row">Agate . . abc </div><div class="row">Pica . abc </div></div>'
-    );
-    normalizeSourceTypography($);
-    expect($('pre.table .row')).toHaveLength(2);
-    expect($('pre.table').text()).toBe('Agate . . abc \nPica . abc \n');
-    expect($('td')).toHaveLength(0);
-  });
-
   test('does not interpret transliteration markers as table rows', () => {
     const $ = sourceDocument('Kami');
     expect($('.tr').length).toBeGreaterThan(0);

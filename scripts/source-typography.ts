@@ -116,8 +116,6 @@ export function normalizeSourceTypography($: CheerioAPI): void {
     if ($(element).closest('pre').length === 0) element.tagName = 'pre';
   });
   $('.row, .headrow').each((_, element) => {
-    if (element.tagName === 'tr') return;
-    element.tagName = $(element).closest('pre').length ? 'span' : 'div';
-    if (element.tagName === 'span') $(element).after('\n');
+    if (element.tagName !== 'tr') element.tagName = 'div';
   });
 }

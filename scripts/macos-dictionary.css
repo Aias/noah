@@ -37,10 +37,13 @@ a {
   color: inherit;
 }
 
-img:not(.inline) {
-  display: block;
+img {
   max-width: 100%;
   height: auto;
+}
+
+img:not(.inline) {
+  display: block;
 }
 
 .homograph {
