@@ -52,6 +52,7 @@ export function loadPreprocessedDocument(
   $('script,style,iframe,object,embed,template').remove();
   $('.ver').remove();
 
+  $('[data-missing]:empty').remove();
   $('*').each((_, el) => {
     if (!isElement(el)) return;
 
@@ -203,18 +204,6 @@ export function loadPreprocessedDocument(
     if (!field) return;
     $(node).before(`<span class="pr">${field[1]}</span>${field[2]}`);
     for (const fragment of fragments) $(fragment).remove();
-  });
-  $('.pr').each((_, node) => {
-    const text = getText($, node);
-    const placeholder =
-      /^\(\s*[#?�](?:\s*or\s*[#?�])*\s*(?:[;,]\s*(\d+(?:\s*,\s*\d+)*)\s*)?\)$/.exec(text);
-    if (placeholder?.[1]) $(node).text(`(${placeholder[1]})`);
-    else if (placeholder || /^\s*(?:\(\s*\))?\s*$/.test(text)) $(node).remove();
-  });
-  $('.vmorph .conjf').each((_, node) => {
-    const next = node.nextSibling;
-    if (next?.type === 'text')
-      next.data = next.data.replace(/^(\s*)\([#?�]\)(?=\s|[,;.\]]|$)/, '$1');
   });
   $('h2.hw, .col').each((_, node) => {
     const previous = node.previousSibling;

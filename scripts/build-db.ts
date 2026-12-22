@@ -508,9 +508,6 @@ function parseHomograph(
       header.push({ kind: 'pronunciation', html: getHtml($, node).trim() });
     } else if (inHeader && hasClass(node, 'pos')) {
       header.push({ kind: 'partOfSpeech', text: getText($, node) });
-    } else if (inHeader && node.type === 'text' && /^\s*\([?#]\)[,;]?\s*$/.test(node.data)) {
-      const punctuation = node.data.replace(/\([?#]\)/, '').trim();
-      if (punctuation) header.push({ kind: 'text', text: punctuation });
     } else if (
       inHeader &&
       node.type === 'text' &&

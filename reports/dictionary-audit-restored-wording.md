@@ -165,3 +165,9 @@ Locke's "A dictionary containing a natural history requires too many hands" stan
 Obiter dictum stands inside Obiter and Snatch block inside Snatch, as the page prints them. Lateen sail stands only inside Lateen. Palæographer and Palæographic are one entry with the printed "See Paleographer, Paleographic, etc.", and the cone of silver amalgam is sense 2 of Piña.
 
 Admitted, Lamellar, Dreinte, Dreynte and Zuñis take their first printed heading as key in place of a later one, such as Admittedly. The last four regain their printed pronunciations. Every former name still finds its entry.
+
+## Printed clauses inside a later sentence
+
+GCIDE had taken the printed clause of Inventory, Microscopical, Pellagra and Strong into wording of its own. The printed clause stands whole again, and GCIDE's sentence follows it, marked. Pellagra reads "with severe constitutional and nervous symptoms, endemic in Northern Italy." Ultraviolet takes the wording of the 1913 text, which differs from the 1898 page. Metric system has its printed "See Metric" before GCIDE's definition.
+
+Overestimate and Ill-used regain the second half of their definitions, "to overvalue" and "treated badly". Hydraulic regains ὑδραυλικός. The Supplement's entry Candle power repeats the compound printed under Candle, so the compound stands alone and both search names open it.

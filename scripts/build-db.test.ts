@@ -89,21 +89,6 @@ describe('preprocess', () => {
     expect(solar('tbody th[scope="row"]')).toHaveLength(23);
   });
 
-  test.each(['#', '?', '�'])('omits an unwrapped unknown conjugation field: %s', (marker) => {
-    const html = `<div class="vmorph"><div class="conjf">Given</div>(${marker});</div>`;
-    expect(plain(preprocess(html))).toBe('Given;');
-  });
-
-  test.each([
-    '<div class="vmorph"><div class="conjf">Given</div>(-n�);</div>',
-    '<div class="vmorph"><div class="conjf">Given</div>(�; 73);</div>',
-    '<div class="vmorph"><div class="conjf">Given</div>(�)word;</div>',
-    '<div class="q"><div class="conjf">Given</div>(�);</div>',
-    '<div class="conjf">Given</div>(�);',
-  ])('retains uncertainty outside a complete conjugation placeholder: %s', (html) => {
-    expect(plain(preprocess(html))).toContain('�');
-  });
-
   test('omits source sense annotations from display text and reference slugs', () => {
     const result = preprocess('<div class="er">Whitecap{2}</div> tissue{1}');
     expect(result).toContain('href="/entry/whitecap"');
@@ -146,8 +131,8 @@ describe('preprocess', () => {
     expect(result).not.toMatch(/onerror|https:|\.\./);
   });
 
-  test('retains unresolved source characters and typographic quotation marks', () => {
-    expect(plain(preprocess('“word” ‘word’ &#xFFFD;'))).toBe('“word” ‘word’ �');
+  test('retains typographic quotation marks', () => {
+    expect(plain(preprocess('“word” ‘word’'))).toBe('“word” ‘word’');
   });
 
   test.each(['note', 'usage', 'def'])(
@@ -378,20 +363,9 @@ describe('headwords and sections', () => {
     expect(text(entry.homographs[0].content)).toBe('Meaning.');
   });
 
-  test('omits bare header placeholders without dropping grammar or body uncertainty', () => {
-    const entry = parseEntry(
-      'Example',
-      '<h2 class="hw">Example</h2><div class="pr">(sound)</div>(#), <div class="pos">noun</div><div class="def">Meaning (#).</div>'
-    );
-    expect(entry.homographs[0].pronunciation).toBe('sound');
-    expect(entry.homographs[0].partOfSpeech).toBe('noun');
-    expect(text(entry.homographs[0].content)).toBe('Meaning (#).');
-  });
-
   test.each([
     ['(sound), ', 'sound', '(sound)'],
     ['(-v<i>e</i>n); ', '-ven', '(-v<em>e</em>n)'],
-    ['(&#xFFFD;), ', null, null],
     ['(277) ', null, null],
   ])('keeps an unwrapped header field before its grammar: %s', (field, pronunciation, html) => {
     const homograph = parseEntry(
@@ -598,25 +572,15 @@ describe('lexical presentation fidelity', () => {
     });
   });
 
-  test('omits placeholder-only pronunciation nodes while retaining real phonetics and other uncertainty', () => {
+  test('shows nothing for a missing pronunciation or Greek word and keeps a guide reference', () => {
     const entry = parseEntry(
       'Example',
-      '<h2 class="hw">Example</h2><div class="pr">(#)</div><div class="pos">noun</div><div class="plu">pl. <div class="plw">Examples</div><div class="pr">(?)</div></div><div class="def">Unknown (?) character #.</div><h2 class="hw">Example</h2><div class="pr">(real?)</div><div class="def">Other.</div>'
+      '<h2 class="hw">First</h2><div class="pr" data-missing></div>, <h2 class="hw">Example</h2><div class="pr" data-missing>(277)</div>, <div class="pos">noun</div>; <div class="plu">pl. <div class="plw">Examples</div><div class="pr" data-missing></div></div>. <div class="ety">[Thermo- + <div class="grk" data-missing></div>color.]</div><div class="def">Meaning.</div>'
     );
     expect(entry.homographs[0].pronunciation).toBeNull();
-    expect(text(entry.homographs[0].content)).toBe('pl. ExamplesUnknown (?) character #.');
-    expect(entry.homographs[1].pronunciation).toBe('real?');
-  });
-
-  test('keeps pronunciation guide references when omitting unknown transcriptions', () => {
-    const entry = parseEntry(
-      'Example',
-      '<h2 class="hw">Example</h2><div class="pr">(? or ?; 277)</div><div class="pos">noun</div><div class="vmorph">[<div class="conjf">Examples</div><div class="pr">(? or &#xFFFD;)</div>.]</div><div class="def">Meaning.</div>'
-    );
-    const header = entry.homographs[0].header.find((part) => part.kind === 'pronunciation');
-    expect(header && 'html' in header ? header.html : null).toBe('(277)');
-    expect(entry.homographs[0].pronunciation).toBeNull();
-    expect(text(entry.homographs[0].content)).toBe('[Examples.]Meaning.');
+    expect(entry.homographs[0].header).toContainEqual({ kind: 'pronunciation', html: '(277)' });
+    expect(text(entry.homographs[0].content)).toBe('pl. Examples. [Thermo- + color.]Meaning.');
+    expect(JSON.stringify(entry)).not.toContain('data-missing');
   });
 
   test('keeps foreign marks with their following headword, outside lookup metadata', () => {
@@ -964,17 +928,12 @@ test('sets a closing synonym list and its usage below the senses', () => {
   expect(text(blocks.slice(1, 2))).toBe('2.(a)Second.Of the second.');
 });
 
-test('retains separators around unknown alternate-header pronunciations', () => {
-  const entry = parseEntry(
-    'Pair',
-    '<div class="mhw"><h2 class="hw">First</h2> (#), <h2 class="hw">Second</h2> (?), </div><div class="pos">noun</div><div class="def">Meaning.</div>'
-  );
-  const header = entry.homographs[0]?.header;
-  expect(header?.filter((part) => part.kind === 'text')).toEqual([
-    { kind: 'text', text: ',' },
-    { kind: 'text', text: ',' },
-  ]);
-  expect(entry.homographs[0]?.pronunciation).toBeNull();
+test('holds no unknown character or unfilled mark', () => {
+  const printed = 'Armgaunt Dig Drug Flannel Glamour Step Tall Taxeopoda'.split(' ');
+  const mark = /\uFFFD|&#xFFFD;|\(#|##|\?\?|\(\?(?: or |[;,])|[a-z]\?[a-z]/i;
+  const words = [...source].map(([key, html]) => [key, html.replace(/<[^>]*>/g, '')] as const);
+  expect(words.filter(([, html]) => mark.test(html)).map(([key]) => key)).toEqual([]);
+  expect(words.filter(([, html]) => html.includes('(?)')).map(([key]) => key)).toEqual(printed);
 });
 
 test('keeps closing punctuation within its preceding lexical block', () => {
