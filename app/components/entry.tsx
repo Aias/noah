@@ -32,19 +32,19 @@ function HeaderView({ parts }: { parts: ReadonlyArray<HeaderPart> }) {
           ) : part.kind === 'inline' ? (
             <InlineHtml html={part.html} />
           ) : part.kind === 'headword' ? (
-            <h2
-              className="inline text-2xl font-bold text-foreground"
-              data-later={part.later}
-              title={part.later ? LATER_TITLE : undefined}
-            >
-              {part.text}
+            <h2 className="inline text-2xl font-bold text-foreground">
+              {part.html ? <InlineHtml html={part.html} /> : part.text}
             </h2>
           ) : part.kind === 'pronunciation' ? (
             <InlineHtml html={part.html} className="text-lg text-muted-foreground" />
           ) : part.kind === 'partOfSpeech' ? (
-            <span className="text-muted-foreground italic">{part.text}</span>
+            <span className="text-muted-foreground italic">
+              {part.html ? <InlineHtml html={part.html} /> : part.text}
+            </span>
           ) : (
-            <span className="text-muted-foreground">{part.text}</span>
+            <span className="text-muted-foreground">
+              {part.html ? <InlineHtml html={part.html} /> : part.text}
+            </span>
           )}
         </Fragment>
       ))}

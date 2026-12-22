@@ -506,8 +506,6 @@ function parseHomograph(
       header.push({ kind: 'pronunciation', html: getHtml($, node).trim() });
     } else if (inHeader && hasClass(node, 'pos')) {
       header.push({ kind: 'partOfSpeech', text: getText($, node) });
-    } else if (inHeader && node.type === 'text' && /^\s*,\s*a\.\s*$/.test(node.data)) {
-      header.push({ kind: 'text', text: ',' }, { kind: 'partOfSpeech', text: 'a.' });
     } else if (inHeader && node.type === 'text' && /^\s*\([?#]\)[,;]?\s*$/.test(node.data)) {
       const punctuation = node.data.replace(/\([?#]\)/, '').trim();
       if (punctuation) header.push({ kind: 'text', text: punctuation });
@@ -690,8 +688,7 @@ export function parseEntry(key: string, rawHtml: string, resolve?: EntryResolver
       !inGroup &&
       node.type === 'text' &&
       /[\p{L}\p{N}]/u.test(node.data) &&
-      !/^[\s,;]*(also|or)[\s,;]*$/i.test(node.data) &&
-      !/^\s*,\s*a\.\s*$/.test(node.data)
+      !/^[\s,;]*(also|or)[\s,;]*$/i.test(node.data)
     ) {
       hasBody = true;
     }

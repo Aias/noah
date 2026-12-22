@@ -325,39 +325,6 @@ describe('headwords and sections', () => {
     ).toEqual(['First', '(first)', 'noun', ', or', 'Second', '(second)', 'adjective']);
   });
 
-  test.each(['Bechic', 'Beetle-browed', 'Condemnable'])(
-    '%s recognizes its unmarked adjective label without changing the abbreviation',
-    (key) => {
-      const homograph = parseEntry(key, sourceHtml(key)).homographs[0];
-      expect(homograph.partOfSpeech).toBe('a.');
-      expect(homograph.header.slice(-2)).toEqual([
-        { kind: 'text', text: ',' },
-        { kind: 'partOfSpeech', text: 'a.' },
-      ]);
-      expect(text(homograph.content).trimStart()).not.toMatch(/^, a\./);
-    }
-  );
-
-  test('keeps an unmarked adjective label within an adjacent-headword group', () => {
-    const entry = parseEntry(
-      'Example',
-      '<h2 class="hw">First</h2>, a. <h2 class="hw">Second</h2><div class="pos">adjective</div><div class="def">Meaning.</div>'
-    );
-    expect(entry.homographs).toHaveLength(1);
-    expect(entry.homographs[0].alternateHeadwords).toEqual(['Second']);
-    expect(text(entry.homographs[0].content)).toBe('Meaning.');
-  });
-
-  test.each([
-    '<div class="ety">, a. </div><div class="def">Meaning.</div>',
-    '<div class="def">Meaning.</div>, a. <h2 class="hw">Second</h2><div class="def">Other.</div>',
-    ', a. longer text <div class="def">Meaning.</div>',
-  ])('keeps label-like body text out of the header: %s', (html) => {
-    const entry = parseEntry('Example', `<h2 class="hw">Example</h2>${html}`);
-    expect(entry.homographs[0].partOfSpeech).toBeNull();
-    expect(text(entry.homographs[0].content)).toContain(', a.');
-  });
-
   test('keeps usage marks, joined labels and base words on the header line', () => {
     const header = (html: string) =>
       parseEntry('Example', html).homographs[0].header.map((part) =>

@@ -237,9 +237,9 @@ Every number that a pronunciation cites is a section of the guide. The guide als
 
 ## Respellings that the page abbreviates
 
-The page often prints only the end of a respelling, as in Harbingered's "(-jẽrd)", where GCIDE has the whole one. The [ledger](dictionary-audit-pronunciation-short-forms.jsonl) has a row for each of 845 fields where a page reading gives less than GCIDE does.
+The page often prints only the end of a respelling, as in Harbingered's "(-jẽrd)", where GCIDE has the whole one. The [ledger](dictionary-audit-pronunciation-short-forms.jsonl) has a row for each of 850 fields where a page reading gives less than GCIDE does.
 
-- 773 fields take the printed part and keep the whole respelling as `data-full`. Two blind readings of the page give it for 428, and a blind Opus 5.6 reading of an enlarged crop gives it for 345, which include every form with an accent.
+- 778 fields take the printed part and keep the whole respelling as `data-full`. Two blind readings of the page give it for 429, and a blind Opus 5.6 reading of an enlarged crop gives it for 349, which include every form with an accent.
 - 6 of these forms also take another accent weight, as Expurgated does in "(-gāˊtĕd)". GPT-6.3-Astra and Opus 5.6 both read it from the same crop. Their readings also correct the first accent of the headings Lignum-vitae, Linsey-woolsey and Merry-andrew, and the accent of Dogmatical.
 - 52 whole respellings differ from GCIDE's. In some the page prints another letter or mark, such as the macron of Oeillade's "īl′-". In the others a related word gives the hidden syllables, or the heading gives the weight of their accents. Retract's "(rē̍-trăkt′)" corrects Retractate's "(rē̍-trākt′āt)".
 - 71 fields stay as they are, because the page prints the whole respelling, the record already has the printed part, or the page does not print the heading.

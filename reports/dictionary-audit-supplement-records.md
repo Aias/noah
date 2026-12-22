@@ -19,9 +19,15 @@ The [ledger](dictionary-audit-supplement-records.jsonl) gives each new record's 
 
 Two more printed entries without a record sit inside these rows' paragraphs, because Gutenberg runs a heading without a pronunciation into the entry above: Granite State inside Granger railroads, and Moving picture after Movie. Moving picture is restored by the 1913 printing's text search, and Granite State is held.
 
-The rewordings are Adrenaline, Aleppo boil, Domine, Pyjamas, Xanthine, Yawl's second sense, Futhorc, Radio, X rays and Nobel prizes, where the record carries a later GCIDE wording. They are left for the definition work. Consolation game, which GCIDE filed inside Race, has a record of its own since structure-holds.
+The rewordings are Adrenaline, Aleppo boil, Domine, Pyjamas, Xanthine, Yawl's second sense, Futhorc, Radio, X rays and Nobel prizes, where the record carries a later GCIDE wording. They are left for the definition work. Consolation game, which GCIDE filed inside Race, has a record of its own since structure-holds. Floating charge, which GCIDE filed inside Lien, has one since supplement-headings.
 
 All nine X through Z rows are present. Both page readings of the 1895 print give the record's spelling where Gutenberg mistyped four headwords: Yak′a-mik, Yal′lah, Young′er and Zo-öph′o-rus. Zärthe shares the record Zaerthe with Zaer′the because both keys spell the umlaut ae. Y- is printed as its own entry but is filed as the second entry of I-, and is held.
+
+## Every Supplement heading against the records
+
+Supplement-headings checks each of the 4,825 Supplement paragraphs against the homographs of its key, not only against the list of keys. It adds 16 records that the dictionary lacked. An earlier decision had removed eleven of them because it held that Gutenberg prints no separate entry: Anchor watch, Bank discount, Bell's palsy, Low steel, Open-hearth steel, Parallel vise, Shear steel, Soil pipe, Toe drop, Uncut velvet and Warp knitting. The Supplement prints each one. GCIDE had filed the other five inside another entry: Direct action, Floating charge, Monosaccharide, Trisaccharide and Tetrazine.
+
+26 paragraphs open with a compound that stays among the printed compounds of its key. 22 restate the printed entry and add no definition, and wait on one hold (`supplement-headings-restated-entries`). Alcornoque and Granite State keep their holds.
 
 ## Supplement entries under an existing key
 

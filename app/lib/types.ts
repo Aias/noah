@@ -6,7 +6,7 @@ type HeaderTextKind = 'headword' | 'partOfSpeech' | 'text';
 
 export type HeaderPart =
   | {
-      [Kind in HeaderTextKind]: { kind: Kind; text: string; later?: boolean };
+      [Kind in HeaderTextKind]: { kind: Kind; text: string; html?: InlineHTML };
     }[HeaderTextKind]
   | { kind: 'pronunciation'; html: InlineHTML }
   | { kind: 'forms'; html: InlineHTML }

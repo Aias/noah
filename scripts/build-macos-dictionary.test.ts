@@ -108,8 +108,15 @@ describe('macOS dictionary source', () => {
             headword: 'Café',
             alternateHeadwords: [],
             pronunciation: null,
-            partOfSpeech: null,
-            header: [{ kind: 'headword', text: 'Café' }],
+            partOfSpeech: 'proper noun',
+            header: [
+              { kind: 'headword', text: 'Café' },
+              {
+                kind: 'partOfSpeech',
+                text: 'proper noun',
+                html: '<span class="later">proper </span>noun',
+              },
+            ],
             content: [
               {
                 kind: 'sense',
@@ -130,6 +137,9 @@ describe('macOS dictionary source', () => {
       [],
       'e1',
       entriesBySlug
+    );
+    expect(xml).toContain(
+      '<span class="partOfSpeech"><span class="later">proper </span>noun</span>'
     );
     expect(xml).toContain(
       '<strong>1.</strong> <div><blockquote class="q">A quiet caf&#xe9;. <span class="quotation-author">— Pope.</span> <span class="quotation-author">— Shak.<span class="later"> (Lear)</span>.</span></blockquote></div>'

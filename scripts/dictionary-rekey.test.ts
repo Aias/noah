@@ -27,6 +27,14 @@ describe('dictionary headword keys', () => {
     ['Chow-chow', 'Chowchow', 'Consisting of several kinds mingled together'],
     ['Imprison ment', 'Imprisonment', 'The act of imprisoning'],
     ['Re sign', 'Resign', 'To sign back'],
+    ['Bluenoser', 'Bluenose', 'A nickname for a Nova Scotian'],
+    ['Carburettor', 'Carburetor', 'An apparatus in which coal gas'],
+    ['Stovine', 'Stovain', 'A substance, C14H22O2NCl'],
+    ['Homewards', 'Homeward', 'Being in the direction of home'],
+    ['Rhizogan', 'Rhizogen', 'Producing roots'],
+    ['Snipper-snaper', 'Snipper-snapper', 'A small, insignificant fellow'],
+    ['Vitre-o-electic', 'Vitreo-electric', 'Containing or exhibiting positive'],
+    ['Whala', 'Whale', 'To lash with stripes'],
   ])('resolves %s through corrected key %s', (oldKey, key, definition) => {
     expect(source.has(oldKey)).toBe(false);
     const $ = cheerio.load(entrySource(key), { xml: false }, false);
@@ -37,6 +45,11 @@ describe('dictionary headword keys', () => {
     ['Argentamine', 'A solution of silver phosphate'],
     ['Azotine', 'An explosive consisting of sodium nitrate'],
     ['Bicarbureted', 'Containing two atoms or equivalents of carbon'],
+    ['Canyon', 'The English form of the Spanish word'],
+    ['Coax', 'To persuade by gentle, insinuating courtesy'],
+    ['Hurt', 'To cause physical pain to'],
+    ['Palm', 'The inner and somewhat concave part of the hand'],
+    ['Perch', 'Any fresh-water fish of the genus Perca'],
     ['Apophasis', 'A figure by which a speaker formally declines'],
     ['Piperazine', 'A crystalline substance'],
     ['Pyrazine', 'A feebly basic solid'],
@@ -52,6 +65,9 @@ describe('dictionary headword keys', () => {
 
   test.each([
     '-min',
+    '-lin',
+    '-rid',
+    '-sane',
     '-tin',
     '-retted',
     '-zin',

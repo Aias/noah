@@ -15,6 +15,7 @@ function entry(): DictionaryEntry {
         header: [
           { kind: 'headword', text: 'journalist' },
           { kind: 'headword', text: 'Jour′nal-ist' },
+          { kind: 'partOfSpeech', text: 'proper noun' },
         ],
         content: [
           {
@@ -49,6 +50,7 @@ test('marks exact fragments across markup, sense numbers and plain-text fields',
     span('1.', '/homographs/0/content/0/number'),
     span('a diarist', definitionPath),
     span('journalist', '/homographs/0/header/0'),
+    span('proper ', '/homographs/0/header/2'),
     span('journal. Mickle', definitionPath),
     span('Addison.', '/homographs/0/content/0/content/1/authors/0'),
     span(' (Philaster)', '/homographs/0/content/0/content/1/authors/1'),
@@ -66,7 +68,19 @@ test('marks exact fragments across markup, sense numbers and plain-text fields',
     0: '<span class="later" title="Added after 1913">Addison.</span>',
     1: 'Beau. &amp; Fl.<span class="later" title="Added after 1913"> (Philaster)</span>.',
   });
-  expect(homograph.header.map((part) => 'text' in part && part.later)).toEqual([true, undefined]);
+  expect(homograph.header).toEqual([
+    {
+      kind: 'headword',
+      text: 'journalist',
+      html: '<span class="later" title="Added after 1913">journalist</span>',
+    },
+    { kind: 'headword', text: 'Jour′nal-ist' },
+    {
+      kind: 'partOfSpeech',
+      text: 'proper noun',
+      html: '<span class="later" title="Added after 1913">proper </span>noun',
+    },
+  ]);
 });
 
 test('places a repeated fragment by its context, or by its index while the count holds', () => {
@@ -86,7 +100,7 @@ test('returns the spans it cannot place instead of marking a guess', () => {
   const marked = entry();
   const rows = [
     span('journal', '/homographs/0/content/0'),
-    span('ist', '/homographs/0/header/1'),
+    span('ism', '/homographs/0/header/1'),
     span('a ', definitionPath),
     span('a ', definitionPath, { index: 0, count: 3, before: 'x', after: 'y' }),
   ];

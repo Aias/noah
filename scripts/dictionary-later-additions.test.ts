@@ -117,10 +117,8 @@ function printedView(entry: DictionaryEntry) {
   };
   for (const [index, homograph] of entry.homographs.entries()) {
     for (const [part, header] of homograph.header.entries()) {
-      const owner = `/homographs/${index}/header/${part}`;
-      if ('html' in header) html(header.html, owner);
-      else if (header.later) remove(owner);
-      else kept += header.text;
+      const value = 'text' in header ? (header.html ?? header.text) : header.html;
+      html(value, `/homographs/${index}/header/${part}`);
     }
     blocks(homograph.content, `/homographs/${index}/content`);
   }

@@ -1,6 +1,6 @@
 # Pronunciations after inflected forms
 
-The print gives a pronunciation after many plurals, verb forms and derived words inside an entry, as in "pl. Abaci (-sī)" and "Adulterated (-ā′tĕd)". The record had many of these as an empty placeholder and lacked many more. This pass adds 4,979 of them and replaces 2,264 placeholders. 3,650 of them needed a closer reading of an enlarged crop of the 1898 printing, cut around the line the form stands on and fused with the page readings as in the [headword pronunciation pass](dictionary-audit-pronunciation.md). The [ledger](dictionary-audit-pronunciation-forms.jsonl) has a row for each form that both readers pair with a printed pronunciation, added or not.
+The print gives a pronunciation after many plurals, verb forms and derived words inside an entry, as in "pl. Abaci (-sī)" and "Adulterated (-ā′tĕd)". The record had many of these as an empty placeholder and lacked many more. This pass adds 5,125 of them and replaces 2,264 placeholders. 3,708 of them needed a closer reading of an enlarged crop of the 1898 printing, cut around the line the form stands on and fused with the page readings as in the [headword pronunciation pass](dictionary-audit-pronunciation.md). The [ledger](dictionary-audit-pronunciation-forms.jsonl) has a row for each form that both readers pair with a printed pronunciation, added or not.
 
 ## Method
 
@@ -13,7 +13,7 @@ Before anything was written, the same steps were run on 1,143 forms whose pronun
 
 ## A closer reading of what the page readings wrote
 
-The form pronunciations written from the two page readings alone are read again on an enlarged crop of the 1898 printing, cut around the form's own line. 3,574 have been read so far, and 19 wait. The closer reading confirms 3,559. Where it differs, a second closer reading is made, and the pronunciation changes only where the two closer readings agree with each other: 13 corrections so far. 2 still differ after two closer readings and stay as they are, and 0 wait for their second reading.
+The form pronunciations written from the two page readings alone are read again on an enlarged crop of the 1898 printing, cut around the form's own line. 3,662 have been read so far, and 19 wait. The closer reading confirms 3,647. Where it differs, a second closer reading is made, and the pronunciation changes only where the two closer readings agree with each other: 13 corrections so far. 2 still differ after two closer readings and stay as they are, and 0 wait for their second reading.
 
 95 form pronunciations written or corrected on Opus readings alone were read again blind by Fable, and 91 match. A taller crop of each of the other 4 was read by GPT-6.3-Astra, which belongs to another model family. In 4 of them Astra and Fable agree against the record, and the record takes their reading.
 
@@ -32,7 +32,7 @@ Both readers print 188 forms with a pronunciation that the record's entry does n
 | The word stands in example markup                           |     4 |
 | The word stands in heading markup                           |     3 |
 | The closer readings lack only a mark of a kind readers miss |     2 |
-| The word stands in quotation markup                         |     2 |
+| The word stands in quotation markup                         |     1 |
 | The weight of an accent is hard to judge on the page        |     1 |
 | The three readings give three marks                         |     1 |
 | The two closer readings differ from each other              |     1 |
@@ -52,18 +52,19 @@ Both readers print 188 forms with a pronunciation that the record's entry does n
 
 | Reason                                                                                                                          | Forms |
 | ------------------------------------------------------------------------------------------------------------------------------- | ----: |
-| Only one reader has it                                                                                                          |    66 |
+| Only one reader has it                                                                                                          |    10 |
 | No two closer readings give the accents the same weights                                                                        |     8 |
-| Astra gives no reading                                                                                                          |     7 |
 | Both readers agree, but the reading could hide a mark that readers are known to miss                                            |     1 |
 | The form stands inside a span that the later-additions register lists as added after 1913, and the pronunciation would split it |     1 |
+| A closer reading gives the marks, but the weight of an accent is not known                                                      |     1 |
+| The type of the page is broken                                                                                                  |     1 |
 | It could not be built                                                                                                           |     1 |
 
 ## Limits
 
 - A form is covered only where the record marks it as a form and both readers pair it with a printed pronunciation. A printed form that the record does not mark is not compared.
 - Forms whose pronunciation the record already has are not corrected here, though the check above found a few that differ from the print.
-- An accent in a part of a word, as in "(-ā′tĕd)", can be heavy or light, and the page readers do not tell. Two closer readings give the weight: one that writes out the pronunciation with its weights, and one that is asked only how thick each accent is, beside a reference image. Tried on headword pronunciations, the second was right in all 70 cases where it called itself certain. 1,351 form pronunciations were built where the two agree. 271 more were built where the two differed: a third closer reading of the form's line, by Fable, agrees with the first on every letter and mark, and two of the three give each accent the same weight. On 40 lone accents in partial forms whose weight the record has, the Fable and the Opus readings of the line were each right in all 40 and the thickness reading in 39. 59 forms whose pronunciation no crop could isolate were built where an Opus and a Fable reading of the form's line and the lines below it agree on every letter, mark and weight. 168 forms that only one page reader paired were added where an Opus and a Fable reading of the form's line agree with each other letter for letter and mark for mark and the settle rules take them against that page reading. On 2026-12-12 GPT-6.3-Astra read every form still held whose markup the record has, blind, and 138 were built where its reading equals, letter for letter and mark for mark, an earlier reading of the form from the page or from a crop. Where the marks settle but the accent weights do not, the weights that Astra writes count as one vote, because in random samples of settled forms read blind they equal the record's weight at 95 of 96 accents, and at the other, Criminating's, the print has the weight that Astra gives. Every other form of that class waits: the two readings give an accent different weights, the weight is hard to judge on the page, or, for 0, no crop could be cut because the pronunciation is not on the form's line or the line has no certain place.
+- An accent in a part of a word, as in "(-ā′tĕd)", can be heavy or light, and the page readers do not tell. Two closer readings give the weight: one that writes out the pronunciation with its weights, and one that is asked only how thick each accent is, beside a reference image. Tried on headword pronunciations, the second was right in all 70 cases where it called itself certain. 1,404 form pronunciations were built where the two agree. 271 more were built where the two differed: a third closer reading of the form's line, by Fable, agrees with the first on every letter and mark, and two of the three give each accent the same weight. On 40 lone accents in partial forms whose weight the record has, the Fable and the Opus readings of the line were each right in all 40 and the thickness reading in 39. 59 forms whose pronunciation no crop could isolate were built where an Opus and a Fable reading of the form's line and the lines below it agree on every letter, mark and weight. 168 forms that only one page reader paired were added where an Opus and a Fable reading of the form's line agree with each other letter for letter and mark for mark and the settle rules take them against that page reading. On 2026-12-12 GPT-6.3-Astra read every form still held whose markup the record has, blind, and 139 were built where its reading equals, letter for letter and mark for mark, an earlier reading of the form from the page or from a crop. Where the marks settle but the accent weights do not, the weights that Astra writes count as one vote, because in random samples of settled forms read blind they equal the record's weight at 95 of 96 accents, and at the other, Criminating's, the print has the weight that Astra gives. Every other form of that class waits: the two readings give an accent different weights, the weight is hard to judge on the page, or, for 0, no crop could be cut because the pronunciation is not on the form's line or the line has no certain place.
 
 ## The record's own form pronunciations
 
