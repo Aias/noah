@@ -184,7 +184,7 @@ function BlockView({
       );
     case 'synonyms':
       return (
-        <div className="mt-3 text-sm">
+        <div data-sense={block.ownerSense} className="mt-3 text-sm">
           <InlineHtml html={block.html} />
         </div>
       );

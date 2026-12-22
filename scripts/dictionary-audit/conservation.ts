@@ -104,7 +104,7 @@ export function projectEntry(entry: DictionaryEntry): SemanticProjection {
         structure.push(
           JSON.stringify({
             owner,
-            ownerSense: block.kind === 'note' ? block.ownerSense : undefined,
+            ownerSense: 'ownerSense' in block ? block.ownerSense : undefined,
           })
         );
         addText(owner, decodedText(block.html));

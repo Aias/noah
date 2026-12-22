@@ -437,32 +437,34 @@ function parseContent($: cheerio.CheerioAPI, nodes: ReadonlyArray<AnyNode>): Lex
       return;
     }
     if (hasClass(node, 'note') || hasClass(node, 'syn')) {
-      if (node.attribs['data-scope'] === 'homograph') {
-        compound = null;
-        main.senses = [];
-        continuation = null;
-      } else if (node.attribs['data-scope'] === 'sense') {
-        const scope = compound?.scope ?? main;
-        while ((scope.senses.at(-1)?.level ?? 0) > 1) scope.senses.pop();
-        continuation = null;
-      }
-    }
-    if (hasClass(node, 'note')) {
-      const owner = node.attribs['data-scope']?.match(/^sense:(\d+)$/)?.[1];
+      const kind = hasClass(node, 'syn') ? 'synonyms' : 'note';
+      const html = getHtml($, node);
+      const scope = node.attribs['data-scope'];
+      const owner = scope?.match(/^sense:(\d+)$/)?.[1];
       const ownerSense = owner ? `${owner}.` : undefined;
+      const owned =
+        ownerSense !== undefined &&
+        main.content.some((block) => block.kind === 'sense' && block.number === ownerSense);
       if (
-        ownerSense &&
-        main.content.some((block) => block.kind === 'sense' && block.number === ownerSense)
+        owned ||
+        scope === 'homograph' ||
+        (kind === 'synonyms' &&
+          scope !== 'sense' &&
+          !inCompound &&
+          !nodes
+            .slice(nodes.indexOf(node))
+            .some((later) => hasClass(later, 'sn') || hasClass(later, 'sd')))
       ) {
         compound = null;
         main.senses = [];
         continuation = null;
-        main.content.push({ kind: 'note', html: getHtml($, node), ownerSense });
-      } else addHtml('note', getHtml($, node));
-      return;
-    }
-    if (hasClass(node, 'syn')) {
-      addHtml('synonyms', getHtml($, node));
+      } else if (scope === 'sense') {
+        const senses = (compound?.scope ?? main).senses;
+        while ((senses.at(-1)?.level ?? 0) > 1) senses.pop();
+        continuation = null;
+      }
+      if (owned) main.content.push({ kind, html, ownerSense });
+      else addHtml(kind, html);
       return;
     }
     if (hasClass(node, 'usage')) {
