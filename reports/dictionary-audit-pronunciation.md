@@ -1,6 +1,6 @@
 # Headword pronunciation pass
 
-The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,367 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,936 additions and 2,078 replacements needed a closer reading of an enlarged crop. 93,731 headwords now carry a whole pronunciation.
+The print gives a pronunciation in parentheses after most headwords. The record had one for about 23,000 of its 120,705 headwords. This pass adds 62,367 printed pronunciations and replaces 3,577 damaged ones. 36,431 of the additions and 1,499 of the replacements come from the two blind readings that the [page-reading batches](dictionary-audit-page-reading-2.md) already made. The other 25,936 additions and 2,078 replacements needed a closer reading of an enlarged crop. 93,733 headwords now carry a whole pronunciation.
 
 A pronunciation is added from the page readings only where both readers give the same marks and the reading falls outside the cases where readers are known to miss a mark. 63 printed pronunciations stay out for now. Each has a row in its ledger that says why.
 
@@ -50,7 +50,7 @@ A pronunciation is added from the page readings only where both readers give the
 | A stress or a section number differs                                |      71 |
 | The lengths differ in another way                                   |      43 |
 
-A mark differs in 1.5% of these entries. Many of the differences are the record's own slips: "clăm" for "klăm" under Clam, "ĭn-kûv′" under Incurve, "pĕr-ĕn′nĭ-yy̆" under Perennity. The 1,194 spelled-out forms are full respellings where the print has only the last syllables, as "ăk-kloi′" under Accloy for the printed "-kloi′". The record sets only the printed part of an abbreviated pronunciation. 2,169 of them, headwords and forms together, have the whole respelling on the same element as `data-full`, and readers see it on hover, tap or focus. A vowel the print drops is written ’, as in "-ĭz’m" and "-b’l".
+A mark differs in 1.5% of these entries. Many of the differences are the record's own slips: "clăm" for "klăm" under Clam, "ĭn-kûv′" under Incurve, "pĕr-ĕn′nĭ-yy̆" under Perennity. The 1,194 spelled-out forms are full respellings where the print has only the last syllables, as "ăk-kloi′" under Accloy for the printed "-kloi′". The record sets only the printed part of an abbreviated pronunciation. 2,167 of them, headwords and forms together, have the whole respelling on the same element as `data-full`, and readers see it on hover, tap or focus. A vowel the print drops is written ’, as in "-ĭz’m" and "-b’l".
 
 Of the 1,499 pronunciations that the page readings replace, 241 were bare placeholders. The other 1,258 had lost their vowels but kept their consonants, hyphens and stress marks. The new reading fits that surviving frame in 1,203 of them. The other 55 are mostly slips inside the damaged text.
 
@@ -246,6 +246,8 @@ The page often prints only the end of a respelling, as in Harbingered's "(-jẽr
 Two random samples of 40 fields were compared with enlarged crops of both printings. The letters and marks of all 80 match. Of the 30 forms with an accent, 29 have the printed weight. The other is Backsettler, whose accent the two readers weigh differently, and its row is open. The heading of Overcarking also waits, because one reader is not certain of its first accent.
 
 The [ledger of whole respellings](dictionary-audit-pronunciation-whole-respellings.jsonl) has a row for each of 36 abbreviated fields whose `data-full` opens differently from a related word on the page. 29 take the syllables of the related word, as Harbinger takes "här′" from Harberous. The other 7 stay as they are. Clotheshorse, Clothesline and Gaper follow one of the two respellings that the page prints for Clothes and Gape. Depraver agrees with Deprave, and Radiate-veined agrees with the adjective Radiate. Distillate and Statuesque have an extra alternative that GCIDE gives. The ledger also has the accent weights of Headfirst, "(hĕdˊfẽrst′)", and the corrected headings of Heliocentrical and the adjective Linsey-woolsey.
+
+The same ledger has 75 whole respellings whose end differs from the part that the page prints. 63 take the printed part, as Riddler does in "(rĭd′dlẽr)" for the printed "(-dlẽr)". Busbies and Crocheted have no `data-full`, because GCIDE gives only the printed part too. The other 10 stay as they are. Most of them have an extra alternative from GCIDE, such as Vagaries' "(vȧ-gā′rĭz or văg′ȧ-rē̍z)", and the page prints only a guide number for Home and the noun Excerpt.
 
 ## Limits and remaining work
 
