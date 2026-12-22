@@ -95,3 +95,39 @@ Inspire quotes "Come, Holy Ghost, our souls inspire." from Keble after the lines
 Eupnoea takes the printed heading "Eup-nœ′a" and the printed "dyspnœa" in its definition, where the record and Gutenberg had æ. The spellings eupnæa and eupnaea still find it.
 
 Pen keeps "A female swan." The 1895 and 1898 printings have "The male of the domestic swan", and archive.org's text of the 1913 printing reads as the record does, so the publisher corrected the definition for 1913.
+
+## Supplement spellings
+
+Wash's dry stream bed lies "at the bottom of a cañon", where GCIDE had "canyon", and Cowpea gives the synonym as "V. Catjang", where GCIDE wrote out "Vigna". Iris opens with "Inner circle of an ocellated color spot" and Strike's bowling sense with "Act of leveling", each without GCIDE's "the". Rent reads "Called also economic, or Ricardian, rent", where GCIDE had "economic rent, or Ricardian rent". Brush's definition opens again with "In Australia", and GCIDE's "Land covered with brush" follows it, marked. Gutenberg's book 670 and archive.org's text of the 1913 printing both have the printed forms. Gutenberg's "oscillated color spot" in Iris is a typing error. Shop's first sense reads "generally in deprecation", where GCIDE had "sometimes in deprecation or disapproval", and Extern's Supplement noun opens with "An extern; esp.,".
+
+GCIDE set some Supplement definitions in place of the printed ones. The printed text returns to Barracouta ("A voracious, pikelike, marine fish"), Bundesrath, Fireball ("A luminous meteor"), Ghetto ("The Jews' quarter in an Italian town or city"), Lithotype's first noun, Para grass, Pipevine, Slam's sense 3, Til tree, Trust's sense 8 and Wave's sense 7. Place has the printed "To place (a person), to identify him" and "Syn. — See Put" again. Both page readings give each passage. The Supplement's own definitions return to Fireball, Geocentrical and Urethane.
+
+A fourth batch returns words to 101 entries whose Supplement text GCIDE had reworded, merged or cut. Hermit's cookery sense is "A spiced molasses cooky", Precipitation has "(Meteor.)", and Progressive "(U. S. Politics)". Each returned word stands in Gutenberg's book 670 and in a second text: archive.org's text of the 1913 printing, the 1915 New International, or the printed entry where both entries have the words. Cuirassier and the label "(Meteor.)" of Sundog have no second text yet and stay held in `supplement-labels-rewritten`. Some printed text returns with them. Key has its noun for a bank or wharf again ("[F. quai…]"), Radiograph its first noun ("A picture produced by the Röntgen rays"), and Draw reads "They drew out the staves".
+
+A fifth batch returns 13 printed entries that GCIDE had replaced with the Supplement's: Aerator, Anti-trade, Autodynamic, Bandeau, Caber, Doffer, Effendi, In situ, Masseur, Passementerie, Perseid, Photic and Soi-disant. Each stands in front of the Supplement's entry, with its italics and pronunciation from a close reading of the 1907 or 1895 page beside the 1898 page. Autodynamic has "Supplying its own power; — applied to", with the semicolon that the 1898 page prints. The Supplement's nouns Kill ("The act of killing") and Sympathy return too, and Dicky gets its sense 3 (b), "A seat at the back for servants". Piña cloth's printed entry stays held until someone reads the heading and pronunciation of the 1913 printing.
+
+## Headings that differ between printings
+
+Mesocœle takes the 1907 heading "Mes′o-cœle", which archive.org's text of the 1913 printing shares, in place of the 1898 heading "Mesˊo-cœ′le". Epicœle takes the ligature of the 1907 heading.
+
+In volume 2 the 1913 printing makes the same change to "-cœle", and Neurocœle, Procœle, Prosocœle, Pseudocœle, Schizocœle, Syringocœle and Thalamocœle take its headings, such as "Neu′ro-cœle" for the 1898 heading "Neuˊro-cœ′le". Schizocœle's heading loses its ‖ mark with the change. The [printing variants](dictionary-printing-variants.jsonl) give the text of each printing.
+
+## Text reworded for the 1913 printing
+
+Short circuit, Yellow spot and Boomdas follow the 1913 printing, whose words differ from the earlier printings on file. In each, archive.org's text of the 1913 printing agrees with Gutenberg's.
+
+| Entry           | Earlier printings                                                                                                                           | 1913 printing                                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Short circuit   | A circuit closed or made continuous so that a current may pass, especially such a circuit having a low resistance.                          | A circuit formed or closed by a conductor of relatively low resistance because shorter or of relatively great conductivity.           |
+| Yellow spot (a) | A small yellowish depression in the center of the retina where vision is most acute; — called also _fovea centralis_. See _Illust._ of Eye. | A small yellowish spot with a central pit, the _fovea centralis_, in the center of the retina where vision is most accurate. See Eye. |
+| Boomdas         | [Native name.]                                                                                                                              | [D. _boom_ tree + _das_ badger.]                                                                                                      |
+
+-graph keeps "as, autograph, cryptograph, telegraph, phonograph, chronograph", which the 1898, 1907 and 1913 printings share. Gutenberg's typists set "crystograph" and "photograph" there.
+
+## Pronunciations printed once
+
+A heading with one printed pronunciation has it once in the record. In Curtsy, Negligee and 19 other entries, the pronunciation follows the printed heading, and the spelling that GCIDE adds beside it has none. Turmoil and Brachial give both of their pronunciations in one parenthesis, as the page does. Olefine, Megalopolis, Life-sized and Evanescing show the part that the page prints, and the application can still show the full respelling.
+
+The page prints a pronunciation after "Es′kar" and none after "Es′ker", and it prints Pretense and Pretence with one pronunciation after their brace. Obdured is "(ŏb-dūrd′)", and the last accent of "Angostura bark" is light.
+
+Locke's "A dictionary containing a natural history requires too many hands" stands once in the dictionary, under Hand, sense 7, where the page prints it. The entry titled "Front/Back Matter" is not in the dictionary, because it belongs to the sample project of Apple's Dictionary Development Kit and no printing has it.

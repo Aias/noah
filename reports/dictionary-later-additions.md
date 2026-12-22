@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,324 rows over 10,104 keys.
+17,064 rows over 10,121 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
-| `wordnet`            |    34 |     69 |    103 |
-| `gcide-editor`       |    36 |    191 |    227 |
-| `supplement-1913`    | 3,488 |  4,540 |  8,028 |
-| `later-unattributed` | 2,069 |  6,642 |  8,711 |
-| `uncertain`          |    67 |    157 |    224 |
-| `modernized`         |     0 |     31 |     31 |
-| total                | 5,694 | 11,630 | 17,324 |
+| `wordnet`            |    34 |     65 |     99 |
+| `gcide-editor`       |    33 |    185 |    218 |
+| `supplement-1913`    | 3,491 |  4,429 |  7,920 |
+| `later-unattributed` | 2,069 |  6,504 |  8,573 |
+| `uncertain`          |    66 |    155 |    221 |
+| `modernized`         |     0 |     33 |     33 |
+| total                | 5,693 | 11,371 | 17,064 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,630 span rows, 11,621 have an `owner` pointer and 9 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 11,371 span rows, 11,363 have an `owner` pointer and 8 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -106,6 +106,16 @@ The batch also settles 55 of the 68 rows that had no owner. Those that hold Supp
 GCIDE cut some printed senses in two and gave the second part a number of its own. Where a sense is whole again, a row with `later` keeps GCIDE's form of the text around the cut, with its number and mark: Lukewarm's row has "tepid; not ardent" as `text` and "tepid. 2. Not ardent" in `later`. Such a row is never marked. GCIDE's own words keep their marked rows inside the sense, as "hence, " does in Mascotte, or after it, as Miscible's chemical definition does. The number rows are retired to `dictionary-audit-classification-2-retired.jsonl`.
 
 Hodometer, Migraine and Osmosis open with the printed pointer, and every field of the copy behind it has a row.
+
+## Supplement homographs
+
+A 1913 Supplement entry stands as a homograph of its own, under the heading, part of speech and numbers the Supplement prints. The supplement-homographs batches take such entries out of the printed homographs GCIDE had set them in. Acclamation's "3. In parliamentary usage" is now a second noun without a number, and the printed senses 1 and 2 stay. The printed homograph gets its printed numbers back, so the row on a number that GCIDE gave a sense is retired to `dictionary-audit-classification-2-retired.jsonl`. A number the Supplement prints has a `supplement-1913` row, because GCIDE did not add it.
+
+The key's printed homographs come first, then the Supplement's in the Supplement's order, then any that only GCIDE has. The site resolves a printed "2d Ball" by position, so a homograph set between the printed ones would send that reference to the wrong entry. Five batches move the senses of 646 entries. 52 entries that already had a Supplement homograph take the same order, as Assign, Mill and Tout do, and so do Dodger, Radio- and Visa, whose first homograph was GCIDE's own.
+
+GCIDE's own words inside a Supplement entry have rows of their own category, so a moved homograph with its marked text taken out reads as its book 670 paragraph. Par's golf sense keeps "If par for one hole is 5, a bogey is 6" marked, for example, and Reichstag its "[archaic]". Where GCIDE had merged the two entries into one definition, each homograph has its own wording: Pelisse's printed noun ends with "a lady's outer garment", and its Supplement noun is "A lady's or child's long outer garment". Where GCIDE rewrote a Supplement definition, the Supplement's returns and GCIDE's follows it, marked: Destroyer's Supplement noun is "= Torpedo-boat destroyer." before GCIDE's "a small fast warship". If GCIDE's wording repeats most of the printed sentence, it is kept in a row's `later` field instead, as for Cabaret and Electron.
+
+Some Supplement text had no row. A search of the record for each book 670 paragraph found 56 entries where all or part of it had none. Their Supplement homographs now have rows (Angioma, Ion, Travail), and so do the whole entries Jim Crow, Tee-to-tum, Throw back and Wash stand. Teetotum and Washstand were labelled as the Supplement's by mistake, because the main vocabulary has both, and those two rows are retired. X-ray opens with the Supplement's "The Röntgen rays", and GCIDE's own entry follows it, marked.
 
 ## Display
 

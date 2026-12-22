@@ -24,7 +24,7 @@ Six candidates were tied to a head by mistake. K, Year and Yellow are themselves
 
 Bourbon whisky and Garpike are printed main entries ("See under Whisky", "See under Gar"), and Year matches both page readings word for word, so their later-addition rows go. Yellow's row gives way to span rows for its two Supplement senses, "Cowardly" and "Sensational", from Gutenberg's Supplement paragraphs 7660 and 7661. Telephone exchange records its GCIDE editor tag for the later sentence on telephone lines. These settle the last four classification-review keys the pool shared: Lightweight and Snap shot keep their classifications.
 
-Reading Yellow against the page found that GCIDE had rewritten the anatomical sense of Yellow spot. It takes back the printed definition, "A small yellowish depression in the center of the retina where vision is most acute; — called also fovea centralis. See Illust. of Eye." Two certain blind readers agree on every word. They differ only in the spacing around the dash and in the markup of "Illust.", and the fragment takes the corpus forms, which appear 2,115 and 376 times against none for theirs.
+The 1895 and 1898 pages define the anatomical sense of Yellow spot as "A small yellowish depression in the center of the retina where vision is most acute; — called also fovea centralis. See Illust. of Eye." Two certain blind readers agree on every word. The record has the definition of the 1913 printing, "A small yellowish spot with a central pit, the _fovea centralis_, in the center of the retina where vision is most accurate. See Eye." The [printing variants](dictionary-printing-variants.jsonl) give both.
 
 Worthwhile repeats the printed compound under While word for word, like Knock off, and joins the same duplicate-record question.
 
