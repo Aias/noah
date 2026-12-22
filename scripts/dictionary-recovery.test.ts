@@ -11,6 +11,20 @@ function entrySource(key: string): string {
 }
 
 describe('dictionary extraction recovery', () => {
+  test.each([
+    ['Bechic', 'adjective'],
+    ['Capitol', 'noun'],
+    ['Creep', 'intransitive verb'],
+    ['Forth', 'adverb'],
+    ['Furthest', 'superlative adjective'],
+    ['Gallinae', 'plural noun'],
+    ['Heritage', 'noun'],
+    ['Pulpy', 'adjective'],
+    ['Upbraid', 'transitive verb'],
+  ])('%s has the part of speech that the page prints', (key, partOfSpeech) => {
+    expect(parseEntry(key, entrySource(key)).homographs[0]?.partOfSpeech).toBe(partOfSpeech);
+  });
+
   test('keeps Admeasure and Admeasurement as separate numbered entries', () => {
     const verb = parseEntry('Admeasure', entrySource('Admeasure')).homographs[0];
     const noun = parseEntry('Admeasurement', entrySource('Admeasurement')).homographs[0];
