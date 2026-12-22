@@ -42,7 +42,9 @@ function HeaderView({ parts }: { parts: ReadonlyArray<HeaderPart> }) {
               {part.html ? <InlineHtml html={part.html} /> : part.text}
             </span>
           ) : (
-            <span className="text-muted-foreground">{part.text}</span>
+            <span className="text-muted-foreground">
+              {part.html ? <InlineHtml html={part.html} /> : part.text}
+            </span>
           )}
         </Fragment>
       ))}

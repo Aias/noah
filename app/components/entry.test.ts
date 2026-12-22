@@ -46,7 +46,7 @@ test('a credit marks its later words inside the author link', () => {
   expect(credit.find('.later').text()).toBe(' (Aeneid, vi. 417)');
 });
 
-test('a label marks its later word', () => {
+test('a heading marks its later comma and the later word of its label', () => {
   const $ = cheerio.load(
     renderToStaticMarkup(
       createElement(EntryView, {
@@ -61,6 +61,7 @@ test('a label marks its later word', () => {
               partOfSpeech: 'proper adjective',
               header: [
                 { kind: 'headword', text: 'Bra-zil′ian' },
+                { kind: 'text', text: ',', html: '<span class="later">,</span>' },
                 {
                   kind: 'partOfSpeech',
                   text: 'proper adjective',
@@ -74,8 +75,8 @@ test('a label marks its later word', () => {
       })
     )
   );
-  expect($('header').text()).toBe('Bra-zil′ian proper adjective');
-  expect($('header .later').text()).toBe('proper ');
+  expect($('header').text()).toBe('Bra-zil′ian, proper adjective');
+  expect($('header .later').text()).toBe(',proper ');
 });
 
 test('A per se keeps its etymology on the compound line', () => {
