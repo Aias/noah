@@ -433,3 +433,15 @@ Before marking an entry's text as copied from the entry its printed pointer name
 A script that a landing runs more than once may recompute a count in a report, but it does not edit the report's sentences. A find-and-replace whose new text contains the text it searches for adds the sentence again on every run: one such edit repeated a sentence 525 times in `reports/dictionary-later-additions.md`. Make a one-time change to a sentence by hand, outside the landing script.
 
 Reuse validated comparison exports and viewers while their input digests match. Preserve source manifests, witness locators, native evidence for unresolved readings, decision records, and regeneration inputs. After checking active service ownership, remove only inactive reproducible databases or captures and record actual deletion receipts. Shared native scans and active packets remain read-only. Final runtime and affected-entry verification remain required.
+
+## Printed pictures
+
+The owner asked on 2026-12-22 for every printed picture in its entry, cleaned and shown "as they'd appear in the original to the fullest extent possible". Each one is a `<figure>` with an `<img>` and a `<figcaption>`, set after the definition it illustrates.
+
+- **Every dot comes from a scan.** Cut from the 1898 scan, whose engravings match the 1907 and 1895 volumes and keep more of their fine lines. Even the paper to white, keep 16 grays, and never sharpen, redraw, or fill in lost detail.
+- **An image model may only choose what to keep.** Nano Banana 3 returns a transparent cutout of the drawing, and a dot of our scan stays where the cutout has ink. None of the model's pixels are kept, because it changes tones, breaks thin lines, and redraws when it is asked to restore a picture.
+- **Measure where each cutout lies before using it.** The model sometimes moves or enlarges a drawing on the sheet, which would cut off the drawing's edges without a sign.
+- **Keep** key letters, the size fraction inside the drawing, shading, and distant birds. **Leave out** page text and everything on the caption line, because the caption is set as text in its printed wording.
+- **Owner.** Match the caption's name, Latin name, and sense number with the entries on the page, then the printed line above the picture. A picture that text wraps around can belong to a later sense than the one beside it: Aculeate Stem stands beside sense 1 and shows sense 2.
+- **Check** each picture beside its crop with the dropped ink marked in red. A plain before-and-after sheet hides lost parts.
+- **Record** the scan page, bounds, and owner in the table of `public/illustrations/README.md`.
