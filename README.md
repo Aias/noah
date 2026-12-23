@@ -29,7 +29,7 @@ AI models read the pages, scripts compare their readings with the dictionary, an
 
 Pronunciations are read separately, because their small marks are easy to confuse. The stress marks and vowel marks follow the page.
 
-Pictures are cut from the 1898 scan. An image model marks which parts of the page belong to the drawing, and we keep only the dots of our own scan. Nothing is redrawn or sharpened. A second model compares each picture with its page, checks its caption and entry, and writes a description for screen readers. [`public/illustrations/README.md`](public/illustrations/README.md) gives the page and position of every picture.
+Pictures are cut from the 1898 scan, or from the 1907 or 1895 scan where the 1898 page is worn or clogged with ink. An image model marks which parts of the page belong to the drawing, and we keep only the dots of the scan. Nothing is redrawn or sharpened. A second model compares each picture with its page, checks its caption and entry, and writes a description for screen readers. [`public/illustrations/README.md`](public/illustrations/README.md) gives the page and position of every picture.
 
 ### Text from after 1913
 
@@ -47,7 +47,7 @@ The [roadmap](ROADMAP.md) lists what we plan to do next.
 
 - **Main vocabulary:** every printed page, 1 to 1681, has been read and compared.
 - **Pronunciations:** the printed pronunciations have been added and checked, apart from the open questions.
-- **Pictures:** in progress. The book has several thousand, and the first of them are in their entries.
+- **Pictures:** the engravings and diagrams of the main vocabulary are in their entries, about 3,600 of them.
 - **1913 Supplement:** present as typed text. Checking it waits for a readable scan.
 - **Front and back matter:** not started. This includes the guide to pronunciation and the lists at the end of the book.
 
