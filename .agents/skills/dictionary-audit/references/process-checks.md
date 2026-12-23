@@ -450,5 +450,9 @@ The owner asked on 2026-12-22 for every printed picture in its entry, cleaned an
 - **File name.** Name the file after the final owner or caption. A name taken from the first guess at the owner put a hop plant in `hoosier.png`.
 - **Look for pictures the finder missed.** Search every page for large ink outside the text and outside every box, and compare the result with the captions that found no picture. Thin things are missed most: the stiletto, the crescendo and decrescendo signs, one end of the clarinet, and the larva under a beetle.
 - **Noun after an adjective.** Under one headword that gives an adjective and then a noun (Carabid, Spatangoid, Amphiprostyle), set the picture of the thing after the noun's definition.
-- **Positions in the later-additions register.** They skip figures, but a figure set inside a run of text splits it in two and moves every later position by one, as in Aard-vark.
+- **Positions in the later-additions register.** They skip figures, but a figure set inside a run of text splits it in two and moves every later position by one.
 - **Record** the scan page, bounds, and owner in the table of `public/illustrations/README.md`.
+- **Text after a picture.** Set a picture after everything that belongs to its definition: the author, the "[Written also …]" bracket, a short quotation. A picture set straight after the definition cuts those words off from it.
+- **Keys to pictures.** The book prints a "Description of Illustration" beside some pictures, and the page readings set it aside as part of the figure. Look for one beside every lettered picture, and set it as a caption block after the figure.
+- **One picture for two compounds.** When a plate shows two things with a caption each (Rampant gardant and Rampant regardant), cut it in two and set each half with its own compound.
+- **Checking a picture's caption.** Reduced-size fractions are easy to misread, ⅔ as ⅜ above all. Read them from a crop at full size.
