@@ -4,6 +4,8 @@ Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 
 
 Free electronic copies of this dictionary have circulated since the 1990s. Volunteers typed them by hand, and they left out most pronunciations and nearly all of the pictures. They also contain typing errors, damaged characters, and later rewrites mixed in with the printed text. Noah starts from those copies and corrects them against scans of the printed pages.
 
+The [releases](https://github.com/Aias/noah/releases) have the macOS dictionary, the entries, and the database as downloads.
+
 ## Sources
 
 The dictionary was printed for more than twenty years from largely the same plates. No open scan of the 1913 printing is known, so we read the closest printings that are open and compare them with the typed text of 1913.
@@ -121,6 +123,14 @@ DICTIONARY_DEVELOPMENT_KIT="/path/to/Dictionary Development Kit" bun run build:m
 References between entries open the target entry. Sense-specific deep links are not supported by the native export.
 
 The compiled bundle is `build/macos/objects/Webster1913.dictionary`. Copy it to `~/Library/Dictionaries/`, then enable it in Dictionary > Settings. Replace that bundle and reopen Dictionary after each source correction to update system Look Up results. The generated files and compiled bundle are ignored by Git; commit source corrections to `src/dict.jsonl`.
+
+## Releases
+
+```sh
+DICTIONARY_DEVELOPMENT_KIT="/path/to/Dictionary Development Kit" bun run release
+```
+
+`release` runs the checks and tests on the published `main` branch, builds the macOS dictionary, and drafts a GitHub release named by the date. It attaches the dictionary, the entries, and the database, with the text of [`release-notes.md`](scripts/release-notes.md). Publish the draft on GitHub after trying the download. The command needs macOS and the [`gh`](https://cli.github.com) CLI.
 
 ## Quality
 
