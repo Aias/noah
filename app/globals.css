@@ -121,11 +121,11 @@ pre {
 }
 
 .illustration {
-  @apply isolate mx-auto my-3 w-fit max-w-full min-w-40 bg-background;
+  @apply mx-auto my-3 w-fit max-w-full min-w-40;
 }
 
 .illustration img {
-  @apply mx-auto mix-blend-multiply dark:opacity-85 dark:mix-blend-screen dark:invert;
+  @apply mx-auto dark:opacity-85 dark:invert;
 }
 
 .illustration figcaption {

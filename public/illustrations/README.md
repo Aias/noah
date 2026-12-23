@@ -94,7 +94,7 @@ The crops are unchanged. Their bounds are pixels of a scan of 2399 × 3371 pixel
 
 ## Captioned pictures
 
-These pictures are cut from _Webster’s International Dictionary_ (1898), [Internet Archive scan](https://archive.org/details/webstersinternat00port), whose engravings match the 1907 and 1895 volumes and keep more of their fine lines. Bounds are left, top, right and bottom in the page image. Neighboring text inside the bounds is erased, the paper is evened to white, and the ink is saved in 16 grays at the size of the scan. The entry gives each image its printed size on the same scale as the type specimens, and sets its caption as text.
+These pictures are cut from _Webster’s International Dictionary_ (1898), [Internet Archive scan](https://archive.org/details/webstersinternat00port), whose engravings match the 1907 and 1895 volumes and keep more of their fine lines. Bounds are left, top, right and bottom in the page image. Neighboring text inside the bounds is erased, the paper is evened to white and made transparent, and the ink is saved as black in 16 levels of opacity at the size of the scan. The entry gives each image its printed size on the same scale as the type specimens, and sets its caption as text.
 
 | File                            | Owner                                                                     | Printed page | Scan page | Bounds                 |
 | ------------------------------- | ------------------------------------------------------------------------- | ------------ | --------- | ---------------------- |
