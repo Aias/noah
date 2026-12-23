@@ -448,4 +448,7 @@ The owner asked on 2026-12-22 for every printed picture in its entry, cleaned an
 - **Erase a speck without its box.** Remove only marks that lie wholly inside the erased area. Clearing the whole area cut notches into the lines beside seven specks.
 - **Damaged on the 1898 page:** cut the picture from the 1907 or 1895 scan, and name that printing in its row, as for Ketch and Proteles.
 - **File name.** Name the file after the final owner or caption. A name taken from the first guess at the owner put a hop plant in `hoosier.png`.
+- **Look for pictures the finder missed.** Search every page for large ink outside the text and outside every box, and compare the result with the captions that found no picture. Thin things are missed most: the stiletto, the crescendo and decrescendo signs, one end of the clarinet, and the larva under a beetle.
+- **Noun after an adjective.** Under one headword that gives an adjective and then a noun (Carabid, Spatangoid, Amphiprostyle), set the picture of the thing after the noun's definition.
+- **Positions in the later-additions register.** They skip figures, but a figure set inside a run of text splits it in two and moves every later position by one, as in Aard-vark.
 - **Record** the scan page, bounds, and owner in the table of `public/illustrations/README.md`.
