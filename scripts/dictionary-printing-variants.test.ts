@@ -39,7 +39,9 @@ test('each printing variant follows one of its printings, whose text the record 
     const row: unknown = JSON.parse(line);
     if (!isPrintingVariant(row)) return true;
     const printed = row.printings[row.follows];
-    const record = letters(load(source.get(row.key) ?? '').text());
+    const $ = load(source.get(row.key) ?? '');
+    $('figure').remove();
+    const record = letters($.text());
     return printed === undefined || !record.includes(letters(printed));
   });
   expect(wrong).toEqual([]);

@@ -22,7 +22,8 @@ If you know of a readable scan of either of these, please open an issue.
 ## Later
 
 - **Front and back matter.** This includes the guide to pronunciation, the explanatory notes, and the lists at the end of the book.
-- **A gallery of the pictures.** We would like a page for browsing the engravings on their own, by subject such as birds, ships, or heraldry, and by searching their captions and descriptions. Each picture would lead to its entry.
+- **A gallery of the pictures.** We would like a page for browsing the engravings on their own, by subject such as birds, ships, or heraldry, and by searching their captions and descriptions. Each picture would lead to its entry. We would show them on a light background in both themes, because a negative turns the engraver's highlights into shadows. The book sorts some portraits under the heading "Races of Men", and we would present that as its wording from 1890, apart from our own subjects.
+- **Credits for the engravers.** The preface of 1864, which the book reprints, credits the wood engravings to John Andrew of Boston, and the toboggan slide under _Toboggan_ is signed by W. Hopson. We will credit both in the README, look for more signatures along the edges of the pictures, and credit a single picture wherever we find one.
 - **Pictures in the dark theme.** They are shown as plain negatives for now. We would like a version that keeps the light and shade of the engraving.
 - **Type samples.** The entries that show typefaces use crops of the page. We may set them in the original typefaces instead, if we can identify them.
 - **Search by meaning.** The search looks only at headwords for now. We would like a reader to find a word by describing it, such as "fear of heights", and to see related words beside an entry. [PR #6](https://github.com/Aias/noah/pull/6) has an early version that runs a small model on the server.
