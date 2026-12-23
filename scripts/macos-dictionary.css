@@ -61,13 +61,11 @@ figure {
 
 figure img {
   margin: 0 auto;
-  mix-blend-mode: multiply;
 }
 
 @media (prefers-color-scheme: dark) {
   figure img {
     filter: invert(1);
-    mix-blend-mode: screen;
     opacity: 0.85;
   }
 }
@@ -136,6 +134,12 @@ pre {
   align-items: baseline;
   gap: 0.5em;
   margin-top: 0.5em;
+}
+
+@media (width < 30em) {
+  .sense:has(> div > figure:first-child) {
+    align-items: flex-start;
+  }
 }
 
 .sense ~ .sense {
