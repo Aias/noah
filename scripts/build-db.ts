@@ -365,7 +365,10 @@ function parseContent($: cheerio.CheerioAPI, nodes: ReadonlyArray<AnyNode>): Lex
     }
     if (isTag(node, 'figure')) {
       const blocks = target();
-      const wide = Number($(node).children('img').attr('width')) > 320;
+      const previous = blocks.at(-1);
+      const wide =
+        Number($(node).children('img').attr('width')) > 320 ||
+        (previous?.kind === 'figure' && previous.wide);
       const first = wide ? -1 : blocks.findIndex((block) => block.kind !== 'figure');
       blocks.splice(first < 0 ? blocks.length : first, 0, {
         kind: 'figure',
