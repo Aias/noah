@@ -43,6 +43,8 @@ The full editorial rules are in the [audit guide](.agents/skills/dictionary-audi
 
 ## Status
 
+The [roadmap](ROADMAP.md) lists what we plan to do next.
+
 - **Main vocabulary:** every printed page, 1 to 1681, has been read and compared.
 - **Pronunciations:** the printed pronunciations have been added and checked, apart from the open questions.
 - **Pictures:** in progress. The book has several thousand, and the first of them are in their entries.
