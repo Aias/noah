@@ -1,6 +1,6 @@
 # Noah
 
-Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 printing, named for Noah Webster. The dictionary is stored as one JSON record per entry in [`src/dict.jsonl`](src/dict.jsonl), about 101,000 entries in all. From that file we build a website, a small lookup API, and a native dictionary for macOS.
+Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 printing. The dictionary is stored as one JSON record per entry in [`src/dict.jsonl`](src/dict.jsonl), about 101,000 entries in all. From that file we build a website, a small lookup API, and a native dictionary for macOS.
 
 Free electronic copies of this dictionary have circulated since the 1990s. Volunteers typed them by hand, and they left out most pronunciations and nearly all of the pictures. They also contain typing errors, damaged characters, and later rewrites mixed in with the printed text. Noah starts from those copies and corrects them against scans of the printed pages.
 
