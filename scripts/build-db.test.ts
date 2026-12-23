@@ -234,7 +234,7 @@ describe('ordered lexical content', () => {
     'Tody',
     'Zastrugi',
   ])('preserves source text and order for %s', (key) => {
-    const html = sourceHtml(key);
+    const html = sourceHtml(key).replace(/<figure>.*?<\/figure>/gs, '');
     const entry = parseEntry(key, html);
     const actual = entry.homographs
       .map(
