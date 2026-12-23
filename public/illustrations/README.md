@@ -94,94 +94,504 @@ The crops are unchanged. Their bounds are pixels of a scan of 2399 × 3371 pixel
 
 ## Captioned pictures
 
-These pictures are cut from _Webster’s International Dictionary_ (1898), [Internet Archive scan](https://archive.org/details/webstersinternat00port), whose engravings match the 1907 and 1895 volumes and keep more of their fine lines. Bounds are left, top, right and bottom in the page image. Neighboring text inside the bounds is erased, the paper is evened to white and made transparent, and the ink is saved as black in 16 levels of opacity at the size of the scan. The entry gives each image its printed size on the same scale as the type specimens, and sets its caption as text.
+These pictures are cut from _Webster’s International Dictionary_ (1898), [Internet Archive scan](https://archive.org/details/webstersinternat00port), whose engravings match the 1907 and 1895 volumes and keep more of their fine lines. Bounds are left, top, right and bottom in the page image. Neighboring text inside the bounds is erased, the paper is evened to white and made transparent, and the ink is saved as black in 16 levels of opacity at the size of the scan. The entry gives each image its printed size on the same scale as the type specimens, and sets its caption as text. A scan page followed by a year is a page of that printing: [1907](https://archive.org/details/webstersinternat01webs) for Volume I and [1895](https://archive.org/details/webstersinternat02websuoft) for Volume II.
 
-| File                            | Owner                                                                     | Printed page | Scan page | Bounds                 |
-| ------------------------------- | ------------------------------------------------------------------------- | ------------ | --------- | ---------------------- |
-| `hawfinch.png`                  | Hawfinch, entry                                                           | 675          | n792      | 1334, 2464, 1725, 2669 |
-| `coopers-hawk.png`              | Hawk, noun 1                                                              | 675          | n792      | 1176, 2822, 1732, 3129 |
-| `hawk-owl.png`                  | Hawk, noun 1, compound Hawk owl (a)                                       | 675          | n792      | 2220, 354, 2550, 987   |
-| `hawkbill.png`                  | Hawksbill, entry                                                          | 675          | n792      | 2197, 1654, 2554, 1862 |
-| `tobacco-hawk-moth.png`         | Hawk moth, entry                                                          | 675          | n792      | 1960, 2216, 2557, 2756 |
-| `palanquin.png`                 | Palanquin, entry                                                          | 1031         | n1148     | 1216, 1620, 1747, 1899 |
-| `pale-heraldry.png`             | Pale, noun, sense 5                                                       | 1031         | n1148     | 2324, 2572, 2573, 2834 |
-| `lattice-window.png`            | Lattice, noun, sense 1                                                    | 833          | n950      | 2336, 1452, 2578, 1801 |
-| `lattice-heraldry.png`          | Lattice, noun, sense 2                                                    | 833          | n950      | 2325, 1935, 2575, 2189 |
-| `copepod.png`                   | Copepoda, entry                                                           | 321          | n438      | 625, 2981, 885, 3446   |
-| `galago.png`                    | Galago, entry                                                             | 608          | n725      | 815, 2060, 1117, 2574  |
-| `galeate-corolla.png`           | Galeated, sense 2                                                         | 608          | n725      | 1738, 1330, 1963, 1692 |
-| `oak-galls.png`                 | Gall, noun 2                                                              | 608          | n725      | 2570, 1422, 2794, 1766 |
-| `prairie-chicken.png`           | Prairie, compound Prairie chicken                                         | 1124         | n1241     | 1486, 518, 1945, 951   |
-| `prairie-dog.png`               | Prairie, compound Prairie dog                                             | 1124         | n1241     | 1472, 1062, 1941, 1263 |
-| `prairie-hawk.png`              | Prairie, compound Prairie hawk                                            | 1124         | n1241     | 1736, 1448, 1949, 1967 |
-| `pratincole.png`                | Pratincole, entry                                                         | 1124         | n1241     | 2392, 3338, 2765, 3571 |
-| `stereography.png`              | Stereography, entry                                                       | 1411         | n1528     | 2276, 1656, 2553, 1977 |
-| `congo-snake.png`               | Congo snake, entry                                                        | 303          | n420      | 554, 738, 872, 1140    |
-| `conic-sections.png`            | Conical, compound Conic section                                           | 303          | n420      | 1998, 1270, 2556, 1462 |
-| `shears-hoist.png`              | Shears, sense 2 (b)                                                       | 1325         | n1442     | 1400, 3270, 1713, 3618 |
-| `corys-shearwater.png`          | Shearwater, entry                                                         | 1325         | n1442     | 1748, 550, 2400, 953   |
-| `sheatfish.png`                 | Sheatfish, entry                                                          | 1325         | n1442     | 1944, 1132, 2536, 1432 |
-| `sheathbill.png`                | Sheathbill, entry                                                         | 1325         | n1442     | 1748, 2003, 2224, 2351 |
-| `sheathed-stalk.png`            | Sheathed, sense 2                                                         | 1325         | n1442     | 2420, 2934, 2551, 3342 |
-| `field-gun-carriage.png`        | Gun, compound Gun carriage                                                | 658          | n775      | 1160, 2246, 1960, 2654 |
-| `casemate-gun-carriage.png`     | Gun, compound Gun carriage                                                | 658          | n775      | 1220, 2822, 1924, 3139 |
-| `septicidal-dehiscence.png`     | Septicidal, entry                                                         | 1312         | n1429     | 2652, 1828, 2793, 2163 |
-| `septifragal-dehiscence.png`    | Septifragal, entry                                                        | 1312         | n1429     | 2630, 2512, 2791, 2811 |
-| `sharks.png`                    | Shark, noun 1, sense 1                                                    | 1324         | n1441     | 352, 1156, 1051, 1633  |
-| `sharpie.png`                   | Sharpie, entry                                                            | 1324         | n1441     | 2192, 332, 2779, 832   |
-| `extinguisher.png`              | Extinguisher, entry                                                       | 532          | n649      | 1040, 472, 1123, 666   |
-| `extrados.png`                  | Extrados, entry                                                           | 532          | n649      | 2610, 340, 2808, 600   |
-| `tinean.png`                    | Tinean, entry                                                             | 1511         | n1628     | 594, 882, 885, 1328    |
-| `puffer.png`                    | Puffer, sense 3 (a)                                                       | 1160         | n1277     | 1368, 314, 1912, 586   |
-| `puffin.png`                    | Puffin, sense 1                                                           | 1160         | n1277     | 1582, 758, 1918, 1226  |
-| `pug-mill.png`                  | Pug, noun 1, compound Pug mill                                            | 1160         | n1277     | 1364, 1928, 1904, 2222 |
-| `pug-dog.png`                   | Pug, noun 3, sense 7                                                      | 1160         | n1277     | 1590, 2584, 1911, 2927 |
-| `codling-moth.png`              | Codling, compound Codling moth                                            | 274          | n391      | 511, 2535, 1120, 2852  |
-| `coenurus.png`                  | Coenurus, entry                                                           | 274          | n391      | 1616, 2982, 1954, 3137 |
-| `coenenchyma.png`               | Coenenchyma, entry                                                        | 274          | n391      | 1771, 1813, 1964, 2288 |
-| `minims.png`                    | Minim, noun, sense 6                                                      | 926          | n1043     | 1606, 2880, 1986, 3014 |
-| `sieve.png`                     | Sieve, noun, sense 1                                                      | 1338         | n1455     | 877, 3298, 1102, 3433  |
-| `sigillariae.png`               | Sigillaria, noun, entry                                                   | 1338         | n1455     | 2371, 2418, 2770, 2785 |
-| `hidden-fifths-and-octaves.png` | Hidden, past participle and predicative adjective, compound Hidden fifths | 692          | n809      | 373, 1740, 1103, 1924  |
-| `hieroglyphics.png`             | Hieroglyphic, noun, sense 1                                               | 692          | n809      | 1700, 3078, 1973, 3364 |
-| `symbranchii.png`               | Symbranchii, plural noun, entry                                           | 1462         | n1579     | 351, 2086, 1028, 2208  |
-| `symphyla.png`                  | Symphyla, plural noun, entry                                              | 1462         | n1579     | 2285, 1829, 2753, 1956 |
-| `sympiesometer.png`             | Sympiesometer, noun, entry                                                | 1462         | n1579     | 2502, 2744, 2753, 3412 |
-| `geometrid.png`                 | Geometrid, noun, entry                                                    | 622          | n739      | 816, 548, 1140, 738    |
-| `geophila.png`                  | Geophila, plural noun, entry                                              | 622          | n739      | 818, 1955, 1140, 2227  |
-| `gephyrea.png`                  | Gephyrea, plural noun, entry                                              | 622          | n739      | 1592, 1095, 1982, 1392 |
-| `geranium.png`                  | Geranium, noun, sense 1                                                   | 622          | n739      | 1601, 2088, 1984, 2672 |
-| `diving-bell.png`               | Diving, adjective, compound Diving bell                                   | 439          | n556      | 581, 384, 906, 841     |
-| `cell-division.png`             | Division, noun, compound Cell division                                    | 439          | n556      | 1163, 292, 1735, 469   |
-| `ground-beetle.png`             | Ground, noun, compound Ground beetle                                      | 653          | n770      | 550, 2751, 890, 3269   |
-| `ground-dove.png`               | Ground, noun, compound Ground dove                                        | 653          | n770      | 446, 3402, 887, 3659   |
-| `red-grouper.png`               | Grouper, noun, entry (a)                                                  | 653          | n770      | 1791, 3283, 2506, 3635 |
-| `four-way-cock.png`             | Four-way, adjective, compound Four-way cock                               | 591          | n708      | 404, 354, 875, 629     |
-| `arctic-or-white-fox.png`       | Fox, noun, sense 1                                                        | 591          | n708      | 429, 2576, 874, 2875   |
-| `european-fox.png`              | Fox, noun, sense 1                                                        | 591          | n708      | 314, 2914, 875, 3134   |
-| `fox-terrier.png`               | Fox, noun, compound Fox terrier                                           | 591          | n708      | 1413, 1172, 1707, 1439 |
-| `foxglove.png`                  | Foxglove, noun, entry                                                     | 591          | n708      | 1327, 2133, 1714, 2627 |
-| `foxhound.png`                  | Foxhound, noun, entry                                                     | 591          | n708      | 1294, 2769, 1704, 3115 |
-| `chevron-fracted.png`           | Fracted, adjective, entry                                                 | 591          | n708      | 2293, 1450, 2553, 1695 |
-| `cicada.png`                    | Cicada, noun, entry                                                       | 255          | n372      | 2144, 2858, 2541, 3326 |
-| `rhabdocoela.png`               | Rhabdocoela, plural noun, entry                                           | 1236         | n1353     | 365, 2730, 1089, 2884  |
-| `rhabdopleura.png`              | Rhabdopleura, noun, entry                                                 | 1236         | n1353     | 1618, 369, 1968, 1082  |
-| `rhea.png`                      | Rhea, noun, entry                                                         | 1236         | n1353     | 2460, 1050, 2813, 1507 |
-| `rhesus.png`                    | Rhesus, noun, entry                                                       | 1236         | n1353     | 2401, 3070, 2797, 3637 |
-| `sea-scurf.png`                 | Sea scurf, entry                                                          | 1299         | n1416     | 345, 379, 873, 668     |
-| `yellow-bellied-sea-snake.png`  | Sea snake, entry                                                          | 1299         | n1416     | 445, 1733, 879, 2114   |
-| `green-sea-urchin.png`          | Sea urchin, entry                                                         | 1299         | n1416     | 1941, 779, 2548, 1132  |
-| `thrasher-shark.png`            | Thresher, noun, sense 2                                                   | 1502         | n1619     | 335, 411, 1064, 641    |
-| `old-squaw.png`                 | Old, adjective, compound Old squaw                                        | 1000         | n1117     | 333, 2482, 1067, 2853  |
-| `oligochaeta.png`               | Oligochaeta, proper plural noun, entry                                    | 1000         | n1117     | 2581, 2717, 2770, 3299 |
-| `notornis.png`                  | Notornis, proper noun, entry                                              | 984          | n1101     | 769, 858, 1112, 1221   |
-| `nototrema.png`                 | Nototrema, noun, entry                                                    | 984          | n1101     | 721, 1409, 1123, 1756  |
-| `doliolum.png`                  | Doliolum, noun, entry                                                     | 443          | n560      | 583, 1735, 939, 2141   |
-| `dollar-fish.png`               | Dollar, noun, compound Dollar fish                                        | 443          | n560      | 418, 3169, 949, 3451   |
-| `dolphin.png`                   | Dolphin, noun, sense 1 (a)                                                | 443          | n560      | 1134, 2356, 1779, 2569 |
-| `perigynous-flower.png`         | Perigynous, adjective, entry                                              | 1066         | n1183     | 1652, 2802, 1948, 3054 |
-| `aculeate-stem.png`             | Aculeate, adjective, sense 2                                              | 19           | n136      | 538, 2491, 873, 2593   |
-| `acuminate-leaf.png`            | Acuminate, adjective, entry                                               | 19           | n136      | 672, 2892, 886, 3579   |
-| `acute-leaves.png`              | Acute, adjective, sense 1                                                 | 19           | n136      | 1468, 799, 1716, 1073  |
-| `acute-angle.png`               | Acute, adjective, compound Acute angle                                    | 19           | n136      | 1506, 1344, 1719, 1496 |
-| `diminuendo.png`                | Diminuendo, adverb, entry                                                 | 413          | n530      | 2370, 3028, 2580, 3095 |
+| File                                               | Owner                                                                     | Printed page | Scan page   | Bounds                 |
+| -------------------------------------------------- | ------------------------------------------------------------------------- | ------------ | ----------- | ---------------------- |
+| `hawfinch.png`                                     | Hawfinch, entry                                                           | 675          | n792        | 1334, 2464, 1725, 2669 |
+| `coopers-hawk.png`                                 | Hawk, noun 1                                                              | 675          | n792        | 1176, 2822, 1732, 3129 |
+| `hawk-owl.png`                                     | Hawk, noun 1, compound Hawk owl (a)                                       | 675          | n792        | 2220, 354, 2550, 987   |
+| `hawkbill.png`                                     | Hawksbill, entry                                                          | 675          | n792        | 2197, 1654, 2554, 1862 |
+| `tobacco-hawk-moth.png`                            | Hawk moth, entry                                                          | 675          | n792        | 1960, 2216, 2557, 2756 |
+| `palanquin.png`                                    | Palanquin, entry                                                          | 1031         | n1148       | 1216, 1620, 1747, 1899 |
+| `pale-heraldry.png`                                | Pale, noun, sense 5                                                       | 1031         | n1148       | 2324, 2572, 2573, 2834 |
+| `lattice-window.png`                               | Lattice, noun, sense 1                                                    | 833          | n950        | 2336, 1452, 2578, 1801 |
+| `lattice-heraldry.png`                             | Lattice, noun, sense 2                                                    | 833          | n950        | 2325, 1935, 2575, 2189 |
+| `copepod.png`                                      | Copepoda, entry                                                           | 321          | n438        | 625, 2981, 885, 3446   |
+| `galago.png`                                       | Galago, entry                                                             | 608          | n725        | 815, 2060, 1117, 2574  |
+| `galeate-corolla.png`                              | Galeated, sense 2                                                         | 608          | n725        | 1738, 1330, 1963, 1692 |
+| `oak-galls.png`                                    | Gall, noun 2                                                              | 608          | n725        | 2570, 1422, 2794, 1766 |
+| `prairie-chicken.png`                              | Prairie, compound Prairie chicken                                         | 1124         | n1241       | 1486, 518, 1945, 951   |
+| `prairie-dog.png`                                  | Prairie, compound Prairie dog                                             | 1124         | n1241       | 1472, 1062, 1941, 1263 |
+| `prairie-hawk.png`                                 | Prairie, compound Prairie hawk                                            | 1124         | n1241       | 1736, 1448, 1949, 1967 |
+| `pratincole.png`                                   | Pratincole, entry                                                         | 1124         | n1241       | 2392, 3338, 2765, 3571 |
+| `stereography.png`                                 | Stereography, entry                                                       | 1411         | n1528       | 2276, 1656, 2553, 1977 |
+| `congo-snake.png`                                  | Congo snake, entry                                                        | 303          | n420        | 554, 738, 872, 1140    |
+| `conic-sections.png`                               | Conical, compound Conic section                                           | 303          | n420        | 1998, 1270, 2556, 1462 |
+| `shears-hoist.png`                                 | Shears, sense 2 (b)                                                       | 1325         | n1442       | 1400, 3270, 1713, 3618 |
+| `corys-shearwater.png`                             | Shearwater, entry                                                         | 1325         | n1442       | 1748, 550, 2400, 953   |
+| `sheatfish.png`                                    | Sheatfish, entry                                                          | 1325         | n1442       | 1944, 1132, 2536, 1432 |
+| `sheathbill.png`                                   | Sheathbill, entry                                                         | 1325         | n1442       | 1748, 2003, 2224, 2351 |
+| `sheathed-stalk.png`                               | Sheathed, sense 2                                                         | 1325         | n1442       | 2420, 2934, 2551, 3342 |
+| `field-gun-carriage.png`                           | Gun, compound Gun carriage                                                | 658          | n775        | 1160, 2246, 1960, 2654 |
+| `casemate-gun-carriage.png`                        | Gun, compound Gun carriage                                                | 658          | n775        | 1220, 2822, 1924, 3139 |
+| `septicidal-dehiscence.png`                        | Septicidal, entry                                                         | 1312         | n1429       | 2652, 1828, 2793, 2163 |
+| `septifragal-dehiscence.png`                       | Septifragal, entry                                                        | 1312         | n1429       | 2630, 2512, 2791, 2811 |
+| `sharks.png`                                       | Shark, noun 1, sense 1                                                    | 1324         | n1441       | 352, 1156, 1051, 1633  |
+| `sharpie.png`                                      | Sharpie, entry                                                            | 1324         | n1441       | 2192, 332, 2779, 832   |
+| `extinguisher.png`                                 | Extinguisher, entry                                                       | 532          | n649        | 1040, 472, 1123, 666   |
+| `extrados.png`                                     | Extrados, entry                                                           | 532          | n649        | 2610, 340, 2808, 600   |
+| `tinean.png`                                       | Tinean, entry                                                             | 1511         | n1628       | 594, 882, 885, 1328    |
+| `puffer.png`                                       | Puffer, sense 3 (a)                                                       | 1160         | n1277       | 1368, 314, 1912, 586   |
+| `puffin.png`                                       | Puffin, sense 1                                                           | 1160         | n1277       | 1582, 758, 1918, 1226  |
+| `pug-mill.png`                                     | Pug, noun 1, compound Pug mill                                            | 1160         | n1277       | 1364, 1928, 1904, 2222 |
+| `pug-dog.png`                                      | Pug, noun 3, sense 7                                                      | 1160         | n1277       | 1590, 2584, 1911, 2927 |
+| `codling-moth.png`                                 | Codling, compound Codling moth                                            | 274          | n391        | 511, 2535, 1120, 2852  |
+| `coenurus.png`                                     | Coenurus, entry                                                           | 274          | n391        | 1616, 2982, 1954, 3137 |
+| `coenenchyma.png`                                  | Coenenchyma, entry                                                        | 274          | n391        | 1771, 1813, 1964, 2288 |
+| `minims.png`                                       | Minim, noun, sense 6                                                      | 926          | n1043       | 1606, 2880, 1986, 3014 |
+| `sieve.png`                                        | Sieve, noun, sense 1                                                      | 1338         | n1455       | 877, 3298, 1102, 3433  |
+| `sigillariae.png`                                  | Sigillaria, noun, entry                                                   | 1338         | n1455       | 2371, 2418, 2770, 2785 |
+| `hidden-fifths-and-octaves.png`                    | Hidden, past participle and predicative adjective, compound Hidden fifths | 692          | n809        | 373, 1740, 1103, 1924  |
+| `hieroglyphics.png`                                | Hieroglyphic, noun, sense 1                                               | 692          | n809        | 1700, 3078, 1973, 3364 |
+| `symbranchii.png`                                  | Symbranchii, plural noun, entry                                           | 1462         | n1579       | 351, 2086, 1028, 2208  |
+| `symphyla.png`                                     | Symphyla, plural noun, entry                                              | 1462         | n1579       | 2285, 1829, 2753, 1956 |
+| `sympiesometer.png`                                | Sympiesometer, noun, entry                                                | 1462         | n1579       | 2502, 2744, 2753, 3412 |
+| `geometrid.png`                                    | Geometrid, noun, entry                                                    | 622          | n739        | 816, 548, 1140, 738    |
+| `geophila.png`                                     | Geophila, plural noun, entry                                              | 622          | n739        | 818, 1955, 1140, 2227  |
+| `gephyrea.png`                                     | Gephyrea, plural noun, entry                                              | 622          | n739        | 1592, 1095, 1982, 1392 |
+| `geranium.png`                                     | Geranium, noun, sense 1                                                   | 622          | n739        | 1601, 2088, 1984, 2672 |
+| `diving-bell.png`                                  | Diving, adjective, compound Diving bell                                   | 439          | n556        | 581, 384, 906, 841     |
+| `cell-division.png`                                | Division, noun, compound Cell division                                    | 439          | n556        | 1163, 292, 1735, 469   |
+| `ground-beetle.png`                                | Ground, noun, compound Ground beetle                                      | 653          | n770        | 550, 2751, 890, 3269   |
+| `ground-dove.png`                                  | Ground, noun, compound Ground dove                                        | 653          | n770        | 446, 3402, 887, 3659   |
+| `red-grouper.png`                                  | Grouper, noun, entry (a)                                                  | 653          | n770        | 1791, 3283, 2506, 3635 |
+| `four-way-cock.png`                                | Four-way, adjective, compound Four-way cock                               | 591          | n708        | 404, 354, 875, 629     |
+| `arctic-or-white-fox.png`                          | Fox, noun, sense 1                                                        | 591          | n708        | 429, 2576, 874, 2875   |
+| `european-fox.png`                                 | Fox, noun, sense 1                                                        | 591          | n708        | 314, 2914, 875, 3134   |
+| `fox-terrier.png`                                  | Fox, noun, compound Fox terrier                                           | 591          | n708        | 1413, 1172, 1707, 1439 |
+| `foxglove.png`                                     | Foxglove, noun, entry                                                     | 591          | n708        | 1327, 2133, 1714, 2627 |
+| `foxhound.png`                                     | Foxhound, noun, entry                                                     | 591          | n708        | 1294, 2769, 1704, 3115 |
+| `chevron-fracted.png`                              | Fracted, adjective, entry                                                 | 591          | n708        | 2293, 1450, 2553, 1695 |
+| `cicada.png`                                       | Cicada, noun, entry                                                       | 255          | n372        | 2144, 2858, 2541, 3326 |
+| `rhabdocoela.png`                                  | Rhabdocoela, plural noun, entry                                           | 1236         | n1353       | 365, 2730, 1089, 2884  |
+| `rhabdopleura.png`                                 | Rhabdopleura, noun, entry                                                 | 1236         | n1353       | 1618, 369, 1968, 1082  |
+| `rhea.png`                                         | Rhea, noun, entry                                                         | 1236         | n1353       | 2460, 1050, 2813, 1507 |
+| `rhesus.png`                                       | Rhesus, noun, entry                                                       | 1236         | n1353       | 2401, 3070, 2797, 3637 |
+| `sea-scurf.png`                                    | Sea scurf, entry                                                          | 1299         | n1416       | 345, 379, 873, 668     |
+| `yellow-bellied-sea-snake.png`                     | Sea snake, entry                                                          | 1299         | n1416       | 445, 1733, 879, 2114   |
+| `green-sea-urchin.png`                             | Sea urchin, entry                                                         | 1299         | n1416       | 1941, 779, 2548, 1132  |
+| `thrasher-shark.png`                               | Thresher, noun, sense 2                                                   | 1502         | n1619       | 335, 411, 1064, 641    |
+| `old-squaw.png`                                    | Old, adjective, compound Old squaw                                        | 1000         | n1117       | 333, 2482, 1067, 2853  |
+| `oligochaeta.png`                                  | Oligochaeta, proper plural noun, entry                                    | 1000         | n1117       | 2581, 2717, 2770, 3299 |
+| `notornis.png`                                     | Notornis, proper noun, entry                                              | 984          | n1101       | 769, 858, 1112, 1221   |
+| `nototrema.png`                                    | Nototrema, noun, entry                                                    | 984          | n1101       | 721, 1409, 1123, 1756  |
+| `doliolum.png`                                     | Doliolum, noun, entry                                                     | 443          | n560        | 583, 1735, 939, 2141   |
+| `dollar-fish.png`                                  | Dollar, noun, compound Dollar fish                                        | 443          | n560        | 418, 3169, 949, 3451   |
+| `dolphin.png`                                      | Dolphin, noun, sense 1 (a)                                                | 443          | n560        | 1134, 2356, 1779, 2569 |
+| `perigynous-flower.png`                            | Perigynous, adjective, entry                                              | 1066         | n1183       | 1652, 2802, 1948, 3054 |
+| `aculeate-stem.png`                                | Aculeate, adjective, sense 2                                              | 19           | n136        | 538, 2491, 873, 2593   |
+| `acuminate-leaf.png`                               | Acuminate, adjective, entry                                               | 19           | n136        | 672, 2892, 886, 3579   |
+| `acute-leaves.png`                                 | Acute, adjective, sense 1                                                 | 19           | n136        | 1468, 799, 1716, 1073  |
+| `acute-angle.png`                                  | Acute, adjective, compound Acute angle                                    | 19           | n136        | 1506, 1344, 1719, 1496 |
+| `diminuendo.png`                                   | Diminuendo, adverb, entry                                                 | 413          | n530        | 2370, 3028, 2580, 3095 |
+| `head-of-one-of-the-acanthocephala.png`            | Acanthocephala, plural noun, entry                                        | 10           | n127        | 769, 530, 1041, 946    |
+| `acanthus.png`                                     | Acanthus, noun, sense 2                                                   | 10           | n127        | 693, 1578, 1050, 1828  |
+| `acarina.png`                                      | Acarina, proper plural noun, entry                                        | 10           | n127        | 683, 2188, 1048, 2621  |
+| `agouti.png`                                       | Agouty, noun, entry                                                       | 33           | n150        | 1293, 1325, 1721, 1572 |
+| `ancient-heathen-altar.png`                        | Altar, noun, sense 1                                                      | 44           | n161        | 756, 2442, 1112, 2909  |
+| `roman-catholic-altar.png`                         | Altar, noun, sense 2                                                      | 44           | n161        | 734, 2982, 1121, 3484  |
+| `alternate-leaves.png`                             | Alternate, adjective, sense 3                                             | 44           | n161        | 1719, 3235, 1961, 3562 |
+| `ammonite.png`                                     | Ammonite, noun, entry                                                     | 49           | n166        | 534, 2765, 862, 2994   |
+| `amoeba.png`                                       | Amoeba, noun, entry                                                       | 49           | n166        | 1432, 1551, 1706, 1800 |
+| `marsh-frog.png`                                   | Amphibia, plural noun, entry                                              | 50           | n167        | 717, 1744, 1133, 2091  |
+| `amphioxus.png`                                    | Amphioxus, noun, entry                                                    | 50           | n167        | 2686, 314, 2785, 1129  |
+| `amphipoda.png`                                    | Amphipoda, plural noun, entry                                             | 50           | n167        | 2213, 1253, 2803, 1543 |
+| `amphiprostyle.png`                                | Amphiprostyle, adjective, entry                                           | 50           | n167        | 2359, 1869, 2808, 2086 |
+| `angle.png`                                        | Angle, noun, sense 2 (a)                                                  | 57           | n174        | 661, 400, 875, 551     |
+| `angle-iron.png`                                   | Angle, noun, compound Angle iron                                          | 57           | n174        | 666, 1099, 876, 1324   |
+| `angler-of-the-new-england-coast.png`              | Angler, noun, sense 2                                                     | 57           | n174        | 474, 2546, 872, 3215   |
+| `angoumois-moth.png`                               | Angoumois moth, entry                                                     | 57           | n174        | 2174, 386, 2571, 657   |
+| `ascidium-of-utricularia.png`                      | Ascidium, noun, sense 1                                                   | 88           | n205        | 803, 382, 1119, 789    |
+| `ascococcus.png`                                   | Ascococcus, noun, entry                                                   | 88           | n205        | 720, 1760, 1118, 2191  |
+| `asci.png`                                         | Ascus, noun, entry                                                        | 88           | n205        | 927, 3122, 1111, 3504  |
+| `wagon-hub.png`                                    | Axle box, sense 1                                                         | 108          | n225        | 716, 2086, 1099, 2281  |
+| `railway-axle-box.png`                             | Axle box, sense 2                                                         | 108          | n225        | 803, 2389, 1095, 2611  |
+| `axolotl.png`                                      | Axolotl, noun, entry                                                      | 108          | n225        | 553, 3022, 1096, 3288  |
+| `aye-aye.png`                                      | Aye-aye, noun, entry                                                      | 108          | n225        | 1559, 1282, 1948, 1725 |
+| `azimuth-compass.png`                              | Azimuth, noun, compound Azimuth compass                                   | 108          | n225        | 1640, 3223, 1939, 3552 |
+| `azure.png`                                        | Azure, noun, sense 4                                                      | 108          | n225        | 2543, 2717, 2783, 2967 |
+| `bar.png`                                          | Bar, noun, sense 11                                                       | 118          | n235        | 789, 988, 1136, 1118   |
+| `bar-shot.png`                                     | Bar, noun, compound Bar shot                                              | 118          | n235        | 874, 1651, 1135, 1734  |
+| `barbary-ape.png`                                  | Barbary, noun, compound Barbary ape                                       | 118          | n235        | 1581, 3087, 1972, 3398 |
+| `barbel.png`                                       | Barbel, noun, sense 2                                                     | 118          | n235        | 2263, 959, 2821, 1193  |
+| `barbets.png`                                      | Barbet, noun, entry (b)                                                   | 118          | n235        | 2313, 2175, 2813, 2708 |
+| `beluga-or-white-whale.png`                        | Beluga, noun, entry                                                       | 136          | n253        | 323, 368, 1115, 575    |
+| `bitstock-and-bit.png`                             | Bitstock, noun, entry                                                     | 149          | n266        | 1520, 2571, 1728, 3076 |
+| `european-bittern.png`                             | Bittern, noun 1, entry                                                    | 149          | n266        | 2237, 1018, 2553, 1454 |
+| `blackburnian-warbler.png`                         | Blackburnian warbler, entry                                               | 151          | n268        | 503, 690, 901, 978     |
+| `blackcap-of-europe.png`                           | Blackcap, noun, sense 1 (a)                                               | 151          | n268        | 534, 1120, 896, 1371   |
+| `blackfish.png`                                    | Blackfish, noun, sense 1                                                  | 151          | n268        | 251, 2339, 894, 2559   |
+| `blastoderm.png`                                   | Blastoderm, noun, entry                                                   | 153          | n270        | 1175, 1405, 1740, 1544 |
+| `blastoid.png`                                     | Blastoid, noun, entry                                                     | 153          | n270        | 1596, 1927, 1732, 2221 |
+| `bohemian-chatterer.png`                           | Bohemian, adjective, compound Bohemian chatterer                          | 162          | n279        | 2413, 511, 2810, 1060  |
+| `book-scorpion.png`                                | Book, noun, compound Book scorpion                                        | 166          | n283        | 924, 2328, 1121, 2571  |
+| `butterfly-with-its-scales-removed.png`            | Butterfly, noun, entry                                                    | 197          | n314        | 517, 2063, 876, 2490   |
+| `butteris.png`                                     | Butteris, noun, entry                                                     | 197          | n314        | 484, 2913, 859, 3062   |
+| `buttress.png`                                     | Buttress, noun, sense 1                                                   | 197          | n314        | 1480, 3129, 1711, 3664 |
+| `capstan.png`                                      | Capstan, noun, entry                                                      | 215          | n332        | 578, 1675, 912, 2026   |
+| `capsules.png`                                     | Capsule, noun, sense 1                                                    | 215          | n332        | 514, 2699, 914, 3137   |
+| `capuchin.png`                                     | Capuchin, noun, sense 3 (a)                                               | 215          | n332        | 2128, 1790, 2602, 2291 |
+| `capybara.png`                                     | Capybara, noun, entry                                                     | 215          | n332        | 2101, 2868, 2603, 3186 |
+| `common-chameleon.png`                             | Chameleon, noun, entry                                                    | 238          | n355        | 541, 2788, 1109, 3090  |
+| `chamfered-blocks.png`                             | Chamfer, transitive verb, sense 2                                         | 238          | n355        | 1706, 421, 1944, 664   |
+| `chamois.png`                                      | Chamois, noun, sense 1                                                    | 238          | n355        | 1570, 792, 1944, 1351  |
+| `chondrostei.png`                                  | Chondrostei, plural noun, entry                                           | 251          | n368        | 1759, 2107, 2533, 2263 |
+| `chrysalis-of-swallowtail-butterfly.png`           | Chrysalis, noun, entry                                                    | 254          | n371        | 1605, 1636, 1972, 2105 |
+| `chrysochlore.png`                                 | Chrysochlore, noun, entry                                                 | 254          | n371        | 1440, 3139, 1973, 3389 |
+| `american-chub.png`                                | Chub, noun, entry                                                         | 254          | n371        | 2170, 1987, 2816, 2268 |
+| `three-jawed-chuck.png`                            | Chuck, noun 5, sense 3                                                    | 254          | n371        | 2519, 3227, 2811, 3605 |
+| `ciliata.png`                                      | Ciliata, plural noun, entry                                               | 256          | n373        | 1650, 413, 1968, 552   |
+| `ciliate-leaf.png`                                 | Ciliated, adjective, entry                                                | 256          | n373        | 1836, 720, 1967, 884   |
+| `cinnamon-leaf-and-blossom.png`                    | Cinnamon, noun, entry (a)                                                 | 256          | n373        | 2536, 2995, 2812, 3537 |
+| `civet.png`                                        | Civet, noun, sense 2                                                      | 260          | n377        | 1401, 2929, 1976, 3226 |
+| `common-clothes-moth.png`                          | Clothes, plural noun, compound Clothes moth                               | 268          | n385        | 819, 3181, 1124, 3503  |
+| `colander.png`                                     | Colander, noun, entry                                                     | 276          | n393        | 2480, 2737, 2794, 2902 |
+| `geometrical-cone.png`                             | Cone, noun, sense 1                                                       | 299          | n416        | 700, 2979, 920, 3369   |
+| `cone-of-italian-pine.png`                         | Cone, noun, sense 3                                                       | 299          | n416        | 969, 314, 1197, 721    |
+| `cone-shell.png`                                   | Cone, noun, sense 4                                                       | 299          | n416        | 1525, 392, 1776, 829   |
+| `cone-pulley.png`                                  | Cone pulley, entry                                                        | 299          | n416        | 1524, 1216, 1766, 1389 |
+| `red-blood-corpuscles.png`                         | Corpuscle, noun 1, compound Red blood corpuscles                          | 326          | n443        | 603, 2977, 1088, 3472  |
+| `simple-corymb.png`                                | Corymb, noun, entry (a)                                                   | 328          | n445        | 815, 3337, 1069, 3610  |
+| `coryphaenoid-fish.png`                            | Coryphaenoid, adjective, entry                                            | 328          | n445        | 1143, 785, 1873, 1044  |
+| `feet-of-coryphodon.png`                           | Coryphodon, noun, entry                                                   | 328          | n445        | 1315, 1513, 1906, 1809 |
+| `spotted-crake.png`                                | Crake, noun 3, entry                                                      | 339          | n456        | 540, 2081, 896, 2342   |
+| `cramp.png`                                        | Cramp, noun 1, sense 3                                                    | 339          | n456        | 1604, 792, 1750, 1080  |
+| `european-crane.png`                               | Crane, noun 2, sense 1                                                    | 339          | n456        | 1396, 3044, 1742, 3604 |
+| `crane.png`                                        | Crane, noun 2, sense 2                                                    | 339          | n456        | 2298, 338, 2592, 736   |
+| `crania.png`                                       | Crania, noun, entry                                                       | 339          | n456        | 2364, 1709, 2578, 1970 |
+| `crank.png`                                        | Crank, noun, sense 1                                                      | 339          | n456        | 2016, 3293, 2602, 3507 |
+| `living-crinoidea.png`                             | Crinoidea, plural noun, entry                                             | 345          | n462        | 1548, 2666, 1761, 3442 |
+| `crotchets.png`                                    | Crotchet, noun, sense 2                                                   | 349          | n466        | 537, 1845, 918, 1982   |
+| `croton-bug.png`                                   | Croton bug, entry                                                         | 349          | n466        | 679, 2883, 912, 3303   |
+| `crow-blackbird.png`                               | Crow, noun, compound Crow blackbird                                       | 349          | n466        | 968, 3282, 1726, 3617  |
+| `crown.png`                                        | Crown, noun, sense 2                                                      | 349          | n466        | 2329, 3032, 2593, 3304 |
+| `decurrent-leaf.png`                               | Decurrent, adjective, entry                                               | 379          | n496        | 624, 2537, 891, 2839   |
+| `demoiselle.png`                                   | Demoiselle, noun, sense 2                                                 | 389          | n506        | 622, 725, 897, 1121    |
+| `side-view-of-skull-of-dicynodont.png`             | Dicynodont, noun, entry                                                   | 409          | n526        | 375, 343, 904, 677     |
+| `didynamous-flower.png`                            | Didynamous, adjective, entry                                              | 409          | n526        | 628, 3366, 910, 3626   |
+| `diestock-with-dies.png`                           | Diestock, noun, entry                                                     | 409          | n526        | 2113, 334, 2576, 462   |
+| `dromedary.png`                                    | Dromedary, noun, entry                                                    | 456          | n573        | 549, 2740, 1141, 3272  |
+| `common-drum.png`                                  | Drum, noun, sense 1                                                       | 457          | n574        | 2350, 1301, 2596, 1521 |
+| `drumfish.png`                                     | Drumfish, noun, entry                                                     | 457          | n574        | 1950, 3252, 2598, 3650 |
+| `common-earthworm.png`                             | Earthworm, noun, sense 1                                                  | 466          | n583        | 1330, 2716, 1969, 2828 |
+| `earwig.png`                                       | Earwig, noun, sense 1                                                     | 466          | n583        | 1742, 3180, 1978, 3606 |
+| `easel-and-canvas.png`                             | Easel, noun, entry                                                        | 466          | n583        | 2460, 2689, 2819, 3108 |
+| `ectoderm.png`                                     | Ectoderm, noun, entry (a)                                                 | 470          | n587        | 1217, 1335, 1894, 1565 |
+| `edelweiss.png`                                    | Edelweiss, noun, entry                                                    | 470          | n587        | 2650, 2687, 2799, 2949 |
+| `edentata.png`                                     | Edentata, proper plural noun, entry                                       | 470          | n587        | 2469, 3317, 2794, 3554 |
+| `electric-cat.png`                                 | Electrical, adjective, compound Electric cat                              | 477          | n594        | 138, 1565, 875, 1772   |
+| `electric-fish.png`                                | Electrical, adjective, compound Electrical fish                           | 477          | n594        | 566, 2172, 895, 2650   |
+| `eozoon-canadense.png`                             | Eozoon, noun, entry                                                       | 499          | n616        | 2352, 3258, 2585, 3609 |
+| `epimachus.png`                                    | Epimachus, proper noun, entry                                             | 502          | n619        | 839, 727, 1154, 1065   |
+| `epiphyllospermous-plant.png`                      | Epiphyllospermous, adjective, entry                                       | 502          | n619        | 1757, 269, 1988, 616   |
+| `epiphyllous-fruit.png`                            | Epiphyllous, adjective, entry                                             | 502          | n619        | 1816, 680, 1985, 916   |
+| `epiphyte.png`                                     | Epiphyte, noun, sense 1                                                   | 502          | n619        | 1771, 1282, 1981, 1602 |
+| `equilateral-triangle.png`                         | Equilateral, adjective, entry                                             | 504          | n621        | 2591, 3202, 2801, 3388 |
+| `escapements.png`                                  | Escapement, noun, sense 3                                                 | 509          | n626        | 338, 2268, 926, 2479   |
+| `escutcheon.png`                                   | Escutcheon, noun, sense 1                                                 | 509          | n626        | 2356, 2576, 2603, 2832 |
+| `facial-angles.png`                                | Facial, adjective, compound Facial angle                                  | 536          | n653        | 734, 1458, 1082, 2089  |
+| `felucca.png`                                      | Felucca, noun, entry                                                      | 551          | n668        | 912, 1129, 1578, 1654  |
+| `flax.png`                                         | Flax, noun, sense 1                                                       | 568          | n685        | 2475, 2420, 2784, 2862 |
+| `flower.png`                                       | Flower, noun, sense 2                                                     | 574          | n691        | 333, 701, 1026, 1268   |
+| `flower-de-luce.png`                               | Flower-de-luce, noun, entry                                               | 574          | n691        | 838, 3070, 1092, 3554  |
+| `fluke.png`                                        | Fluke, noun 1, sense 2                                                    | 574          | n691        | 2385, 3323, 2768, 3507 |
+| `c-c-flukes-of-an-anchor.png`                      | Fluke, noun 2, sense 1                                                    | 575          | n692        | 646, 343, 841, 544     |
+| `flute.png`                                        | Flute, noun 1, sense 1                                                    | 575          | n692        | 1767, 1593, 2441, 1651 |
+| `flutemouth.png`                                   | Flutemouth, noun, entry                                                   | 575          | n692        | 1911, 2970, 2529, 3073 |
+| `fulcra-of-the-tail-of-a-gar-pike.png`             | Fulcrum, noun, sense 4 (b)                                                | 601          | n718        | 1192, 2766, 1723, 2970 |
+| `gar-pike.png`                                     | Gar, noun, compound Gar pike                                              | 612          | n729        | 370, 3178, 1094, 3341  |
+| `lion-gardant.png`                                 | Gardant, adjective, entry                                                 | 612          | n729        | 1734, 2090, 1971, 2333 |
+| `silver-garfish.png`                               | Garfish, noun, entry (b)                                                  | 612          | n729        | 2022, 1086, 2767, 1193 |
+| `garganey.png`                                     | Garganey, noun, entry                                                     | 612          | n729        | 2301, 1338, 2808, 1704 |
+| `gargoyle.png`                                     | Gargoyle, noun, entry                                                     | 612          | n729        | 2348, 2702, 2808, 3064 |
+| `gig.png`                                          | Gig, noun 6, sense 2                                                      | 625          | n742        | 493, 1960, 845, 2158   |
+| `gila-monster.png`                                 | Gila monster, entry                                                       | 625          | n742        | 947, 977, 1638, 1438   |
+| `gilthead.png`                                     | Gilthead, noun, entry (b)                                                 | 625          | n742        | 1986, 1771, 2528, 2039 |
+| `compass-hung-in-gimbals.png`                      | Gimbals, noun, entry                                                      | 625          | n742        | 2261, 2350, 2528, 2550 |
+| `graylag-goose.png`                                | Goose, noun, sense 1                                                      | 639          | n756        | 462, 1974, 862, 2448   |
+| `gooseberry-worm-and-adult-moth.png`               | Gooseberry, noun, compound Gooseberry worm                                | 639          | n756        | 1161, 744, 1700, 985   |
+| `striped-gopher.png`                               | Gopher, noun, sense 2                                                     | 639          | n756        | 1412, 1781, 1694, 2112 |
+| `male-gordius.png`                                 | Gordius, noun, entry                                                      | 639          | n756        | 1915, 304, 2515, 451   |
+| `gore.png`                                         | Gore, noun 2, sense 3                                                     | 639          | n756        | 2287, 989, 2534, 1246  |
+| `gorget.png`                                       | Gorget, noun, sense 3                                                     | 639          | n756        | 2335, 3157, 2536, 3438 |
+| `grivet.png`                                       | Grivet, noun, entry                                                       | 652          | n769        | 812, 1053, 1110, 1400  |
+| `grizzly-bear.png`                                 | Grizzly, adjective, compound Grizzly bear                                 | 652          | n769        | 668, 1724, 1112, 2219  |
+| `groined-arch.png`                                 | Groined, adjective, entry                                                 | 652          | n769        | 1516, 1693, 1945, 2114 |
+| `rose-breasted-grosbeak.png`                       | Grosbeak, noun, entry                                                     | 652          | n769        | 2431, 1068, 2786, 1311 |
+| `striped-grunt.png`                                | Grunt, noun, sense 2                                                      | 655          | n772        | 240, 581, 868, 930     |
+| `gryllus.png`                                      | Gryllus, noun, entry                                                      | 655          | n772        | 422, 1723, 857, 1944   |
+| `gryphaea.png`                                     | Gryphaea, proper noun, entry                                              | 655          | n772        | 509, 2052, 835, 2252   |
+| `guacharo-or-oilbird.png`                          | Guacharo, noun, entry                                                     | 655          | n772        | 448, 2468, 834, 2870   |
+| `guan.png`                                         | Guan, noun, entry                                                         | 655          | n772        | 474, 3126, 841, 3659   |
+| `hammock.png`                                      | Hammock, noun, sense 1                                                    | 667          | n784        | 304, 758, 854, 1063    |
+| `hamster.png`                                      | Hamster, noun, entry                                                      | 667          | n784        | 373, 2176, 852, 2389   |
+| `harebell.png`                                     | Harebell, noun, entry                                                     | 671          | n788        | 528, 348, 879, 850     |
+| `harlequin-duck.png`                               | Harlequin, noun, compound Harlequin duck                                  | 671          | n788        | 417, 3213, 894, 3591   |
+| `harmonic-motion.png`                              | Harmonical, adjective, compound Harmonic motion                           | 671          | n788        | 1539, 3159, 1729, 3354 |
+| `heliozoa.png`                                     | Heliozoa, plural noun, entry                                              | 682          | n799        | 2466, 3133, 2776, 3491 |
+| `heteronereis-of-nereis-megalops.png`              | Heteronereis, noun, entry                                                 | 690          | n807        | 1214, 3016, 1942, 3186 |
+| `heteropoda.png`                                   | Heteropoda, plural noun, entry                                            | 690          | n807        | 2010, 1868, 2810, 2168 |
+| `heterotricha.png`                                 | Heterotricha, plural noun, entry                                          | 691          | n808        | 562, 375, 857, 835     |
+| `regular-hexagon.png`                              | Hexagon, noun, compound Regular hexagon                                   | 691          | n808        | 655, 3338, 869, 3574   |
+| `leg-of-one-of-the-hexapoda.png`                   | Hexapoda, plural noun, entry                                              | 691          | n808        | 1539, 2465, 1699, 2758 |
+| `hexoctahedron.png`                                | Hexoctahedron, noun, entry                                                | 691          | n808        | 2333, 864, 2537, 1068  |
+| `homocercal-tail.png`                              | Homocercal, adjective, entry                                              | 701          | n818        | 1396, 1361, 1729, 1567 |
+| `hood-moldings.png`                                | Hood moulding, entry                                                      | 704          | n821        | 708, 1370, 1116, 1701  |
+| `hoopoe.png`                                       | Hoopoo, noun, entry                                                       | 704          | n821        | 1424, 3113, 1962, 3644 |
+| `hop.png`                                          | Hop, noun 3, sense 1                                                      | 704          | n821        | 2451, 1633, 2805, 2161 |
+| `hop-moth.png`                                     | Hop, noun 3, compound Hop moth                                            | 704          | n821        | 2318, 2414, 2796, 2767 |
+| `houseleek.png`                                    | Houseleek, noun, entry                                                    | 710          | n827        | 830, 1156, 1101, 1340  |
+| `howitzer.png`                                     | Howitzer, noun, entry (b)                                                 | 710          | n827        | 2339, 959, 2785, 1162  |
+| `ursine-howler.png`                                | Howler, noun, sense 2                                                     | 710          | n827        | 2383, 2104, 2789, 2509 |
+| `impalement.png`                                   | Impalement, noun, sense 4                                                 | 733          | n850        | 642, 3400, 891, 3652   |
+| `imparipinnate-leaf.png`                           | Imparipinnate, adjective, entry                                           | 733          | n850        | 1459, 2008, 1728, 2365 |
+| `sections-of-incumbent-cotyledon.png`              | Incumbent, adjective, sense 3                                             | 749          | n866        | 769, 2202, 862, 2550   |
+| `bend-inflamed.png`                                | Inflamed, participial adjective, sense 2                                  | 760          | n877        | 817, 3211, 1056, 3466  |
+| `jasmine.png`                                      | Jasmine, noun, entry                                                      | 797          | n914        | 2140, 1637, 2557, 2154 |
+| `adult-fly.png`                                    | Jointworm, noun, entry                                                    | 802          | n919        | 1634, 568, 1893, 785   |
+| `jonquil.png`                                      | Jonquille, noun, entry                                                    | 802          | n919        | 2446, 653, 2732, 1428  |
+| `jube-of-the-church-of-the-madeleine.png`          | Jube, noun, entry (a)                                                     | 803          | n920        | 1951, 342, 2501, 936   |
+| `giant-kangaroo.png`                               | Kangaroo, noun, entry                                                     | 809          | n926        | 61, 346, 565, 744      |
+| `karyokinesis.png`                                 | Karyokinesis, noun, entry                                                 | 809          | n926        | 340, 2850, 860, 3168   |
+| `katydid.png`                                      | Katydid, noun, entry                                                      | 809          | n926        | 1280, 1543, 1707, 2123 |
+| `keel.png`                                         | Keel, noun 3, sense 4                                                     | 809          | n926        | 2282, 1676, 2546, 1904 |
+| `keel-2.png`                                       | Keelson, noun, entry                                                      | 809          | n926        | 2164, 3327, 2535, 3490 |
+| `kestrel.png`                                      | Kestrel, noun, entry                                                      | 811          | n928        | 1977, 1864, 2518, 2155 |
+| `ketch.png`                                        | Ketch, noun 1, entry                                                      | 811          | n916 (1907) | 1736, 2063, 2155, 2471 |
+| `head-of-one-of-the-labyrinthici.png`              | Labyrinthici, plural noun, entry                                          | 822          | n939        | 647, 3075, 1114, 3487  |
+| `labyrinthodonta.png`                              | Labyrinthodonta, proper plural noun, entry                                | 822          | n939        | 1550, 616, 1952, 917   |
+| `lacewing.png`                                     | Lacewing, noun, entry                                                     | 822          | n939        | 1977, 2052, 2624, 2356 |
+| `lacteals-and-adjacent-parts.png`                  | Lacteal, noun, entry                                                      | 823          | n940        | 1371, 2445, 1764, 2906 |
+| `lecturn.png`                                      | Lecturn, noun, entry                                                      | 840          | n957        | 867, 937, 1124, 1443   |
+| `medicinal-leech.png`                              | Leech, noun 4, sense 2                                                    | 840          | n957        | 1169, 1106, 1927, 1330 |
+| `link-motion.png`                                  | Link motion, noun, entry                                                  | 857          | n974        | 663, 1634, 881, 2172   |
+| `american-redpoll-linnet.png`                      | Linnet, noun, entry                                                       | 857          | n974        | 503, 3153, 902, 3484   |
+| `doorway-in-brick-wall.png`                        | Lintel, noun, entry                                                       | 857          | n974        | 1401, 1814, 1736, 2202 |
+| `african-lion.png`                                 | Lion, noun, sense 1                                                       | 857          | n974        | 1001, 2766, 1668, 3351 |
+| `lioness-and-whelps.png`                           | Lioness, noun, entry                                                      | 857          | n974        | 1776, 658, 2571, 1084  |
+| `lithodomus.png`                                   | Lithodomus, noun, entry                                                   | 860          | n977        | 612, 1422, 1136, 1776  |
+| `lithosian.png`                                    | Lithosian, noun, entry                                                    | 860          | n977        | 1398, 2011, 1973, 2311 |
+| `head-louse.png`                                   | Louse, noun, sense 1                                                      | 871          | n988        | 691, 2804, 881, 3167   |
+| `louse-mite-of-the-sparrow.png`                    | Louse, noun, compound Louse mite                                          | 871          | n988        | 1472, 367, 1713, 717   |
+| `louver-boarding.png`                              | Louvre, noun, compound Louver boards                                      | 871          | n988        | 1507, 1525, 1725, 1862 |
+| `lug.png`                                          | Lug, noun 1, sense 3                                                      | 874          | n991        | 797, 1035, 1139, 1185  |
+| `three-masted-lugger.png`                          | Lugger, noun 1, entry                                                     | 874          | n991        | 764, 2240, 1147, 2713  |
+| `lugworm.png`                                      | Lugworm, noun, entry                                                      | 874          | n991        | 396, 3052, 1090, 3307  |
+| `lumpfish.png`                                     | Lumpfish, noun, entry                                                     | 874          | n991        | 2388, 2158, 2817, 2391 |
+| `luna-moth.png`                                    | Luna, noun, compound Luna moth                                            | 874          | n991        | 2093, 2974, 2730, 3449 |
+| `ring-tailed-maki.png`                             | Maki, noun, entry                                                         | 886          | n1003       | 667, 628, 1124, 1052   |
+| `malacopoda.png`                                   | Malacopoda, proper plural noun, entry                                     | 886          | n1003       | 366, 3331, 1078, 3459  |
+| `sailmakers-marline-spike.png`                     | Marline, noun, compound Marline spike                                     | 896          | n1013       | 1499, 3392, 1970, 3506 |
+| `marmoset.png`                                     | Marmoset, noun, entry                                                     | 896          | n1013       | 2449, 1862, 2810, 2358 |
+| `european-marmot.png`                              | Marmot, noun, sense 1                                                     | 896          | n1013       | 2269, 2521, 2816, 2752 |
+| `megalops-of-common-crab.png`                      | Megalops, noun, sense 1                                                   | 909          | n1026       | 581, 2781, 890, 3204   |
+| `megatherium-cuvieri.png`                          | Megatherium, noun, entry                                                  | 909          | n1026       | 1011, 1570, 1660, 1928 |
+| `american-melanian.png`                            | Melanian, noun, entry                                                     | 909          | n1026       | 2320, 3017, 2572, 3514 |
+| `convoluted-chains-of-micrococci.png`              | Micrococcus, noun, entry                                                  | 921          | n1038       | 591, 2393, 923, 2597   |
+| `micrometer-gauge.png`                             | Micrometer, noun, compound Micrometer caliper                             | 921          | n1038       | 1611, 2837, 1768, 3072 |
+| `micropyle.png`                                    | Micropyle, noun, entry (a)                                                | 921          | n1038       | 2257, 2042, 2598, 2422 |
+| `microscope.png`                                   | Microscope, noun, entry                                                   | 921          | n1038       | 2251, 2605, 2604, 3050 |
+| `mya.png`                                          | Mya, proper noun, entry                                                   | 958          | n1075       | 2579, 1971, 2825, 2519 |
+| `mygale.png`                                       | Mygale, proper noun, entry                                                | 959          | n1076       | 586, 2447, 913, 2867   |
+| `common-myna.png`                                  | Mynah, noun, entry                                                        | 959          | n1076       | 506, 3095, 911, 3562   |
+| `myriapod.png`                                     | Myriapod, noun, entry                                                     | 959          | n1076       | 2119, 1822, 2575, 2039 |
+| `nylghau.png`                                      | Nylgau, noun, entry                                                       | 988          | n1105       | 1485, 410, 1984, 941   |
+| `nymphaea.png`                                     | Nymphaea, proper noun, entry                                              | 988          | n1105       | 1711, 1461, 1980, 1745 |
+| `nymphales.png`                                    | Nymphales, proper plural noun, entry                                      | 988          | n1105       | 2284, 324, 2823, 620   |
+| `nyula.png`                                        | Nyula, proper noun, entry                                                 | 988          | n1105       | 2303, 1553, 2808, 1776 |
+| `oblanceolate-leaf.png`                            | Oblanceolate, adjective, entry                                            | 990          | n1107       | 1819, 3234, 1910, 3569 |
+| `obsidian.png`                                     | Obsidian, noun, entry                                                     | 992          | n1109       | 2539, 1004, 2807, 1330 |
+| `obstetrical-toad.png`                             | Obstetrical, adjective, compound Obstetrical toad                         | 992          | n1109       | 2543, 3111, 2827, 3521 |
+| `overshot-wheel.png`                               | Overshot, adjective 1, compound Overshot wheel                            | 1024         | n1141       | 1660, 1739, 1990, 2120 |
+| `oyster-with-the-upper-lobe-of-mantle-removed.png` | Oyster, noun, sense 1                                                     | 1027         | n1144       | 2178, 1766, 2576, 2079 |
+| `oyster-catcher.png`                               | Oyster, noun, compound Oyster catcher                                     | 1027         | n1144       | 1959, 2558, 2572, 2835 |
+| `oyster-crab.png`                                  | Oyster, noun, compound Oyster crab                                        | 1027         | n1144       | 2258, 2976, 2571, 3187 |
+| `paca.png`                                         | Paca, noun, entry                                                         | 1028         | n1145       | 748, 2250, 1116, 2554  |
+| `pangolin.png`                                     | Pangolin, noun, entry                                                     | 1036         | n1153       | 646, 2364, 1106, 2625  |
+| `panicle.png`                                      | Panicle, noun, entry                                                      | 1036         | n1153       | 1705, 280, 1953, 554   |
+| `panorpid.png`                                     | Panorpid, noun, entry                                                     | 1036         | n1153       | 1592, 3170, 1934, 3400 |
+| `pansies.png`                                      | Pansy, noun, entry                                                        | 1036         | n1153       | 2566, 1351, 2779, 1635 |
+| `parallelopiped.png`                               | Parallelopiped, noun, entry                                               | 1041         | n1158       | 674, 464, 856, 572     |
+| `parapodium.png`                                   | Parapodium, noun, entry                                                   | 1041         | n1158       | 2199, 2012, 2522, 2329 |
+| `pea-weevil.png`                                   | Pea, noun 3, compound Pea weevil                                          | 1054         | n1171       | 1816, 1039, 1997, 1283 |
+| `peabody-bird.png`                                 | Peabody bird, entry                                                       | 1054         | n1171       | 1559, 1492, 2000, 1880 |
+| `peach-tree-borer.png`                             | Peach, noun, compound Peach-tree borer                                    | 1054         | n1171       | 2216, 592, 2831, 899   |
+| `peacock.png`                                      | Peacock, noun, sense 1                                                    | 1054         | n1171       | 2372, 1339, 2834, 1884 |
+| `peacock-butterfly.png`                            | Peacock, noun, compound Peacock butterfly                                 | 1054         | n1171       | 2363, 2000, 2837, 2338 |
+| `pickerel.png`                                     | Pickerel, noun, sense 2 (a)                                               | 1083         | n1200       | 123, 3393, 855, 3645   |
+| `pintail.png`                                      | Pintail, noun, sense 1                                                    | 1089         | n1206       | 275, 1672, 873, 2189   |
+| `pintle.png`                                       | Pintle, noun, sense 2 (a)                                                 | 1089         | n1206       | 705, 2397, 858, 2614   |
+| `pinworm.png`                                      | Pinworm, noun, entry                                                      | 1089         | n1206       | 124, 3206, 823, 3400   |
+| `pipa.png`                                         | Pipa, noun, entry                                                         | 1089         | n1206       | 1207, 1706, 1708, 2135 |
+| `new-england-pipefish.png`                         | Pipefish, noun, entry                                                     | 1089         | n1206       | 1792, 1182, 2477, 1253 |
+| `piping-frog.png`                                  | Piping, adjective, compound Piping frog                                   | 1089         | n1206       | 2308, 3233, 2535, 3457 |
+| `potent.png`                                       | Potent, noun, sense 3                                                     | 1121         | n1238       | 635, 1077, 882, 1336   |
+| `potter-wasp.png`                                  | Potter, noun, compound Potter wasp                                        | 1121         | n1238       | 1544, 2738, 1730, 3086 |
+| `potto.png`                                        | Potto, noun, entry (a)                                                    | 1121         | n1238       | 2243, 536, 2549, 948   |
+| `heads-of-pressirosters.png`                       | Pressiroster, noun, entry                                                 | 1133         | n1250       | 2231, 985, 2566, 1382  |
+| `grapevine-procris.png`                            | Procris, noun, entry                                                      | 1142         | n1259       | 1615, 3274, 1915, 3561 |
+| `proctucha.png`                                    | Proctucha, plural noun, entry (a)                                         | 1142         | n1259       | 2238, 1638, 2743, 1809 |
+| `proteles.png`                                     | Proteles, noun, entry                                                     | 1152         | n199 (1895) | 1071, 2690, 1514, 2962 |
+| `oak-pruner.png`                                   | Pruner, noun, sense 2                                                     | 1156         | n1273       | 1423, 405, 1924, 781   |
+| `pyritohedron.png`                                 | Pyritohedron, noun, entry                                                 | 1169         | n1286       | 1468, 673, 1680, 876   |
+| `raptores.png`                                     | Raptores, plural noun, entry                                              | 1189         | n1306       | 2265, 410, 2564, 817   |
+| `reflecting-circle.png`                            | Reflecting, adjective, compound Reflecting circle                         | 1207         | n1324       | 1339, 654, 1697, 845   |
+| `reflection.png`                                   | Reflection, noun, sense 1 (a)                                             | 1207         | n1324       | 1475, 2241, 1688, 2402 |
+| `fifteen-celled-regma.png`                         | Regma, noun, entry                                                        | 1210         | n1327       | 2440, 2956, 2768, 3149 |
+| `retepore.png`                                     | Retepore, noun, entry                                                     | 1230         | n1347       | 1591, 986, 1977, 1350  |
+| `reticularia.png`                                  | Reticularia, plural noun, entry                                           | 1230         | n1347       | 1540, 2537, 1979, 2863 |
+| `reticulate-leaf.png`                              | Reticulated, adjective, sense 2                                           | 1230         | n1347       | 1718, 3036, 1974, 3352 |
+| `european-ringdove.png`                            | Ringdove, noun, entry                                                     | 1243         | n1360       | 1354, 2907, 1696, 3391 |
+| `ringent-corolla.png`                              | Ringent, adjective, entry                                                 | 1243         | n1360       | 885, 3345, 1041, 3572  |
+| `ringneck.png`                                     | Ringneck, noun, sense 1                                                   | 1243         | n1360       | 2043, 1333, 2529, 1716 |
+| `ring-necked-duck.png`                             | Ring-necked, adjective, compound Ring-necked duck                         | 1243         | n1360       | 2081, 1859, 2526, 2267 |
+| `european-robin.png`                               | Robin, noun, entry (a)                                                    | 1246         | n1363       | 2452, 1177, 2802, 1490 |
+| `american-robin.png`                               | Robin, noun, entry (b)                                                    | 1246         | n1363       | 2228, 1604, 2809, 1974 |
+| `rupicola.png`                                     | Rupicola, noun, entry                                                     | 1262         | n1379       | 1581, 295, 1978, 643   |
+| `rusine-antler.png`                                | Rusine, adjective, compound Rusine antler                                 | 1262         | n1379       | 2670, 2292, 2803, 2541 |
+| `lion-salient.png`                                 | Salient, adjective, sense 5                                               | 1270         | n1387       | 897, 2055, 1140, 2311  |
+| `sallet.png`                                       | Sallet, noun, entry                                                       | 1270         | n1387       | 1721, 2715, 1977, 2934 |
+| `common-salmon.png`                                | Salmon, noun, sense 1                                                     | 1270         | n1387       | 2044, 2327, 2756, 2571 |
+| `scape-of-plantain.png`                            | Scape, noun 1, sense 1                                                    | 1283         | n1400       | 1449, 1874, 1719, 2160 |
+| `scaphite.png`                                     | Scaphite, noun, entry                                                     | 1283         | n1400       | 1468, 3316, 1711, 3509 |
+| `scaphopoda.png`                                   | Scaphopoda, plural noun, entry                                            | 1283         | n1400       | 2117, 946, 2544, 1222  |
+| `egyptian-scarab.png`                              | Scarabee, noun, sense 1                                                   | 1284         | n1401       | 840, 382, 1151, 751    |
+| `various-modes-of-scarfing-timbers.png`            | Scarf, transitive verb 4, entry (b)                                       | 1284         | n1401       | 1568, 298, 1984, 580   |
+| `scattered-leaves.png`                             | Scattered, adjective, sense 2                                             | 1284         | n1401       | 2588, 2253, 2826, 2657 |
+| `greater-scaup-duck.png`                           | Scaup, noun, compound Scaup duck                                          | 1284         | n1401       | 2022, 3160, 2512, 3571 |
+| `scorpioid-raceme-of-forget-me-not.png`            | Scorpioidal, adjective, sense 2                                           | 1290         | n1407       | 953, 1465, 1101, 1799  |
+| `scorpion.png`                                     | Scorpion, noun, sense 1                                                   | 1290         | n1407       | 746, 2015, 1088, 2677  |
+| `american-black-scoter.png`                        | Scoter, noun, entry                                                       | 1290         | n1407       | 1509, 2419, 1923, 2699 |
+| `scotia.png`                                       | Scotia, noun 1, entry                                                     | 1290         | n1407       | 1552, 3180, 1918, 3283 |
+| `american-sculpin.png`                             | Sculpin, noun, entry (a)                                                  | 1294         | n1411       | 1296, 2265, 1918, 2557 |
+| `yellow-sculpin.png`                               | Sculpin, noun, entry (c)                                                  | 1294         | n1411       | 1393, 2788, 1912, 3065 |
+| `sculptured-tortoise.png`                          | Sculpture, transitive verb, compound Sculptured tortoise                  | 1294         | n1411       | 2272, 630, 2751, 863   |
+| `northern-scup.png`                                | Scup, noun 2, entry                                                       | 1294         | n1411       | 2204, 2822, 2746, 3124 |
+| `secretary-bird-attacking-a-cobra.png`             | Secretary, noun, compound Secretary bird                                  | 1301         | n1418       | 404, 1538, 884, 1977   |
+| `sections-of-a-cannon.png`                         | Section, noun, sense 6                                                    | 1301         | n1418       | 1468, 3129, 1709, 3402 |
+| `c-b-sector.png`                                   | Sector, noun, sense 1                                                     | 1301         | n1418       | 2356, 1296, 2545, 1482 |
+| `semibreves.png`                                   | Semibreve, noun, entry                                                    | 1308         | n1425       | 787, 1605, 1119, 1722  |
+| `semipalmated-foot-of-lapwing.png`                 | Semipalmated, adjective, entry                                            | 1308         | n1425       | 2649, 3039, 2769, 3232 |
+| `norman-shield.png`                                | Shield, noun, sense 5                                                     | 1328         | n1445       | 1151, 685, 1919, 975   |
+| `sickle.png`                                       | Sickle, noun, sense 1                                                     | 1337         | n1454       | 642, 1201, 867, 1470   |
+| `sicklebill.png`                                   | Sicklebill, noun, entry (a)                                               | 1337         | n1454       | 546, 1599, 866, 1873   |
+| `sidesaddle-flower.png`                            | Sidesaddle, noun, compound Sidesaddle flower                              | 1337         | n1454       | 2300, 3149, 2525, 3573 |
+| `sine.png`                                         | Sine, noun, entry (b)                                                     | 1343         | n1460       | 2266, 783, 2536, 1042  |
+| `common-skink.png`                                 | Skink, noun 1, entry                                                      | 1350         | n1467       | 486, 2741, 1071, 2905  |
+| `yellow-spot-skipper.png`                          | Skipper, noun 1, sense 5                                                  | 1350         | n1467       | 1615, 2016, 1909, 2266 |
+| `skua.png`                                         | Skua, noun, entry                                                         | 1350         | n1467       | 1934, 3049, 2426, 3453 |
+| `solifugae.png`                                    | Solifugae, plural noun, entry                                             | 1369         | n1486       | 1356, 1423, 1715, 1658 |
+| `fruit-of-soursop.png`                             | Soursop, noun, entry                                                      | 1375         | n1492       | 2203, 330, 2554, 862   |
+| `squamipen.png`                                    | Squamipen, noun, entry                                                    | 1396         | n1513       | 1499, 785, 1890, 1085  |
+| `squamose-cone-of-picea-menziesii.png`             | Squamous, adjective, sense 1                                              | 1396         | n1513       | 1712, 1513, 1898, 1854 |
+| `square.png`                                       | Square, noun, sense 1 (b)                                                 | 1396         | n1513       | 1744, 2819, 1912, 2990 |
+| `carpenters-square.png`                            | Square, noun, sense 4                                                     | 1396         | n1513       | 1653, 3255, 1907, 3628 |
+| `sterlet.png`                                      | Sterlet, noun, entry                                                      | 1412         | n1529       | 335, 3246, 1064, 3388  |
+| `stethoscope.png`                                  | Stethoscope, noun, entry                                                  | 1412         | n1529       | 2258, 2474, 2757, 2660 |
+| `stoloniferous-stem.png`                           | Stoloniferous, adjective, entry                                           | 1418         | n1535       | 663, 1695, 1080, 1908  |
+| `stomapoda.png`                                    | Stomapoda, plural noun, entry                                             | 1418         | n1535       | 1176, 1124, 1854, 1335 |
+| `stone-fly.png`                                    | Stone, noun, compound Stone fly                                           | 1418         | n1535       | 2192, 2043, 2754, 2459 |
+| `stoup.png`                                        | Stoup, noun, sense 2                                                      | 1421         | n1538       | 648, 743, 883, 1053    |
+| `strobila-of-common-jellyfish.png`                 | Strobila, noun, entry (a)                                                 | 1427         | n1544       | 1418, 438, 1723, 962   |
+| `strobilation-of-a-turbellarian.png`               | Strobilation, noun, entry                                                 | 1427         | n1544       | 1114, 1072, 1708, 1190 |
+| `strobiline.png`                                   | Strobile, noun, sense 1                                                   | 1427         | n1544       | 1361, 1410, 1726, 1880 |
+| `strombus.png`                                     | Strombus, noun, entry                                                     | 1427         | n1544       | 2004, 2998, 2553, 3324 |
+| `diver-dressed-in-submarine-armor.png`             | Submarine, adjective, compound Submarine armor                            | 1434         | n1551       | 2418, 2646, 2739, 3111 |
+| `support-arms.png`                                 | Support, transitive verb, compound Support arms                           | 1449         | n1566       | 2348, 1351, 2545, 1903 |
+| `supporters.png`                                   | Supporter, noun, sense 4                                                  | 1449         | n1566       | 2308, 2865, 2544, 3159 |
+| `surgeon-fish.png`                                 | Surgeon, noun, sense 2                                                    | 1452         | n1569       | 596, 399, 1113, 712    |
+| `chief-surmounted-by-a-barrulet.png`               | Surmounted, adjective, sense 2                                            | 1452         | n1569       | 1706, 481, 1945, 736   |
+| `american-barn-swallow.png`                        | Swallow, noun 1, sense 1                                                  | 1455         | n1572       | 1355, 2429, 1684, 2760 |
+| `european-swallow-and-nest.png`                    | Swallow, noun 1, sense 1                                                  | 1455         | n1572       | 1327, 2961, 1692, 3432 |
+| `swallowtail-butterfly.png`                        | Swallowtail, noun, sense 6                                                | 1455         | n1572       | 2046, 1988, 2531, 2556 |
+| `trumpeter-swan.png`                               | Swan, noun, sense 1                                                       | 1456         | n1573       | 511, 1799, 1115, 2296  |
+| `australian-black-swan.png`                        | Swan, noun, sense 1                                                       | 1456         | n1573       | 570, 2393, 1112, 2718  |
+| `talipot.png`                                      | Talipot, noun, entry                                                      | 1471         | n1588       | 458, 326, 878, 1215    |
+| `tamandu.png`                                      | Tamandu, noun, entry                                                      | 1471         | n1588       | 1952, 2675, 2552, 3023 |
+| `smaller-tattler.png`                              | Tattler, noun, sense 2                                                    | 1477         | n1594       | 270, 1447, 858, 1863   |
+| `tautog.png`                                       | Tautog, noun, entry                                                       | 1477         | n1594       | 960, 2726, 1628, 3077  |
+| `taxicorn.png`                                     | Taxicorn, noun, entry                                                     | 1478         | n1595       | 876, 2181, 1090, 2436  |
+| `tea-plant.png`                                    | Tea, noun, compound Tea plant                                             | 1478         | n1595       | 1649, 2327, 1933, 2871 |
+| `branch-and-leaves-of-the-teak.png`                | Teak, noun, entry                                                         | 1478         | n1595       | 2330, 1496, 2768, 1968 |
+| `green-winged-teal.png`                            | Teal, noun, entry                                                         | 1478         | n1595       | 2277, 2193, 2766, 2581 |
+| `telephone.png`                                    | Telephone, noun, entry                                                    | 1481         | n1598       | 537, 787, 892, 1239    |
+| `telescope-of-the-lick-observatory.png`            | Telescope, noun, entry                                                    | 1481         | n1598       | 318, 2160, 902, 3596   |
+| `reflecting-telescopes.png`                        | Telescope, noun, compound Gregorian telescope                             | 1481         | n1598       | 922, 898, 1699, 1345   |
+| `reflecting.png`                                   | Telescope, noun, compound Reflecting telescope                            | 1481         | n1598       | 918, 1661, 1552, 2387  |
+| `telescope-fish.png`                               | Telescope, noun, compound Telescope fish                                  | 1481         | n1598       | 1468, 2470, 1726, 2815 |
+| `tellina.png`                                      | Tellina, noun, entry                                                      | 1481         | n1598       | 2026, 3230, 2566, 3458 |
+| `tenaculum.png`                                    | Tenaculum, noun, entry                                                    | 1484         | n1601       | 622, 1995, 1077, 2104  |
+| `tench.png`                                        | Tench, noun, entry                                                        | 1484         | n1601       | 1349, 341, 1928, 662   |
+| `tendrac.png`                                      | Tendrac, noun, entry                                                      | 1484         | n1601       | 2318, 2744, 2750, 3036 |
+| `tendrils.png`                                     | Tendril, noun, entry                                                      | 1484         | n1601       | 1946, 3148, 2164, 3418 |
+| `english-terrier.png`                              | Terrier, noun 2, sense 1                                                  | 1489         | n1606       | 534, 1041, 868, 1290   |
+| `hopvine-thecla.png`                               | Thecla, noun, entry                                                       | 1494         | n1611       | 2362, 2378, 2761, 2663 |
+| `spring-tides-and-neap-tides.png`                  | Tide, noun, sense 2                                                       | 1507         | n1624       | 1124, 395, 1696, 948   |
+| `tie.png`                                          | Tie, noun, sense 6                                                        | 1507         | n1624       | 2250, 1841, 2528, 1970 |
+| `bengal-tiger.png`                                 | Tiger, noun, sense 1                                                      | 1508         | n1625       | 366, 2957, 1029, 3341  |
+| `tiger-beetle.png`                                 | Tiger, noun, compound Tiger beetle                                        | 1508         | n1625       | 1470, 362, 1944, 774   |
+| `marbled-tiger-cat.png`                            | Tiger, noun, compound Tiger cat                                           | 1508         | n1625       | 1128, 808, 1755, 1151  |
+| `tiger-flower.png`                                 | Tiger, noun, compound Tiger flower                                        | 1508         | n1625       | 1637, 1230, 1933, 1599 |
+| `tilefish.png`                                     | Tilefish, noun, entry                                                     | 1508         | n1625       | 1995, 1805, 2734, 2130 |
+| `tinamou.png`                                      | Tinamou, noun, entry                                                      | 1510         | n1627       | 2391, 602, 2747, 1260  |
+| `tomahawk.png`                                     | Tomahawk, noun, entry                                                     | 1515         | n1632       | 2093, 3359, 2518, 3592 |
+| `tomato-worm.png`                                  | Tomato, noun, compound Tomato worm                                        | 1516         | n1633       | 586, 917, 1095, 1157   |
+| `tomopteris.png`                                   | Tomopteris, noun, entry                                                   | 1516         | n1633       | 1592, 347, 1929, 808   |
+| `toothbill.png`                                    | Toothbill, noun, entry                                                    | 1518         | n1635       | 594, 1498, 1109, 1965  |
+| `toothed-corolla-of-single-pink.png`               | Toothed, adjective, sense 2                                               | 1518         | n1635       | 858, 2093, 1105, 2349  |
+| `toothshell.png`                                   | Toothshell, noun, entry                                                   | 1518         | n1635       | 300, 2982, 1108, 3199  |
+| `top.png`                                          | Top, noun 2, sense 7                                                      | 1518         | n1635       | 1648, 1237, 1943, 1760 |
+| `planks-worked-top-and-but.png`                    | Top, noun 2, compound Top and but                                         | 1518         | n1635       | 1146, 1963, 1928, 2072 |
+| `tope.png`                                         | Tope, noun 3, sense 1                                                     | 1518         | n1635       | 2003, 1765, 2729, 1945 |
+| `trepang.png`                                      | Trepang, noun, entry                                                      | 1535         | n1652       | 912, 1576, 1661, 1756  |
+| `tressure-counterfleury.png`                       | Tressure, noun, entry                                                     | 1535         | n1652       | 2286, 1418, 2524, 1685 |
+| `trestlework-viaduct-or-bridge.png`                | Trestlework, noun, entry                                                  | 1535         | n1652       | 1737, 2384, 2513, 2760 |
+| `trichina.png`                                     | Trichina, noun, entry                                                     | 1537         | n1654       | 702, 2814, 870, 3229   |
+| `trichiurus.png`                                   | Trichiurus, noun, entry                                                   | 1537         | n1654       | 1209, 813, 1724, 988   |
+| `trichogyne.png`                                   | Trichogyne, noun, entry                                                   | 1537         | n1654       | 1543, 1336, 1721, 1715 |
+| `trichoptera.png`                                  | Trichoptera, plural noun, entry                                           | 1537         | n1654       | 1424, 2269, 1719, 2445 |
+| `tristoma.png`                                     | Tristoma, noun, entry                                                     | 1542         | n1659       | 752, 383, 1090, 758    |
+| `triton.png`                                       | Triton, noun, sense 2                                                     | 1542         | n1659       | 851, 2426, 1093, 2885  |
+| `european-triton.png`                              | Triton, noun, sense 3                                                     | 1542         | n1659       | 666, 3082, 1094, 3541  |
+| `trunkfish.png`                                    | Trunkfish, noun, entry                                                    | 1547         | n1664       | 429, 1453, 849, 1649   |
+| `king-post-truss.png`                              | Truss, noun, sense 6                                                      | 1547         | n1664       | 358, 3120, 843, 3276   |
+| `green-turtle.png`                                 | Turtle, noun 2, compound green turtle                                     | 1555         | n1672       | 230, 663, 851, 1019    |
+| `turtledove.png`                                   | Turtledove, noun, sense 1                                                 | 1555         | n1672       | 347, 1428, 844, 1880   |
+| `tusk.png`                                         | Tusk, noun 2, sense 3                                                     | 1555         | n1672       | 437, 3454, 835, 3627   |
+| `unicorn.png`                                      | Unicorn, noun, sense 1                                                    | 1575         | n1692       | 576, 1214, 893, 1618   |
+| `unicorn-moth.png`                                 | Unicorn, noun, compound Unicorn moth                                      | 1575         | n1692       | 82, 1879, 433, 2211    |
+| `unicorn-shell.png`                                | Unicorn, noun, compound Unicorn shell                                     | 1575         | n1692       | 651, 2265, 894, 2632   |
+| `unifoliolate-leaf-of-orange-tree.png`             | Unifoliolate, adjective, entry                                            | 1575         | n1692       | 1600, 682, 1731, 1009  |
+| `unio.png`                                         | Unio, noun, entry                                                         | 1575         | n1692       | 2029, 2103, 2571, 2415 |
+| `univalves.png`                                    | Univalve, noun, entry                                                     | 1577         | n1694       | 443, 692, 862, 1186    |
+| `universal-joint.png`                              | Universal, adjective, compound Universal joint                            | 1577         | n1694       | 400, 2591, 845, 2957   |
+| `valvata.png`                                      | Valvata, noun, entry                                                      | 1593         | n1710       | 748, 2682, 877, 2776   |
+| `valvular-capsule.png`                             | Valvular, adjective, sense 2                                              | 1593         | n1710       | 1513, 1419, 1727, 1686 |
+| `skull-of-true-vampire.png`                        | Vampire, noun, sense 3                                                    | 1593         | n1710       | 1330, 2970, 1725, 3220 |
+| `head-of-false-vampire.png`                        | Vampire, noun, sense 4                                                    | 1593         | n1710       | 1405, 3334, 1719, 3644 |
+| `ventricose-shell.png`                             | Ventricous, adjective, compound Ventricose shell (a)                      | 1601         | n1718       | 1502, 530, 1715, 951   |
+| `ventriculite.png`                                 | Ventriculite, noun, entry                                                 | 1601         | n1718       | 1267, 1048, 1717, 1592 |
+| `venus.png`                                        | Venus, noun, sense 4                                                      | 1601         | n1718       | 2212, 1673, 2544, 2171 |
+| `venuss-basket.png`                                | Venus, noun, compound Venus's basket                                      | 1601         | n1718       | 1733, 2458, 2002, 3185 |
+| `venuss-flytrap.png`                               | Venus, noun, compound Venus's flytrap                                     | 1601         | n1718       | 2279, 2970, 2546, 3415 |
+| `swiveling-bench-vise.png`                         | Vise, noun 1, entry                                                       | 1613         | n1730       | 2181, 3231, 2540, 3565 |
+| `whisky-jack.png`                                  | Whiskey, noun 2, compound Whisky Jack                                     | 1648         | n1765       | 637, 836, 1122, 1142   |
+| `white-ants.png`                                   | White, adjective, compound White ant                                      | 1648         | n1765       | 2387, 1169, 2797, 1747 |
+| `american-whiting.png`                             | Whiting, noun, sense 1 (b)                                                | 1650         | n1767       | 336, 960, 1062, 1190   |
+| `whitworth-ball.png`                               | Whitworth ball, entry                                                     | 1650         | n1767       | 1818, 1251, 1937, 1551 |
+| `whole-notes.png`                                  | Whole, adjective, compound Whole note                                     | 1650         | n1767       | 2399, 511, 2772, 632   |
+| `whorls.png`                                       | Whorl, noun, sense 1                                                      | 1651         | n1768       | 472, 2122, 896, 2437   |
+| `whorls-of-bela-cancellata.png`                    | Whorl, noun, sense 2                                                      | 1651         | n1768       | 717, 2597, 890, 2978   |
+| `wood-duck.png`                                    | Wood, noun, compound Wood duck (a)                                        | 1662         | n1779       | 1100, 1324, 1592, 1780 |
+| `furrows-made-by-the-hickory-wood-engraver.png`    | Wood, noun, compound Wood engraver (b)                                    | 1662         | n1779       | 1500, 1929, 1919, 2455 |
+| `wood-hoopoe.png`                                  | Wood, noun, compound Wood hoopoe                                          | 1662         | n1779       | 1349, 2812, 1911, 3209 |
+| `american-wood-ibis.png`                           | Wood, noun, compound Wood ibis                                            | 1662         | n1779       | 1104, 3264, 1656, 3676 |
+| `wood-louse.png`                                   | Wood, noun, compound Wood louse (b)                                       | 1662         | n1779       | 2547, 551, 2744, 775   |
+| `wood-nymph.png`                                   | Wood, noun, compound Wood nymph (b)                                       | 1662         | n1779       | 2417, 1008, 2752, 1415 |
+| `wood-screw.png`                                   | Wood, noun, compound Wood screw                                           | 1662         | n1779       | 2345, 2482, 2756, 2578 |
+| `zaphrentis.png`                                   | Zaphrentis, noun, entry                                                   | 1678         | n1795       | 687, 623, 1131, 1012   |
+| `mountain-zebra.png`                               | Zebra, noun, entry                                                        | 1678         | n1795       | 1165, 357, 1741, 829   |
+| `zebra-caterpillar.png`                            | Zebra, noun, compound Zebra caterpillar                                   | 1678         | n1795       | 1522, 1059, 1976, 1158 |
+| `zebu.png`                                         | Zebu, noun, entry                                                         | 1678         | n1795       | 1159, 1990, 1798, 2397 |
+| `zenick.png`                                       | Zenick, noun, entry                                                       | 1678         | n1795       | 2322, 977, 2809, 1375  |

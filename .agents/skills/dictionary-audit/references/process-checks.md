@@ -444,4 +444,8 @@ The owner asked on 2026-12-22 for every printed picture in its entry, cleaned an
 - **Keep** key letters, the size fraction inside the drawing, shading, and distant birds. **Leave out** page text and everything on the caption line, because the caption is set as text in its printed wording.
 - **Owner.** Match the caption's name, Latin name, and sense number with the entries on the page, then the printed line above the picture. A picture that text wraps around can belong to a later sense than the one beside it: Aculeate Stem stands beside sense 1 and shows sense 2.
 - **Check** each picture beside its crop with the dropped ink marked in red. A plain before-and-after sheet hides lost parts.
+- **The other printing decides what is dirt.** A mark that both printings show belongs to the plate and stays, even alone on open paper, like the dot in Whitworth's ball. A mark on one page only is dirt or a reader's pencil and goes. A speck filter by size alone erased mostly ink. Compare in small tiles, each shifted to its best fit, because the pages are warped.
+- **Erase a speck without its box.** Remove only marks that lie wholly inside the erased area. Clearing the whole area cut notches into the lines beside seven specks.
+- **Damaged on the 1898 page:** cut the picture from the 1907 or 1895 scan, and name that printing in its row, as for Ketch and Proteles.
+- **File name.** Name the file after the final owner or caption. A name taken from the first guess at the owner put a hop plant in `hoosier.png`.
 - **Record** the scan page, bounds, and owner in the table of `public/illustrations/README.md`.

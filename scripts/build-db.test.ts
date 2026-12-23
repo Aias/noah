@@ -135,7 +135,7 @@ describe('preprocess', () => {
     const figure = (width: number) =>
       `<figure><img src="/illustrations/example.png" width="${width}" height="90" alt="An owl"/><figcaption>Owl.</figcaption></figure>`;
     const blocks = content(
-      `<div class="sn">1. </div><div class="def">A bird.</div>${figure(120)}<br/><div class="cs"><div class="col"><b>Hawk owl</b></div>, <div class="cd">an owl.</div>${figure(400)}</div>`
+      `<div class="sn">1. </div><div class="def">A bird.</div>${figure(120)}<br/><div class="cs"><div class="col"><b>Hawk owl</b></div>, <div class="cd">an owl.</div>${figure(400)}${figure(120)}</div>`
     );
     expect(
       blocks.map((block) =>
@@ -145,7 +145,7 @@ describe('preprocess', () => {
       )
     ).toEqual([
       [false, 'definition'],
-      ['text', 'definition', true],
+      ['text', 'definition', true, true],
     ]);
   });
 
