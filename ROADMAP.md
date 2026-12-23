@@ -22,6 +22,7 @@ If you know of a readable scan of either of these, please open an issue.
 ## Later
 
 - **Front and back matter.** This includes the guide to pronunciation, the explanatory notes, and the lists at the end of the book.
+- **A gallery of the pictures.** We would like a page for browsing the engravings on their own, by subject such as birds, ships, or heraldry, and by searching their captions and descriptions. Each picture would lead to its entry.
 - **Pictures in the dark theme.** They are shown as plain negatives for now. We would like a version that keeps the light and shade of the engraving.
 - **Type samples.** The entries that show typefaces use crops of the page. We may set them in the original typefaces instead, if we can identify them.
 - **Search by meaning.** The search looks only at headwords for now. We would like a reader to find a word by describing it, such as "fear of heights", and to see related words beside an entry. [PR #6](https://github.com/Aias/noah/pull/6) has an early version that runs a small model on the server.
