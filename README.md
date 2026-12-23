@@ -49,9 +49,14 @@ The full editorial rules are in the [audit guide](.agents/skills/dictionary-audi
 - **1913 Supplement:** present as typed text. Checking it waits for a readable scan.
 - **Front and back matter:** not started. This includes the guide to pronunciation and the lists at the end of the book.
 
-## Rights
+## License
 
-The 1913 dictionary is in the public domain in the United States. GCIDE is distributed under the GNU General Public License, version 3 or later, which applies to the text it added. No license has been chosen yet for the work in this repository.
+Anyone may use, change, and share this work.
+
+- **Code and dictionary:** the [GNU General Public License](LICENSE), version 3 or later. The 1913 text is in the public domain in the United States, but our file grew out of GCIDE, which is under the same license. If you distribute a changed version, you share it under this license too.
+- **Pictures and their descriptions:** [CC0](public/illustrations/LICENSE), with no conditions.
+- **Our records in [`reports/`](reports):** CC0 as well, except for passages quoted from GCIDE.
+- **Fonts:** the SIL Open Font License. The license files are in [`app/fonts/`](app/fonts).
 
 ## Stack
 
