@@ -1,4 +1,57 @@
-# Webster's 1913 Dictionary
+# Noah
+
+Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 printing, named for Noah Webster. The dictionary is stored as one JSON record per entry in [`src/dict.jsonl`](src/dict.jsonl), about 101,000 entries in all. From that file we build a website, a small lookup API, and a native dictionary for macOS.
+
+Free electronic copies of this dictionary have circulated since the 1990s. Volunteers typed them by hand, and they left out most pronunciations and nearly all of the pictures. They also contain typing errors, damaged characters, and later rewrites mixed in with the printed text. Noah starts from those copies and corrects them against scans of the printed pages.
+
+## Sources
+
+The dictionary was printed for more than twenty years from largely the same plates. No open scan of the 1913 printing is known, so we read the closest printings that are open and compare them with the typed text of 1913.
+
+| Source                                                                                                                              | Use                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 1913 text, typed by volunteers for [Project Gutenberg](https://www.gutenberg.org/ebooks/660) and [GCIDE](https://gcide.gnu.org.ua/) | The starting text of every entry                                    |
+| [1907 printing](https://archive.org/details/webstersinternat01webs), A to Myzostomata                                               | Page reading for the first half                                     |
+| [1895 printing](https://archive.org/details/webstersinternat02websuoft), N to Z                                                     | Page reading for the second half                                    |
+| [1898 printing](https://archive.org/details/webstersinternat00port), complete                                                       | Second witness for the whole alphabet, enlarged crops, and pictures |
+| [_New International_, 1915](https://archive.org/details/bwb_O8-DDQ-914), a different edition                                        | A few Greek words and entries from the 1913 Supplement              |
+
+When the printings differ, we follow the 1913 wording if the typed text establishes it. Otherwise we follow the 1907 printing where we have it. [`dictionary-printing-variants.jsonl`](reports/dictionary-printing-variants.jsonl) lists the differences we have settled this way.
+
+## Method
+
+AI models read the pages, scripts compare their readings with the dictionary, and a person decides the editorial questions.
+
+1. **Read the page.** Two models each transcribe a page image without seeing our text or each other's reading.
+2. **Compare.** A script lines up the readings with the entry word by word and lists the differences.
+3. **Settle each difference.** We correct the entry when the readings agree and a second printing confirms them. For a doubtful letter or accent, other models read an enlarged crop. If the page is still unclear, the entry stays as it is and the question goes to the [list of open questions](reports/dictionary-audit-holds.jsonl).
+4. **Record the evidence.** Each batch adds a ledger to [`reports/`](reports) with its corrections, and usually the readings and the page behind them.
+
+Pronunciations are read separately, because their small marks are easy to confuse. The stress marks and vowel marks follow the page.
+
+Pictures are cut from the 1898 scan. An image model marks which parts of the page belong to the drawing, and we keep only the dots of our own scan. Nothing is redrawn or sharpened. A second model compares each picture with its page, checks its caption and entry, and writes a description for screen readers. [`public/illustrations/README.md`](public/illustrations/README.md) gives the page and position of every picture.
+
+### Text from after 1913
+
+GCIDE added definitions, notes, and examples after 1913. We keep them in place, and the website and the macOS dictionary show them on a shaded background. [`dictionary-later-additions.jsonl`](reports/dictionary-later-additions.jsonl) lists each addition with its origin, so the printed text can be separated from the rest. The same list covers the 1913 Supplement.
+
+### Missing text
+
+A few places cannot be read in any page we have. We mark them with `data-missing` in the entry instead of guessing.
+
+The full editorial rules are in the [audit guide](.agents/skills/dictionary-audit/SKILL.md) and its [source rules](.agents/skills/dictionary-audit/references/sources-and-lexical-behavior.md).
+
+## Status
+
+- **Main vocabulary:** every printed page, 1 to 1681, has been read and compared.
+- **Pronunciations:** the printed pronunciations have been added and checked, apart from the open questions.
+- **Pictures:** in progress. The book has several thousand, and the first of them are in their entries.
+- **1913 Supplement:** present as typed text. Checking it waits for a readable scan.
+- **Front and back matter:** not started. This includes the guide to pronunciation and the lists at the end of the book.
+
+## Rights
+
+The 1913 dictionary is in the public domain in the United States. GCIDE is distributed under the GNU General Public License, version 3 or later, which applies to the text it added. No license has been chosen yet for the work in this repository.
 
 ## Stack
 
@@ -37,9 +90,16 @@ bun run build:db:force
 
 Use `build:db:force` to rebuild regardless of source fingerprint checks.
 
+## API
+
+The website serves JSON from two routes:
+
+- `GET /api/search?q=<text>` returns up to 20 matching entries.
+- `GET /api/lookup/<word>` reports whether a word has an entry, and under which name.
+
 ## macOS Dictionary
 
-The macOS build uses the same parsed entries and resolved lookup aliases as the web API. The authoritative editable source is [`src/dict.jsonl`](src/dict.jsonl). After correcting an entry there, regenerate the export from source:
+The macOS build uses the same parsed entries and resolved lookup aliases as the website. The authoritative editable source is [`src/dict.jsonl`](src/dict.jsonl). After correcting an entry there, regenerate the export from source:
 
 ```sh
 bun run build:macos:source
