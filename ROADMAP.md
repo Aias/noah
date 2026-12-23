@@ -2,10 +2,6 @@
 
 This is the work we still plan to do, roughly in order. The [README](README.md#status) says how far each part has come.
 
-## In progress
-
-- **Pictures.** We are setting every engraving in the entry it illustrates, a few hundred at a time. Each one is compared with its page before it goes in.
-
 ## Next
 
 - **Releases.** We will publish the macOS dictionary, the entries, and the database as downloads, each release named by its date.
@@ -21,7 +17,7 @@ If you know of a readable scan of either of these, please open an issue.
 
 ## Later
 
-- **Front and back matter.** This includes the guide to pronunciation, the explanatory notes, and the lists at the end of the book.
+- **Front and back matter.** This includes the guide to pronunciation, the explanatory notes, and the lists and pages of pictures at the end of the book.
 - **A gallery of the pictures.** We would like a page for browsing the engravings on their own, by subject such as birds, ships, or heraldry, and by searching their captions and descriptions. Each picture would lead to its entry. We would show them on a light background in both themes, because a negative turns the engraver's highlights into shadows. The book sorts some portraits under the heading "Races of Men", and we would present that as its wording from 1890, apart from our own subjects.
 - **Credits for the engravers.** The preface of 1864, which the book reprints, credits the wood engravings to John Andrew of Boston, and the toboggan slide under _Toboggan_ is signed by W. Hopson. We will credit both in the README, look for more signatures along the edges of the pictures, and credit a single picture wherever we find one.
 - **Pictures in the dark theme.** They are shown as plain negatives for now. We would like a version that keeps the light and shade of the engraving.
