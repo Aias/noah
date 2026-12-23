@@ -70,6 +70,10 @@ figure img {
   }
 }
 
+.caption {
+  display: block;
+}
+
 figcaption {
   width: 0;
   min-width: 100%;
