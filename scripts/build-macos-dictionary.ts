@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import { normalizeLookup } from '../app/lib/lookup';
 import {
+  type CompoundForm,
   type DictionaryEntry,
   type HeaderPart,
   LATER_TITLE,
@@ -98,13 +99,14 @@ function renderContent(
     .map((block, index) => {
       if (block.kind === 'sense')
         return `<div class="sense"${block.id ? ` id="${fragmentId(entryId, block.id)}"` : ''}><strong${block.numberLater ? LATER_ATTRIBUTES : ''}>${escapeXml(block.number)}</strong> <div>${renderContent(block.content, entryId, entriesBySlug)}</div></div>`;
-      if (block.kind === 'compound')
-        return `<div class="compound"${block.id ? ` id="${fragmentId(entryId, block.id)}"` : ''}><strong>${contentHtml(block.headwordHtml, entryId, entriesBySlug)}</strong>${needsLeadingSpace(block.content[0]) ? ' ' : ''}${renderContent(block.content, entryId, entriesBySlug)}</div>`;
+      if (block.kind === 'compound') return renderCompound(block, entryId, entriesBySlug);
       if (block.kind === 'section')
         return `<div class="section">${renderContent(block.content, entryId, entriesBySlug)}</div>`;
       if (block.kind === 'quotation')
         return `<blockquote class="q">${contentHtml(block.html, entryId, entriesBySlug)}${block.authors.map((author, i) => ` <span class="quotation-author">— ${block.authorsHtml?.[i] ? contentHtml(block.authorsHtml[i], entryId, entriesBySlug) : escapeXml(author)}</span>`).join('')}</blockquote>`;
       const body = contentHtml(block.html, entryId, entriesBySlug);
+      if (block.kind === 'figure')
+        return `<figure${block.wide ? ' class="wide"' : ''}>${body}</figure>`;
       if (['etymology', 'forms', 'note', 'synonyms', 'usage'].includes(block.kind))
         return `<div class="${block.kind}">${body}</div>`;
       const separator = block.kind === 'label' && needsLeadingSpace(content[index + 1]) ? ' ' : '';
@@ -112,6 +114,16 @@ function renderContent(
       return `<${tag} class="${block.kind}">${body}</${tag}>${separator}`;
     })
     .join('');
+}
+
+function renderCompound(
+  { id, headwordHtml, content }: CompoundForm,
+  entryId: string,
+  entriesBySlug: ReadonlyMap<string, string>
+): string {
+  const start = content.findIndex((block) => block.kind !== 'figure' || block.wide);
+  const text = content.slice(start);
+  return `<div class="compound"${id ? ` id="${fragmentId(entryId, id)}"` : ''}>${renderContent(content.slice(0, start), entryId, entriesBySlug)}<strong>${contentHtml(headwordHtml, entryId, entriesBySlug)}</strong>${needsLeadingSpace(text[0]) ? ' ' : ''}${renderContent(text, entryId, entriesBySlug)}</div>`;
 }
 
 export function renderDictionaryEntry(

@@ -47,20 +47,21 @@ For example, a masculine headword followed by its plural and a feminine headword
 
 A homograph has an ordered `content` array. Nested senses, compound forms, and secondary sections use the same block model. Repeated blocks remain distinct instead of overwriting one another.
 
-| Source class                                             | Block kind                  | Handling                                                                           |
-| -------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
-| `def`, `cd`                                              | `definition`                | Inline HTML, with a space between adjacent definition fragments                    |
-| `ety`                                                    | `etymology`                 | Complete etymology HTML                                                            |
-| `vmorph`, `amorph`, `nmorph`, `plu`, `sing`, `wordforms` | `forms`                     | Complete inflection text, including language labels, references, and pronunciation |
-| `plw`, body `pr`                                         | `forms`                     | Unwrapped form or pronunciation retained in place                                  |
-| `note`, `syn`, `usage`                                   | `note`, `synonyms`, `usage` | Repeated blocks retained in order                                                  |
-| Body `pos`, `fld`, `mark`                                | `label`                     | Label HTML retained at its source position                                         |
-| `q`                                                      | `quotation`                 | Quotation HTML and a separate ordered author list                                  |
-| `sn`, `sd`                                               | `sense`                     | Nested content under the source marker                                             |
-| `col`, `mcol`                                            | `compound`                  | Headword HTML, lookup headwords, and nested content                                |
-| `def2`                                                   | `section`                   | Secondary part of speech and its complete content                                  |
-| `wordforms` containing definitions or headwords          | `section`                   | Derived lexical content rather than only an inflection list                        |
-| Other elements and meaningful bare text                  | `text`                      | Preserved, including examples and standalone references                            |
+| Source class                                             | Block kind                  | Handling                                                                                      |
+| -------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------- |
+| `def`, `cd`                                              | `definition`                | Inline HTML, with a space between adjacent definition fragments                               |
+| `ety`                                                    | `etymology`                 | Complete etymology HTML                                                                       |
+| `vmorph`, `amorph`, `nmorph`, `plu`, `sing`, `wordforms` | `forms`                     | Complete inflection text, including language labels, references, and pronunciation            |
+| `plw`, body `pr`                                         | `forms`                     | Unwrapped form or pronunciation retained in place                                             |
+| `note`, `syn`, `usage`                                   | `note`, `synonyms`, `usage` | Repeated blocks retained in order                                                             |
+| `figure`                                                 | `figure`                    | First in the sense, compound, or homograph it follows, `wide` when it is over half the column |
+| Body `pos`, `fld`, `mark`                                | `label`                     | Label HTML retained at its source position                                                    |
+| `q`                                                      | `quotation`                 | Quotation HTML and a separate ordered author list                                             |
+| `sn`, `sd`                                               | `sense`                     | Nested content under the source marker                                                        |
+| `col`, `mcol`                                            | `compound`                  | Headword HTML, lookup headwords, and nested content                                           |
+| `def2`                                                   | `section`                   | Secondary part of speech and its complete content                                             |
+| `wordforms` containing definitions or headwords          | `section`                   | Derived lexical content rather than only an inflection list                                   |
+| Other elements and meaningful bare text                  | `text`                      | Preserved, including examples and standalone references                                       |
 
 Numeric senses contain lettered subsenses. Roman section markers contain their following senses. A repeated empty marker is collapsed while retaining its labels. Nested markers inside inline definition HTML remain visible in that HTML.
 

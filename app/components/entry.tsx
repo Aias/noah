@@ -150,12 +150,16 @@ function BlockView({
 }) {
   switch (block.kind) {
     case 'compound': {
-      const first = block.content[0];
+      const start = block.content.findIndex((child) => child.kind !== 'figure' || child.wide);
+      const content = block.content.slice(start);
       return (
-        <div id={block.id} className="mt-4 mb-2">
-          <InlineHtml html={block.headwordHtml} />
-          {needsLeadingSpace(first) ? ' ' : null}
-          <ContentView content={block.content} entryKey={entryKey} inline />
+        <div id={block.id} className="mt-4 mb-2 flex flex-col sm:block">
+          <ContentView content={block.content.slice(0, start)} entryKey={entryKey} />
+          <div className="-order-1">
+            <InlineHtml html={block.headwordHtml} />
+            {needsLeadingSpace(content[0]) ? ' ' : null}
+            <ContentView content={content} entryKey={entryKey} inline />
+          </div>
         </div>
       );
     }
@@ -194,6 +198,14 @@ function BlockView({
           <InlineHtml html={block.html} />
         </div>
       );
+    case 'figure':
+      return (
+        <figure
+          className="illustration"
+          data-full-width={block.wide || undefined}
+          dangerouslySetInnerHTML={{ __html: block.html }}
+        />
+      );
     case 'label':
       return <InlineHtml html={block.html} className="text-sm text-muted-foreground italic" />;
     case 'definition':
@@ -208,7 +220,7 @@ export function EntryView({ entry }: { entry: DictionaryEntry }) {
       <article>
         {entry.later && <p className="mb-4 text-sm text-muted-foreground">{LATER_TITLE}</p>}
         {entry.homographs.map((homograph, i) => (
-          <section key={i} id={homograph.id} className="mb-8">
+          <section key={i} id={homograph.id} className="mb-8 flow-root">
             <HeaderView parts={homograph.header} />
             <ContentView content={homograph.content} entryKey={entry.key} />
           </section>

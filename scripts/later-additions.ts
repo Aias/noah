@@ -78,7 +78,7 @@ function escapeHtml(text: string): string {
 }
 
 function* blockFields(blocks: ReadonlyArray<LexicalBlock>, path: string): Generator<Field> {
-  for (const [index, block] of blocks.entries()) {
+  for (const [index, block] of blocks.filter(({ kind }) => kind !== 'figure').entries()) {
     const at = `${path}/${index}`;
     if (block.kind === 'sense')
       yield { path: `${at}/number`, text: block.number, flag: () => (block.numberLater = true) };
