@@ -256,7 +256,7 @@ The same ledger has 75 whole respellings whose end differs from the part that th
 The headword pass took a pronunciation only from the line that the heading stands on. The page breaks Goblet after "(gŏb′-" and sets "lĕt)" on the next line, so the pass recorded such an entry as one without a printed pronunciation. Every entry without a pronunciation was compared with the page readings again, with the broken lines joined, and each find was read blind by Opus 5.6 on an enlarged crop of the 1898 printing. Fable read the ones where that reading and the page readings differ. The [ledger](dictionary-audit-pronunciation-line-ends.jsonl) has a row for each.
 
 - 951 headings take their printed pronunciation. 850 rest on readings that agree. The agent read the other 101 on enlarged scans, most of them in braced groups and in entries whose heading a page reader could not read whole.
-- 53 plurals, verb forms and further headings take theirs, as Knights bachelors does in "(nīts′ băch′ē̍-lẽrz)".
+- 77 plurals, verb forms and further headings take theirs, as Knights bachelors does in "(nīts′ băch′ē̍-lẽrz)".
 - 32 headings take the letters, division and accents of the page, as Patronize does in "Pat′ron-ize".
 - 23 finds change nothing, because the page prints the pronunciation for another homograph.
 - Five entries take the spelling of the page as their key: Lixiviated, Kicky-wicky, Decagynous and Cannie, and the entry "Ical", which had joined Abrahamitic and Brahmanic into one.
