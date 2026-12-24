@@ -28,6 +28,8 @@ export const QUOTATION = '\uF007';
 export const VERSE = '\uF008';
 /** Surrounds the author of the text before it. */
 export const AUTHOR = '\uF009';
+/** Longer names than this run on after the text. */
+export const LONGEST_AUTHOR = 40;
 /** Ends a quotation or a note. */
 export const END = '\uF00A';
 /** Surround words added after 1913. */

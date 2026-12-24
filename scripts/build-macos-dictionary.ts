@@ -2,6 +2,8 @@ import { Database } from 'bun:sqlite';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
+import { type AnyNode, hasChildren, isText, type Text } from 'domhandler';
+import { LONGEST_AUTHOR } from '../app/(dictionary)/format';
 import { normalizeLookup } from '../app/lib/lookup';
 import {
   type CompoundForm,
@@ -13,9 +15,11 @@ import {
 import { readDictionarySource, sourceFingerprint } from './dictionary-source';
 import { entryAliases } from './entry-aliases';
 import { decodeEntryKey } from './entry-references';
+import { INSIDE_SENTENCE } from './text-chunks';
 
 const ROOT = join(import.meta.dir, '..');
-const LATER_ATTRIBUTES = ` data-later="true" title="${LATER_TITLE}"`;
+/** The elements that start on a new line, as macos-dictionary.css shows them. */
+const PARAGRAPH = 'div:not(.compound > .etymology, .compound > .forms), blockquote, figure, table';
 const OUTPUT = join(ROOT, 'build', 'macos');
 const BUNDLE_ID = 'org.websters1913.dictionary';
 const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
@@ -29,58 +33,82 @@ function escapeXml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function fragmentId(entryId: string, fragment: string): string {
-  return `${entryId}-${Buffer.from(fragment).toString('hex')}`;
+function textNodes(nodes: ReadonlyArray<AnyNode>): Text[] {
+  return nodes.flatMap((node) =>
+    isText(node)
+      ? node.data.trim()
+        ? node
+        : []
+      : hasChildren(node)
+        ? textNodes(node.children)
+        : []
+  );
 }
 
-function contentHtml(
-  html: string,
-  entryId: string,
-  entriesBySlug: ReadonlyMap<string, string>
-): string {
-  const $ = cheerio.load(html, {}, false);
-  $('.pr-full').each((_, element) => {
-    $(element).parent().attr('title', $(element).text()).removeAttr('tabindex');
-    $(element).remove();
+/** Marks the writers' names, and the paragraphs that end in one. */
+function markAuthors($: cheerio.CheerioAPI, texts: ReadonlyArray<Text>): void {
+  $('.rj, .au, .qau').each((_, element) => {
+    const name = $(element);
+    const [first] = textNodes([element]);
+    if (!first || name.closest('.author').length > 0) return;
+    const start = texts.indexOf(first);
+    const before = texts[start - 1];
+    if (
+      name.is('.au') &&
+      before &&
+      INSIDE_SENTENCE.test(before.data) &&
+      !$(before).parent().is('.pos')
+    )
+      return;
+    name.addClass('author');
+    const next = texts[start + textNodes([element]).length];
+    const paragraph = name.closest(PARAGRAPH);
+    if (name.text().length > LONGEST_AUTHOR || (next && $(next).closest(PARAGRAPH).is(paragraph)))
+      return;
+    name.wrap('<span class="at-edge"></span>');
+    let line: AnyNode[] = [];
+    for (const node of paragraph.contents()) {
+      if ($(node).is(PARAGRAPH)) line = [];
+      else line.push(node);
+      if ($(node).find(element).length > 0) break;
+    }
+    $(line).wrapAll('<div class="attributed"></div>');
   });
-  $('a[href]').each((_, element) => {
-    const href = $(element).attr('href');
-    if (!href?.startsWith('/entry/')) return;
-    const [slug] = href.slice('/entry/'.length).split('#');
-    const target = entriesBySlug.get(decodeURIComponent(slug));
-    $(element).attr('href', `x-dictionary:r:${target}:${BUNDLE_ID}`);
-  });
-  $('[id]').each((_, element) => {
-    const id = $(element).attr('id');
-    if (id) $(element).attr('id', fragmentId(entryId, id));
-  });
-  $('math').attr('xmlns', 'http://www.w3.org/1998/Math/MathML');
-  $('span').each((_, element) => {
-    if ($(element).find('div,table,pre,blockquote').length > 0) element.tagName = 'div';
-  });
-  $('img[src^="/illustrations/"]').each((_, element) => {
-    const src = $(element).attr('src');
-    if (src) $(element).attr('src', src.slice(1));
-  });
-  return $.xml();
 }
 
-function renderHeader(
-  parts: ReadonlyArray<HeaderPart>,
-  entryId: string,
-  entriesBySlug: ReadonlyMap<string, string>
-): string {
+/** Marks the first and last word of each run of text added after 1913. */
+function markAdditions($: cheerio.CheerioAPI, texts: ReadonlyArray<Text>): void {
+  const later = texts.map((node) => $(node).closest('.later').length > 0);
+  for (const [index, node] of texts.entries()) {
+    const starts = later[index] && !later[index - 1];
+    const ends = later[index] && !later[index + 1];
+    if (!starts && !ends) continue;
+    const words = node.data.split(/(\s+)/);
+    const first = words[0] ? 0 : 2;
+    const last = words.length - (words.at(-1) ? 1 : 3);
+    $(node).replaceWith(
+      words
+        .map((word, at) => {
+          const corners = [starts && at === first && 'added', ends && at === last && 'added-end'];
+          const names = corners.filter(Boolean).join(' ');
+          return names ? `<span class="${names}">${escapeXml(word)}</span>` : escapeXml(word);
+        })
+        .join('')
+    );
+  }
+}
+
+function renderHeader(parts: ReadonlyArray<HeaderPart>): string {
   return parts
     .map((part, index) => {
       const value = 'text' in part ? part.text : part.html;
       const space = index > 0 && !/^[,.;:!?)]/.test(value) ? ' ' : '';
       if ('text' in part) {
         const tag = part.kind === 'headword' ? 'h2' : 'span';
-        return `${space}<${tag} class="${part.kind}">${part.html ? contentHtml(part.html, entryId, entriesBySlug) : escapeXml(part.text)}</${tag}>`;
+        return `${space}<${tag} class="${part.kind}">${part.html ?? escapeXml(part.text)}</${tag}>`;
       }
-      const tag =
-        part.kind === 'forms' || /<(?:table|pre|div|blockquote)\b/.test(part.html) ? 'div' : 'span';
-      return `${space}<${tag} class="${part.kind}">${contentHtml(part.html, entryId, entriesBySlug)}</${tag}>`;
+      const tag = part.kind === 'forms' ? 'div' : 'span';
+      return `${space}<${tag} class="${part.kind}">${part.html}</${tag}>`;
     })
     .join('');
 }
@@ -89,60 +117,76 @@ function needsLeadingSpace(block: LexicalBlock | undefined): boolean {
   return Boolean(block && (!('html' in block) || !/^[\s,.;:!?)]/.test(block.html)));
 }
 
-function renderContent(
-  content: ReadonlyArray<LexicalBlock>,
-  entryId: string,
-  entriesBySlug: ReadonlyMap<string, string>
-): string {
+function renderContent(content: ReadonlyArray<LexicalBlock>): string {
   return content
     .map((block, index) => {
       if (block.kind === 'sense')
-        return `<div class="sense" style="--number-length: ${block.number.length}"${block.id ? ` id="${fragmentId(entryId, block.id)}"` : ''}><strong${block.numberLater ? LATER_ATTRIBUTES : ''}>${escapeXml(block.number)}</strong> <div>${renderContent(block.content, entryId, entriesBySlug)}</div></div>`;
-      if (block.kind === 'compound') return renderCompound(block, entryId, entriesBySlug);
+        return `<div class="sense" style="--number-length: ${block.number.length}"${block.id ? ` id="${escapeXml(block.id)}"` : ''}><strong${block.numberLater ? ` class="later" title="${LATER_TITLE}"` : ''}>${escapeXml(block.number)}</strong> <div>${renderContent(block.content)}</div></div>`;
+      if (block.kind === 'compound') return renderCompound(block);
       if (block.kind === 'section')
-        return `<div class="section">${renderContent(block.content, entryId, entriesBySlug)}</div>`;
+        return `<div class="section">${renderContent(block.content)}</div>`;
       if (block.kind === 'quotation')
-        return `<blockquote class="q">${contentHtml(block.html, entryId, entriesBySlug)}${block.authors.map((author, i) => ` <span class="quotation-author">— ${block.authorsHtml?.[i] ? contentHtml(block.authorsHtml[i], entryId, entriesBySlug) : escapeXml(author)}</span>`).join('')}</blockquote>`;
-      const body = contentHtml(block.html, entryId, entriesBySlug);
+        return `<blockquote class="q">${block.html}${block.authors.length ? ` <span class="rj">${block.authors.map((author, i) => block.authorsHtml?.[i] ?? escapeXml(author)).join(' ')}</span>` : ''}</blockquote>`;
       if (block.kind === 'figure')
-        return `<figure${block.wide ? ' class="wide"' : ''}>${body}</figure>`;
+        return `<figure${block.wide ? ' class="wide"' : ''}>${block.html}</figure>`;
       if (['etymology', 'forms', 'note', 'synonyms', 'usage'].includes(block.kind))
-        return `<div class="${block.kind}">${body}</div>`;
+        return `<div class="${block.kind}">${block.html}</div>`;
       const separator = block.kind === 'label' && needsLeadingSpace(content[index + 1]) ? ' ' : '';
-      const tag = /<(?:table|pre|div|blockquote)\b/.test(body) ? 'div' : 'span';
-      return `<${tag} class="${block.kind}">${body}</${tag}>${separator}`;
+      return `<span class="${block.kind}">${block.html}</span>${separator}`;
     })
     .join('');
 }
 
-function renderCompound(
-  { id, headwordHtml, content }: CompoundForm,
-  entryId: string,
-  entriesBySlug: ReadonlyMap<string, string>
-): string {
+function renderCompound({ id, headwordHtml, content }: CompoundForm): string {
   const start = content.findIndex((block) => block.kind !== 'figure' || block.wide);
   const text = content.slice(start);
-  return `<div class="compound"${id ? ` id="${fragmentId(entryId, id)}"` : ''}>${renderContent(content.slice(0, start), entryId, entriesBySlug)}<strong>${contentHtml(headwordHtml, entryId, entriesBySlug)}</strong>${needsLeadingSpace(text[0]) ? ' ' : ''}${renderContent(text, entryId, entriesBySlug)}</div>`;
+  return `<div class="compound"${id ? ` id="${escapeXml(id)}"` : ''}>${renderContent(content.slice(0, start))}<strong>${headwordHtml}</strong>${needsLeadingSpace(text[0]) ? ' ' : ''}${renderContent(text)}</div>`;
 }
 
 export function renderDictionaryEntry(
   entry: DictionaryEntry,
   terms: ReadonlyArray<string>,
   entryId: string,
-  entriesBySlug: ReadonlyMap<string, string>
+  entryIds: ReadonlyMap<string, string>
 ): string {
   const indexes = [...new Set([entry.key, ...terms])]
     .sort()
     .map((term) => `<d:index d:value="${escapeXml(term)}" d:title="${escapeXml(entry.key)}"/>`)
     .join('');
-  const homographs = entry.homographs
-    .map(
-      (homograph) =>
-        `<div class="homograph"${homograph.id ? ` id="${fragmentId(entryId, homograph.id)}"` : ''}><div class="header">${renderHeader(homograph.header, entryId, entriesBySlug)}</div> ${renderContent(homograph.content, entryId, entriesBySlug)}</div>`
-    )
-    .join('');
-  const later = entry.later ? `<p class="later-entry">${LATER_TITLE}</p>` : '';
-  return `<d:entry id="${entryId}" d:title="${escapeXml(entry.key)}">${indexes}${later}${homographs}</d:entry>`;
+  const $ = cheerio.load(
+    entry.homographs
+      .map(
+        ({ id, header, content }) =>
+          `<div class="homograph"${id ? ` id="${escapeXml(id)}"` : ''}><div class="header">${renderHeader(header)}</div> ${renderContent(content)}</div>`
+      )
+      .join(''),
+    {},
+    false
+  );
+  if (entry.later) $('.homograph').addClass('later').attr('title', LATER_TITLE);
+  $('.pr-full').each((_, element) => {
+    $(element).parent().attr('title', $(element).text()).removeAttr('tabindex');
+    $(element).remove();
+  });
+  $('a[href^="/entry/"]').attr('href', (_, href) => {
+    const slug = decodeURIComponent(href.slice('/entry/'.length).split('#')[0]);
+    const target =
+      entryIds.get(slug) ?? entryIds.get(normalizeLookup(slug.replaceAll('_', ' '))) ?? null;
+    return target && `x-dictionary:r:${target}:${BUNDLE_ID}`;
+  });
+  $('[id]').attr('id', (_, id) => `${entryId}-${Buffer.from(id).toString('hex')}`);
+  $(':is(div, em, span, strong):empty').remove();
+  $('math').attr('xmlns', 'http://www.w3.org/1998/Math/MathML');
+  $('span:has(div, table, pre, blockquote)').each((_, element) => {
+    element.tagName = 'div';
+  });
+  $('img[src^="/illustrations/"]').attr('src', (_, src) => src.slice(1));
+  $('.homograph').each((_, homograph) => {
+    const texts = textNodes([homograph]);
+    markAuthors($, texts);
+    markAdditions($, texts);
+  });
+  return `<d:entry id="${entryId}" d:title="${escapeXml(entry.key)}">${indexes}${$.xml()}</d:entry>`;
 }
 
 function main(): void {
@@ -162,9 +206,14 @@ function main(): void {
     );
   const db = new Database(DB_FILE, { readonly: true });
   const entries = db.query('SELECT key, slug, data FROM entries ORDER BY key').all();
-  const aliases = db.query('SELECT normalized_key, key FROM aliases ORDER BY normalized_key').all();
+  const aliases = db
+    .query(
+      'SELECT aliases.normalized_key, key, slug FROM aliases JOIN entries USING (key) ORDER BY aliases.normalized_key'
+    )
+    .all();
   const parsedEntries: DictionaryEntry[] = [];
-  const entriesBySlug = new Map<string, string>();
+  /** By slug, and by each other spelling that an entry answers to. */
+  const entryIds = new Map<string, string>();
   for (const [index, row] of entries.entries()) {
     if (
       row === null ||
@@ -178,7 +227,7 @@ function main(): void {
     )
       throw new Error('Invalid dictionary database entry.');
     parsedEntries.push(JSON.parse(row.data));
-    entriesBySlug.set(row.slug, `e${index + 1}`);
+    entryIds.set(row.slug, `e${index + 1}`);
   }
   const termsByKey = new Map<string, string[]>();
   for (const row of aliases) {
@@ -187,10 +236,14 @@ function main(): void {
       typeof row !== 'object' ||
       !('key' in row) ||
       typeof row.key !== 'string' ||
+      !('slug' in row) ||
+      typeof row.slug !== 'string' ||
       !('normalized_key' in row) ||
       typeof row.normalized_key !== 'string'
     )
       throw new Error('Invalid dictionary database alias.');
+    const id = entryIds.get(row.slug);
+    if (id && !entryIds.has(row.normalized_key)) entryIds.set(row.normalized_key, id);
     const terms = termsByKey.get(row.key) ?? [];
     terms.push(row.normalized_key);
     termsByKey.set(row.key, terms);
@@ -201,7 +254,7 @@ function main(): void {
     terms.push(...entryAliases(key, html).names.map(normalizeLookup));
     termsByKey.set(key, terms);
   }
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<d:dictionary xmlns="http://www.w3.org/1999/xhtml" xmlns:d="http://www.apple.com/DTDs/DictionaryService-1.0.rng">\n${parsedEntries.map((entry) => renderDictionaryEntry(entry, termsByKey.get(entry.key) ?? [], entriesBySlug.get(entry.slug) ?? '', entriesBySlug)).join('\n')}\n</d:dictionary>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<d:dictionary xmlns="http://www.w3.org/1999/xhtml" xmlns:d="http://www.apple.com/DTDs/DictionaryService-1.0.rng">\n${parsedEntries.map((entry) => renderDictionaryEntry(entry, termsByKey.get(entry.key) ?? [], entryIds.get(entry.slug) ?? '', entryIds)).join('\n')}\n</d:dictionary>\n`;
   mkdirSync(OUTPUT, { recursive: true });
   writeFileSync(join(OUTPUT, 'Webster1913.xml'), xml);
   writeFileSync(

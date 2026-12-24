@@ -43,7 +43,7 @@ const BOLD_CLASSES = new Set('adjf bold col colf conjf decf plw singw universbol
 const MUTED_CLASSES = new Set(['au', 'mark', 'pos', 'rj']);
 const DERIVED_WORD = /^\s*<span class="wf"/;
 /** What stands before a name that belongs to a sentence, as in "mentioned in Rev. xiii. 18". */
-const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00C]*$/;
+export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00C]*$/;
 const PART_OF_SPEECH = /class="pos"[^>]*>[^<]*<\/\w+>\s*$/;
 const ENTITIES = new Map([
   ['&amp;', '&'],

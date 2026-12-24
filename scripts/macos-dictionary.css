@@ -139,6 +139,7 @@ pre {
 
 .sense {
   position: relative;
+  min-height: 1lh;
   margin-top: 0.5em;
   padding-left: calc(var(--number-length) * 1ch + 0.625em);
 }
@@ -157,6 +158,11 @@ pre {
   margin: 1em 0 0.5em;
 }
 
+/* The bold font is taller, and would move the lines that it stands in apart. */
+:is(.compound, .forms, .synonyms) :is(strong, .wf) {
+  line-height: 0;
+}
+
 .section,
 .synonyms,
 .usage {
@@ -168,8 +174,7 @@ pre {
   margin-bottom: 0.5em;
 }
 
-.compound > .etymology,
-.compound > .forms {
+:is(.compound, .compound > .attributed) > :is(.etymology, .forms) {
   display: inline;
 }
 
@@ -189,16 +194,29 @@ blockquote.q {
   font-style: italic;
 }
 
-blockquote.q > .qau,
-blockquote.q > .quotation-author {
-  display: block;
-  margin-top: 0.25em;
-  color: color-mix(in srgb, currentColor 60%, transparent);
-  font-style: normal;
+.author {
+  color: var(--muted-foreground);
+  font-size: 0.875em;
+  font-style: italic;
 }
 
-blockquote.q > .qau::before {
-  content: '— ';
+:is(.etymology, .forms, .note, .synonyms, .usage, blockquote.q) .author {
+  font-size: 1em;
+}
+
+.attributed {
+  display: flow-root;
+}
+
+.at-edge {
+  float: right;
+  margin-left: 0.75em;
+  white-space: nowrap;
+}
+
+/* Text of the paragraph's size puts the smaller name on the paragraph's line. */
+.at-edge::before {
+  content: '\200B';
 }
 
 td,
@@ -211,19 +229,31 @@ th {
   text-align: left;
 }
 
-.later,
-[data-later] {
-  border-radius: 0.125em;
-  background: color-mix(in srgb, CanvasText 7%, transparent);
-  box-decoration-break: clone;
-  color: var(--muted-foreground);
+:is(.added, .added-end) {
+  white-space: nowrap;
 }
 
-.quotation-author .later {
-  color: inherit;
+.added::before,
+.added-end::after {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.28em;
+  border: 0 solid color-mix(in srgb, CanvasText 40%, transparent);
+  content: '';
 }
 
-.later-entry {
-  color: var(--muted-foreground);
-  font-size: 0.875em;
+.added::before {
+  margin: -0.5em 0.1em 0 0.04em;
+  border-width: 1px 0 0 1px;
+  vertical-align: 0.5em;
+}
+
+.added-end::after {
+  margin: 0 0.04em 0 0.1em;
+  border-width: 0 1px 1px 0;
+  vertical-align: -0.2em;
+}
+
+:is(.headword, .sense > strong) > .added {
+  margin-left: -0.34em;
 }

@@ -8,6 +8,7 @@ import {
   ENTRY,
   ITALIC,
   LINK,
+  LONGEST_AUTHOR,
   MUTED,
   NOTE,
   PICTURE,
@@ -38,8 +39,6 @@ export const SMALL_SCALE = 0.6875 / 0.8125;
 const CORNER_WIDTH = 0.34;
 /** The least ems between a text and its author. */
 const AUTHOR_GAP = 0.75;
-/** Longer names than this run on after the text. */
-const LONGEST_AUTHOR = 40;
 
 /** What a space may give up, and what it may gain before the line looks loose, in ems. */
 const SHRINK = 0.055;
