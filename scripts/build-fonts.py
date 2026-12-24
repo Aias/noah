@@ -5,14 +5,17 @@
 import io
 import math
 import re
+import sqlite3
 import unicodedata
 import urllib.request
 import zipfile
 from pathlib import Path
 
+from fontTools import subset
+from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.cu2quPen import Cu2QuPen
-from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -30,8 +33,12 @@ DONORS = {
     'notosansmath/NotoSansMath-Regular.ttf': (0x221B, 0x223D, 0x23DC, 0x23DD, 0x23E0, 0x23E1),
     'notosansphoenician/NotoSansPhoenician-Regular.ttf': (0x10900,),
     'notoserif/NotoSerif-Regular.ttf': (0x283, 0x1D7A),
+    'cardo/Cardo-Regular.ttf': (0x20B0, 0x2125, 0x2609, 0x260A, 0x260B, 0x260C, 0x260D, 0x263F, 0x2640, *range(0x2642, 0x2647), *range(0x2648, 0x2654)),
 }
-OUT = Path(__file__).resolve().parents[1] / 'app' / 'fonts'
+APP = Path(__file__).resolve().parents[1] / 'app'
+OUT = APP / 'fonts'
+# Latin letters and punctuation, for the text of the site itself.
+INTERFACE = {*range(0x20, 0x180), *range(0x2010, 0x2050)}
 DOTLESS = {0x69: 0x131, 0x6A: 0x237}
 
 
@@ -40,24 +47,35 @@ def fetch(url):
         return response.read()
 
 
+def parts(codepoint):
+    return {*map(ord, unicodedata.normalize('NFD', chr(codepoint)))}
+
+
+def lacking(font):
+    cmap = font.getBestCmap().keys()
+    return sorted(codepoint for codepoint in dictionary - cmap if not parts(codepoint) <= cmap)
+
+
 def map_codepoint(font, codepoint, name):
     for table in font['cmap'].tables:
         if table.isUnicode() and (codepoint <= 0xFFFF or table.format in (12, 13)):
             table.cmap[codepoint] = name
 
 
-def add_mark(font, name, codepoint, draw):
+def add_glyph(font, codepoint, advance, draw):
+    name = f'uni{codepoint:04X}' if codepoint <= 0xFFFF else f'u{codepoint:05X}'
     cff = font['CFF '].cff
     top = cff.topDictIndex[0]
-    pen, box = T2CharStringPen(0, None), BoundsPen(None)
+    assert name not in top.CharStrings.charStrings, name
+    pen, box = T2CharStringPen(advance, None), BoundsPen(None)
     draw(pen)
     draw(box)
     top.CharStrings.charStringsIndex.append(pen.getCharString(private=top.Private, globalSubrs=cff.GlobalSubrs))
     top.CharStrings.charStrings[name] = len(top.CharStrings.charStringsIndex) - 1
     top.charset.append(name)
     font.setGlyphOrder(top.charset)
-    font['hmtx'][name] = (0, round(box.bounds[0]))
-    font['GDEF'].table.GlyphClassDef.classDefs[name] = 3
+    font['hmtx'][name] = (advance, round(box.bounds[0]))
+    font['GDEF'].table.GlyphClassDef.classDefs[name] = 3 if unicodedata.combining(chr(codepoint)) else 1
     map_codepoint(font, codepoint, name)
 
 
@@ -96,7 +114,7 @@ def patch_old_standard(font):
 
         return draw
 
-    add_mark(font, 'uni030D', 0x030D, polygon(tick))
+    add_glyph(font, 0x030D, 0, polygon(tick))
     for st in subtables(4):
         if acute in st.MarkCoverage.glyphs:
             st.MarkCoverage.glyphs.append('uni030D')
@@ -154,45 +172,45 @@ def patch_old_standard(font):
         for operator, points in outline.value:
             getattr(pen, operator)(*map(move, points))
 
-    add_mark(font, 'uni035E', 0x035E, draw_double_macron)
+    add_glyph(font, 0x035E, 0, draw_double_macron)
+
+    for codepoint in (0x227, 0x1EBD, 0x1EE5):
+        base, mark = (cmap[ord(c)] for c in unicodedata.normalize('NFD', chr(codepoint)))
+        st = next(st for st in subtables(4) if mark in st.MarkCoverage.glyphs and base in st.BaseCoverage.glyphs)
+        (mx, my), anchor = mark_anchor(st, mark), st.BaseArray.BaseRecord[st.BaseCoverage.glyphs.index(base)].BaseAnchor[0]
+
+        def draw_letter(pen):
+            glyphs[base].draw(pen)
+            glyphs[mark].draw(TransformPen(pen, (1, 0, 0, 1, anchor.XCoordinate - mx, anchor.YCoordinate - my)))
+
+        add_glyph(font, codepoint, font['hmtx'][base][0], draw_letter)
 
     t, h = cmap[0x74], cmap[0x68]
     _, low, _, high = bounds(cmap[0x331])
     left, right = bounds(t)[0] - font['hmtx'][t][0], bounds(h)[2]
     under = [(round(x + y * slant), y) for x, y in ((left, low), (right, low), (right, high), (left, high))]
-    add_mark(font, 'uni035F', 0x035F, polygon(under))
+    add_glyph(font, 0x035F, 0, polygon(under))
 
 
 def copy_glyphs(font, donor, codepoints):
-    cff = font['CFF '].cff
-    top, glyphs, cmap = cff.topDictIndex[0], donor.getGlyphSet(), donor.getBestCmap()
+    glyphs, cmap = donor.getGlyphSet(), donor.getBestCmap()
     scale = font['OS/2'].sCapHeight / donor['OS/2'].sCapHeight
     for codepoint in codepoints:
-        name, source = f'uni{codepoint:04X}' if codepoint <= 0xFFFF else f'u{codepoint:05X}', cmap[codepoint]
-        assert name not in top.CharStrings.charStrings, name
-        advance = round(donor['hmtx'][source][0] * scale)
-        pen, box = T2CharStringPen(advance, None), BoundsPen(None)
-        for target in (pen, box):
-            glyphs[source].draw(TransformPen(target, (scale, 0, 0, scale, 0, 0)))
-        top.CharStrings.charStringsIndex.append(pen.getCharString(private=top.Private, globalSubrs=cff.GlobalSubrs))
-        top.CharStrings.charStrings[name] = len(top.CharStrings.charStringsIndex) - 1
-        top.charset.append(name)
-        font['hmtx'][name] = (advance, round(box.bounds[0]))
-        font['GDEF'].table.GlyphClassDef.classDefs[name] = 1
-        map_codepoint(font, codepoint, name)
-    font.setGlyphOrder(top.charset)
+        source, outline = glyphs[cmap[codepoint]], DecomposingRecordingPen(glyphs)
+        source.draw(outline)
+        add_glyph(font, codepoint, round(source.width * scale), lambda pen: outline.replay(TransformPen(pen, (scale, 0, 0, scale, 0, 0))))
 
 
 def patch_besley(font, donor):
-    donor_cmap, donor_glyphs, glyf = donor.getBestCmap(), donor.getGlyphSet(), font['glyf']
+    cmap, donor_cmap, donor_glyphs, glyf = font.getBestCmap(), donor.getBestCmap(), donor.getGlyphSet(), font['glyf']
     scale = font['OS/2'].sCapHeight / donor['OS/2'].sCapHeight
-    for codepoint in (0x2032, 0x02CA, 0x2016, 0x2035):
+    for codepoint in lacking(font):
         name, pen = f'uni{codepoint:04X}', TTGlyphPen(None)
         donor_glyphs[donor_cmap[codepoint]].draw(TransformPen(Cu2QuPen(pen, 1, reverse_direction=True), (scale, 0, 0, scale, 0, 0)))
         glyf[name] = glyph = pen.glyph()
         glyph.recalcBounds(glyf)
         font['hmtx'][name] = (round(donor['hmtx'][donor_cmap[codepoint]][0] * scale), glyph.xMin)
-        map_codepoint(font, codepoint, name)
+        cmap[codepoint] = name
     tabular, advance = font['hmtx']['uniFF11'][0], font['hmtx']['zero'][0]
     pen = TTGlyphPen(font.getGlyphSet())
     pen.addComponent('zero', (1, 0, 0, 1, round((tabular - advance) / 2), 0))
@@ -200,23 +218,36 @@ def patch_besley(font, donor):
     zero.recalcBounds(glyf)
     font['hmtx']['uniFF10'] = (tabular, zero.xMin)
     font.setGlyphOrder(glyf.glyphOrder)
+    FontBuilder(font=font).setupCharacterMap(cmap)
 
 
 def save(font, name):
+    assert not lacking(font), f'{name} lacks {" ".join(map(chr, lacking(font)))}. Add them to DONORS.'
+    # macOS draws the edges of bold letters differently when their glyphs have no names.
+    options = subset.Options(layout_features=['*'], name_IDs=['*'], notdef_outline=True, glyph_names=True)
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes=dictionary | INTERFACE | {codepoint for codepoint in font.getBestCmap() if parts(codepoint) <= dictionary})
+    subsetter.subset(font)
     font.recalcTimestamp = False
     font.flavor = 'woff2'
     font.save(OUT / f'{name}.woff2')
 
 
+with sqlite3.connect(APP / 'data' / 'dictionary.db') as db:
+    dictionary = {ord(c) for (entry,) in db.execute('SELECT data FROM entries') for c in entry}
+(OUT / 'characters.txt').write_text('\n'.join(map(chr, sorted(dictionary))) + '\n')
+
 archive = zipfile.ZipFile(io.BytesIO(fetch(OLD_STANDARD)))
 old_standard = lambda style: TTFont(io.BytesIO(archive.read(f'oldstandard/opentype/OldStandard-{style}.otf')))
 donors = {path: TTFont(io.BytesIO(fetch(GOOGLE_FONTS + path))) for path in DONORS}
-for style in ('Regular', 'Italic', 'BoldItalic'):
-    font = old_standard(style)
+faces = {style: old_standard(style) for style in ('Regular', 'Italic', 'BoldItalic', 'Bold')}
+for style, font in faces.items():
     patch_old_standard(font)
     for path, codepoints in DONORS.items():
         copy_glyphs(font, donors[path], codepoints)
-    save(font, f'OldStandard-{style}')
+    copy_glyphs(font, faces['Regular'], lacking(font))
 besley = instantiateVariableFont(TTFont(io.BytesIO(fetch(BESLEY))), {'wght': 800})
-patch_besley(besley, old_standard('Bold'))
+patch_besley(besley, faces['Bold'])
+for style in ('Regular', 'Italic', 'BoldItalic'):
+    save(faces[style], f'OldStandard-{style}')
 save(besley, 'Besley-ExtraBold')
