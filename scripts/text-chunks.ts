@@ -16,6 +16,7 @@ import {
   SYLLABLE,
   TIE,
 } from '../app/all/format';
+import { normalizeLookup } from '../app/lib/lookup';
 import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
 import { Syllables } from './syllables';
 
@@ -209,6 +210,17 @@ function markSyllables(text: string, syllables: Syllables): string {
   );
 }
 
+/** Makes the links that name another spelling of a word name its entry. */
+function resolveLinks(text: string, db: Database): string {
+  const find = db.query<{ slug: string }, [string, string]>(
+    'SELECT slug FROM entries WHERE slug = ? OR key = (SELECT key FROM aliases WHERE normalized_key = ?) ORDER BY slug = ?1 DESC'
+  );
+  return text.replace(/\uF000([^\uF000]*)\uF000/g, (link, slug: string) => {
+    const entry = slug && find.get(slug, normalizeLookup(slug.replace(/_/g, ' ')));
+    return entry ? LINK + entry.slug + LINK : link;
+  });
+}
+
 export function writeTextChunks(db: Database): number {
   db.run('DROP TABLE IF EXISTS text_chunks');
   db.run(
@@ -247,7 +259,7 @@ export function writeTextChunks(db: Database): number {
       const row = read.get(entry.key);
       if (!row) continue;
       const data: DictionaryEntry = JSON.parse(row.data);
-      const added = entryText(data);
+      const added = resolveLinks(entryText(data), db);
       text += added;
       characters += added.replace(/[\uE000-\uF8FF]/g, '').length;
       previous = entry;
