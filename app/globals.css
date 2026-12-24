@@ -121,7 +121,7 @@ pre {
 }
 
 .illustration {
-  @apply mx-auto my-3 w-fit max-w-full min-w-40;
+  @apply clear-right mx-auto my-3 w-fit max-w-full min-w-40;
 }
 
 .illustration img {
@@ -134,7 +134,7 @@ pre {
 
 @media (width >= 40rem) {
   .illustration:not([data-full-width]) {
-    @apply float-right clear-right mt-1 mr-0 ml-4;
+    @apply float-right mt-1 mr-0 ml-4;
   }
 }
 

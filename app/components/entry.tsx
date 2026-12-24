@@ -86,17 +86,20 @@ function ContentView({
     group.kind === 'senses' ? (
       <ol key={i} className="mt-2 space-y-4">
         {group.senses.map((sense, j) => (
-          <li key={j} id={sense.id} className="flex gap-2">
+          <li
+            key={j}
+            id={sense.id}
+            className="relative has-[figure]:sm:clear-right"
+            style={{ paddingLeft: `calc(${sense.number.length}ch + 0.625rem)` }}
+          >
             <span
-              className="shrink-0 text-right font-bold text-muted-foreground tabular-nums"
+              className="absolute left-0 font-bold text-muted-foreground tabular-nums"
               data-later={sense.numberLater}
               title={sense.numberLater ? LATER_TITLE : undefined}
             >
               {sense.number}
             </span>
-            <div className="min-w-0 flex-1">
-              <ContentView content={sense.content} entryKey={entryKey} />
-            </div>
+            <ContentView content={sense.content} entryKey={entryKey} />
           </li>
         ))}
       </ol>
