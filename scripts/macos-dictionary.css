@@ -168,7 +168,8 @@ pre {
   margin-bottom: 0.5em;
 }
 
-.compound > .etymology {
+.compound > .etymology,
+.compound > .forms {
   display: inline;
 }
 

@@ -176,7 +176,7 @@ function BlockView({
       return <QuotationView quotation={block} entryKey={entryKey} />;
     case 'etymology':
     case 'forms': {
-      const Tag = inline && block.kind === 'etymology' ? 'span' : 'div';
+      const Tag = inline ? 'span' : 'div';
       return (
         <Tag className="mb-2 text-sm text-muted-foreground">
           <InlineHtml html={block.html} />
