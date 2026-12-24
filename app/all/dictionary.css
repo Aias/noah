@@ -1,23 +1,24 @@
 .dictionary {
-  font-size: 13px;
+  font-size: 0.8125rem;
 
   & section {
-    padding: 0 16px 16px;
+    height: 100%;
+    padding: 0 1rem 1rem;
     scroll-snap-align: start;
   }
 
   & header {
     display: flex;
     justify-content: space-between;
-    height: 24px;
-    line-height: 24px;
+    height: 1.5rem;
+    line-height: 1.5rem;
     color: var(--muted-foreground);
   }
 
   & header + div {
     display: grid;
     grid-template-columns: repeat(var(--columns), var(--column-width));
-    column-gap: 20px;
+    column-gap: 2.25rem;
     white-space: nowrap;
   }
 
@@ -28,7 +29,7 @@
   & header + div > div + div::before {
     position: absolute;
     inset-block: 0;
-    left: -10px;
+    left: -1.125rem;
     border-left: 1px solid var(--border);
     content: '';
   }
@@ -51,9 +52,9 @@
   }
 
   & figcaption {
-    margin-top: 2px;
-    font-size: 11px;
-    line-height: 13px;
+    margin-top: 0.125rem;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
   }
 
   /* Bold and small text would otherwise make its line taller than the others. */

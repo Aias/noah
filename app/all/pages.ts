@@ -8,7 +8,7 @@ import {
   type Cursor,
   type Grid,
 } from './layout-page';
-import { Typesetter, type Chunk } from './text';
+import { pixelsPerRem, Typesetter, type Chunk } from './text';
 
 function lastAtOrBefore(sorted: ReadonlyArray<number>, value: number): number {
   const after = sorted.findIndex((item) => item > value);
@@ -27,6 +27,8 @@ export class Pages {
   private visits = 0;
   private stopped = new AbortController();
   private resizing: ResizeObserver;
+  /** An element one rem wide, whose size changes with the reader's font size. */
+  private rem = document.createElement('div');
 
   constructor(
     private scroller: HTMLElement,
@@ -43,17 +45,24 @@ export class Pages {
       this.grid = this.measureGrid();
       this.show(this.start);
     });
-    void this.openHash().then(() => this.resizing.observe(scroller));
+    this.rem.style.cssText = 'position:absolute;width:1rem';
+    scroller.after(this.rem);
+    void this.openHash().then(() => {
+      this.resizing.observe(scroller);
+      this.resizing.observe(this.rem);
+    });
   }
 
   destroy(): void {
     this.stopped.abort();
     this.resizing.disconnect();
+    this.rem.remove();
     this.scroller.replaceChildren();
   }
 
   private measureGrid(): Grid {
-    return pageGrid(this.scroller.clientWidth, this.scroller.clientHeight);
+    const rem = pixelsPerRem();
+    return pageGrid(this.scroller.clientWidth / rem, this.scroller.clientHeight / rem);
   }
 
   private load(chunk: number): Promise<void> {
@@ -92,30 +101,30 @@ export class Pages {
 
   /** Adds pages until two follow the one in view. */
   private async fill(): Promise<void> {
-    const { scroller, grid } = this;
-    const start = this.start;
+    const { scroller, start } = this;
     while (
-      scroller.childElementCount * grid.height < scroller.scrollTop + 3 * grid.height &&
+      scroller.childElementCount * scroller.clientHeight <
+        scroller.scrollTop + 3 * scroller.clientHeight &&
       this.next.chunk < this.index.length
     ) {
-      const { chunk } = this.next;
-      if (!this.chunks[chunk] || (!this.chunks[chunk + 1] && chunk + 1 < this.index.length)) {
-        await Promise.all([this.load(chunk), this.load(chunk + 1)]);
+      const { columns, next } = layOutPage(
+        this.chunks,
+        this.next,
+        this.grid,
+        this.typesetter,
+        this.captions
+      );
+      if (next.chunk < this.index.length && !this.chunks[next.chunk]) {
+        await this.load(next.chunk);
         if (start !== this.start || this.stopped.signal.aborted) return;
         continue;
       }
-      scroller.append(this.pageElement(this.next));
+      const page = document.createElement('section');
+      page.style.cssText = `--columns:${this.grid.columns};--column-width:${this.grid.columnWidth}rem`;
+      page.innerHTML = `<header><span>${this.wordAt(this.next)}</span><span>${this.wordAt(next, -1)}</span></header><div>${columns.join('')}</div>`;
+      scroller.append(page);
+      this.next = next;
     }
-  }
-
-  private pageElement(cursor: Cursor): HTMLElement {
-    const { grid } = this;
-    const { columns, next } = layOutPage(this.chunks, cursor, grid, this.typesetter, this.captions);
-    this.next = next;
-    const element = document.createElement('section');
-    element.style.cssText = `height:${grid.height}px;--columns:${grid.columns};--column-width:${grid.columnWidth}px`;
-    element.innerHTML = `<header><span>${this.wordAt(cursor)}</span><span>${this.wordAt(next, -1)}</span></header><div>${columns.join('')}</div>`;
-    return element;
   }
 
   /** The entry that a place in the text belongs to. */

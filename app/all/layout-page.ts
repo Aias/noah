@@ -8,29 +8,29 @@ import {
   type Typesetter,
 } from './text';
 
-export const FONT_SIZE = 13;
-export const CAPTION_SIZE = 11;
+/** Sizes in rems. */
+export const FONT_SIZE = 0.8125;
+export const CAPTION_SIZE = 0.6875;
 /** Space before each headword, as in the printed book. */
-export const INDENT = 13;
-const LINE_HEIGHT = 16;
+export const INDENT = 0.8125;
 /** Space above each headword. */
-const ENTRY_GAP = 4;
-const CAPTION_LINE_HEIGHT = 13;
-const MIN_COLUMN = 288;
-const COLUMN_GAP = 20;
-const MARGIN = 16;
-const HEAD = 24;
+const ENTRY_GAP = 0.25;
+const LINE_HEIGHT = 1;
+const CAPTION_LINE_HEIGHT = 0.8125;
+const MIN_COLUMN = 19.5;
+const COLUMN_GAP = 2.25;
+const MARGIN = 1;
+const HEAD = 1.5;
+const PICTURE_GAP = 0.75;
+const NARROWEST_CAPTION = 6;
+const NARROWEST_TEXT = 8.5;
 
-/** Pictures in proportion to the smaller type. */
-const PICTURE_SCALE = 0.75;
+/** Rems for each pixel of a picture, in proportion to the smaller type. */
+const PICTURE_SCALE = 0.75 / 16;
 /** Pictures shrink to this scale at most to leave room for text beside them. */
-const SMALLEST_PICTURE_SCALE = 0.5;
-const PICTURE_GAP = 12;
-const NARROWEST_CAPTION = 96;
-const NARROWEST_TEXT = 136;
+const SMALLEST_PICTURE_SCALE = 0.5 / 16;
 
 export interface Grid {
-  height: number;
   columns: number;
   columnWidth: number;
   columnHeight: number;
@@ -48,14 +48,14 @@ interface PlacedPicture {
   rows: number;
 }
 
-export function pageGrid(windowWidth: number, height: number): Grid {
+/** Divides a window into as many columns as fit. */
+export function pageGrid(windowWidth: number, windowHeight: number): Grid {
   const width = windowWidth - 2 * MARGIN;
   const columns = Math.max(1, Math.floor((width + COLUMN_GAP) / (MIN_COLUMN + COLUMN_GAP)));
   return {
-    height,
     columns,
     columnWidth: (width - (columns - 1) * COLUMN_GAP) / columns,
-    columnHeight: Math.max(LINE_HEIGHT, height - HEAD - MARGIN),
+    columnHeight: Math.max(LINE_HEIGHT, windowHeight - HEAD - MARGIN),
   };
 }
 
@@ -77,12 +77,12 @@ function placePicture(picture: Picture, captions: Typesetter, grid: Grid): Place
   const rows = Math.ceil((height + captionHeight + LINE_HEIGHT / 2) / LINE_HEIGHT);
   return {
     html:
-      `<img class="dark:opacity-85 dark:invert" src="${picture.file}" alt="${escapeHtml(picture.description)}" width="${Math.round(width)}" height="${Math.round(height)}">` +
+      `<img class="dark:opacity-85 dark:invert" src="${picture.file}" alt="${escapeHtml(picture.description)}" style="width:${width}rem;height:${height}rem">` +
       (caption.length
         ? `<figcaption>${caption
             .map(
               (line) =>
-                `<div style="word-spacing:${Math.min(0, line.spacing)}px">${captions.html(picture.caption, line)}</div>`
+                `<div style="word-spacing:${Math.min(0, line.spacing)}rem">${captions.html(picture.caption, line)}</div>`
             )
             .join('')}</figcaption>`
         : ''),
@@ -122,13 +122,13 @@ export function layOutPage(
         waiting.shift();
         pictures.shift();
         const height = picture.rows * LINE_HEIGHT;
-        if (grid.columnWidth - picture.width - PICTURE_GAP < NARROWEST_TEXT - 1) {
+        if (grid.columnWidth - picture.width - PICTURE_GAP < NARROWEST_TEXT - 0.0625) {
           html += `<figure style="height:${picture.rows}lh">${picture.html}</figure>`;
           rows += picture.rows;
           y += height;
           continue;
         }
-        html += `<figure class="beside" style="width:${picture.width}px;height:${picture.rows}lh">${picture.html}</figure>`;
+        html += `<figure class="beside" style="width:${picture.width}rem;height:${picture.rows}lh">${picture.html}</figure>`;
         beside = picture.width + PICTURE_GAP;
         besideUntil = y + height;
         lines = [];
@@ -138,7 +138,7 @@ export function layOutPage(
       const start = { word, offset };
       const gap = y && startsParagraph(text, start) ? ENTRY_GAP : 0;
       if (y + gap + LINE_HEIGHT > grid.columnHeight) {
-        lineHeight += (grid.columnHeight - y) / rows;
+        lineHeight += (grid.columnHeight - Math.max(y, besideUntil)) / rows;
         break;
       }
       y += gap;
@@ -152,7 +152,7 @@ export function layOutPage(
         );
       const [line, ...rest] = lines;
       lines = rest;
-      html += `<div style="margin:${gap}px 0 0 ${line.indent}px;word-spacing:${line.spacing}px">${typesetter.html(text, line)}</div>`;
+      html += `<div style="margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++)
         for (const passed of text.pictures.get(word) ?? []) {
           pictures.push(passed);
@@ -166,7 +166,7 @@ export function layOutPage(
       rows++;
       y += LINE_HEIGHT;
     }
-    columns.push(`<div style="line-height:${lineHeight}px">${html}</div>`);
+    columns.push(`<div style="line-height:${lineHeight}rem">${html}</div>`);
   }
   return { columns, next: { chunk, word, offset, waiting: pictures } };
 }

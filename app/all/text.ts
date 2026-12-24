@@ -23,11 +23,11 @@ const SCRIPT_SCALE = 0.7;
 /** The upright bold is another typeface, whose small letters are taller than those of the text. */
 const BOLD_SCALE = 0.88;
 
-/** Pixels that a space may give up, and pixels that it may gain before the line looks loose. */
-const SHRINK = 0.7;
-const STRETCH = 2;
-/** Lines that would need wider spaces than this end where their text ends. */
-const WIDEST_SPACING = 11;
+/** What a space may give up, and what it may gain before the line looks loose, in ems. */
+const SHRINK = 0.055;
+const STRETCH = 0.155;
+/** Lines whose spaces would gain more ems than this end where their text ends. */
+const WIDEST_SPACING = 0.85;
 /** The least part of its column that the last line of a paragraph should fill. */
 const SHORTEST_LAST_LINE = 0.25;
 /** What a line costs beside the cube of its looseness, on the scale of TeX's demerits. */
@@ -132,9 +132,9 @@ export interface Position {
 export interface Line {
   start: Position;
   end: Position;
-  /** Pixels to add to each space. */
+  /** Rems to add to each space. */
   spacing: number;
-  /** Pixels from the edge of the column to the text, negative when a mark hangs outside. */
+  /** Rems from the edge of the column to the text, negative when a mark hangs outside. */
   indent: number;
 }
 
@@ -172,18 +172,25 @@ export function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** Measures each distinct word once and breaks lines by adding widths. */
+/** Pixels in a rem, which follow the font size that the reader chose in the browser. */
+export function pixelsPerRem(): number {
+  return parseFloat(getComputedStyle(document.documentElement).fontSize);
+}
+
+/** Measures each distinct word once, in rems, and breaks lines by adding widths. */
 export class Typesetter {
   private context: CanvasRenderingContext2D;
   private words = scales.map(() => new Map<string, Word>());
   private spaces: number[];
   private fonts: string[];
   private measuring = -1;
+  private rem = pixelsPerRem();
 
   constructor(
     family: string,
-    size: number,
-    /** Pixels before the first word of a paragraph. */
+    /** Size of the type in rems. */
+    private size: number,
+    /** Rems before the first word of a paragraph. */
     private indent = 0,
     private captions?: Typesetter
   ) {
@@ -195,7 +202,7 @@ export class Typesetter {
         style & ITALIC ? 'italic' : 'normal',
         style & SMALL_CAPS ? 'small-caps' : 'normal',
         style & BOLD ? '700' : '400',
-        `${size * scale}px`,
+        `${size * scale * this.rem}px`,
         family,
       ].join(' ')
     );
@@ -207,7 +214,7 @@ export class Typesetter {
       this.context.font = this.fonts[style];
       this.measuring = style;
     }
-    return this.context.measureText(text).width;
+    return this.context.measureText(text).width / this.rem;
   }
 
   private word(marked: string, style: number): Word {
@@ -376,15 +383,11 @@ export class Typesetter {
         const length = at.end - start.start;
         const room = column + at.hangingAtEnd - start.indent - length;
         const spaces = at.endSpaces - start.startSpaces;
-        const spacing = room / Math.max(spaces, 0.01);
+        const spacing = room / Math.max(spaces, 0.01) / this.size;
         if (spacing < -SHRINK) continue;
         open.push(before);
-        const ratio =
-          spacing < 0
-            ? -spacing / SHRINK
-            : last
-              ? 0
-              : Math.min(spacing, 3 * WIDEST_SPACING) / STRETCH;
+        const looseness = Math.min(spacing, WIDEST_SPACING * (1 + (2 * room) / column));
+        const ratio = spacing < 0 ? -spacing / SHRINK : last ? 0 : looseness / STRETCH;
         const fit = spacing < 0 && ratio > 0.5 ? 0 : ratio <= 0.5 ? 1 : ratio <= 1 ? 2 : 3;
         let cost = before.cost + (LINE_COST + 100 * ratio ** 3) ** 2;
         if (Math.abs(fit - before.fit) > 1) cost += UNEVEN_COST;
@@ -399,7 +402,7 @@ export class Typesetter {
             lines: lines + 1,
             fit,
             cost,
-            spacing: spacing > WIDEST_SPACING || (last && spacing > 0) ? 0 : spacing,
+            spacing: spacing > WIDEST_SPACING || (last && spacing > 0) ? 0 : spacing * this.size,
             before,
           });
       }
