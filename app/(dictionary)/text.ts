@@ -34,8 +34,8 @@ const SCRIPT_SCALE = 0.7;
 const BOLD_SCALE = 0.88;
 /** The size of quotations and notes beside that of the text. */
 export const SMALL_SCALE = 0.6875 / 0.8125;
-/** Ems between a text and its author. */
-const AUTHOR_GAP = 1.5;
+/** The least ems between a text and its author. */
+const AUTHOR_GAP = 0.75;
 /** Longer names than this run on after the text. */
 const LONGEST_AUTHOR = 40;
 
@@ -357,7 +357,10 @@ export class Typesetter {
       } else if (first === AUTHOR) {
         inAuthor = !inAuthor;
         if (inAuthor) {
-          author = typography.authors === 'Right edge' ? words.length : -1;
+          const isAtEdge =
+            typography.authors === 'Right edge' ||
+            (inQuotation && typography.authors === 'Right edge for quotations only');
+          author = isAtEdge ? words.length : -1;
           if (before !== 'paragraph') before = 'space';
         }
       } else if (first === VERSE) {
