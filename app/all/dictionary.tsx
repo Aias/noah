@@ -38,7 +38,7 @@ export function Dictionary({ chunks }: { chunks: ReadonlyArray<ChunkSummary> }) 
           tabIndex={0}
           role="document"
           aria-label="Dictionary"
-          className="h-dvh snap-y snap-proximity overflow-y-scroll outline-none"
+          className="h-dvh overflow-y-scroll outline-none"
           onClick={(event) => void openWord(event)}
         />
       </HoverLinks>

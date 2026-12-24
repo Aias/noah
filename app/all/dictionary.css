@@ -1,17 +1,8 @@
 .dictionary {
   font-size: 13px;
-  line-height: 16px;
-
-  & .trip {
-    position: absolute;
-    inset: 0;
-  }
 
   & section {
-    position: absolute;
-    inset-inline: 0;
     padding: 0 16px 16px;
-    background: var(--background);
     scroll-snap-align: start;
   }
 
@@ -27,13 +18,43 @@
     display: grid;
     grid-template-columns: repeat(var(--columns), var(--column-width));
     column-gap: 20px;
+    line-height: var(--line-height);
     white-space: nowrap;
   }
 
-  & header + div > div + div {
-    margin-left: -10px;
+  & header + div > div {
+    position: relative;
+  }
+
+  & header + div > div + div::before {
+    position: absolute;
+    inset-block: 0;
+    left: -10px;
     border-left: 1px solid var(--border);
-    padding-left: 9px;
+    content: '';
+  }
+
+  & figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  & figure.beside {
+    position: absolute;
+    right: 0;
+  }
+
+  & figure img {
+    max-width: none;
+  }
+
+  & figcaption {
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 13px;
   }
 
   /* Bold and small text would otherwise make its line taller than the others. */

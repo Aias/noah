@@ -4,17 +4,19 @@ import {
   BOLD,
   ENTRY,
   filingKey,
-  HEADWORD,
   ITALIC,
   LATER,
   LINK,
   MUTED,
+  PICTURE,
   SMALL_CAPS,
   STYLE_BASE,
   SUBSCRIPT,
   SUPERSCRIPT,
+  SYLLABLE,
 } from '../app/all/format';
 import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
+import { Syllables } from './syllables';
 
 const CHUNK_CHARACTERS = 64_000;
 
@@ -80,6 +82,21 @@ class EntryText {
     }
   }
 
+  addPicture(html: string): void {
+    const image = html.match(/src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]*)"/);
+    if (!image) throw new Error(`A picture without a size or description: ${html}`);
+    const caption = new EntryText();
+    caption.addHtml(html.match(/<figcaption>(.*)<\/figcaption>/s)?.[1] ?? '', 0);
+    const description = new EntryText();
+    description.addHtml(image[4], 0);
+    this.text += [
+      '',
+      [image[1], image[2], image[3], description.text].join('|'),
+      caption.text.trim(),
+      '',
+    ].join(PICTURE);
+  }
+
   endParagraph(): void {
     this.text = `${this.text.trimEnd()}\n`;
     this.style = 0;
@@ -106,7 +123,7 @@ function addHeader(text: EntryText, parts: ReadonlyArray<HeaderPart>): void {
     if (i > 0 && !/^[,.;:!?)]/.test(content)) text.add(' ', 0);
     const style =
       part.kind === 'headword'
-        ? BOLD | HEADWORD
+        ? BOLD
         : part.kind === 'partOfSpeech'
           ? MUTED | ITALIC
           : part.kind === 'inline'
@@ -130,7 +147,7 @@ function addContent(text: EntryText, blocks: ReadonlyArray<LexicalBlock>): void 
       case 'compound': {
         text.add(' — ', 0);
         text.addHtml(block.headwordHtml, 0);
-        const [next] = block.content;
+        const next = block.content.find((child) => child.kind !== 'figure');
         if (next && (!('html' in next) || !/^[\s,.;:!?)]/.test(next.html))) text.add(' ', 0);
         addContent(text, block.content);
         break;
@@ -148,6 +165,7 @@ function addContent(text: EntryText, blocks: ReadonlyArray<LexicalBlock>): void 
         }
         break;
       case 'figure':
+        text.addPicture(block.html);
         break;
       case 'definition':
       case 'text':
@@ -175,6 +193,18 @@ export function entryText(entry: DictionaryEntry): string {
   );
 }
 
+function markSyllables(text: string, syllables: Syllables): string {
+  const seen = new Set<string>();
+  return text.replace(
+    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[^ \n\uE000-\uF002]+/g,
+    (part) => {
+      if (/^[\uF000-\uF002]/.test(part) || seen.has(part)) return part;
+      seen.add(part);
+      return syllables.mark(part, SYLLABLE);
+    }
+  );
+}
+
 export function writeTextChunks(db: Database): number {
   db.run('DROP TABLE IF EXISTS text_chunks');
   db.run(
@@ -189,13 +219,18 @@ export function writeTextChunks(db: Database): number {
       a.filing < b.filing ? -1 : a.filing > b.filing ? 1 : a.key.length - b.key.length
     );
   const read = db.query<{ data: string }, [string]>('SELECT data FROM entries WHERE key = ?');
+  const syllables = new Syllables();
+  for (const { data } of db.query<{ data: string }, []>('SELECT data FROM entries').iterate()) {
+    const entry: DictionaryEntry = JSON.parse(data);
+    syllables.add(entry);
+  }
   let id = 0;
   let first = order[0];
   let previous = first;
   let text = '';
   let characters = 0;
   const finish = () => {
-    insert.run(id++, first.filing, first.key, characters, text);
+    insert.run(id++, first.filing, first.key, characters, markSyllables(text, syllables));
     text = '';
     characters = 0;
   };
