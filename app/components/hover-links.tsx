@@ -37,6 +37,15 @@ interface WordAtPoint {
 }
 
 export function getWordAtPoint(x: number, y: number): WordAtPoint | null {
+  const word = getNearestWord(x, y);
+  const rects = word?.ranges.flatMap((range) => Array.from(range.getClientRects()));
+  const isOnWord = rects?.some(
+    ({ left, right, top, bottom }) => x >= left && x <= right && y >= top && y <= bottom
+  );
+  return isOnWord && word ? word : null;
+}
+
+function getNearestWord(x: number, y: number): WordAtPoint | null {
   const pos = document.caretPositionFromPoint(x, y);
   if (!pos || pos.offsetNode.nodeType !== Node.TEXT_NODE) return null;
   const textNode = pos.offsetNode;
@@ -46,15 +55,12 @@ export function getWordAtPoint(x: number, y: number): WordAtPoint | null {
   if (textNode.parentElement?.closest('a')) return null;
 
   const text = textNode.textContent ?? '';
-  if (offset >= text.length) return null;
 
   // Find word boundaries around the offset
   let start = offset;
   let end = offset;
 
   const isWordChar = (ch: string) => /[a-zA-Z]/.test(ch);
-
-  if (!isWordChar(text[offset])) return null;
 
   const { word: divided, index } = textNode.parentElement?.dataset ?? {};
   if (divided) {
