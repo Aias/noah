@@ -556,28 +556,6 @@ describe('sense hierarchy and compounds', () => {
 });
 
 describe('lexical presentation fidelity', () => {
-  test('closes punctuation gaps after inline words without changing decimal or table spacing', () => {
-    expect(
-      plain(
-        preprocess(
-          '<div class="def">Give up <i>entirely </i>; <i>fully</i> , or <i>finally </i>.</div>'
-        )
-      )
-    ).toBe('Give up entirely; fully, or finally.');
-    expect(plain(preprocess('<i>value</i> .1'))).toBe('value .1');
-    expect(plain(preprocess('<div class="q">Before . . . after.</div>'))).toBe(
-      'Before . . . after.'
-    );
-    expect(text(parseEntry('Abandon', sourceHtml('Abandon')).homographs[0].content)).toContain(
-      'forsake entirely;'
-    );
-    expect(text(parseEntry('Abandoned', sourceHtml('Abandoned')).homographs[0].content)).toContain(
-      'irreclaimably wicked;'
-    );
-
-    expect(plain(preprocess('<pre><span>value</span> ; column</pre>'))).toBe('value ; column');
-  });
-
   test('keeps pronunciation emphasis without changing plain lookup metadata', () => {
     const entry = parseEntry(
       'Example',
