@@ -180,6 +180,7 @@ export function layOutPage(
       if (ended || y + gap + height > grid.columnHeight) {
         const share = (grid.columnHeight - Math.max(y, besideUntil)) / rows;
         if (share < MOST_LEADING) leading = share;
+        if (y < besideUntil) lines = [];
         break;
       }
       wasSmall = small;
