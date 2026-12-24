@@ -51,6 +51,12 @@ function isSamePlace(a: Place, b: Place): boolean {
   return a.chunk === b.chunk && a.word === b.word && a.offset === b.offset;
 }
 
+/** A column of a page, and rems from the top of it. */
+export interface Spot {
+  column: number;
+  top: number;
+}
+
 interface PlacedPicture {
   html: string;
   width: number;
@@ -114,7 +120,7 @@ export function layOutPage(
   grid: Grid,
   typesetter: Typesetter,
   end?: Cursor
-): { columns: string[]; next: Cursor } {
+): { columns: string[]; paragraphs: Array<Place & Spot>; next: Cursor } {
   let { chunk, word, offset } = cursor;
   let lines: Line[] = [];
   const pictures: Picture[] = [];
@@ -125,6 +131,7 @@ export function layOutPage(
   };
   cursor.waiting.forEach(pass);
   const columns: string[] = [];
+  const paragraphs: Array<Place & Spot> = [];
   for (let column = 0; column < grid.columns; column++) {
     let html = '';
     let y = 0;
@@ -132,6 +139,7 @@ export function layOutPage(
     let beside = 0;
     let besideUntil = 0;
     let lineHeight = LINE_HEIGHT;
+    const started: Array<Place & { y: number; rows: number }> = [];
     for (;;) {
       const text = chunks[chunk];
       const start = { word, offset };
@@ -160,6 +168,7 @@ export function layOutPage(
         break;
       }
       y += gap;
+      if (startsParagraph(text, start)) started.push({ chunk, ...start, y, rows });
       if (!lines.length)
         lines = typesetter.lines(
           text,
@@ -182,28 +191,26 @@ export function layOutPage(
       y += LINE_HEIGHT;
     }
     columns.push(`<div style="line-height:${lineHeight}rem">${html}</div>`);
+    for (const { y: above, rows: before, ...place } of started)
+      paragraphs.push({ ...place, column, top: above + before * (lineHeight - LINE_HEIGHT) });
   }
-  return { columns, next: { chunk, word, offset, waiting: pictures } };
+  return { columns, paragraphs, next: { chunk, word, offset, waiting: pictures } };
 }
 
-/**
- * Finds the earliest line from which the text up to `end` fits on one page. A picture too tall to
- * stand below its own line there gets a page to itself. If the text has not loaded, the result is
- * the start of the chunk to load.
- */
-export function startOfPageBefore(
+/** The starts of the lines before a place, up to a page of them, or of the chunk to load for them. */
+function linesBefore(
   chunks: ReadonlyArray<Chunk | undefined>,
   end: Cursor,
   grid: Grid,
   typesetter: Typesetter
-): Cursor {
+): Cursor[] {
   const mostLines = grid.columns * Math.floor(grid.columnHeight / LINE_HEIGHT);
   let starts: Cursor[] = [];
   let { chunk, word, offset } = end;
   while (starts.length < mostLines && (chunk || word || offset)) {
     if (!word && !offset) word = chunks[--chunk]?.words.length ?? 0;
     const text = chunks[chunk];
-    if (!text) return { chunk, word: 0, offset: 0, waiting: [] };
+    if (!text) return [{ chunk, word: 0, offset: 0, waiting: [] }];
     let first = offset ? word : word - 1;
     while (!startsParagraph(text, { word: first, offset: 0 })) first--;
     const paragraph = { word: first, offset: 0 };
@@ -220,14 +227,66 @@ export function startOfPageBefore(
     ];
     ({ word, offset } = paragraph);
   }
+  return starts;
+}
+
+/** Finds the first of some places, in the order of the text, that passes a test. The last one does. */
+function firstWhere(starts: ReadonlyArray<Cursor>, passes: (start: Cursor) => boolean): number {
   let first = 0;
   let last = starts.length - 1;
   while (first < last) {
     const middle = (first + last) >> 1;
-    const { next } = layOutPage(chunks, starts[middle], grid, typesetter, end);
-    if (isSamePlace(next, end) && next.waiting.length === end.waiting.length) last = middle;
+    if (passes(starts[middle])) last = middle;
     else first = middle + 1;
   }
-  const { next } = layOutPage(chunks, starts[first], grid, typesetter, end);
-  return next.waiting.length > end.waiting.length ? next : starts[first];
+  return first;
+}
+
+/**
+ * Finds the earliest line from which the text up to `end` fits on one page. A picture too tall to
+ * stand below its own line there gets a page to itself. If the text has not loaded, the result is
+ * the start of the chunk to load.
+ */
+export function startOfPageBefore(
+  chunks: ReadonlyArray<Chunk | undefined>,
+  end: Cursor,
+  grid: Grid,
+  typesetter: Typesetter
+): Cursor {
+  const starts = linesBefore(chunks, end, grid, typesetter);
+  const layOut = (start: Cursor) => layOutPage(chunks, start, grid, typesetter, end).next;
+  const start =
+    starts[
+      firstWhere(starts, (from) => {
+        const next = layOut(from);
+        return isSamePlace(next, end) && next.waiting.length === end.waiting.length;
+      })
+    ];
+  const next = layOut(start);
+  return next.waiting.length > end.waiting.length ? next : start;
+}
+
+/**
+ * Finds the line that starts the page on which an entry stands nearest to a spot. If the text before
+ * the entry has not loaded, the result is the start of the chunk to load.
+ */
+export function startOfPageAround(
+  chunks: ReadonlyArray<Chunk | undefined>,
+  entry: Cursor,
+  spot: Spot,
+  grid: Grid,
+  typesetter: Typesetter
+): Cursor {
+  const starts = [...linesBefore(chunks, entry, grid, typesetter), entry];
+  if (!chunks[starts[0].chunk]) return starts[0];
+  const below = (start: Cursor) => {
+    const { paragraphs } = layOutPage(chunks, start, grid, typesetter);
+    const found = paragraphs.find((paragraph) => isSamePlace(paragraph, entry));
+    return found
+      ? (found.column - spot.column) * grid.columnHeight + found.top - spot.top
+      : Infinity;
+  };
+  const above = firstWhere(starts, (start) => below(start) <= 0);
+  const [earlier, start] = above ? starts.slice(above - 1) : [starts[0], starts[0]];
+  return below(earlier) < -below(start) ? earlier : start;
 }

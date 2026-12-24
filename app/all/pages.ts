@@ -5,9 +5,11 @@ import {
   INDENT,
   layOutPage,
   pageGrid,
+  startOfPageAround,
   startOfPageBefore,
   type Cursor,
   type Grid,
+  type Spot,
 } from './layout-page';
 import { pixelsPerRem, Typesetter, type Chunk } from './text';
 
@@ -55,10 +57,12 @@ export class Pages {
   private stops = document.createElement('div');
   /** The word that starts the page after a resize. */
   private place: Cursor = { chunk: 0, word: 0, offset: 0, waiting: [] };
-  /** Where the page in view started, for each entry of the browser's history. */
-  private visited = new Map<string, Cursor>();
+  /** Where the page in view started, and its word, for each entry of the browser's history. */
+  private visited = new Map<string, { start: Cursor; place: Cursor }>();
   private entry = '';
   private visits = 0;
+  /** The line that the reader clicked. */
+  private clicked?: Spot;
   private scrolling = false;
   private frame = 0;
   private stopped = new AbortController();
@@ -86,6 +90,7 @@ export class Pages {
     const { signal } = this.stopped;
     scroller.addEventListener('scroll', () => this.scroll(true), { signal, passive: true });
     scroller.addEventListener('scrollend', () => this.scroll(false), { signal });
+    scroller.addEventListener('click', ({ target }) => this.click(target), { signal });
     addEventListener('popstate', () => void this.open(), { signal });
     this.resizing = new ResizeObserver(() => {
       if (this.measure()) this.show(this.place);
@@ -165,9 +170,9 @@ export class Pages {
   }
 
   /** Starts a page with a place in the text and forgets the others. */
-  private show(place: Cursor): void {
+  private show(start: Cursor, place = start): void {
     this.place = place;
-    this.starts = [place];
+    this.starts = [start];
     this.lowest = this.anchor = this.current;
     this.total = 0;
     this.clear();
@@ -358,28 +363,40 @@ export class Pages {
 
   // ─── The address ───────────────────────────────────────
 
-  /** Puts the first word that starts on the page in view in the address. */
+  /** Puts the opened word in the address, or the first word on the page if it isn't in view. */
   private arrive(): void {
     this.guessed = false;
     this.number();
     const [start, end] = this.starts.slice(this.current - this.lowest);
-    this.place = this.firstEntry(start, end) ?? start;
+    const entries = this.entriesBetween(start, end);
+    const { chunk, word } = this.place;
+    this.place =
+      entries.find((entry) => entry.chunk === chunk && entry.word === word) ?? entries[0] ?? start;
     const slug = this.wordAt(this.place);
     if (decodeURIComponent(location.hash.slice(1)) !== slug)
       history.replaceState(history.state, '', `#${encodeURIComponent(slug)}`);
-    this.visited.set(this.entry, start);
+    this.visited.set(this.entry, { start, place: this.place });
   }
 
-  private firstEntry(start: Cursor, end: Cursor): Cursor | undefined {
-    for (let { chunk } = start; chunk <= end.chunk; chunk++) {
-      const word = this.chunks[chunk]?.entries.find(
-        (entry) =>
-          chunk > start.chunk || entry > start.word || (entry === start.word && !start.offset)
-      );
-      if (word !== undefined && (chunk < end.chunk || word < end.word))
-        return { chunk, word, offset: 0, waiting: [] };
-    }
-    return undefined;
+  private entriesBetween(start: Cursor, end: Cursor): Cursor[] {
+    const entries: Cursor[] = [];
+    for (let { chunk } = start; chunk <= end.chunk; chunk++)
+      for (const word of this.chunks[chunk]?.entries ?? []) {
+        const isAfter = chunk > start.chunk || word > start.word - (start.offset ? 0 : 1);
+        if (isAfter && (chunk < end.chunk || word < end.word))
+          entries.push({ chunk, word, offset: 0, waiting: [] });
+      }
+    return entries;
+  }
+
+  private click(target: EventTarget | null): void {
+    const line = target instanceof Element && target.closest('section > div > div > *');
+    const column = line && line.parentElement;
+    if (!column) return;
+    this.clicked = {
+      column: Array.from(column.parentElement?.children ?? []).indexOf(column),
+      top: (line.getBoundingClientRect().top - column.getBoundingClientRect().top) / pixelsPerRem(),
+    };
   }
 
   /** Shows the word in the address, or the same page as before after Back and Forward. */
@@ -388,8 +405,10 @@ export class Pages {
     const entry = navigation.currentEntry?.key ?? '';
     const visited = entry === this.entry ? undefined : this.visited.get(entry);
     this.entry = entry;
+    const { clicked } = this;
+    this.clicked = undefined;
     if (visited) {
-      this.show(visited);
+      this.show(visited.start, visited.place);
       return;
     }
     const slug = decodeURIComponent(location.hash.slice(1));
@@ -402,6 +421,15 @@ export class Pages {
     let found = text.slugs.indexOf(slug);
     if (found < 0) found = text.slugs.findIndex((other) => filingKey(other) >= key);
     if (found < 0) found = text.slugs.length - 1;
-    this.show({ chunk, word: text.entries[found], offset: 0, waiting: [] });
+    const place = { chunk, word: text.entries[found], offset: 0, waiting: [] };
+    let start: Cursor = place;
+    if (clicked)
+      for (;;) {
+        start = startOfPageAround(this.chunks, place, clicked, this.grid, this.typesetter);
+        if (this.chunks[start.chunk]) break;
+        await this.load(start.chunk);
+        if (visit !== this.visits) return;
+      }
+    this.show(start, place);
   }
 }
