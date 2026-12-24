@@ -251,6 +251,19 @@ The [ledger of whole respellings](dictionary-audit-pronunciation-whole-respellin
 
 The same ledger has 75 whole respellings whose end differs from the part that the page prints. 63 take the printed part, as Riddler does in "(rĭd′dlẽr)" for the printed "(-dlẽr)". Busbies and Crocheted have no `data-full`, because GCIDE gives only the printed part too. The other 10 stay as they are. Most of them have an extra alternative from GCIDE, such as Vagaries' "(vȧ-gā′rĭz or văg′ȧ-rē̍z)", and the page prints only a guide number for Home and the noun Excerpt.
 
+## Pronunciations that run over a line end
+
+The headword pass took a pronunciation only from the line that the heading stands on. The page breaks Goblet after "(gŏb′-" and sets "lĕt)" on the next line, so the pass recorded such an entry as one without a printed pronunciation. Every entry without a pronunciation was compared with the page readings again, with the broken lines joined, and each find was read blind by Opus 5.6 on an enlarged crop of the 1898 printing. Fable read the ones where that reading and the page readings differ. The [ledger](dictionary-audit-pronunciation-line-ends.jsonl) has a row for each.
+
+- 951 headings take their printed pronunciation. 850 rest on readings that agree. The agent read the other 101 on enlarged scans, most of them in braced groups and in entries whose heading a page reader could not read whole.
+- 53 plurals, verb forms and further headings take theirs, as Knights bachelors does in "(nīts′ băch′ē̍-lẽrz)".
+- 32 headings take the letters, division and accents of the page, as Patronize does in "Pat′ron-ize".
+- 23 finds change nothing, because the page prints the pronunciation for another homograph.
+- Five entries take the spelling of the page as their key: Lixiviated, Kicky-wicky, Decagynous and Cannie, and the entry "Ical", which had joined Abrahamitic and Brahmanic into one.
+- 18 entries, such as Tuberculin and Pasteurize, are in the 1898 printing and not in the 1895 or 1907 one that the page readings come from. Their pronunciation and page come from 1898. Overgaze, Pasteurization and Telepheme also take its wording.
+
+60 of the 850 were drawn at random and compared with the crops by eye. All 60 match.
+
 ## Limits and remaining work
 
 - 63 printed pronunciations are not yet in the record: 50 that could hide a missed mark or do not line up with the headword, and 13 where the readers differ. Most wait on the weight of an accent, on an entry that holds several headwords, or on a second reader for a reading that only one gives.

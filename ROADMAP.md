@@ -4,7 +4,7 @@ This is the work we still plan to do, roughly in order. The [README](README.md#s
 
 ## Next
 
-- **Missed pronunciations.** We will compare the entries that have no pronunciation with the page readings once more, because a few printed ones have turned up.
+- **Words that only the 1898 printing has.** We read the 1907 printing for A to M and the 1895 one for N to Z. A few words, such as _Tuberculin_, are printed only in the 1898 one, and we will compare the rest of its text with ours.
 
 ## Waiting for a better scan
 

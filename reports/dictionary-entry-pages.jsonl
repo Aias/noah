@@ -435,6 +435,7 @@
 {"key":"Abradant","readIn":{"1907":[6]}}
 {"key":"Abrade","readIn":{"1907":[6]}}
 {"key":"Abrahamic","readIn":{"1907":[6]}}
+{"key":"Abrahamitic","readIn":{"1907":[6]}}
 {"key":"Abraid","readIn":{"1907":[6]}}
 {"key":"Abram-man","readIn":{"1907":[6]}}
 {"key":"Abranchial","readIn":{"1907":[6]}}
@@ -10425,6 +10426,7 @@
 {"key":"Brahma","readIn":{"1907":[174]}}
 {"key":"Brahmaness","readIn":{"1907":[174]}}
 {"key":"Brahmani","readIn":{"1907":[174]}}
+{"key":"Brahmanic","readIn":{"1907":[174]}}
 {"key":"Brahmin","readIn":{"1907":[174]}}
 {"key":"Brahminism","readIn":{"1907":[174]}}
 {"key":"Brahminist","readIn":{"1907":[174]}}
@@ -10637,6 +10639,7 @@
 {"key":"Breechcloth","readIn":{"1907":[179]}}
 {"key":"Breeches","readIn":{"1907":[179]}}
 {"key":"Breeching","readIn":{"1907":[179]}}
+{"key":"Breechloader","readIn":{"1907":[179]}}
 {"key":"Breed","readIn":{"1907":[179]}}
 {"key":"Breedbate","readIn":{"1907":[179]}}
 {"key":"Breede","readIn":{"1907":[179]}}
@@ -12230,12 +12233,12 @@
 {"key":"Cannabin","readIn":{"1907":[210]}}
 {"key":"Cannabine","readIn":{"1907":[210]}}
 {"key":"Cannabis","readIn":{"1907":[210]}}
-{"key":"Cannei","readIn":{"1907":[210]}}
 {"key":"Cannel coal","readIn":{"1907":[210]}}
 {"key":"Cannery","readIn":{"1907":[210]}}
 {"key":"Cannibal","readIn":{"1907":[210]}}
 {"key":"Cannibalism","readIn":{"1907":[210]}}
 {"key":"Cannibally","readIn":{"1907":[210]}}
+{"key":"Cannie","readIn":{"1907":[210]}}
 {"key":"Cannikin","readIn":{"1907":[210]}}
 {"key":"Cannily","readIn":{"1907":[210]}}
 {"key":"Canniness","readIn":{"1907":[210]}}
@@ -20837,6 +20840,7 @@
 {"key":"Decagonal","readIn":{"1907":[374]}}
 {"key":"Decagramme","readIn":{"1907":[374]}}
 {"key":"Decagynia","readIn":{"1907":[374]}}
+{"key":"Decagynous","readIn":{"1907":[374]}}
 {"key":"Decahedral","readIn":{"1907":[374]}}
 {"key":"Decahedron","readIn":{"1907":[374]}}
 {"key":"Decalcification","readIn":{"1907":[374]}}
@@ -20882,7 +20886,6 @@
 {"key":"Decay","readIn":{"1907":[375]}}
 {"key":"Decayed","readIn":{"1907":[375]}}
 {"key":"Decayer","readIn":{"1907":[375]}}
-{"key":"Deccagynous","readIn":{"1907":[374]}}
 {"key":"Decease","readIn":{"1907":[375]}}
 {"key":"Deceased","readIn":{"1907":[375]}}
 {"key":"Decede","readIn":{"1907":[375]}}
@@ -27475,6 +27478,7 @@
 {"key":"Enatation","readIn":{"1907":[488]}}
 {"key":"Enate","readIn":{"1907":[488]}}
 {"key":"Enation","readIn":{"1907":[488]}}
+{"key":"Enaunter","readIn":{"1907":[488]}}
 {"key":"Enavigate","readIn":{"1907":[488]}}
 {"key":"Enbattled","readIn":{"1907":[488]}}
 {"key":"Enbibe","readIn":{"1907":[488]}}
@@ -40563,7 +40567,6 @@
 {"key":"Ibex","readIn":{"1907":[723]}}
 {"key":"Ibidem","readIn":{"1907":[723]}}
 {"key":"Ibis","readIn":{"1907":[723]}}
-{"key":"Ical","readIn":{"1907":[6,174]}}
 {"key":"Icarian","readIn":{"1907":[723]}}
 {"key":"Ice","readIn":{"1907":[723]}}
 {"key":"Ice plant","readIn":{"1907":[723]}}
@@ -46245,7 +46248,7 @@
 {"key":"Kickshoe","readIn":{"1907":[812]}}
 {"key":"Kicksy-wicksy","readIn":{"1907":[812]}}
 {"key":"Kickup","readIn":{"1907":[812]}}
-{"key":"Kicky-wisky","readIn":{"1907":[812]}}
+{"key":"Kicky-wicky","readIn":{"1907":[812]}}
 {"key":"Kid","readIn":{"1907":[812]}}
 {"key":"Kid fox","readIn":{"1907":[812]}}
 {"key":"Kidde","readIn":{"1907":[812]}}
@@ -48792,9 +48795,9 @@
 {"key":"Livre","readIn":{"1907":[862]}}
 {"key":"Lixivial","readIn":{"1907":[862]}}
 {"key":"Lixiviate","readIn":{"1907":[862]}}
+{"key":"Lixiviated","readIn":{"1907":[862]}}
 {"key":"Lixiviation","readIn":{"1907":[862]}}
 {"key":"Lixivious","readIn":{"1907":[862]}}
-{"key":"Lixivited","readIn":{"1907":[862]}}
 {"key":"Lixivium","readIn":{"1907":[862]}}
 {"key":"Lixt","readIn":{"1907":[862]}}
 {"key":"Liza","readIn":{"1907":[862]}}
@@ -55663,6 +55666,7 @@
 {"key":"Nibble","readIn":{"1895":[974]}}
 {"key":"Nibbler","readIn":{"1895":[974]}}
 {"key":"Nibblingly","readIn":{"1895":[974]}}
+{"key":"Niblick","readIn":{"1898":[974]}}
 {"key":"Nicagua","readIn":{"1895":[974]}}
 {"key":"Nicaragua wood","readIn":{"1895":[974]}}
 {"key":"Niccolite","readIn":{"1895":[974]}}
@@ -57927,6 +57931,7 @@
 {"key":"Orchestration","readIn":{"1895":[1009]}}
 {"key":"Orchestre","readIn":{"1895":[1009]}}
 {"key":"Orchestric","readIn":{"1895":[1009]}}
+{"key":"Orchestrion","readIn":{"1898":[1009]}}
 {"key":"Orchid","readIn":{"1895":[1009]}}
 {"key":"Orchidaceous","readIn":{"1895":[1009]}}
 {"key":"Orchidean","readIn":{"1895":[1009]}}
@@ -58928,6 +58933,7 @@
 {"key":"Overfull","readIn":{"1895":[1022]}}
 {"key":"Overfullness","readIn":{"1895":[1022]}}
 {"key":"Overgarrison","readIn":{"1895":[1022]}}
+{"key":"Overgaze","readIn":{"1895":[1022]}}
 {"key":"Overget","readIn":{"1895":[1022]}}
 {"key":"Overgild","readIn":{"1895":[1022]}}
 {"key":"Overgird","readIn":{"1895":[1022]}}
@@ -60675,6 +60681,9 @@
 {"key":"Pastel","readIn":{"1895":[1050]}}
 {"key":"Paster","readIn":{"1895":[1050]}}
 {"key":"Pastern","readIn":{"1895":[1050]}}
+{"key":"Pasteurism","readIn":{"1898":[1050]}}
+{"key":"Pasteurization","readIn":{"1898":[1050]}}
+{"key":"Pasteurize","readIn":{"1898":[1050]}}
 {"key":"Pasticcio","readIn":{"1895":[1050]}}
 {"key":"Pastille","readIn":{"1895":[1050]}}
 {"key":"Pastime","readIn":{"1895":[1050]}}
@@ -62882,6 +62891,7 @@
 {"key":"Piacaba","readIn":{"1895":[1082]}}
 {"key":"Piacle","readIn":{"1895":[1082]}}
 {"key":"Piacular","readIn":{"1895":[1082]}}
+{"key":"Piacularity","readIn":{"1898":[1082]}}
 {"key":"Piaculous","readIn":{"1895":[1082]}}
 {"key":"Pial","readIn":{"1895":[1082]}}
 {"key":"Pian","readIn":{"1895":[1082]}}
@@ -63009,6 +63019,7 @@
 {"key":"Piecer","readIn":{"1895":[1084]}}
 {"key":"Piecework","readIn":{"1895":[1084]}}
 {"key":"Pied","readIn":{"1895":[1084]}}
+{"key":"Piedmont","readIn":{"1898":[1084]}}
 {"key":"Piedmontite","readIn":{"1895":[1084]}}
 {"key":"Piedness","readIn":{"1895":[1084]}}
 {"key":"Piedstall","readIn":{"1895":[1084]}}
@@ -63189,6 +63200,7 @@
 {"key":"Pinakothek","readIn":{"1895":[1087]}}
 {"key":"Pinaster","readIn":{"1895":[1087]}}
 {"key":"Pinax","readIn":{"1895":[1087]}}
+{"key":"Pince-nez","readIn":{"1898":[1087]}}
 {"key":"Pincers","readIn":{"1895":[1087]}}
 {"key":"Pinch","readIn":{"1895":[1087]}}
 {"key":"Pinchbeck","readIn":{"1895":[1087]}}
@@ -63553,6 +63565,7 @@
 {"key":"Plaintiff","readIn":{"1895":[1094]}}
 {"key":"Plaintive","readIn":{"1895":[1094]}}
 {"key":"Plaintless","readIn":{"1895":[1094]}}
+{"key":"Plaisance","readIn":{"1898":[1094]}}
 {"key":"Plaise","readIn":{"1895":[1094]}}
 {"key":"Plaister","readIn":{"1895":[1094]}}
 {"key":"Plait","readIn":{"1895":[1094]}}
@@ -64865,6 +64878,7 @@
 {"key":"Portableness","readIn":{"1895":[1116]}}
 {"key":"Portace","readIn":{"1895":[1116]}}
 {"key":"Portage","readIn":{"1895":[1116]}}
+{"key":"Portage group","readIn":{"1898":[1116]}}
 {"key":"Portague","readIn":{"1895":[1116]}}
 {"key":"Portal","readIn":{"1895":[1116]}}
 {"key":"Portamento","readIn":{"1895":[1116]}}
@@ -67325,6 +67339,7 @@
 {"key":"Psycho-","readIn":{"1895":[1158]}}
 {"key":"Psycho-motor","readIn":{"1895":[1158]}}
 {"key":"Psychogenesis","readIn":{"1895":[1158]}}
+{"key":"Psychography","readIn":{"1898":[1158]}}
 {"key":"Psychological","readIn":{"1895":[1158]}}
 {"key":"Psychologist","readIn":{"1895":[1158]}}
 {"key":"Psychologue","readIn":{"1895":[1158]}}
@@ -68766,6 +68781,7 @@
 {"key":"Radii","readIn":{"1895":[1183]}}
 {"key":"Radio-","readIn":{"1895":[1183]}}
 {"key":"Radio-flagellata","readIn":{"1895":[1183]}}
+{"key":"Radiograph","readIn":{"1898":[1183]}}
 {"key":"Radiolaria","readIn":{"1895":[1183]}}
 {"key":"Radiolarian","readIn":{"1895":[1184]}}
 {"key":"Radioli","readIn":{"1895":[1184]}}
@@ -75037,6 +75053,7 @@
 {"key":"Secreto-motory","readIn":{"1895":[1301]}}
 {"key":"Secretory","readIn":{"1895":[1301]}}
 {"key":"Sect","readIn":{"1895":[1301]}}
+{"key":"Sectant","readIn":{"1898":[1301]}}
 {"key":"Sectarian","readIn":{"1895":[1301]}}
 {"key":"Sectarianism","readIn":{"1895":[1301]}}
 {"key":"Sectarianize","readIn":{"1895":[1301]}}
@@ -84366,6 +84383,7 @@
 {"key":"Teleozoic","readIn":{"1895":[1481]}}
 {"key":"Teleozoon","readIn":{"1895":[1481]}}
 {"key":"Telepathy","readIn":{"1895":[1481]}}
+{"key":"Telepheme","readIn":{"1898":[1481]}}
 {"key":"Telephone","readIn":{"1895":[1481]}}
 {"key":"Telephonic","readIn":{"1895":[1481]}}
 {"key":"Telephonically","readIn":{"1895":[1481]}}
@@ -86849,6 +86867,7 @@
 {"key":"Transgression","readIn":{"1895":[1529]}}
 {"key":"Transgressional","readIn":{"1895":[1529]}}
 {"key":"Transgressive","readIn":{"1895":[1529]}}
+{"key":"Transgressively","readIn":{"1895":[1529]}}
 {"key":"Transgressor","readIn":{"1895":[1529]}}
 {"key":"Transhape","readIn":{"1895":[1529]}}
 {"key":"Tranship","readIn":{"1895":[1529]}}
@@ -87896,6 +87915,7 @@
 {"key":"Tubercled","readIn":{"1895":[1548]}}
 {"key":"Tubercular","readIn":{"1895":[1548]}}
 {"key":"Tuberculated","readIn":{"1895":[1548]}}
+{"key":"Tuberculin","readIn":{"1898":[1548]}}
 {"key":"Tuberculization","readIn":{"1895":[1548]}}
 {"key":"Tuberculosis","readIn":{"1895":[1548]}}
 {"key":"Tuberculous","readIn":{"1895":[1548]}}
@@ -88391,6 +88411,7 @@
 {"key":"Type","readIn":{"1895":[1558]}}
 {"key":"Typesetter","readIn":{"1895":[1558]}}
 {"key":"Typesetting","readIn":{"1895":[1558]}}
+{"key":"Typewrite","readIn":{"1898":[1558]}}
 {"key":"Typewriter","readIn":{"1895":[1558]}}
 {"key":"Typewriting","readIn":{"1895":[1558]}}
 {"key":"Typhlitis","readIn":{"1895":[1558]}}
@@ -91877,6 +91898,7 @@
 {"key":"Vingt et un","readIn":{"1895":[1611]}}
 {"key":"Vingtun","readIn":{"1895":[1611]}}
 {"key":"Vinic","readIn":{"1895":[1611]}}
+{"key":"Viniculture","readIn":{"1898":[1611]}}
 {"key":"Vinnewed","readIn":{"1895":[1611]}}
 {"key":"Vinny","readIn":{"1895":[1611]}}
 {"key":"Vinolency","readIn":{"1895":[1611]}}
@@ -92983,6 +93005,7 @@
 {"key":"Waterfall","readIn":{"1895":[1632]}}
 {"key":"Waterflood","readIn":{"1895":[1632]}}
 {"key":"Waterfowl","readIn":{"1895":[1632]}}
+{"key":"Waterhorse","readIn":{"1898":[1632]}}
 {"key":"Waterie","readIn":{"1895":[1632]}}
 {"key":"Wateriness","readIn":{"1895":[1632]}}
 {"key":"Watering","readIn":{"1895":[1632]}}
