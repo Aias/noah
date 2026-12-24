@@ -217,11 +217,13 @@ export function entryReferenceSlug(
   text: string,
   resolve?: EntryResolver,
   partOfSpeech?: string
-): string {
+): string | undefined {
   const slug = slugify(normalizeLookup(text.replace(/,\s*\d+\.?\s*$/, '')));
   const undotted = slug.replace(/\.$/, '');
   const current =
     slug.endsWith('.') && resolve && !resolve(slug) && resolve(undotted) ? undotted : slug;
   const target = (partOfSpeech && resolve?.qualified?.(text, partOfSpeech, current)) || current;
-  return (resolve && !resolve(target) && resolve.spelled?.(target)) || target;
+  if (!resolve || resolve(target)) return target;
+  const singular = target.replace(/s$/, '');
+  return resolve.spelled?.(target) ?? (resolve(singular) ? singular : resolve.spelled?.(singular));
 }

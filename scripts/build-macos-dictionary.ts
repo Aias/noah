@@ -48,8 +48,7 @@ function contentHtml(
     if (!href?.startsWith('/entry/')) return;
     const [slug] = href.slice('/entry/'.length).split('#');
     const target = entriesBySlug.get(decodeURIComponent(slug));
-    if (target) $(element).attr('href', `x-dictionary:r:${target}:${BUNDLE_ID}`);
-    else $(element).removeAttr('href');
+    $(element).attr('href', `x-dictionary:r:${target}:${BUNDLE_ID}`);
   });
   $('[id]').each((_, element) => {
     const id = $(element).attr('id');
