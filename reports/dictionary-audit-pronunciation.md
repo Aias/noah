@@ -264,6 +264,10 @@ The headword pass took a pronunciation only from the line that the heading stand
 
 60 of the 850 were drawn at random and compared with the crops by eye. All 60 match.
 
+## Pronunciations that only a heading comparison finds
+
+The page readings miss an entry that their printing lacks, such as Nativist, and one that a slip of paper covers on the 1895 scan, such as Rhabdopleura. The program that compared the headings of the 1898 printing with the record listed every heading with a parenthesis after it whose entry has no pronunciation. The agent read each on enlarged scans of the 1898 printing and of the 1907 or 1895 one. The [ledger](dictionary-audit-pronunciation-1898-headings.jsonl) has a row for each of the 33 headings that take their pronunciation.
+
 ## Limits and remaining work
 
 - 63 printed pronunciations are not yet in the record: 50 that could hide a missed mark or do not line up with the headword, and 13 where the readers differ. Most wait on the weight of an accent, on an entry that holds several headwords, or on a second reader for a reading that only one gives.

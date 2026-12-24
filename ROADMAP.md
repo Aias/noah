@@ -2,10 +2,6 @@
 
 This is the work we still plan to do, roughly in order. The [README](README.md#status) says how far each part has come.
 
-## Next
-
-- **Words that only the 1898 printing has.** We read the 1907 printing for A to M and the 1895 one for N to Z. A few words, such as _Tuberculin_, are printed only in the 1898 one, and we will compare the rest of its text with ours.
-
 ## Waiting for a better scan
 
 If you know of a readable scan of either of these, please open an issue.
