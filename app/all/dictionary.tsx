@@ -4,6 +4,7 @@ import { useEffect, useRef, type MouseEvent } from 'react';
 import { getWordAtPoint, HoverLinks, lookupWord } from '~/components/hover-links';
 import type { ChunkSummary } from './format';
 import { Pages } from './pages';
+import { Tuner } from './tuner';
 
 async function openWord({ target, clientX, clientY }: MouseEvent): Promise<void> {
   if (target instanceof Element && target.closest('a')) return;
@@ -42,6 +43,7 @@ export function Dictionary({ chunks }: { chunks: ReadonlyArray<ChunkSummary> }) 
           onClick={(event) => void openWord(event)}
         />
       </HoverLinks>
+      <Tuner />
     </div>
   );
 }

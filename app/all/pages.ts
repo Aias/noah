@@ -1,5 +1,6 @@
 import { getWordAtPoint, lookupWord } from '~/components/hover-links';
 import { filingKey, type ChunkSummary } from './format';
+import { keyLine } from './key-line';
 import {
   CAPTION_SIZE,
   FONT_SIZE,
@@ -20,7 +21,7 @@ const DRAWN = [0, 1, -1, 2, -2];
 /** A page at most this far from the known ones is reached by laying out those between. */
 const LONGEST_WALK = 8;
 /** Square rems that a character takes, on average over the whole dictionary. */
-const AREA_PER_CHARACTER = 0.4;
+const AREA_PER_CHARACTER = 0.43;
 /** Chrome misplaces text more than 2^24 device pixels down, and phones have up to 4 for each pixel. */
 const TALLEST_TRACK = 4_000_000;
 /** Pages to scroll through on each side where the track is too short for all of them. */
@@ -120,12 +121,9 @@ export class Pages {
     private index: ReadonlyArray<ChunkSummary>
   ) {
     const { fontFamily } = getComputedStyle(scroller);
-    this.typesetter = new Typesetter(
-      fontFamily,
-      FONT_SIZE,
-      INDENT,
-      new Typesetter(fontFamily, CAPTION_SIZE)
-    );
+    const createTypesetter = () =>
+      new Typesetter(fontFamily, FONT_SIZE, INDENT, new Typesetter(fontFamily, CAPTION_SIZE));
+    this.typesetter = createTypesetter();
     for (const [i, { characters }] of index.entries())
       this.charactersBefore.push(this.charactersBefore[i] + characters);
     this.measure();
@@ -139,6 +137,20 @@ export class Pages {
     scroller.addEventListener('pointermove', (event) => this.hover(event), { signal });
     scroller.addEventListener('click', ({ target }) => (this.clicked = lineOf(target)), { signal });
     addEventListener('popstate', () => void this.open(), { signal });
+    addEventListener(
+      'typography',
+      () => {
+        this.typesetter = createTypesetter();
+        const { chunk, word } = this.place;
+        this.clicked = lineOf(this.track.querySelector(`[data-start="${chunk}-${word}"]`));
+        this.prepared = undefined;
+        this.chunks = [];
+        this.loading.clear();
+        this.measure();
+        void this.open();
+      },
+      { signal }
+    );
     this.resizing = new ResizeObserver(() => {
       if (this.measure()) this.show(this.place);
     });
@@ -325,7 +337,7 @@ export class Pages {
     if (number === this.highest) this.starts.push(next);
     const words = new Set([this.wordAt(start), this.wordAt(next, -1)]);
     const divs = columns.map((column) => `<div>${column}</div>`);
-    return `${this.head(words)}<div>${divs.join('')}</div>`;
+    return `${this.head(words)}<div>${divs.join('')}</div>${keyLine(number, this.scroller.clientWidth / pixelsPerRem())}`;
   }
 
   private head(words: Iterable<string>): string {

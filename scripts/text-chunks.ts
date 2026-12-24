@@ -1,20 +1,28 @@
 import { Database } from 'bun:sqlite';
 import { join } from 'node:path';
 import {
+  AUTHOR,
   BOLD,
+  COMPOUND,
+  END,
   ENTRY,
   filingKey,
   ITALIC,
   LATER,
   LINK,
   MUTED,
+  NOTE,
   PICTURE,
+  QUOTATION,
+  SENSE,
   SMALL_CAPS,
   STYLE_BASE,
   SUBSCRIPT,
   SUPERSCRIPT,
   SYLLABLE,
+  SYNONYMS,
   TIE,
+  VERSE,
 } from '../app/all/format';
 import { normalizeLookup } from '../app/lib/lookup';
 import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
@@ -28,6 +36,8 @@ const ITALIC_CLASSES = new Set(
   )
 );
 const BOLD_CLASSES = new Set('adjf bold col colf conjf decf plw singw universbold wf'.split(' '));
+const MUTED_CLASSES = new Set(['au', 'mark', 'pos', 'rj']);
+const DERIVED_WORD = /^\s*<span class="wf"/;
 const ENTITIES = new Map([
   ['&amp;', '&'],
   ['&lt;', '<'],
@@ -40,6 +50,7 @@ interface OpenTag {
   tag: string;
   style: number;
   hidden: boolean;
+  isAuthor: boolean;
 }
 
 /** The text of an entry with style switches, one line for each homograph. */
@@ -57,26 +68,36 @@ class EntryText {
     this.text += words;
   }
 
-  addHtml(html: string, base: number): void {
-    const open: OpenTag[] = [{ tag: '', style: base, hidden: false }];
+  mark(mark: string): void {
+    this.text += mark;
+  }
+
+  addHtml(html: string, base: number, lineEnd = ' '): void {
+    const open: OpenTag[] = [{ tag: '', style: base, hidden: false, isAuthor: false }];
     for (const [token, close, tag, attributes] of html.matchAll(
       /<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g
     )) {
       const { style, hidden } = open[open.length - 1];
       if (!tag) {
         if (!hidden) this.add(ENTITIES.get(token) ?? token, style);
-      } else if (tag === 'br' || tag === 'img') {
+      } else if (tag === 'br') {
+        if (lineEnd === ' ') this.add(' ', style);
+        else this.mark(lineEnd);
+      } else if (tag === 'img') {
         this.add(' ', style);
       } else if (close) {
         if (tag === 'a') this.text += LINK + LINK;
         if (/^(?:t[dhr]|caption|div|blockquote|table)$/.test(tag)) this.add(' ', style);
-        open.pop();
+        if (open.pop()?.isAuthor) this.mark(AUTHOR);
       } else {
         const classes = attributes.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
+        const isAuthor = classes.includes('rj');
+        if (isAuthor) this.mark(AUTHOR);
         open.push({
           tag,
           style: tagStyle(tag, classes, style),
           hidden: hidden || classes.includes('pr-full'),
+          isAuthor,
         });
         const href = tag === 'a' && attributes.match(/href="\/entry\/([^"#]*)/)?.[1];
         if (href) this.text += LINK + decodeURIComponent(href) + LINK;
@@ -110,6 +131,7 @@ function tagStyle(tag: string, classes: string[], outer: number): number {
   if (classes.includes('plain')) style &= ~(ITALIC | BOLD | SMALL_CAPS);
   if (classes.includes('pr')) style &= ~BOLD;
   if (classes.includes('qex')) style &= ~MUTED;
+  if (classes.some((name) => MUTED_CLASSES.has(name))) style |= MUTED;
   if (classes.includes('later')) style |= LATER;
   if (classes.includes('sc') || classes.includes('er')) style |= SMALL_CAPS;
   if (tag === 'em' || classes.some((name) => ITALIC_CLASSES.has(name))) style |= ITALIC;
@@ -138,34 +160,65 @@ function addHeader(text: EntryText, parts: ReadonlyArray<HeaderPart>): void {
   text.add(' ', 0);
 }
 
-function addContent(text: EntryText, blocks: ReadonlyArray<LexicalBlock>): void {
-  for (const block of blocks) {
+function addContent(
+  text: EntryText,
+  blocks: ReadonlyArray<LexicalBlock>,
+  inCompound = false
+): void {
+  for (const [index, block] of blocks.entries()) {
     switch (block.kind) {
       case 'sense':
         text.add(' ', 0);
+        if (!inCompound && blocks.slice(0, index).some(({ kind }) => kind === 'sense'))
+          text.mark(SENSE);
         text.add(block.number, BOLD | (block.numberLater ? LATER : 0));
         text.add(TIE, 0);
-        addContent(text, block.content);
+        addContent(text, block.content, inCompound);
         break;
       case 'compound': {
-        text.add(' — ', 0);
+        text.add(' ', 0);
+        text.mark(COMPOUND);
         text.addHtml(block.headwordHtml, 0);
         const next = block.content.find((child) => child.kind !== 'figure');
         if (next && (!('html' in next) || !/^[\s,.;:!?)]/.test(next.html))) text.add(' ', 0);
-        addContent(text, block.content);
+        addContent(text, block.content, true);
         break;
       }
       case 'section':
-        text.add(' ', 0);
-        addContent(text, block.content);
+        text.add(block.content[0]?.kind === 'label' ? ' — ' : ' ', 0);
+        addContent(text, block.content, inCompound);
         break;
       case 'quotation':
         text.add(' ', 0);
-        text.addHtml(block.html, MUTED | ITALIC);
+        text.mark(QUOTATION);
+        text.addHtml(block.html, MUTED | ITALIC, VERSE);
         for (const [i, author] of block.authors.entries()) {
-          text.add(' ', 0);
+          text.mark(AUTHOR);
           text.addHtml(block.authorsHtml?.[i] ?? author, MUTED);
+          text.mark(AUTHOR);
         }
+        text.mark(END);
+        break;
+      case 'forms':
+        if (DERIVED_WORD.test(block.html)) {
+          text.add(/—\s*$/.test(text.text) ? ' ' : ' — ', 0);
+          text.addHtml(block.html, 0);
+          break;
+        }
+        text.add(' ', 0);
+        text.addHtml(block.html, MUTED);
+        break;
+      case 'note':
+        text.add(' ', 0);
+        text.mark(NOTE);
+        text.addHtml(block.html, MUTED);
+        text.mark(END);
+        break;
+      case 'synonyms':
+      case 'usage':
+        text.add(' ', 0);
+        text.mark(SYNONYMS);
+        text.addHtml(block.html, MUTED);
         break;
       case 'figure':
         text.addPicture(block.html);
@@ -194,15 +247,16 @@ export function entryText(entry: DictionaryEntry): string {
     ENTRY +
     text.text
       .replace(/☞ /g, `☞${TIE}`)
+      .replace(/\. (?=\.)/g, `.${TIE}`)
       .replace(/ (?=[\uE000-\uF000]* )/g, '')
-      .replace(/ (?=[\uE000-\uE0FF]*[,.;:])/g, '')
+      .replace(/ (?=[\uE000-\uE0FF]*[,;] )/g, '')
   );
 }
 
 function markSyllables(text: string, syllables: Syllables): string {
   const seen = new Set<string>();
   return text.replace(
-    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[^ \n\u00A0\uE000-\uF002]+/g,
+    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[^ \n\u00A0\uE000-\uF00A]+/g,
     (part) => {
       if (/^[\uF000-\uF002]/.test(part) || seen.has(part)) return part;
       seen.add(part);
