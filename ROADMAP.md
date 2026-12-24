@@ -4,7 +4,6 @@ This is the work we still plan to do, roughly in order. The [README](README.md#s
 
 ## Next
 
-- **Sources for every entry.** We will generate a file that gives the source of each entry's text, pronunciations, corrections, and pictures, down to the printing and page. The evidence is already in [`reports/`](reports), spread over many ledgers.
 - **Missed pronunciations.** We will compare the entries that have no pronunciation with the page readings once more, because a few printed ones have turned up.
 
 ## Waiting for a better scan
