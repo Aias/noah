@@ -217,6 +217,7 @@ function main(): void {
   cpSync(join(ROOT, 'public', 'illustrations'), join(OUTPUT, 'OtherResources', 'illustrations'), {
     recursive: true,
   });
+  cpSync(join(ROOT, 'LICENSE'), join(OUTPUT, 'OtherResources', 'LICENSE'));
   const fonts = join(OUTPUT, 'OtherResources', 'fonts');
   mkdirSync(fonts, { recursive: true });
   for (const name of [
