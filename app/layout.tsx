@@ -1,11 +1,8 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import Link from 'next/link';
 import Script from 'next/script';
-import { Suspense, type ReactNode } from 'react';
-import { SearchBar } from '~/components/search-bar';
-import { ThemeToggle } from '~/components/theme-toggle';
+import type { ReactNode } from 'react';
 
 const webster = localFont({
   src: [
@@ -46,25 +43,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           />
         )}
       </head>
-      <body className="flex h-dvh flex-col overflow-hidden font-serif antialiased">
-        <header className="mx-auto w-full max-w-2xl shrink-0 px-4 pt-12 pb-8 sm:pt-8">
-          <Link href="/" className="mb-4 block text-center text-4xl font-bold">
-            Webster&rsquo;s 1913
-          </Link>
-          <Suspense>
-            <SearchBar />
-          </Suspense>
-          <nav className="mt-2 text-right text-sm">
-            <Link href="/authors" className="text-muted-foreground hover:text-foreground">
-              Authors
-            </Link>
-          </nav>
-          <ThemeToggle />
-        </header>
-        <main className="mx-auto w-full max-w-2xl grow scroll-fade scroll-pt-10 scrollbar-none overflow-y-auto px-4 pb-8 has-data-wide:max-w-6xl">
-          {children}
-        </main>
-      </body>
+      <body className="font-serif antialiased">{children}</body>
     </html>
   );
 }

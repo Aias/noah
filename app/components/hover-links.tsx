@@ -7,7 +7,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 /** normalized word → entry slug (or null if not found) */
 const cache = new Map<string, string | null>();
 
-async function lookupWord(word: string, signal: AbortSignal): Promise<string | null> {
+export async function lookupWord(word: string, signal?: AbortSignal): Promise<string | null> {
   const normalized = word.toLowerCase();
 
   const cached = cache.get(normalized);
@@ -35,7 +35,7 @@ interface WordAtPoint {
   range: Range;
 }
 
-function getWordAtPoint(x: number, y: number): WordAtPoint | null {
+export function getWordAtPoint(x: number, y: number): WordAtPoint | null {
   const pos = document.caretPositionFromPoint(x, y);
   if (!pos || pos.offsetNode.nodeType !== Node.TEXT_NODE) return null;
   const textNode = pos.offsetNode;
@@ -70,9 +70,9 @@ function getWordAtPoint(x: number, y: number): WordAtPoint | null {
 
 // ─── Highlight management ────────────────────────────────
 
-function createHighlight(range: Range, slug: string): HTMLAnchorElement {
+function createHighlight(range: Range, href: string): HTMLAnchorElement {
   const link = document.createElement('a');
-  link.href = `/entry/${slug}`;
+  link.href = href;
   link.setAttribute('data-hover-link', '');
   range.surroundContents(link);
 
@@ -94,7 +94,14 @@ function removeHighlight(link: HTMLAnchorElement) {
 
 const HOVER_DELAY_MS = 300;
 
-export function HoverLinks({ children }: { children: ReactNode }) {
+export function HoverLinks({
+  children,
+  linkTo = '/entry/',
+}: {
+  children: ReactNode;
+  /** What stands before the slug in a link. */
+  linkTo?: string;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -170,7 +177,7 @@ export function HoverLinks({ children }: { children: ReactNode }) {
 
           // Verify the range is still valid (DOM hasn't changed)
           try {
-            activeLink = createHighlight(range, slug);
+            activeLink = createHighlight(range, linkTo + slug);
           } catch {
             // Range invalid — DOM changed during delay
           }
@@ -191,7 +198,7 @@ export function HoverLinks({ children }: { children: ReactNode }) {
       container.removeEventListener('pointermove', onPointerMove);
       container.removeEventListener('pointerleave', onPointerLeave);
     };
-  }, []);
+  }, [linkTo]);
 
   return <div ref={containerRef}>{children}</div>;
 }
