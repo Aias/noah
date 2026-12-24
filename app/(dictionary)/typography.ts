@@ -1,5 +1,6 @@
 export const CHOICES = {
-  quotations: ['In the paragraph', 'Own lines', 'Own lines, centered'],
+  quotations: ['In the paragraph', 'Own lines'],
+  edge: ['With the headwords', 'Twice as far in', 'Three times as far in'],
   quotationType: ['Italic', 'Upright'],
   size: ['Same', 'Smaller'],
   authors: ['After the text', 'Right edge'],
@@ -15,6 +16,7 @@ export type Typography = {
 
 export const CURRENT: Typography = {
   quotations: 'In the paragraph',
+  edge: 'With the headwords',
   quotationType: 'Italic',
   size: 'Same',
   authors: 'After the text',
@@ -25,7 +27,8 @@ export const CURRENT: Typography = {
 };
 
 export const DEFAULTS: Typography = {
-  quotations: 'Own lines, centered',
+  quotations: 'Own lines',
+  edge: 'With the headwords',
   quotationType: 'Upright',
   size: 'Smaller',
   authors: 'Right edge',
@@ -36,3 +39,5 @@ export const DEFAULTS: Typography = {
 };
 
 export const typography: Typography = { ...DEFAULTS };
+
+export const EDGES = { 'With the headwords': 1, 'Twice as far in': 2, 'Three times as far in': 3 };

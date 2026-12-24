@@ -23,7 +23,7 @@ import {
   SYNONYMS,
   TIE,
   VERSE,
-} from '../app/all/format';
+} from '../app/(dictionary)/format';
 import { normalizeLookup } from '../app/lib/lookup';
 import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
 import { Syllables } from './syllables';

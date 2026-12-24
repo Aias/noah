@@ -1,7 +1,7 @@
 import 'server-only';
 import { join } from 'node:path';
 import BetterSqlite3 from 'better-sqlite3';
-import type { ChunkSummary } from '~/all/format';
+import type { ChunkSummary } from '~/(dictionary)/format';
 import { normalizeLookup, rankHeadwords } from './lookup';
 import { porterStem } from './stemmer';
 import type { Author, DictionaryEntry, OwnedQuotation, QuotedWord, SearchResult } from './types';
@@ -88,13 +88,6 @@ export function findClosestEntry(word: string): DictionaryEntry | null {
   }
 
   return null;
-}
-
-export function getRandomEntry(): DictionaryEntry | null {
-  const row = getDb()
-    .prepare<[], { data: string }>('SELECT data FROM entries ORDER BY RANDOM() LIMIT 1')
-    .get();
-  return parseEntryRow(row);
 }
 
 /** Pieces of the whole dictionary's text, in alphabetical order. */

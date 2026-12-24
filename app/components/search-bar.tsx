@@ -111,7 +111,7 @@ export function SearchBar() {
 
   return (
     <search>
-      <form action="/" method="get" className="relative">
+      <form action="/search" method="get" className="relative">
         <input
           ref={inputRef}
           type="search"

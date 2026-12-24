@@ -5,6 +5,7 @@ import { CHOICES, CURRENT, DEFAULTS, typography, type Typography } from './typog
 
 const LABELS: Record<keyof Typography, string> = {
   quotations: 'Quotations and notes',
+  edge: 'Edge of quotations and notes',
   quotationType: 'Type of quotations',
   size: 'Size of quotations and notes',
   authors: 'Authors',

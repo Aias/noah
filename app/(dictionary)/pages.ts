@@ -178,7 +178,7 @@ export class Pages {
     if (this.chunks[chunk]) return Promise.resolve();
     const known = this.loading.get(chunk);
     if (known) return known;
-    const loading = fetch(`/all/text/${chunk}`, { signal: this.stopped.signal })
+    const loading = fetch(`/api/text/${chunk}`, { signal: this.stopped.signal })
       .then((response) => response.text())
       .then((text) => {
         this.chunks[chunk] = this.typesetter.read(text);
