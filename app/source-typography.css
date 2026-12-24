@@ -82,8 +82,15 @@
   font-weight: 700;
 }
 
-a.er {
+.er {
   font-variant: small-caps;
+  & em,
+  & strong {
+    font-variant: normal;
+  }
+}
+
+a.er {
   text-decoration: underline;
   text-decoration-thickness: 0.075em;
   text-underline-offset: 0.175em;
@@ -93,10 +100,6 @@ a.er {
   transition: opacity 0.1s;
   &:hover {
     opacity: 1;
-  }
-  & em,
-  & strong {
-    font-variant: normal;
   }
 }
 

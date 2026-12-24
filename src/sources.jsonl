@@ -53586,7 +53586,7 @@
 {"key":"Mercurialist","text":["1913 text"],"readIn":{"1907":[913]}}
 {"key":"Mercurialize","text":["1913 text"],"readIn":{"1907":[913]},"pronunciations":[{"readIn":{"1898":[913],"1907":[913]},"rows":["pronunciation-11/Mercurialize#1","pronunciation-forms/Mercurialize#1:Mercurialized#1","pronunciation-forms/Mercurialize#1:Mercurializing#1"]}]}
 {"key":"Mercurially","text":["1913 text"],"readIn":{"1907":[913]}}
-{"key":"Mercuric","text":["1913 text"],"readIn":{"1907":[913]},"pronunciations":[{"readIn":{"1898":[913],"1907":[913]},"rows":["pronunciation-11/Mercuric#1"]}]}
+{"key":"Mercuric","text":["1913 text","GCIDE"],"readIn":{"1907":[913]},"pronunciations":[{"readIn":{"1898":[913],"1907":[913]},"rows":["pronunciation-11/Mercuric#1"]}]}
 {"key":"Mercurification","text":["1913 text"],"readIn":{"1907":[913]},"pronunciations":[{"readIn":{"1898":[913],"1907":[913]},"rows":["pronunciation-11/Mercurification#1"]}]}
 {"key":"Mercurify","text":["1913 text"],"readIn":{"1907":[913]},"pronunciations":[{"readIn":{"1898":[913],"1907":[913]},"rows":["pronunciation-11/Mercurify#1","pronunciation-forms/Mercurify#1:Mercurified#1","pronunciation-forms/Mercurify#1:Mercurifying#1"]}]}
 {"key":"Mercurism","text":["1913 text"],"readIn":{"1907":[913]},"pronunciations":[{"readIn":{"1898":[913],"1907":[913]},"rows":["pronunciation-11/Mercurism#1","pronunciation-third-reading/Mercurism#1"]}]}
@@ -92019,8 +92019,8 @@
 {"key":"Unacceptability","text":["1913 text"],"readIn":{"1895":[1564]},"pronunciations":[{"readIn":{"1895":[1564],"1898":[1564]},"rows":["pronunciation-18/Unacceptability#1"]}]}
 {"key":"Unacceptable","text":["1913 text"],"readIn":{"1895":[1564]},"pronunciations":[{"readIn":{"1895":[1564],"1898":[1564]},"rows":["pronunciation-18/Unacceptable#1"]}]}
 {"key":"Unaccessible","text":["1913 text","GCIDE"],"readIn":{"1895":[1564]},"pronunciations":[{"readIn":{"1895":[1564],"1898":[1564]},"rows":["pronunciation-18/Unaccessible#1"]}]}
+{"key":"Unaccommodated","text":["GCIDE"]}
 {"key":"Unaccommodating","text":["GCIDE"]}
-{"key":"Unaccomodated","text":["GCIDE"]}
 {"key":"Unaccompanied","text":["GCIDE"]}
 {"key":"Unaccomplished","text":["1913 text"],"readIn":{"1895":[1564]},"pronunciations":[{"readIn":{"1895":[1564],"1898":[1564]},"rows":["pronunciation-18/Unaccomplished#1"]}],"corrections":[{"readIn":{"1895":[1564],"1898":[1564]},"rows":["page-reading-18/Unaccomplished-1f6650316c"]}]}
 {"key":"Unaccomplishment","text":["1913 text"],"readIn":{"1895":[1564]},"pronunciations":[{"readIn":{"1895":[1564],"1898":[1564]},"rows":["pronunciation-18/Unaccomplishment#1"]}]}
@@ -92522,7 +92522,7 @@
 {"key":"Unclassic","text":["GCIDE"]}
 {"key":"Unclassical","text":["GCIDE"]}
 {"key":"Uncle","text":["1913 text","1913 Supplement text"],"readIn":{"1895":[1567]},"pronunciations":[{"readIn":{"1895":[1567],"1898":[1567]},"rows":["pronunciation-18/Uncle#1"]}]}
-{"key":"Unclean","text":["1913 text"],"readIn":{"1895":[1567]},"pronunciations":[{"readIn":{"1895":[1567],"1898":[1567]},"rows":["pronunciation-existing-2/Unclean#1"]}]}
+{"key":"Unclean","text":["1913 text"],"readIn":{"1895":[1567]},"pronunciations":[{"readIn":{"1895":[1567],"1898":[1567]},"rows":["pronunciation-existing-2/Unclean#1"]}],"corrections":[{"readIn":{"1895":[1567]},"rows":["restored-wording/links-Unclean"]}]}
 {"key":"Uncleanly","text":["GCIDE"]}
 {"key":"Uncleansable","text":["1913 text"],"readIn":{"1895":[1567]},"pronunciations":[{"readIn":{"1895":[1567],"1898":[1567]},"rows":["pronunciation-18/Uncleansable#1"]}]}
 {"key":"Unclear","text":["GCIDE"]}
@@ -93201,7 +93201,7 @@
 {"key":"Undisciplinable","text":["GCIDE"]}
 {"key":"Undisciplined","text":["GCIDE"]}
 {"key":"Undisclose","text":["1913 text"],"readIn":{"1895":[1572]},"pronunciations":[{"readIn":{"1895":[1572],"1898":[1572]},"rows":["pronunciation-18/Undisclose#1"]}]}
-{"key":"Undiscomfitted","text":["GCIDE"]}
+{"key":"Undiscomfited","text":["GCIDE"]}
 {"key":"Undiscordant","text":["GCIDE"]}
 {"key":"Undiscording","text":["GCIDE"]}
 {"key":"Undiscouraged","text":["GCIDE"]}
@@ -93350,7 +93350,6 @@
 {"key":"Unelective","text":["GCIDE"]}
 {"key":"Unelegant","text":["1913 text"],"readIn":{"1895":[1572]},"pronunciations":[{"readIn":{"1895":[1572],"1898":[1572]},"rows":["pronunciation-18/Unelegant#1","pronunciation-third-reading/Unelegant#1"]}]}
 {"key":"Uneligible","text":["1913 text"],"readIn":{"1895":[1572]},"pronunciations":[{"readIn":{"1895":[1572],"1898":[1572]},"rows":["pronunciation-18/Uneligible#1"]}]}
-{"key":"Unelivened","text":["GCIDE"]}
 {"key":"Unelusive","text":["GCIDE"]}
 {"key":"Unembarrassed","text":["1913 text"],"readIn":{"1895":[1572]},"pronunciations":[{"readIn":{"1895":[1572],"1898":[1572]},"rows":["pronunciation-18/Unembarrassed#1"]}]}
 {"key":"Unembarrassment","text":["1913 text"],"readIn":{"1895":[1572]},"pronunciations":[{"readIn":{"1895":[1572],"1898":[1572]},"rows":["pronunciation-18/Unembarrassment#1"]}]}
@@ -93385,6 +93384,7 @@
 {"key":"Unenjoying","text":["GCIDE"]}
 {"key":"Unenlarged","text":["GCIDE"]}
 {"key":"Unenlightened","text":["GCIDE"]}
+{"key":"Unenlivened","text":["GCIDE"]}
 {"key":"Unenslaved","text":["GCIDE"]}
 {"key":"Unentangle","text":["1913 text"],"readIn":{"1895":[1572]},"pronunciations":[{"readIn":{"1895":[1572],"1898":[1572]},"rows":["pronunciation-18/Unentangle#1"]}]}
 {"key":"Unentangled","text":["GCIDE"]}
@@ -93568,7 +93568,7 @@
 {"key":"Unfixed","text":["GCIDE"]}
 {"key":"Unflagging","text":["GCIDE"]}
 {"key":"Unflanked","text":["GCIDE"]}
-{"key":"Unflatterd","text":["GCIDE"]}
+{"key":"Unflattered","text":["GCIDE"]}
 {"key":"Unflattering","text":["GCIDE"]}
 {"key":"Unfledged","text":["1913 text"],"readIn":{"1895":[1573]},"pronunciations":[{"readIn":{"1895":[1573],"1898":[1573]},"rows":["pronunciation-18/Unfledged#1"]}]}
 {"key":"Unflesh","text":["1913 text"],"readIn":{"1895":[1573]},"pronunciations":[{"readIn":{"1895":[1573],"1898":[1573]},"rows":["pronunciation-18/Unflesh#1"]}],"corrections":[{"readIn":{"1895":[1573],"1898":[1573]},"rows":["page-reading-18/Unflesh-c36ec260b1"]}]}
@@ -93834,7 +93834,6 @@
 {"key":"Unhesitating","text":["GCIDE"]}
 {"key":"Unhewed","text":["GCIDE"]}
 {"key":"Unhewn","text":["GCIDE"]}
-{"key":"Unhhurtful","text":["GCIDE"]}
 {"key":"Unhidden","text":["GCIDE"]}
 {"key":"Unhide","text":["1913 text"],"readIn":{"1895":[1574]},"pronunciations":[{"readIn":{"1895":[1574],"1898":[1574]},"rows":["pronunciation-18/Unhide#1"]}]}
 {"key":"Unhigh","text":["GCIDE"]}
@@ -93872,6 +93871,7 @@
 {"key":"Unhumbled","text":["GCIDE"]}
 {"key":"Unhung","text":["GCIDE"]}
 {"key":"Unhurt","text":["GCIDE"]}
+{"key":"Unhurtful","text":["GCIDE"]}
 {"key":"Unhurting","text":["GCIDE"]}
 {"key":"Unhusbanded","text":["GCIDE"]}
 {"key":"Unhushed","text":["GCIDE"]}
@@ -93938,7 +93938,7 @@
 {"key":"Unimmortal","text":["GCIDE"]}
 {"key":"Unimmured","text":["GCIDE"]}
 {"key":"Unimpairable","text":["1913 text"],"readIn":{"1895":[1575]},"pronunciations":[{"readIn":{"1895":[1575],"1898":[1575]},"rows":["pronunciation-18/Unimpairable#1"]}]}
-{"key":"Unimpared","text":["GCIDE"]}
+{"key":"Unimpaired","text":["GCIDE"]}
 {"key":"Unimparted","text":["GCIDE"]}
 {"key":"Unimpassioned","text":["GCIDE"]}
 {"key":"Unimpeachable","text":["1913 text"],"readIn":{"1895":[1575]},"pronunciations":[{"readIn":{"1895":[1575],"1898":[1575]},"rows":["pronunciation-18/Unimpeachable#1"]}]}
@@ -94510,7 +94510,7 @@
 {"key":"Unpatient","text":["1913 text"],"readIn":{"1895":[1579]},"pronunciations":[{"readIn":{"1895":[1579],"1898":[1579]},"rows":["pronunciation-18/Unpatient#1"]}]}
 {"key":"Unpatriotic","text":["GCIDE"]}
 {"key":"Unpatronized","text":["GCIDE"]}
-{"key":"Unpatterened","text":["GCIDE"]}
+{"key":"Unpatterned","text":["GCIDE"]}
 {"key":"Unpaved","text":["1913 text"],"readIn":{"1895":[1579]},"pronunciations":[{"readIn":{"1895":[1579],"1898":[1579]},"rows":["pronunciation-18/Unpaved#1"]}]}
 {"key":"Unpawned","text":["GCIDE"]}
 {"key":"Unpay","text":["1913 text"],"readIn":{"1895":[1579]},"pronunciations":[{"readIn":{"1895":[1579],"1898":[1579]},"rows":["pronunciation-18/Unpay#1"]}]}
@@ -95246,7 +95246,7 @@
 {"key":"Unsolemn","text":["GCIDE"]}
 {"key":"Unsolemnize","text":["1913 text"],"readIn":{"1895":[1581]},"pronunciations":[{"readIn":{"1895":[1581],"1898":[1581]},"rows":["pronunciation-18/Unsolemnize#1"]}]}
 {"key":"Unsolicited","text":["GCIDE"]}
-{"key":"Unsoliciutous","text":["GCIDE"]}
+{"key":"Unsolicitous","text":["GCIDE"]}
 {"key":"Unsolid","text":["GCIDE"]}
 {"key":"Unsolvable","text":["GCIDE"]}
 {"key":"Unsolved","text":["GCIDE"]}
@@ -95578,7 +95578,7 @@
 {"key":"Untried","text":["GCIDE"]}
 {"key":"Untrifling","text":["GCIDE"]}
 {"key":"Untrimmed","text":["GCIDE"]}
-{"key":"Untrimphant","text":["GCIDE"]}
+{"key":"Untriumphant","text":["GCIDE"]}
 {"key":"Untrod","text":["GCIDE"]}
 {"key":"Untrodden","text":["GCIDE"]}
 {"key":"Untrolled","text":["GCIDE"]}
@@ -95598,7 +95598,7 @@
 {"key":"Untruth","text":["1913 text"],"readIn":{"1895":[1582]},"pronunciations":[{"readIn":{"1895":[1582],"1898":[1582]},"rows":["pronunciation-18/Untruth#1"]}],"corrections":[{"readIn":{"1895":[1582],"1898":[1582]},"rows":["page-reading-18/Untruth-99508db0c9"]}]}
 {"key":"Untruthful","text":["1913 text"],"readIn":{"1895":[1582]},"pronunciations":[{"readIn":{"1895":[1582],"1898":[1582]},"rows":["pronunciation-18/Untruthful#1"]}]}
 {"key":"Untuck","text":["1913 text"],"readIn":{"1895":[1582]},"pronunciations":[{"readIn":{"1895":[1582],"1898":[1582]},"rows":["pronunciation-18/Untuck#1"]}]}
-{"key":"Untumultous","text":["GCIDE"]}
+{"key":"Untumultuous","text":["GCIDE"]}
 {"key":"Untunable","text":["GCIDE"]}
 {"key":"Untune","text":["1913 text"],"readIn":{"1895":[1582]},"pronunciations":[{"readIn":{"1895":[1582],"1898":[1582]},"rows":["pronunciation-18/Untune#1"]}]}
 {"key":"Untuned","text":["GCIDE"]}

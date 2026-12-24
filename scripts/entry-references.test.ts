@@ -41,9 +41,9 @@ describe('reference href punctuation', () => {
     expect(entryReferenceSlug('Messrs.', references.resolve)).toBe('messrs.');
     expect(references.resolve('dot.')).toBe('Dot.');
   });
-  test('respects ambiguity and preserves unresolved references', () => {
-    expect(entryReferenceSlug('Shared.', references.resolve)).toBe('shared.');
-    expect(entryReferenceSlug('Absent.', references.resolve)).toBe('absent.');
+  test('gives no target for ambiguous and absent references', () => {
+    expect(entryReferenceSlug('Shared.', references.resolve)).toBeUndefined();
+    expect(entryReferenceSlug('Absent.', references.resolve)).toBeUndefined();
     expect(entryReferenceSlug('Clear.', references.resolve)).toBe('clear');
   });
   test('retains source sense handling and does not rewrite undotted links', () => {
@@ -91,16 +91,19 @@ describe('references spelled differently from their entry', () => {
     ['oid', '/entry/-oid'],
     ['Anti-', '/entry/anti'],
     ['Ward', '/entry/ward'],
-    ['n-', '/entry/n-'],
-    ['-saw', '/entry/-saw'],
+    ['Wards', '/entry/ward'],
     ['Breast wheel', '/entry/breastwheel'],
     ['V-hook', '/entry/v_hook'],
-    ['Some-time', '/entry/some-time'],
     ['Fête', '/entry/fete'],
     ['Pinon', '/entry/piñon'],
   ])('%s links to %s', (text, href) => {
     expect(preprocess(`See <div class="er">${text}</div>.`, spellingReferences.resolve)).toContain(
       `href="${href}"`
+    );
+  });
+  test.each(['n-', '-saw', 'Some-time'])('%s matches no entry and is plain text', (text) => {
+    expect(preprocess(`<div class="er">${text}</div>`, spellingReferences.resolve)).toBe(
+      `<span class="er">${text}</span>`
     );
   });
 });
@@ -200,7 +203,7 @@ describe('explicit grammatical reference targets', () => {
 
   test('lets a part of speech pick between entries that share a headword', () => {
     expect(qualifiedReferences.resolve('metabola')).toBeUndefined();
-    expect(entryReferenceSlug('Metabola', qualifiedReferences.resolve)).toBe('metabola');
+    expect(entryReferenceSlug('Metabola', qualifiedReferences.resolve)).toBeUndefined();
     expect(entryReferenceSlug('Metabola', qualifiedReferences.resolve, 'noun')).toBe('metabole');
     expect(
       preprocess(
@@ -214,7 +217,7 @@ describe('explicit grammatical reference targets', () => {
     expect(entryReferenceSlug('Shared', qualifiedReferences.resolve, 'adjective')).toBe('shared');
     expect(entryReferenceSlug('Same', qualifiedReferences.resolve, 'adjective')).toBe('same');
     expect(entryReferenceSlug('Body', qualifiedReferences.resolve, 'verb')).toBe('body');
-    expect(entryReferenceSlug('Missing', qualifiedReferences.resolve, 'adjective')).toBe('missing');
+    expect(entryReferenceSlug('Missing', qualifiedReferences.resolve, 'adjective')).toBeUndefined();
   });
 
   test('does not assign an interleaved headword another headword’s label', () => {
