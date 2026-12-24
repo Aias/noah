@@ -20,6 +20,9 @@ export const PICTURE = '\uF002';
 /** Where a word may be divided. Written only where the word first appears in a chunk. */
 export const SYLLABLE = '\u00AD';
 
+/** A space where a line may not break. */
+export const TIE = '\u00A0';
+
 export interface ChunkSummary {
   /** Filing key of the first entry. */
   first: string;

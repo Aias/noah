@@ -2,6 +2,7 @@ import { filingKey, type ChunkSummary } from './format';
 import {
   CAPTION_SIZE,
   FONT_SIZE,
+  INDENT,
   layOutPage,
   pageGrid,
   type Cursor,
@@ -21,7 +22,7 @@ export class Pages {
   private grid: Grid;
   private chunks: Array<Chunk | undefined> = [];
   private loading = new Map<number, Promise<void>>();
-  private start: Cursor = { chunk: 0, token: 0, offset: 0, waiting: [] };
+  private start: Cursor = { chunk: 0, word: 0, offset: 0, waiting: [] };
   private next = this.start;
   private visits = 0;
   private stopped = new AbortController();
@@ -33,7 +34,7 @@ export class Pages {
   ) {
     const { fontFamily } = getComputedStyle(scroller);
     this.captions = new Typesetter(fontFamily, CAPTION_SIZE);
-    this.typesetter = new Typesetter(fontFamily, FONT_SIZE, this.captions);
+    this.typesetter = new Typesetter(fontFamily, FONT_SIZE, INDENT, this.captions);
     this.grid = this.measureGrid();
     const { signal } = this.stopped;
     scroller.addEventListener('scroll', () => void this.fill(), { signal, passive: true });
@@ -79,7 +80,7 @@ export class Pages {
     let entry = text.slugs.indexOf(slug);
     if (entry < 0) entry = text.slugs.findIndex((other) => filingKey(other) >= key);
     if (entry < 0) entry = text.slugs.length - 1;
-    this.show({ chunk, token: text.entries[entry], offset: 0, waiting: [] });
+    this.show({ chunk, word: text.entries[entry], offset: 0, waiting: [] });
   }
 
   private show(start: Cursor): void {
@@ -118,11 +119,11 @@ export class Pages {
   }
 
   /** The entry that a place in the text belongs to. */
-  private wordAt({ chunk, token }: Cursor, offset = 0): string {
-    const before = token + offset < 0;
+  private wordAt({ chunk, word }: Cursor, offset = 0): string {
+    const before = word + offset < 0;
     const text = this.chunks[before ? chunk - 1 : chunk];
     if (!text) return '';
-    const entry = before ? text.slugs.length - 1 : lastAtOrBefore(text.entries, token + offset);
+    const entry = before ? text.slugs.length - 1 : lastAtOrBefore(text.entries, word + offset);
     return text.slugs[entry].replace(/_/g, ' ');
   }
 }

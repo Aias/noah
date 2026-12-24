@@ -1,4 +1,5 @@
 import type { DictionaryEntry } from '../app/lib/types';
+import { DivisionRules } from './division-rules';
 
 const FEWEST_BEFORE = 2;
 const FEWEST_AFTER = 3;
@@ -14,10 +15,12 @@ const ENDINGS = [
   ['ly', true],
   ['ness', true],
 ] as const;
+const UNMARKED_WORD = /^[a-zæœàâäçèéêëîïñôöùûü]{5,}$/;
 
-/** Divides words at the syllables that the dictionary marks in its own headwords. */
+/** Divides words at the syllables that the dictionary marks in its headwords, or by their rules. */
 export class Syllables {
   private breaks = new Map<string, number[]>();
+  private rules?: DivisionRules;
 
   add(entry: DictionaryEntry): void {
     const spellings = new Set(entry.key.toLowerCase().split(/[\s/,]+/));
@@ -49,7 +52,9 @@ export class Syllables {
       const breaks = this.breaks.get(stem) ?? this.breaks.get(`${stem}e`);
       if (breaks) return divides ? [...breaks, stem.length] : breaks;
     }
-    return [];
+    if (!UNMARKED_WORD.test(word)) return [];
+    this.rules ??= new DivisionRules(this.breaks);
+    return this.rules.divide(word);
   }
 
   /** The text with `mark` wherever one of its words may be divided. */

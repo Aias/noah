@@ -2,6 +2,7 @@ import {
   escapeHtml,
   startsParagraph,
   type Chunk,
+  type Line,
   type Picture,
   type Position,
   type Typesetter,
@@ -9,6 +10,8 @@ import {
 
 export const FONT_SIZE = 13;
 export const CAPTION_SIZE = 11;
+/** Space before each headword, as in the printed book. */
+export const INDENT = 13;
 const LINE_HEIGHT = 16;
 /** Space above each headword. */
 const ENTRY_GAP = 4;
@@ -25,8 +28,6 @@ const SMALLEST_PICTURE_SCALE = 0.5;
 const PICTURE_GAP = 12;
 const NARROWEST_CAPTION = 96;
 const NARROWEST_TEXT = 136;
-/** Lines that would need wider gaps than this between words end where their text ends. */
-const WIDEST_SLACK = 11;
 
 export interface Grid {
   height: number;
@@ -66,7 +67,9 @@ function placePicture(picture: Picture, captions: Typesetter, grid: Grid): Place
       ? besideText
       : Math.min(scaled, grid.columnWidth);
   const captionWidth = Math.max(width, NARROWEST_CAPTION);
-  const caption = captions.lines(picture.caption, captionWidth);
+  const caption = picture.caption.words.length
+    ? captions.lines(picture.caption, { word: 0, offset: 0 }, captionWidth)
+    : [];
   const captionHeight = caption.length * CAPTION_LINE_HEIGHT;
   const tallest = grid.columnHeight - captionHeight - LINE_HEIGHT;
   width = Math.min(width, (tallest * picture.width) / picture.height);
@@ -76,7 +79,12 @@ function placePicture(picture: Picture, captions: Typesetter, grid: Grid): Place
     html:
       `<img class="dark:opacity-85 dark:invert" src="${picture.file}" alt="${escapeHtml(picture.description)}" width="${Math.round(width)}" height="${Math.round(height)}">` +
       (caption.length
-        ? `<figcaption>${caption.map((line) => `<div>${line}</div>`).join('')}</figcaption>`
+        ? `<figcaption>${caption
+            .map(
+              (line) =>
+                `<div style="word-spacing:${Math.min(0, line.spacing)}px">${captions.html(picture.caption, line)}</div>`
+            )
+            .join('')}</figcaption>`
         : ''),
     width: captionWidth,
     rows,
@@ -96,7 +104,8 @@ export function layOutPage(
   typesetter: Typesetter,
   captions: Typesetter
 ): { columns: string[]; next: Cursor } {
-  let { chunk, token, offset } = cursor;
+  let { chunk, word, offset } = cursor;
+  let lines: Line[] = [];
   const waiting = cursor.waiting.map((picture) => placePicture(picture, captions, grid));
   const pictures = [...cursor.waiting];
   const columns: string[] = [];
@@ -122,34 +131,42 @@ export function layOutPage(
         html += `<figure class="beside" style="width:${picture.width}px;height:${picture.rows}lh">${picture.html}</figure>`;
         beside = picture.width + PICTURE_GAP;
         besideUntil = y + height;
+        lines = [];
       }
       const text = chunks[chunk];
       if (!text) break;
-      const start = { token, offset };
+      const start = { word, offset };
       const gap = y && startsParagraph(text, start) ? ENTRY_GAP : 0;
       if (y + gap + LINE_HEIGHT > grid.columnHeight) {
         lineHeight += (grid.columnHeight - y) / rows;
         break;
       }
       y += gap;
-      const width = grid.columnWidth - (y < besideUntil ? beside : 0);
-      const { end, slack } = typesetter.line(text, start, width);
-      const spacing = slack <= WIDEST_SLACK ? `;word-spacing:${slack.toFixed(3)}px` : '';
-      html += `<div style="margin-top:${gap}px${spacing}">${typesetter.html(text, start, end)}</div>`;
-      for (; token < end.token; token++)
-        for (const passed of text.pictures.get(token) ?? []) {
+      if (!lines.length)
+        lines = typesetter.lines(
+          text,
+          start,
+          grid.columnWidth,
+          Math.max(0, Math.ceil((besideUntil - y) / LINE_HEIGHT)),
+          grid.columnWidth - beside
+        );
+      const [line, ...rest] = lines;
+      lines = rest;
+      html += `<div style="margin:${gap}px 0 0 ${line.indent}px;word-spacing:${line.spacing}px">${typesetter.html(text, line)}</div>`;
+      for (; word < line.end.word; word++)
+        for (const passed of text.pictures.get(word) ?? []) {
           pictures.push(passed);
           waiting.push(placePicture(passed, captions, grid));
         }
-      ({ offset } = end);
-      if (token === text.tokens.length) {
+      ({ offset } = line.end);
+      if (word === text.words.length) {
         chunk++;
-        token = 0;
+        word = 0;
       }
       rows++;
       y += LINE_HEIGHT;
     }
     columns.push(`<div style="line-height:${lineHeight}px">${html}</div>`);
   }
-  return { columns, next: { chunk, token, offset, waiting: pictures } };
+  return { columns, next: { chunk, word, offset, waiting: pictures } };
 }

@@ -14,6 +14,7 @@ import {
   SUBSCRIPT,
   SUPERSCRIPT,
   SYLLABLE,
+  TIE,
 } from '../app/all/format';
 import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
 import { Syllables } from './syllables';
@@ -46,7 +47,7 @@ class EntryText {
   private style = 0;
 
   add(value: string, style: number): void {
-    const words = value.replace(/\s+/g, ' ');
+    const words = value.replace(/[^\S\u00A0]+/g, ' ');
     if (!words) return;
     if (this.style !== style) {
       this.text += String.fromCharCode(STYLE_BASE + style);
@@ -141,7 +142,7 @@ function addContent(text: EntryText, blocks: ReadonlyArray<LexicalBlock>): void 
       case 'sense':
         text.add(' ', 0);
         text.add(block.number, BOLD | (block.numberLater ? LATER : 0));
-        text.add(' ', 0);
+        text.add(TIE, 0);
         addContent(text, block.content);
         break;
       case 'compound': {
@@ -189,14 +190,17 @@ export function entryText(entry: DictionaryEntry): string {
     ENTRY +
     entry.slug +
     ENTRY +
-    text.text.replace(/ (?=[\uE000-\uF000]* )/g, '').replace(/ (?=[\uE000-\uE0FF]*[,.;:])/g, '')
+    text.text
+      .replace(/☞ /g, `☞${TIE}`)
+      .replace(/ (?=[\uE000-\uF000]* )/g, '')
+      .replace(/ (?=[\uE000-\uE0FF]*[,.;:])/g, '')
   );
 }
 
 function markSyllables(text: string, syllables: Syllables): string {
   const seen = new Set<string>();
   return text.replace(
-    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[^ \n\uE000-\uF002]+/g,
+    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[^ \n\u00A0\uE000-\uF002]+/g,
     (part) => {
       if (/^[\uF000-\uF002]/.test(part) || seen.has(part)) return part;
       seen.add(part);
