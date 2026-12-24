@@ -139,6 +139,24 @@ test('keeps the Abominator definition and attribution separate from Abomination'
   expect(cheerio.load(entrySource('Abomination'))('.au').text()).not.toContain('Sir W. Scott.');
 });
 
+test('only ditto marks, codes, proportions and an open date have a space inside their marks', () => {
+  const inside =
+    /(?:“|&#x201C;|[([])(?:<(?!br|img)[^>]*>)* | (?:<\/[^>]+>)*(?:”|&#x201D;|[)\]])|(?<![\s.>]\.) (?:<\/[^>]+>)*[,;:!?]/;
+  expect([...source].filter(([, html]) => inside.test(html)).map(([key]) => key)).toEqual([
+    'Continued',
+    'Geusdism',
+    'Inverse',
+    'Jewish calendar',
+    "Mendel's law",
+    'Morse code',
+    'Point',
+    'Query',
+    'Reciprocal',
+    'SOS',
+    'Sesquitertianal',
+  ]);
+});
+
 test('stores each entry on its own line in key order', () => {
   expect(readFileSync(SOURCE_FILE, 'utf8')).toBe(serializeDictionarySource(source));
 });

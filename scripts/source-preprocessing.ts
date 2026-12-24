@@ -263,9 +263,7 @@ export function loadPreprocessedDocument(
         const previous = node.prev;
         if (previous && isElement(previous) && /\p{L}$/u.test($(previous).text()))
           node.data = node.data.replace(/^\{\d+\}/, '');
-        node.data = node.data
-          .replace(/(?<=\p{L})\{\d+\}/gu, '')
-          .replace(/(?<!\.)[ \t]+([,;:!?)]|\.(?![\s.]*\.|\d))/g, '$1');
+        node.data = node.data.replace(/(?<=\p{L})\{\d+\}/gu, '');
       }
     });
   $('.pr[data-full]').each((_, node) => {
