@@ -1,3 +1,4 @@
+import { getWordAtPoint, lookupWord } from '~/components/hover-links';
 import { filingKey, type ChunkSummary } from './format';
 import {
   CAPTION_SIZE,
@@ -12,6 +13,7 @@ import {
   type Spot,
 } from './layout-page';
 import { pixelsPerRem, Typesetter, type Chunk } from './text';
+import { fadeIn, fadeOut } from './transition';
 
 /** The page in view and those drawn beside it, in the order in which they are laid out. */
 const DRAWN = [0, 1, -1, 2, -2];
@@ -21,10 +23,38 @@ const LONGEST_WALK = 8;
 const AREA_PER_CHARACTER = 0.4;
 /** Chrome misplaces text more than 2^24 device pixels down, and phones have up to 4 for each pixel. */
 const TALLEST_TRACK = 4_000_000;
-/** Milliseconds in which the page in view fades into the one that a click opens. */
-const FADE = 120;
 /** Pages to scroll through on each side where the track is too short for all of them. */
 const ROOM = 100;
+/** Milliseconds that the pointer stays on a word before its page is laid out. */
+const REST = 50;
+
+interface Page {
+  start: Cursor;
+  /** The entry that the page was opened for. */
+  place: Cursor;
+}
+
+/** A word and the line that it stands on. */
+interface Hovered {
+  word: string;
+  line: Element;
+}
+
+function lineOf(target: EventTarget | null): Element | undefined {
+  const line = target instanceof Element && target.closest('section > div > div > div > *');
+  return line || undefined;
+}
+
+function spotOf(line: Element): Spot {
+  const lines = line.parentElement;
+  const column = lines?.parentElement;
+  return {
+    column: Array.from(column?.parentElement?.children ?? []).findIndex((item) => item === column),
+    top:
+      (line.getBoundingClientRect().top - (lines?.getBoundingClientRect().top ?? 0)) /
+      pixelsPerRem(),
+  };
+}
 
 function lastAtOrBefore(sorted: ReadonlyArray<number>, value: number): number {
   const after = sorted.findIndex((item) => item > value);
@@ -57,18 +87,27 @@ export class Pages {
   private track = document.createElement('div');
   /** An empty box for each page on the track, where scrolling can stop before the page is drawn. */
   private stops = document.createElement('div');
-  /** The page that was in view, shown over the others until the one that replaces it is drawn. */
-  private cover?: HTMLElement;
+  /** The pages that were in view, until the one that takes their place is drawn. */
+  private leaving: HTMLElement[] = [];
+  private hiding: Animation[] = [];
+  /** When the page that was in view began to leave. */
+  private left = 0;
+  /** Lasts until the page in view has arrived. */
+  private settling?: Promise<unknown>;
   /** The word that starts the page after a resize. */
   private place: Cursor = { chunk: 0, word: 0, offset: 0, waiting: [] };
   /** The entry whose headword is marked. */
   private opened?: Cursor;
   /** Where the page in view started, and its words, for each entry of the browser's history. */
-  private visited = new Map<string, { start: Cursor; place: Cursor; opened?: Cursor }>();
+  private visited = new Map<string, Page & { opened?: Cursor }>();
   private entry = '';
   private visits = 0;
   /** The line that the reader clicked. */
-  private clicked?: Spot;
+  private clicked?: Element;
+  private hovered?: Hovered;
+  private resting = 0;
+  /** The page for the word under the pointer. */
+  private prepared?: { slug: string; line: Element; page: Promise<Page> };
   private scrolling = false;
   private frame = 0;
   private stopped = new AbortController();
@@ -92,11 +131,13 @@ export class Pages {
     this.measure();
     this.track.className = 'relative';
     this.stops.className = 'stops';
+    this.track.append(this.stops);
     scroller.append(this.track);
     const { signal } = this.stopped;
     scroller.addEventListener('scroll', () => this.scroll(true), { signal, passive: true });
     scroller.addEventListener('scrollend', () => this.scroll(false), { signal });
-    scroller.addEventListener('click', ({ target }) => this.click(target), { signal });
+    scroller.addEventListener('pointermove', (event) => this.hover(event), { signal });
+    scroller.addEventListener('click', ({ target }) => (this.clicked = lineOf(target)), { signal });
     addEventListener('popstate', () => void this.open(), { signal });
     this.resizing = new ResizeObserver(() => {
       if (this.measure()) this.show(this.place);
@@ -111,8 +152,10 @@ export class Pages {
 
   destroy(): void {
     this.stopped.abort();
+    this.visits++;
     this.resizing.disconnect();
     cancelAnimationFrame(this.frame);
+    clearTimeout(this.resting);
     this.rem.remove();
     this.track.remove();
   }
@@ -172,7 +215,9 @@ export class Pages {
     this.height = this.scroller.clientHeight;
     this.track.style.setProperty('--page-height', `${this.height}px`);
     this.grid = pageGrid(this.scroller.clientWidth / rem, this.height / rem);
-    return height !== this.height || grid.columnWidth !== this.grid.columnWidth;
+    const changed = height !== this.height || grid.columnWidth !== this.grid.columnWidth;
+    if (changed) this.prepared = undefined;
+    return changed;
   }
 
   /** Starts a page with a place in the text and forgets the others. */
@@ -182,32 +227,47 @@ export class Pages {
     this.lowest = this.anchor = this.current;
     this.total = 0;
     this.clear();
+    const { scrollTop } = this.scroller;
     this.number();
+    const shift = this.scroller.scrollTop - scrollTop;
+    for (const { style } of this.leaving) style.top = `${parseFloat(style.top) + shift}px`;
     this.draw();
   }
 
   private clear(): void {
+    for (const { element } of this.drawn.values()) element.remove();
     this.drawn.clear();
-    this.track.replaceChildren(...(this.cover ? [this.cover] : []), this.stops);
   }
 
-  /** Leaves the page in view where it is while the pages below it are replaced. */
-  private keepInView(): void {
+  /** Starts to hide the page in view, and forgets it. */
+  private leave(): void {
     if (!this.drawn.get(this.current)?.complete) return;
-    this.cover = document.createElement('div');
-    this.cover.className = 'cover';
-    for (const [number, { element }] of this.drawn) {
-      element.style.top = `${number * this.height - this.scroller.scrollTop}px`;
-      this.cover.append(element);
-    }
+    const { scrollTop } = this.scroller;
+    for (const [number, { element }] of this.drawn)
+      if (Math.abs(number * this.height - scrollTop) < this.height) {
+        this.leaving.push(element);
+        this.drawn.delete(number);
+      }
+    this.starts = [];
+    this.clear();
+    this.hiding = this.leaving.flatMap(fadeOut);
+    this.left = performance.now();
   }
 
-  private uncover(): void {
-    const { cover } = this;
-    this.cover = undefined;
-    cover
-      ?.animate({ opacity: 0 }, { duration: FADE, easing: 'ease-out', fill: 'forwards' })
-      .addEventListener('finish', () => cover.remove());
+  /** Reveals the page that takes the place of the one that left. */
+  private arrive(page: HTMLElement): void {
+    const { leaving, hiding, left } = this;
+    if (!leaving.length) return;
+    this.leaving = [];
+    const animations = [...hiding, ...fadeIn(page, performance.now() - left)];
+    const settling = Promise.allSettled(animations.map(({ finished }) => finished));
+    this.settling = settling;
+    void settling.then(() => {
+      for (const element of leaving) element.remove();
+      if (this.settling !== settling) return;
+      this.settling = undefined;
+      this.schedule();
+    });
   }
 
   /** How many pages some characters fill, or fewer if the track would be too tall. */
@@ -244,7 +304,9 @@ export class Pages {
     this.total = total;
     this.drawn = new Map([...this.drawn].map(([number, drawn]) => [number + shift, drawn]));
     for (const [number, { element }] of this.drawn) element.style.top = `${number * this.height}px`;
-    this.stops.innerHTML = '<div></div>'.repeat(total);
+    const { children } = this.stops;
+    while (children.length > total) children[total].remove();
+    this.stops.insertAdjacentHTML('beforeend', '<div></div>'.repeat(total - children.length));
     this.scroller.scrollTop = page * this.height;
   }
 
@@ -262,7 +324,8 @@ export class Pages {
     if (!this.has(next.chunk)) return undefined;
     if (number === this.highest) this.starts.push(next);
     const words = new Set([this.wordAt(start), this.wordAt(next, -1)]);
-    return `${this.head(words)}<div>${columns.join('')}</div>`;
+    const divs = columns.map((column) => `<div>${column}</div>`);
+    return `${this.head(words)}<div>${divs.join('')}</div>`;
   }
 
   private head(words: Iterable<string>): string {
@@ -341,7 +404,7 @@ export class Pages {
   /** Lays out the page that the reader needs most, and leaves the next one for the next frame. */
   private draw(): void {
     if (!this.starts.length) return;
-    if (this.drawn.get(this.current)?.complete && !this.scrolling) this.arrive();
+    if (this.drawn.get(this.current)?.complete && !this.scrolling) this.updateAddress();
     const { current, drawn } = this;
     const isLost = this.isFar(current) && !this.land(current);
     const numbers = DRAWN.map((step) => current + step).filter((number) => this.exists(number));
@@ -364,7 +427,7 @@ export class Pages {
         this.has(Math.min(this.index.length, this.starts[this.starts.length - 1].chunk + 1));
       return;
     }
-    if (!this.exists(number)) return;
+    if (!this.exists(number) || (this.settling && number !== current)) return;
     const html = this.layOut(number);
     if (!html) return;
     const page = drawn.get(number);
@@ -375,7 +438,7 @@ export class Pages {
         page.element
           .querySelector(`[data-start="${this.opened.chunk}-${this.opened.word}"] > *`)
           ?.setAttribute('aria-current', 'location');
-      if (number === current) this.uncover();
+      if (number === current) this.arrive(page.element);
     }
     this.schedule();
   }
@@ -394,7 +457,7 @@ export class Pages {
   // ─── The address ───────────────────────────────────────
 
   /** Puts the opened word in the address, or the first word on the page if it isn't in view. */
-  private arrive(): void {
+  private updateAddress(): void {
     this.guessed = false;
     this.number();
     const [start, end] = this.starts.slice(this.current - this.lowest);
@@ -421,14 +484,48 @@ export class Pages {
     return entries;
   }
 
-  private click(target: EventTarget | null): void {
-    const line = target instanceof Element && target.closest('section > div > div > *');
-    const column = line && line.parentElement;
-    if (!column) return;
-    this.clicked = {
-      column: Array.from(column.parentElement?.children ?? []).indexOf(column),
-      top: (line.getBoundingClientRect().top - column.getBoundingClientRect().top) / pixelsPerRem(),
-    };
+  /** Lays out the page for the word under the pointer, so that a click can show it at once. */
+  private hover({ target, clientX, clientY, pointerType }: PointerEvent): void {
+    const line = lineOf(target);
+    const hash = target instanceof Element ? target.closest('a')?.hash : undefined;
+    const word = hash ?? getWordAtPoint(clientX, clientY)?.word;
+    if (word === this.hovered?.word && line === this.hovered?.line) return;
+    const hovered = word && line && pointerType !== 'touch' ? { word, line } : undefined;
+    this.hovered = hovered;
+    clearTimeout(this.resting);
+    if (hovered) this.resting = window.setTimeout(() => void this.prepare(hovered), REST);
+  }
+
+  private async prepare(hovered: Hovered): Promise<void> {
+    const { word, line } = hovered;
+    const slug = word.startsWith('#') ? decodeURIComponent(word.slice(1)) : await lookupWord(word);
+    if (!slug || this.hovered !== hovered || this.scrolling || !this.starts.length) return;
+    if (this.prepared?.slug === slug && this.prepared.line === line) return;
+    const page = this.find(slug, line);
+    this.prepared = { slug, line, page };
+    await page.catch(() => (this.prepared = undefined));
+  }
+
+  /** Loads the page for an entry, which stands near a line of the page in view if one is given. */
+  private async find(slug: string, line?: Element): Promise<Page> {
+    const spot = line && spotOf(line);
+    const key = filingKey(slug);
+    const after = this.index.findIndex(({ first }) => first > key);
+    const chunk = Math.max(0, (after < 0 ? this.index.length : after) - 1);
+    await Promise.all([this.load(chunk), spot && chunk && this.load(chunk - 1)]);
+    const text = this.chunks[chunk];
+    if (!text) throw new Error(`Text ${chunk} did not load`);
+    let found = text.slugs.indexOf(slug);
+    if (found < 0) found = text.slugs.findIndex((other) => filingKey(other) >= key);
+    if (found < 0) found = text.slugs.length - 1;
+    const place = { chunk, word: text.entries[found], offset: 0, waiting: [] };
+    for (;;) {
+      const { chunks, grid, typesetter } = this;
+      const start = spot ? startOfPageAround(chunks, place, spot, grid, typesetter) : place;
+      const { next } = layOutPage(chunks, start, grid, typesetter);
+      if (chunks[next.chunk] || next.chunk === this.index.length) return { start, place };
+      await this.load(next.chunk);
+    }
   }
 
   /** Shows the word in the address, or the same page as before after Back and Forward. */
@@ -437,35 +534,20 @@ export class Pages {
     const entry = navigation.currentEntry?.key ?? '';
     const visited = entry === this.entry ? undefined : this.visited.get(entry);
     this.entry = entry;
-    const { clicked } = this;
-    this.clicked = undefined;
+    const { clicked, prepared } = this;
+    this.clicked = this.prepared = undefined;
+    this.leave();
     if (visited) {
       this.opened = visited.opened;
-      this.keepInView();
       this.show(visited.start, visited.place);
       return;
     }
     const slug = decodeURIComponent(location.hash.slice(1));
-    const key = filingKey(slug);
-    const after = this.index.findIndex(({ first }) => first > key);
-    const chunk = Math.max(0, (after < 0 ? this.index.length : after) - 1);
-    await Promise.all([this.load(chunk), clicked && chunk && this.load(chunk - 1)]);
-    const text = this.chunks[chunk];
-    if (!text || visit !== this.visits) return;
-    let found = text.slugs.indexOf(slug);
-    if (found < 0) found = text.slugs.findIndex((other) => filingKey(other) >= key);
-    if (found < 0) found = text.slugs.length - 1;
-    const place = { chunk, word: text.entries[found], offset: 0, waiting: [] };
-    let start: Cursor = place;
-    if (clicked)
-      for (;;) {
-        start = startOfPageAround(this.chunks, place, clicked, this.grid, this.typesetter);
-        if (this.chunks[start.chunk]) break;
-        await this.load(start.chunk);
-        if (visit !== this.visits) return;
-      }
-    this.opened = slug ? place : undefined;
-    this.keepInView();
-    this.show(start, place);
+    const isPrepared = prepared?.slug === slug && prepared.line === clicked;
+    if (!isPrepared) await Promise.all(this.hiding.map(({ ready }) => ready));
+    const page = await (isPrepared ? prepared.page : this.find(slug, clicked)).catch(() => null);
+    if (visit !== this.visits) return;
+    if (page) this.opened = slug ? page.place : undefined;
+    this.show(page?.start ?? this.place, page?.place);
   }
 }
