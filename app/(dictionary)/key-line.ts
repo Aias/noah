@@ -1,5 +1,3 @@
-import { typography } from './typography';
-
 /** The line at the foot of the printed pages, by the vowel or the consonants that it explains. */
 const GROUPS = [
   '<b>ā</b>le, sen<b>ā̍</b>te, c<b>â</b>re, <b>ă</b>m, <b>ä</b>rm, <b>ȧ</b>sk, fin<b><i>a</i></b>l, <b>a̤</b>ll;',
@@ -10,12 +8,13 @@ const GROUPS = [
   'f<b>o͞o</b>d, f<b>o͝o</b>t;  <b>ou</b>t, <b>oi</b>l;',
   '<b>ch</b>air;  <b>g</b>o;  si<b>ng</b>, i<b>ṉ</b>k;  <b>t͟h</b>en, <b>th</b>in;  bo<b>N</b>;  <b>zh</b> = <b>z</b> in azure.',
 ];
+/** Whether the printed pronunciation key stands at the foot of the pages. */
+export const SHOWS_KEY: boolean = false;
 /** Rems that a character of the line takes at most. */
 const CHARACTER = 0.32;
 
 /** The pages divide the line among them where it is too long for one, as in the printed book. */
 export function keyLine(page: number, width: number): string {
-  if (typography.key === 'Off') return '';
   const lines = [''];
   for (const group of GROUPS) {
     const longer = `${lines[lines.length - 1]}  ${group}`.trim();

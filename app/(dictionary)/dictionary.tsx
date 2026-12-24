@@ -6,7 +6,6 @@ import { useSlash } from '~/components/search-bar';
 import type { ChunkSummary } from './format';
 import { Pages } from './pages';
 import { SearchDialog } from './search-dialog';
-import { Tuner } from './tuner';
 
 async function openWord({ target, clientX, clientY }: MouseEvent): Promise<void> {
   if (target instanceof Element && target.closest('a')) return;
@@ -52,7 +51,6 @@ export function Dictionary({ chunks }: { chunks: ReadonlyArray<ChunkSummary> }) 
         />
       </HoverLinks>
       {isSearching && <SearchDialog onClose={() => setIsSearching(false)} />}
-      <Tuner />
     </div>
   );
 }

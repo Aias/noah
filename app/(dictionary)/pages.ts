@@ -1,6 +1,6 @@
 import { getWordAtPoint, lookupWord } from '~/components/hover-links';
 import { filingKey, type ChunkSummary } from './format';
-import { keyLine } from './key-line';
+import { keyLine, SHOWS_KEY } from './key-line';
 import {
   CAPTION_SIZE,
   FONT_SIZE,
@@ -121,9 +121,12 @@ export class Pages {
     private index: ReadonlyArray<ChunkSummary>
   ) {
     const { fontFamily } = getComputedStyle(scroller);
-    const createTypesetter = () =>
-      new Typesetter(fontFamily, FONT_SIZE, INDENT, new Typesetter(fontFamily, CAPTION_SIZE));
-    this.typesetter = createTypesetter();
+    this.typesetter = new Typesetter(
+      fontFamily,
+      FONT_SIZE,
+      INDENT,
+      new Typesetter(fontFamily, CAPTION_SIZE)
+    );
     for (const [i, { characters }] of index.entries())
       this.charactersBefore.push(this.charactersBefore[i] + characters);
     this.measure();
@@ -137,20 +140,6 @@ export class Pages {
     scroller.addEventListener('pointermove', (event) => this.hover(event), { signal });
     scroller.addEventListener('click', ({ target }) => (this.clicked = lineOf(target)), { signal });
     addEventListener('popstate', () => void this.open(), { signal });
-    addEventListener(
-      'typography',
-      () => {
-        this.typesetter = createTypesetter();
-        const { chunk, word } = this.place;
-        this.clicked = lineOf(this.track.querySelector(`[data-start="${chunk}-${word}"]`));
-        this.prepared = undefined;
-        this.chunks = [];
-        this.loading.clear();
-        this.measure();
-        void this.open();
-      },
-      { signal }
-    );
     this.resizing = new ResizeObserver(() => {
       if (this.measure()) this.show(this.place);
     });
@@ -337,7 +326,8 @@ export class Pages {
     if (number === this.highest) this.starts.push(next);
     const words = new Set([this.wordAt(start), this.wordAt(next, -1)]);
     const divs = columns.map((column) => `<div>${column}</div>`);
-    return `${this.head(words)}<div>${divs.join('')}</div>${keyLine(number, this.scroller.clientWidth / pixelsPerRem())}`;
+    const foot = SHOWS_KEY ? keyLine(number, this.scroller.clientWidth / pixelsPerRem()) : '';
+    return `${this.head(words)}<div>${divs.join('')}</div>${foot}`;
   }
 
   private head(words: Iterable<string>): string {

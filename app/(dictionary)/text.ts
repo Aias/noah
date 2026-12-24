@@ -23,7 +23,6 @@ import {
   TIE,
   VERSE,
 } from './format';
-import { EDGES, typography } from './typography';
 
 /** Where a line may break inside a word: after a hyphen or dash that follows a letter. */
 const AFTER_HYPHEN = /(?<=[\p{L}\p{M}\p{N}′][-–—/])(?=[^-–—/])/u;
@@ -115,6 +114,15 @@ type Before = 'space' | 'break' | 'tie' | 'nothing' | 'paragraph' | 'author';
 
 /** The rest of a paragraph stands after a quotation, without an indent. */
 type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note';
+
+/** The paragraphs that marks in the text start. */
+const STARTED_BY: Readonly<Record<string, Kind>> = {
+  [SENSE]: 'text',
+  [SYNONYMS]: 'text',
+  [NOTE]: 'note',
+  [QUOTATION]: 'quotation',
+  [END]: 'rest',
+};
 
 /** Whether all lines of a paragraph start at the edge that quotations and notes share. */
 function isInset(kind?: Kind): boolean {
@@ -214,7 +222,7 @@ function kindOf({ paragraphs }: Chunk, word: number): Kind | undefined {
 
 /** Whether the whole paragraph around a place is set small. */
 export function isSmall(chunk: Chunk, { word }: Position): boolean {
-  return typography.size === 'Smaller' && isInset(kindOf(chunk, word));
+  return isInset(kindOf(chunk, word));
 }
 
 export function escapeHtml(text: string): string {
@@ -310,20 +318,11 @@ export class Typesetter {
     const links = new Map<number, string>();
     const pictures = new Map<number, Picture[]>();
     const paragraphs = new Map<number, Kind>();
-    const isOwn = typography.quotations !== 'In the paragraph';
-    const starting: Record<string, Kind | undefined> = {
-      [SENSE]: typography.senses === 'New line' ? 'text' : undefined,
-      [SYNONYMS]: typography.compounds === 'Run on' ? undefined : 'text',
-      [NOTE]: isOwn ? 'note' : undefined,
-      [QUOTATION]: isOwn ? 'quotation' : undefined,
-      [END]: isOwn ? 'rest' : undefined,
-    };
     let style = 0;
     let slug = '';
     let before: Before = 'paragraph';
     let paragraph: { kind: Kind } = { kind: 'entry' };
     let paragraphStart = 0;
-    let inQuotation = false;
     /** First word of the author being read, or of the last one that ended the text. */
     let author = -1;
     let inAuthor = false;
@@ -364,20 +363,14 @@ export class Typesetter {
       } else if (first === AUTHOR) {
         inAuthor = !inAuthor;
         if (inAuthor) {
-          if (typography.authors === 'Right edge' && author < 0) author = words.length;
+          if (author < 0) author = words.length;
           if (before !== 'paragraph') before = 'space';
         }
       } else if (first === VERSE) {
-        if (isOwn) {
-          paragraphs.set(paragraphStart, 'verse');
-          start('verse');
-        } else before = 'space';
+        paragraphs.set(paragraphStart, 'verse');
+        start('verse');
       } else if (first === COMPOUND) {
-        if (
-          typography.compounds === 'New line' ||
-          (typography.compounds === 'One paragraph' && !inCompounds)
-        )
-          start('text');
+        if (!inCompounds) start('text');
         else if (before !== 'paragraph') {
           befores.push('space');
           words.push(this.word('—', 0));
@@ -385,13 +378,9 @@ export class Typesetter {
           author = -1;
         }
         inCompounds = true;
-      } else if (first in starting) {
-        const next = starting[first];
-        if (next) start(next);
-        else before = 'space';
+      } else if (first in STARTED_BY) {
+        start(STARTED_BY[first]);
         if (first !== QUOTATION && first !== END) inCompounds = false;
-        if (first === QUOTATION) inQuotation = true;
-        else if (first === END) inQuotation = false;
       } else if (first === LINK) slug = part.slice(1, -1);
       else if (first === ENTRY) {
         slugs.push(part.slice(1, -1));
@@ -418,10 +407,7 @@ export class Typesetter {
           paragraphStart = words.length;
           paragraphs.set(paragraphStart, paragraph.kind);
         }
-        let set = style;
-        if (inQuotation && typography.quotationType === 'Upright')
-          set = inAuthor ? style | ITALIC : style & MUTED ? style & ~ITALIC : style;
-        if (typography.size === 'Smaller' && (inAuthor || isInset(paragraph.kind))) set |= SMALL;
+        const set = inAuthor || isInset(paragraph.kind) ? style | SMALL : style;
         for (const segment of part.split(AFTER_HYPHEN)) {
           if (slug) links.set(words.length, slug);
           words.push(this.word(segment, set));
@@ -452,8 +438,7 @@ export class Typesetter {
   /** Rems from the edge of the column to a line of the paragraph that a word belongs to. */
   private indentOf(chunk: Chunk, word: number, isFirstLine: boolean): number {
     const kind = kindOf(chunk, word);
-    if (isInset(kind))
-      return this.indent * (EDGES[typography.edge] + Number(kind === 'verse' && !isFirstLine));
+    if (isInset(kind)) return this.indent * (kind === 'verse' && !isFirstLine ? 2 : 1);
     return isFirstLine && kind !== 'rest' ? this.indent : 0;
   }
 

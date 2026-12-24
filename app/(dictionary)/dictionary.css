@@ -73,23 +73,7 @@
     line-height: calc(0.875rem + var(--leading));
   }
 
-  &[data-added='Gray box'] .added {
-    border-radius: calc(var(--radius) - 4px);
-    background: var(--muted);
-    color: var(--muted-foreground);
-  }
-
-  &[data-added='Lighter'] .added {
-    color: color-mix(in oklab, var(--muted-foreground) 78%, var(--background));
-  }
-
-  &[data-added='Dotted line'] .added {
-    text-decoration: underline dotted var(--muted-foreground);
-    text-decoration-thickness: 0.0625em;
-    text-underline-offset: 0.2em;
-  }
-
-  &[data-added='Line in the margin'] header + div > div > div > div:has(.added) {
+  & header + div > div > div > div:has(.added) {
     position: relative;
 
     &::before {

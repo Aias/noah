@@ -1,3 +1,4 @@
+import { SHOWS_KEY } from './key-line';
 import {
   escapeHtml,
   isSmall,
@@ -9,7 +10,6 @@ import {
   type Position,
   type Typesetter,
 } from './text';
-import { typography } from './typography';
 
 /** Sizes in rems. */
 export const FONT_SIZE = 0.8125;
@@ -78,10 +78,7 @@ export function pageGrid(windowWidth: number, windowHeight: number): Grid {
   return {
     columns,
     columnWidth: (width - (columns - 1) * COLUMN_GAP) / columns,
-    columnHeight: Math.max(
-      LINE_HEIGHT,
-      windowHeight - HEAD - (typography.key === 'On' ? FOOT : MARGIN)
-    ),
+    columnHeight: Math.max(LINE_HEIGHT, windowHeight - HEAD - (SHOWS_KEY ? FOOT : MARGIN)),
   };
 }
 
