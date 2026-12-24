@@ -31,7 +31,38 @@ AI models read the pages, scripts compare their readings with the dictionary, an
 
 Pronunciations are read separately, because their small marks are easy to confuse. The stress marks and vowel marks follow the page.
 
-Pictures are cut from the 1898 scan, or from the 1907 or 1895 scan where the 1898 page is worn or clogged with ink. An image model marks which parts of the page belong to the drawing, and we keep only the dots of the scan. Nothing is redrawn or sharpened. A second model compares each picture with its page, checks its caption and entry, and writes a description for screen readers. [`public/illustrations/README.md`](public/illustrations/README.md) gives the page and position of every picture.
+Pictures are cut from the 1898 scan, or from the 1907 or 1895 scan where the 1898 page is worn or clogged with ink. An image model marks which parts of the page belong to the drawing, and we keep only the dots of the scan. Nothing is redrawn or sharpened. A second model compares each picture with its page, checks its caption and entry, and writes a description for screen readers. [`dictionary-pictures.jsonl`](reports/dictionary-pictures.jsonl) gives the page and position of every picture.
+
+### Sources of one entry
+
+[`src/sources.jsonl`](src/sources.jsonl) says where each entry comes from. This is the line for _Isobar_, spread out to be easier to read:
+
+```json
+{
+  "key": "Isobar",
+  "text": ["1913 text"],
+  "readIn": { "1907": [791] },
+  "pronunciations": [
+    {
+      "readIn": { "1898": [791], "1907": [791] },
+      "rows": ["pronunciation-10/Isobar#1", "pronunciation-third-reading/Isobar#1"]
+    }
+  ],
+  "corrections": [
+    {
+      "readIn": { "1898": [791], "1907": [791] },
+      "rows": ["page-reading-10/Isobar-9c96057de8"]
+    }
+  ]
+}
+```
+
+- **`text`** names the electronic text: the 1913 text, the 1913 Supplement text, or GCIDE for words added later.
+- **`readIn`** gives each printing that we read and the printed pages in it. An entry without it is one we did not find on any page we have. Besides the printings above, a few rows name the 1890 printing, the 1900 Supplement, the 1914 London printing, or Liddell and Scott's Greek lexicon. An empty list means that we have no page number for that source, and `null` means that we cannot trace the correction to a source, usually because it follows a general rule.
+- **`rows`** names the ledger in [`reports/`](reports) and the row in it. `page-reading-10/Isobar-9c96057de8` is that row of `dictionary-audit-page-reading-10.jsonl`, with the old and new text.
+- **`pictures`** lists the pictures of the entry, each with its printing and page.
+
+`bun run build:sources` writes the file again from the dictionary and the ledgers, and a test fails when they disagree.
 
 ### Text from after 1913
 

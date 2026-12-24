@@ -10,6 +10,7 @@
     "build:db:force": "bun run scripts/build-db.ts --force",
     "build:macos": "bun run build:macos:source && sh scripts/compile-macos-dictionary.sh",
     "build:macos:source": "bun run build:db && bun run scripts/build-macos-dictionary.ts",
+    "build:sources": "bun run scripts/build-sources.ts",
     "check": "bun run lint && bun run type-check && bun run format",
     "dev": "next dev",
     "format": "oxfmt",
