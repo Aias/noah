@@ -3,7 +3,7 @@ export const CHOICES = {
   edge: ['With the headwords', 'Twice as far in', 'Three times as far in'],
   quotationType: ['Italic', 'Upright'],
   size: ['Same', 'Smaller'],
-  authors: ['After the text', 'Right edge', 'Right edge for quotations only'],
+  authors: ['After the text', 'Right edge'],
   senses: ['Run on', 'New line'],
   compounds: ['Run on', 'New line', 'One paragraph'],
   later: ['Gray box', 'Lighter', 'Dotted line', 'Line in the margin', 'Unmarked'],

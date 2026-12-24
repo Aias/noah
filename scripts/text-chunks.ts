@@ -38,6 +38,9 @@ const ITALIC_CLASSES = new Set(
 const BOLD_CLASSES = new Set('adjf bold col colf conjf decf plw singw universbold wf'.split(' '));
 const MUTED_CLASSES = new Set(['au', 'mark', 'pos', 'rj']);
 const DERIVED_WORD = /^\s*<span class="wf"/;
+/** What stands before a name that belongs to a sentence, as in "mentioned in Rev. xiii. 18". */
+const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00A]*$/;
+const PART_OF_SPEECH = /class="pos"[^>]*>[^<]*<\/\w+>\s*$/;
 const ENTITIES = new Map([
   ['&amp;', '&'],
   ['&lt;', '<'],
@@ -57,6 +60,7 @@ interface OpenTag {
 class EntryText {
   text = '';
   private style = 0;
+  private inAuthor = false;
 
   add(value: string, style: number): void {
     const words = value.replace(/[^\S\u00A0]+/g, ' ');
@@ -69,14 +73,14 @@ class EntryText {
   }
 
   mark(mark: string): void {
+    if (mark === AUTHOR) this.inAuthor = !this.inAuthor;
     this.text += mark;
   }
 
   addHtml(html: string, base: number, lineEnd = ' '): void {
     const open: OpenTag[] = [{ tag: '', style: base, hidden: false, isAuthor: false }];
-    for (const [token, close, tag, attributes] of html.matchAll(
-      /<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g
-    )) {
+    for (const match of html.matchAll(/<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g)) {
+      const [token, close, tag, attributes] = match;
       const { style, hidden } = open[open.length - 1];
       if (!tag) {
         if (!hidden) this.add(ENTITIES.get(token) ?? token, style);
@@ -91,7 +95,12 @@ class EntryText {
         if (open.pop()?.isAuthor) this.mark(AUTHOR);
       } else {
         const classes = attributes.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
-        const isAuthor = classes.includes('rj');
+        const isAuthor =
+          !this.inAuthor &&
+          (classes.includes('rj') ||
+            (classes.includes('au') &&
+              (!INSIDE_SENTENCE.test(this.text) ||
+                PART_OF_SPEECH.test(html.slice(0, match.index)))));
         if (isAuthor) this.mark(AUTHOR);
         open.push({
           tag,

@@ -32,7 +32,7 @@ const ENDS_IN_HYPHEN = /[\p{L}\p{M}\p{N}′][-–—/]$/u;
 const SCRIPT_SCALE = 0.7;
 /** The upright bold is another typeface, whose small letters are taller than those of the text. */
 const BOLD_SCALE = 0.88;
-/** The size of quotations and notes beside that of the text. */
+/** The size of quotations, notes and authors beside that of the text. */
 export const SMALL_SCALE = 0.6875 / 0.8125;
 /** The least ems between a text and its author. */
 const AUTHOR_GAP = 0.75;
@@ -94,7 +94,7 @@ const scales = Array.from(
     (style & (SUPERSCRIPT | SUBSCRIPT) ? SCRIPT_SCALE : 1) *
     ((style & (BOLD | ITALIC)) === BOLD ? BOLD_SCALE : 1)
 );
-const attributes = scales.slice(0, SMALL).map((scale, style) => {
+const attributes = scales.map((scale, style) => {
   const names = STYLE_CLASSES.flatMap(([bit, name]) => (style & bit ? [name] : []));
   return (
     (names.length ? ` class="${names.join(' ')}"` : '') +
@@ -206,8 +206,15 @@ export function startsEntry(chunk: Chunk, { word, offset }: Position): boolean {
   return !offset && chunk.paragraphs.get(word) === 'entry';
 }
 
-export function isSmall({ words }: Chunk, { word }: Position): boolean {
-  return (words[word].style & SMALL) > 0;
+function kindOf({ paragraphs }: Chunk, word: number): Kind | undefined {
+  let first = word;
+  while (first && !paragraphs.has(first)) first--;
+  return paragraphs.get(first);
+}
+
+/** Whether the whole paragraph around a place is set small. */
+export function isSmall(chunk: Chunk, { word }: Position): boolean {
+  return typography.size === 'Smaller' && isInset(kindOf(chunk, word));
 }
 
 export function escapeHtml(text: string): string {
@@ -357,10 +364,7 @@ export class Typesetter {
       } else if (first === AUTHOR) {
         inAuthor = !inAuthor;
         if (inAuthor) {
-          const isAtEdge =
-            typography.authors === 'Right edge' ||
-            (inQuotation && typography.authors === 'Right edge for quotations only');
-          author = isAtEdge ? words.length : -1;
+          if (typography.authors === 'Right edge' && author < 0) author = words.length;
           if (before !== 'paragraph') before = 'space';
         }
       } else if (first === VERSE) {
@@ -417,7 +421,7 @@ export class Typesetter {
         let set = style;
         if (inQuotation && typography.quotationType === 'Upright')
           set = inAuthor ? style | ITALIC : style & MUTED ? style & ~ITALIC : style;
-        if (typography.size === 'Smaller' && isInset(paragraph.kind)) set |= SMALL;
+        if (typography.size === 'Smaller' && (inAuthor || isInset(paragraph.kind))) set |= SMALL;
         for (const segment of part.split(AFTER_HYPHEN)) {
           if (slug) links.set(words.length, slug);
           words.push(this.word(segment, set));
@@ -441,15 +445,13 @@ export class Typesetter {
     };
   }
 
-  private spaceBefore(word: Word, previous: Word): number {
-    return this.spaces[word.style === previous.style ? word.style : word.style & SMALL];
+  private spaceBefore(word: Word, previous: Word, isSmall: boolean): number {
+    return this.spaces[word.style === previous.style ? word.style : isSmall ? SMALL : 0];
   }
 
   /** Rems from the edge of the column to a line of the paragraph that a word belongs to. */
-  private indentOf({ paragraphs }: Chunk, word: number, isFirstLine: boolean): number {
-    let first = word;
-    while (first && !paragraphs.has(first)) first--;
-    const kind = paragraphs.get(first);
+  private indentOf(chunk: Chunk, word: number, isFirstLine: boolean): number {
+    const kind = kindOf(chunk, word);
     if (isInset(kind))
       return this.indent * (EDGES[typography.edge] + Number(kind === 'verse' && !isFirstLine));
     return isFirstLine && kind !== 'rest' ? this.indent : 0;
@@ -460,6 +462,7 @@ export class Typesetter {
     const { words, before } = chunk;
     const later = this.indentOf(chunk, from.word, false);
     const indent = startsParagraph(chunk, from) ? this.indentOf(chunk, from.word, true) : later;
+    const small = isSmall(chunk, from);
     let afterAuthor = false;
     const breaks: Break[] = [];
     let x = 0;
@@ -475,7 +478,7 @@ export class Typesetter {
       const isAuthor = before[index] === 'author';
       if (!first && isAuthor) x += AUTHOR_GAP * this.size;
       else if (!first && (before[index] === 'space' || before[index] === 'tie')) {
-        x += this.spaceBefore(word, previous);
+        x += this.spaceBefore(word, previous, small);
         spaces++;
       }
       if (first || isAuthor || before[index] === 'space' || before[index] === 'break')
@@ -633,7 +636,9 @@ export class Typesetter {
     return lines.reverse();
   }
 
-  html({ words, before, links }: Chunk, { start, end, authorGap }: Line): string {
+  html(chunk: Chunk, { start, end, authorGap }: Line): string {
+    const { words, before, links } = chunk;
+    const inherited = isSmall(chunk, start) ? SMALL : 0;
     let html = '';
     let run = '';
     let runStyle = 0;
@@ -647,7 +652,7 @@ export class Typesetter {
     };
     for (let index = start.word; index < end.word + (end.offset ? 1 : 0); index++) {
       const { text: whole, style: sized } = words[index];
-      const style = sized & ~SMALL;
+      const style = sized & ~inherited;
       const slug = links.get(index) ?? '';
       const divided = end.offset && index === end.word;
       const from = index === start.word ? start.offset : 0;
