@@ -5,11 +5,10 @@ export const SMALL_CAPS = 4;
 export const MUTED = 8;
 export const SUPERSCRIPT = 16;
 export const SUBSCRIPT = 32;
-export const LATER = 64;
 /** The smaller type of quotations and notes. It is never written in the text. */
-export const SMALL = 128;
+export const SMALL = 64;
 export const STYLE_BASE = 0xe000;
-export const STYLE_COUNT = 256;
+export const STYLE_COUNT = 128;
 
 /** Surrounds the slug that the following text links to. An empty slug ends the link. */
 export const LINK = '\uF000';
@@ -31,6 +30,9 @@ export const VERSE = '\uF008';
 export const AUTHOR = '\uF009';
 /** Ends a quotation or a note. */
 export const END = '\uF00A';
+/** Surround words added after 1913. */
+export const ADDED = '\uF00B';
+export const ADDED_END = '\uF00C';
 
 /** Where a word may be divided. Written only where the word first appears in a chunk. */
 export const SYLLABLE = '\u00AD';

@@ -1,6 +1,8 @@
 import { Database } from 'bun:sqlite';
 import { join } from 'node:path';
 import {
+  ADDED,
+  ADDED_END,
   AUTHOR,
   BOLD,
   COMPOUND,
@@ -8,7 +10,6 @@ import {
   ENTRY,
   filingKey,
   ITALIC,
-  LATER,
   LINK,
   MUTED,
   NOTE,
@@ -17,6 +18,7 @@ import {
   SENSE,
   SMALL_CAPS,
   STYLE_BASE,
+  STYLE_COUNT,
   SUBSCRIPT,
   SUPERSCRIPT,
   SYLLABLE,
@@ -29,6 +31,8 @@ import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types
 import { Syllables } from './syllables';
 
 const CHUNK_CHARACTERS = 64_000;
+/** Marks text added after 1913, beside the bits of its style. */
+const LATER = STYLE_COUNT;
 
 const ITALIC_CLASSES = new Set(
   'altname altnpluf ant asp au class contr cref ets etsep ex examp fam fld gen isa mark member ord part parts phylum pluf pos prod ptcl qau sig spn stype subfam subord suborder uex var varn'.split(
@@ -39,7 +43,7 @@ const BOLD_CLASSES = new Set('adjf bold col colf conjf decf plw singw universbol
 const MUTED_CLASSES = new Set(['au', 'mark', 'pos', 'rj']);
 const DERIVED_WORD = /^\s*<span class="wf"/;
 /** What stands before a name that belongs to a sentence, as in "mentioned in Rev. xiii. 18". */
-const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00A]*$/;
+const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00C]*$/;
 const PART_OF_SPEECH = /class="pos"[^>]*>[^<]*<\/\w+>\s*$/;
 const ENTITIES = new Map([
   ['&amp;', '&'],
@@ -61,15 +65,38 @@ class EntryText {
   text = '';
   private style = 0;
   private inAuthor = false;
+  private inAddition = false;
+  /** Where the last words added after 1913 end. */
+  private additionEnd = 0;
 
-  add(value: string, style: number): void {
+  /** `base` is `LATER` for an entry that was added as a whole. */
+  constructor(private base = 0) {}
+
+  add(value: string, marked: number): void {
     const words = value.replace(/[^\S\u00A0]+/g, ' ');
     if (!words) return;
+    const style = marked & ~LATER;
+    const isAdded = ((marked | this.base) & LATER) > 0;
+    const text = words.trimStart();
+    if (text && !isAdded) this.endAddition();
     if (this.style !== style) {
       this.text += String.fromCharCode(STYLE_BASE + style);
       this.style = style;
     }
-    this.text += words;
+    this.text += words.slice(0, words.length - text.length);
+    if (text && isAdded && !this.inAddition) {
+      this.text += ADDED;
+      this.inAddition = true;
+    }
+    this.text += text;
+    if (text && isAdded) this.additionEnd = this.text.trimEnd().length;
+  }
+
+  endAddition(): void {
+    if (!this.inAddition) return;
+    this.text =
+      this.text.slice(0, this.additionEnd) + ADDED_END + this.text.slice(this.additionEnd);
+    this.inAddition = false;
   }
 
   mark(mark: string): void {
@@ -119,6 +146,7 @@ class EntryText {
     if (!image) throw new Error(`A picture without a size or description: ${html}`);
     const caption = new EntryText();
     caption.addHtml(html.match(/<figcaption>(.*)<\/figcaption>/s)?.[1] ?? '', 0);
+    caption.endAddition();
     const description = new EntryText();
     description.addHtml(image[4], 0);
     this.text += [
@@ -130,6 +158,7 @@ class EntryText {
   }
 
   endParagraph(): void {
+    this.endAddition();
     this.text = `${this.text.trimEnd()}\n`;
     this.style = 0;
   }
@@ -244,7 +273,7 @@ function addContent(
 }
 
 export function entryText(entry: DictionaryEntry): string {
-  const text = new EntryText();
+  const text = new EntryText(entry.later ? LATER : 0);
   for (const homograph of entry.homographs) {
     addHeader(text, homograph.header);
     addContent(text, homograph.content);
@@ -258,14 +287,14 @@ export function entryText(entry: DictionaryEntry): string {
       .replace(/☞ /g, `☞${TIE}`)
       .replace(/\. (?=\.)/g, `.${TIE}`)
       .replace(/ (?=[\uE000-\uF000]* )/g, '')
-      .replace(/ (?=[\uE000-\uE0FF]*[,;] )/g, '')
+      .replace(/ (?=[\uE000-\uE0FF\uF00B\uF00C]*[,;] )/g, '')
   );
 }
 
 function markSyllables(text: string, syllables: Syllables): string {
   const seen = new Set<string>();
   return text.replace(
-    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[^ \n\u00A0\uE000-\uF00A]+/g,
+    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[^ \n\u00A0\uE000-\uF00C]+/g,
     (part) => {
       if (/^[\uF000-\uF002]/.test(part) || seen.has(part)) return part;
       seen.add(part);

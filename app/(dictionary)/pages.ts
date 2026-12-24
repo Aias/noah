@@ -442,7 +442,7 @@ export class Pages {
       page.complete = true;
       if (this.opened)
         page.element
-          .querySelector(`[data-start="${this.opened.chunk}-${this.opened.word}"] > *`)
+          .querySelector(`[data-start="${this.opened.chunk}-${this.opened.word}"] > :not(.added)`)
           ?.setAttribute('aria-current', 'location');
       if (number === current) this.arrive(page.element);
     }

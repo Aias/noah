@@ -1,11 +1,12 @@
 import {
+  ADDED,
+  ADDED_END,
   AUTHOR,
   BOLD,
   COMPOUND,
   END,
   ENTRY,
   ITALIC,
-  LATER,
   LINK,
   MUTED,
   NOTE,
@@ -33,6 +34,8 @@ const SCRIPT_SCALE = 0.7;
 const BOLD_SCALE = 0.88;
 /** The size of quotations, notes and authors beside that of the text. */
 export const SMALL_SCALE = 0.6875 / 0.8125;
+/** Ems that a corner mark takes, with the space around it. */
+const CORNER_WIDTH = 0.34;
 /** The least ems between a text and its author. */
 const AUTHOR_GAP = 0.75;
 /** Longer names than this run on after the text. */
@@ -83,7 +86,6 @@ const STYLE_CLASSES: ReadonlyArray<readonly [number, string]> = [
   [MUTED, 'text-muted-foreground'],
   [SUPERSCRIPT, 'align-super'],
   [SUBSCRIPT, 'align-sub'],
-  [LATER, 'added'],
 ];
 
 const scales = Array.from(
@@ -310,6 +312,20 @@ export class Typesetter {
     return word;
   }
 
+  /** A mark at a corner of words added after 1913, which hangs outside the column. */
+  private corner(mark: string, style: number, previous?: Word): Word {
+    const width = CORNER_WIDTH * this.size * scales[style];
+    const isEnd = mark === ADDED_END;
+    return {
+      text: mark,
+      style,
+      width,
+      hangingAtStart: isEnd ? 0 : width,
+      hangingAtEnd: isEnd ? width + (previous?.hangingAtEnd ?? 0) : 0,
+      divisions: [],
+    };
+  }
+
   read(text: string): Chunk {
     const words: Word[] = [];
     const befores: Before[] = [];
@@ -332,6 +348,14 @@ export class Typesetter {
       before = 'paragraph';
       paragraph = { kind: next };
     };
+    const put = (word: Word) => {
+      if (before === 'paragraph') {
+        paragraphStart = words.length;
+        paragraphs.set(paragraphStart, paragraph.kind);
+      }
+      words.push(word);
+      befores.push(before);
+    };
     /** Leaves the author at the edge only if nothing follows, and keeps the name on one line. */
     const closeAuthor = () => {
       const name = words.slice(author);
@@ -350,7 +374,7 @@ export class Typesetter {
       author = -1;
     };
     for (const [part] of text.matchAll(
-      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE0FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00A]|[^ \n\u00A0\uE000-\uF00A]+/g
+      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE0FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|[^ \n\u00A0\uE000-\uF00C]+/g
     )) {
       const first = part[0];
       if (first === TIE) before = 'tie';
@@ -403,15 +427,17 @@ export class Typesetter {
       } else if (first >= '\uE000' && first <= '\uE0FF') style = first.charCodeAt(0) - STYLE_BASE;
       else {
         if (!inAuthor && before !== 'paragraph') author = -1;
-        if (before === 'paragraph') {
-          paragraphStart = words.length;
-          paragraphs.set(paragraphStart, paragraph.kind);
+        const small = isInset(paragraph.kind) ? SMALL : 0;
+        if (first === ADDED || first === ADDED_END) {
+          if (first === ADDED_END) before = 'nothing';
+          put(this.corner(first, small, words[words.length - 1]));
+          before = 'nothing';
+          continue;
         }
-        const set = inAuthor || isInset(paragraph.kind) ? style | SMALL : style;
+        const set = style | (inAuthor ? SMALL : small);
         for (const segment of part.split(AFTER_HYPHEN)) {
           if (slug) links.set(words.length, slug);
-          words.push(this.word(segment, set));
-          befores.push(before);
+          put(this.word(segment, set));
           before = 'break';
         }
         if (!ENDS_IN_HYPHEN.test(part)) before = 'nothing';
@@ -651,7 +677,10 @@ export class Typesetter {
         finish();
         html += `<span class="inline-block" style="width:${authorGap}rem"> </span>`;
       }
-      if (style === runStyle && slug === runSlug) run += space + text;
+      if (whole === ADDED || whole === ADDED_END) {
+        finish();
+        html += `${space}<i class="${whole === ADDED ? 'added' : 'added-end'}"></i>`;
+      } else if (style === runStyle && slug === runSlug) run += space + text;
       else {
         finish();
         html += space;
