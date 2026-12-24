@@ -52,8 +52,7 @@
 
 @theme {
   --font-serif:
-    var(--font-webster), var(--font-cardo), 'Iowan Old Style', 'Palatino Linotype', Palatino,
-    Georgia, serif;
+    var(--font-webster), 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --font-sans: system-ui, -apple-system, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',

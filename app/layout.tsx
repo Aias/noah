@@ -19,17 +19,6 @@ const webster = localFont({
   adjustFontFallback: 'Times New Roman',
 });
 
-const cardo = localFont({
-  src: [
-    { path: './fonts/Cardo-Regular.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/Cardo-Italic.woff2', weight: '400', style: 'italic' },
-    { path: './fonts/Cardo-Bold.woff2', weight: '700', style: 'normal' },
-  ],
-  variable: '--font-cardo',
-  display: 'swap',
-  adjustFontFallback: 'Times New Roman',
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -42,12 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-theme="auto"
-      className={`${webster.variable} ${cardo.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" data-theme="auto" className={webster.variable} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

@@ -1,0 +1,16 @@
+import { Database } from 'bun:sqlite';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const APP = join(import.meta.dir, '..', 'app');
+
+const included = new Set(readFileSync(join(APP, 'fonts', 'characters.txt'), 'utf8'));
+const db = new Database(join(APP, 'data', 'dictionary.db'), { readonly: true });
+const used = new Set<string>();
+for (const { data } of db.query<{ data: string }, []>('SELECT data FROM entries').iterate())
+  for (const [character] of data.matchAll(/[^\0-\x7F]/gu)) used.add(character);
+const missing = [...used].filter((character) => !included.has(character));
+if (missing.length)
+  throw new Error(
+    `The fonts have no glyphs for ${missing.join(' ')}. Run \`uv run scripts/build-fonts.py\`.`
+  );
