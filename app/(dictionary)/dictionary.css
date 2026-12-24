@@ -79,8 +79,8 @@
     &::before {
       position: absolute;
       inset-block: 0;
-      left: calc(-0.5rem - var(--indent));
-      border-left: 0.0625rem solid var(--muted-foreground);
+      right: -0.5rem;
+      border-right: 0.0625rem solid var(--muted-foreground);
       content: '';
     }
   }
