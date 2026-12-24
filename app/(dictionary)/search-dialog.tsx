@@ -1,26 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
-import { SearchBar, useSlash } from '~/components/search-bar';
+import { useEffect, useRef } from 'react';
+import { SearchBar } from '~/components/search-bar';
 
-/** A search bar over the page, which opens when the reader presses /. */
-export function SearchDialog() {
+/** A search bar over the page. */
+export function SearchDialog({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [isOpen, setIsOpen] = useState(false);
-  useSlash(() => setIsOpen(true));
 
-  useEffect(() => {
-    if (isOpen) dialog.current?.showModal();
-  }, [isOpen]);
+  useEffect(() => dialog.current?.showModal(), []);
 
-  if (!isOpen) return null;
   return (
     <dialog
       ref={dialog}
       aria-label="Look up a word"
-      onClose={() => setIsOpen(false)}
+      onClose={onClose}
       onClick={({ target, currentTarget }) => {
         if (target === currentTarget) currentTarget.close();
       }}
-      className="mx-auto mt-[20vh] w-[min(28rem,100vw-2rem)] overflow-visible bg-transparent backdrop:bg-background/60"
+      className="mx-auto mt-[20vh] w-[min(28rem,100vw-2rem)] overflow-visible bg-transparent text-base backdrop:bg-background/60"
     >
       <SearchBar
         openEntry={(slug) => {

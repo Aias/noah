@@ -33,6 +33,20 @@
     & span:only-child {
       margin: auto;
     }
+
+    & button {
+      min-width: 2.75rem;
+      text-transform: inherit;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--foreground);
+      }
+
+      @media (pointer: coarse) {
+        width: 100%;
+      }
+    }
   }
 
   & header + div {

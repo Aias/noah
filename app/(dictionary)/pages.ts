@@ -341,7 +341,11 @@ export class Pages {
   }
 
   private head(words: Iterable<string>): string {
-    const spans = Array.from(words, (word) => `<span>${word.replace(/_/g, ' ')}</span>`);
+    const spans = Array.from(
+      words,
+      (word) =>
+        `<span><button type="button" aria-haspopup="dialog">${word.replace(/_/g, ' ')}</button></span>`
+    );
     return `<header>${spans.join('')}</header>`;
   }
 
