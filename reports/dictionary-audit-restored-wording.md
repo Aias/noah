@@ -126,7 +126,7 @@ Printed-labels compares the part of speech of each homograph with the label that
 
 Label-marks gives the Supplement entry Puttee its printed "n.", which the record lacked.
 
-Label-details corrects the labels that stand inside an entry, each read on an enlarged crop as well as in both page readings. 10 references name the part of speech that the page prints, such as "See Sink, v. i." at Sig and "See Ventose, a." at Ventosity. 28 homographs take the printed verb forms or their labels. At Electroplate, Interrogate, Uplift and Wilt the typists had skipped from the first label to the last form, so "imperfect and past participle" stood before the present participle, and Telephone had no forms at all. Collimate, Constuprate and Spice called the present participle a past one. Seven verbs, such as Chide and Minute, had their forms in an etymology element, where each form was a reference. They are verb forms again, so a search finds them. Caulk is one entry, "v. t. & n.", as the page prints it. Consignature and Ross lose a typed repeat of "; 135)" and "; 115)" that had kept the label out of the heading.
+Label-details corrects the labels that stand inside an entry, each read on an enlarged crop as well as in both page readings. 10 references name the part of speech that the page prints, such as "See Sink, v. i." at Sig and "See Ventose, a." at Ventosity. 27 homographs take the printed verb forms or their labels. At Electroplate, Interrogate, Uplift and Wilt the typists had skipped from the first label to the last form, so "imperfect and past participle" stood before the present participle. Collimate, Constuprate and Spice called the present participle a past one. Seven verbs, such as Chide and Minute, had their forms in an etymology element, where each form was a reference. They are verb forms again, so a search finds them. Caulk is one entry, "v. t. & n.", as the page prints it. Consignature and Ross lose a typed repeat of "; 135)" and "; 115)" that had kept the label out of the heading.
 
 Form-respellings adds the pronunciation that the page prints after 145 verb forms, such as Bounden's "(bound′’n)" and Cataloguing's "(-lŏgˊĭng)". Both page readings give each one, a closer reading of an enlarged crop confirms its letters and marks, and two closer readings agree on the weight of every accent that stands in a part of a word. The [forms report](dictionary-audit-pronunciation-forms.md) has the counts. Four of those entries also take another correction. Pronounce has "Pronouncing" for the typed "Pronounging", Knuckle loses a second semicolon, Lustre has the printed "Lustered, or Lustred" where the record had only the second spelling, and Interweave's three forms take their capitals. Puttee and Kaaba open with the pointer that the print sets there, "Same as Putty, a kind of gaiter." and "See Caaba." GCIDE's copies of the entries that they name follow, marked as later. The long definition of the gaiter stands under Putty in the 1913 Supplement, and the record has it there too.
 
@@ -151,6 +151,25 @@ Short circuit, Yellow spot and Boomdas follow the 1913 printing, whose words dif
 | Boomdas         | [Native name.]                                                                                                                              | [D. _boom_ tree + _das_ badger.]                                                                                                      |
 
 -graph keeps "as, autograph, cryptograph, telegraph, phonograph, chronograph", which the 1898, 1907 and 1913 printings share. Gutenberg's typists set "crystograph" and "photograph" there.
+
+## Text that the 1898 printing changed
+
+A comparison of the 1895 and 1898 scans, page by page for N to Z, finds the places that the publisher reset. The record already followed the later wording at all but these:
+
+- Toxine takes its printed definition, "A poisonous product formed by pathogenic bacteria, as a toxic proteid or poisonous ptomaïne." GCIDE had a modern one in its place, which names tetrodotoxin.
+- X ray takes the short entry that the 1898 printing adds, "X ray. See under Ray.", before the Supplement's entry. The text search of the 1913 scan shows the same line.
+- The verb Telephone loses "[imp. & p. p. Telephoned; p. pr. & vb. n. Telephoning.]", which only the 1895 printing has.
+- Röntgen ray, under Ray, shows the pronunciation of its first word, as the page does. Razorbill has "arctic" with a small letter, and Reference has a colon after "Specifically".
+
+Two pages of the 1898 printing are torn (1091 to 1092 and 1227 to 1228) and page 1188 is missing from its scan, so the comparison says little about them. It can also miss a change of a letter or two.
+
+The headings of the whole 1898 printing were then compared with the headwords of the record, and with the entries that the [register of later additions](dictionary-later-additions.md) marks as wholly later.
+
+- Verrugas takes its printed entry, "[Sp., warts.] (Med.) Yaws.", before the Supplement's. Both printings have it.
+- Kyley and Mustachioed take their printed definitions, "A variety of the boomerang." and "Having mustachios."
+- Gregarinida takes its whole entry, "n. pl. [NL.] (Zoöl.) See Gregarinæ.", of which the record had the last word. Impatronize takes its etymology, "[Cf. F. impatroniser. See 1st In-, and Patron.]". An earlier batch had passed over both as printed pronunciations, and the text of the other rows in that class is in the record. Groveling takes "[Written also grovelling.]", Ariel gazelle loses a repeated "dorcas", and Passé takes its printed pronunciation.
+- 33 other printed entries, such as Brede or Breede, Chives and Grovelling, are no longer listed as wholly later. The register had marked the whole entry because GCIDE files it under another spelling. The words that GCIDE added inside them have rows of their own.
+- Centrosphere stays as the Supplement has it. The 1898 page also prints "Centrosphere … (Biol.) See Centrosome." in the main vocabulary. The 1907 page and Gutenberg's 1913 text lack it, so the publisher took it out.
 
 ## Pronunciations printed once
 
