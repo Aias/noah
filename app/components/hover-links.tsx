@@ -32,7 +32,8 @@ export async function lookupWord(word: string, signal?: AbortSignal): Promise<st
 
 interface WordAtPoint {
   word: string;
-  range: Range;
+  /** Where the word stands: two places or more if it is divided between lines. */
+  ranges: Range[];
 }
 
 export function getWordAtPoint(x: number, y: number): WordAtPoint | null {
@@ -55,6 +56,17 @@ export function getWordAtPoint(x: number, y: number): WordAtPoint | null {
 
   if (!isWordChar(text[offset])) return null;
 
+  const { word: divided, index } = textNode.parentElement?.dataset ?? {};
+  if (divided) {
+    const pieces = document.querySelectorAll(`[data-word="${divided}"][data-index="${index}"]`);
+    const ranges = Array.from(pieces, (piece) => {
+      const range = document.createRange();
+      range.selectNodeContents(piece);
+      return range;
+    });
+    return { word: divided, ranges };
+  }
+
   while (start > 0 && isWordChar(text[start - 1])) start--;
   while (end < text.length && isWordChar(text[end])) end++;
 
@@ -65,7 +77,7 @@ export function getWordAtPoint(x: number, y: number): WordAtPoint | null {
   range.setStart(textNode, start);
   range.setEnd(textNode, end);
 
-  return { word, range };
+  return { word, ranges: [range] };
 }
 
 // ─── Highlight management ────────────────────────────────
@@ -109,7 +121,7 @@ export function HoverLinks({
     if (!container) return;
 
     let currentWord = '';
-    let activeLink: HTMLAnchorElement | null = null;
+    let activeLinks: HTMLAnchorElement[] = [];
     let delayTimer: ReturnType<typeof setTimeout> | null = null;
     let abortController: AbortController | null = null;
     let rafId: number | null = null;
@@ -121,10 +133,8 @@ export function HoverLinks({
       }
       abortController?.abort();
       abortController = null;
-      if (activeLink) {
-        removeHighlight(activeLink);
-        activeLink = null;
-      }
+      activeLinks.forEach(removeHighlight);
+      activeLinks = [];
       currentWord = '';
     }
 
@@ -144,7 +154,7 @@ export function HoverLinks({
       }
 
       // Pointer is over the active hover-link — keep it alive
-      if (activeLink?.contains(target)) return;
+      if (activeLinks.some((link) => link.contains(target))) return;
 
       // Skip if hovering over other excluded elements
       if (target.closest('a, h2')) {
@@ -168,18 +178,18 @@ export function HoverLinks({
 
       abortController = new AbortController();
       const { signal } = abortController;
-      const range = hit.range;
+      const { ranges } = hit;
 
       delayTimer = setTimeout(() => {
         delayTimer = null;
         void lookupWord(currentWord, signal).then((slug) => {
           if (signal.aborted || !slug) return;
 
-          // Verify the range is still valid (DOM hasn't changed)
+          // Verify the ranges are still valid (DOM hasn't changed)
           try {
-            activeLink = createHighlight(range, linkTo + slug);
+            activeLinks = ranges.map((range) => createHighlight(range, linkTo + slug));
           } catch {
-            // Range invalid — DOM changed during delay
+            // Ranges invalid — DOM changed during delay
           }
         });
       }, HOVER_DELAY_MS);

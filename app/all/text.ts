@@ -488,10 +488,11 @@ export class Typesetter {
       const { text: whole, style } = words[index];
       const slug = links.get(index) ?? '';
       const divided = end.offset && index === end.word;
-      const text = escapeHtml(
-        whole.slice(index === start.word ? start.offset : 0, divided ? end.offset : undefined) +
-          (divided ? '-' : '')
-      );
+      const from = index === start.word ? start.offset : 0;
+      const text =
+        from || divided
+          ? pieceOf(whole, index, from, divided ? end.offset : whole.length)
+          : escapeHtml(whole);
       const spaced = before[index] === 'space' || before[index] === 'tie';
       const space = index > start.word && spaced ? ' ' : '';
       if (style === runStyle && slug === runSlug) run += space + text;
@@ -506,6 +507,17 @@ export class Typesetter {
     finish();
     return html;
   }
+}
+
+/** The part of a divided word on one line. Its letters name the whole word, for a click to look up. */
+function pieceOf(text: string, index: number, from: number, to: number): string {
+  const runs = Array.from(text.matchAll(/[a-z]+|[^a-z]+/gi), ({ 0: run, index: at }) => {
+    const part = run.slice(Math.max(0, from - at), Math.max(0, to - at));
+    return part && part !== run && /^[a-z]/i.test(run)
+      ? `<span data-word="${run}" data-index="${index}">${part}</span>`
+      : escapeHtml(part);
+  });
+  return runs.join('') + (to < text.length ? '-' : '');
 }
 
 function cheapest(routes: ReadonlyArray<Route>): Route {
