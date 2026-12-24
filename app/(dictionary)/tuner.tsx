@@ -14,7 +14,7 @@ const LABELS: Record<keyof Typography, string> = {
   later: 'Added after 1913',
   key: 'Pronunciation key',
 };
-const STORED = 'typography';
+const STORED = 'page-typography';
 const FIELD = 'rounded border border-input bg-background px-1.5 py-0.5';
 
 function show(): void {
