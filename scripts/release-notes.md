@@ -16,7 +16,7 @@ To update, replace the file in the same folder.
 
 ## Still incomplete
 
-Many pictures are not in their entries yet, and the 1913 Supplement has not been checked against the page. The [roadmap](https://github.com/Aias/noah/blob/main/ROADMAP.md) lists what is planned.
+The 1913 Supplement has not been checked against the page, and the front and back matter are not included. The [roadmap](https://github.com/Aias/noah/blob/main/ROADMAP.md) lists what is planned.
 
 ## Sources and license
 

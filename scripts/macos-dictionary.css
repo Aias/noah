@@ -52,6 +52,7 @@ img:not(.inline) {
 }
 
 figure {
+  clear: right;
   box-sizing: border-box;
   width: fit-content;
   min-width: 10em;
@@ -83,9 +84,12 @@ figcaption {
 }
 
 @media (min-width: 30em) {
+  .sense:has(figure) {
+    clear: right;
+  }
+
   figure:not(.wide) {
     float: right;
-    clear: right;
     margin: 0.25em 0 0.5em 1em;
   }
 }
@@ -134,16 +138,9 @@ pre {
 }
 
 .sense {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
+  position: relative;
   margin-top: 0.5em;
-}
-
-@media (width < 30em) {
-  .sense:has(> div > figure:first-child) {
-    align-items: flex-start;
-  }
+  padding-left: calc(var(--number-length) * 1ch + 0.625em);
 }
 
 .sense ~ .sense {
@@ -151,13 +148,9 @@ pre {
 }
 
 .sense > strong {
-  flex-shrink: 0;
+  position: absolute;
+  left: 0;
   font-variant-numeric: tabular-nums;
-}
-
-.sense > div {
-  flex: 1;
-  min-width: 0;
 }
 
 .compound {
