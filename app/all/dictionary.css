@@ -18,7 +18,6 @@
     display: grid;
     grid-template-columns: repeat(var(--columns), var(--column-width));
     column-gap: 20px;
-    line-height: var(--line-height);
     white-space: nowrap;
   }
 

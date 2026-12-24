@@ -1,8 +1,17 @@
-import { escapeHtml, type Chunk, type Picture, type Position, type Typesetter } from './text';
+import {
+  escapeHtml,
+  startsParagraph,
+  type Chunk,
+  type Picture,
+  type Position,
+  type Typesetter,
+} from './text';
 
 export const FONT_SIZE = 13;
 export const CAPTION_SIZE = 11;
 const LINE_HEIGHT = 16;
+/** Space above each headword. */
+const ENTRY_GAP = 4;
 const CAPTION_LINE_HEIGHT = 13;
 const MIN_COLUMN = 288;
 const COLUMN_GAP = 20;
@@ -22,9 +31,8 @@ const WIDEST_SLACK = 11;
 export interface Grid {
   height: number;
   columns: number;
-  rows: number;
-  lineHeight: number;
   columnWidth: number;
+  columnHeight: number;
 }
 
 export interface Cursor extends Position {
@@ -42,14 +50,11 @@ interface PlacedPicture {
 export function pageGrid(windowWidth: number, height: number): Grid {
   const width = windowWidth - 2 * MARGIN;
   const columns = Math.max(1, Math.floor((width + COLUMN_GAP) / (MIN_COLUMN + COLUMN_GAP)));
-  const textHeight = height - HEAD - MARGIN;
-  const rows = Math.max(1, Math.floor(textHeight / LINE_HEIGHT));
   return {
     height,
     columns,
-    rows,
-    lineHeight: textHeight / rows,
     columnWidth: (width - (columns - 1) * COLUMN_GAP) / columns,
+    columnHeight: Math.max(LINE_HEIGHT, height - HEAD - MARGIN),
   };
 }
 
@@ -63,10 +68,10 @@ function placePicture(picture: Picture, captions: Typesetter, grid: Grid): Place
   const captionWidth = Math.max(width, NARROWEST_CAPTION);
   const caption = captions.lines(picture.caption, captionWidth);
   const captionHeight = caption.length * CAPTION_LINE_HEIGHT;
-  const tallest = grid.rows * grid.lineHeight - captionHeight - LINE_HEIGHT;
+  const tallest = grid.columnHeight - captionHeight - LINE_HEIGHT;
   width = Math.min(width, (tallest * picture.width) / picture.height);
   const height = (width * picture.height) / picture.width;
-  const rows = Math.ceil((height + captionHeight + LINE_HEIGHT / 2) / grid.lineHeight);
+  const rows = Math.ceil((height + captionHeight + LINE_HEIGHT / 2) / LINE_HEIGHT);
   return {
     html:
       `<img class="dark:opacity-85 dark:invert" src="${picture.file}" alt="${escapeHtml(picture.description)}" width="${Math.round(width)}" height="${Math.round(height)}">` +
@@ -81,7 +86,8 @@ function placePicture(picture: Picture, captions: Typesetter, grid: Grid): Place
 /**
  * Fills a page with the text from a cursor. A picture stands to the right of the text after it, or
  * across the column when little room is left. One that would not fit above the foot of its column
- * moves to the top of the next, as in the printed book.
+ * moves to the top of the next, as in the printed book. The lines of a full column spread to end at
+ * its foot.
  */
 export function layOutPage(
   chunks: ReadonlyArray<Chunk | undefined>,
@@ -96,31 +102,40 @@ export function layOutPage(
   const columns: string[] = [];
   for (let column = 0; column < grid.columns; column++) {
     let html = '';
+    let y = 0;
+    let rows = 0;
     let beside = 0;
     let besideUntil = 0;
-    for (let row = 0; row < grid.rows;) {
+    let lineHeight = LINE_HEIGHT;
+    for (;;) {
       const [picture] = waiting;
-      if (picture && row >= besideUntil && row + picture.rows <= grid.rows) {
+      if (picture && y >= besideUntil && y + picture.rows * LINE_HEIGHT <= grid.columnHeight) {
         waiting.shift();
         pictures.shift();
-        const across = grid.columnWidth - picture.width - PICTURE_GAP < NARROWEST_TEXT - 1;
-        const height = picture.rows * grid.lineHeight;
-        if (across) {
-          html += `<figure style="height:${height}px">${picture.html}</figure>`;
-          row += picture.rows;
+        const height = picture.rows * LINE_HEIGHT;
+        if (grid.columnWidth - picture.width - PICTURE_GAP < NARROWEST_TEXT - 1) {
+          html += `<figure style="height:${picture.rows}lh">${picture.html}</figure>`;
+          rows += picture.rows;
+          y += height;
           continue;
         }
-        html += `<figure class="beside" style="top:${row * grid.lineHeight}px;width:${picture.width}px;height:${height}px">${picture.html}</figure>`;
+        html += `<figure class="beside" style="width:${picture.width}px;height:${picture.rows}lh">${picture.html}</figure>`;
         beside = picture.width + PICTURE_GAP;
-        besideUntil = row + picture.rows;
+        besideUntil = y + height;
       }
       const text = chunks[chunk];
       if (!text) break;
-      const width = grid.columnWidth - (row < besideUntil ? beside : 0);
       const start = { token, offset };
+      const gap = y && startsParagraph(text, start) ? ENTRY_GAP : 0;
+      if (y + gap + LINE_HEIGHT > grid.columnHeight) {
+        lineHeight += (grid.columnHeight - y) / rows;
+        break;
+      }
+      y += gap;
+      const width = grid.columnWidth - (y < besideUntil ? beside : 0);
       const { end, slack } = typesetter.line(text, start, width);
-      const justified = slack <= WIDEST_SLACK;
-      html += `<div${justified ? ` style="word-spacing:${slack.toFixed(3)}px"` : ''}>${typesetter.html(text, start, end)}</div>`;
+      const spacing = slack <= WIDEST_SLACK ? `;word-spacing:${slack.toFixed(3)}px` : '';
+      html += `<div style="margin-top:${gap}px${spacing}">${typesetter.html(text, start, end)}</div>`;
       for (; token < end.token; token++)
         for (const passed of text.pictures.get(token) ?? []) {
           pictures.push(passed);
@@ -131,9 +146,10 @@ export function layOutPage(
         chunk++;
         token = 0;
       }
-      row++;
+      rows++;
+      y += LINE_HEIGHT;
     }
-    columns.push(html);
+    columns.push(`<div style="line-height:${lineHeight}px">${html}</div>`);
   }
   return { columns, next: { chunk, token, offset, waiting: pictures } };
 }

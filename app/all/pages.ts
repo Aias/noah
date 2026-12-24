@@ -112,8 +112,8 @@ export class Pages {
     const { columns, next } = layOutPage(this.chunks, cursor, grid, this.typesetter, this.captions);
     this.next = next;
     const element = document.createElement('section');
-    element.style.cssText = `height:${grid.height}px;--line-height:${grid.lineHeight}px;--columns:${grid.columns};--column-width:${grid.columnWidth}px`;
-    element.innerHTML = `<header><span>${this.wordAt(cursor)}</span><span>${this.wordAt(next, -1)}</span></header><div>${columns.map((column) => `<div>${column}</div>`).join('')}</div>`;
+    element.style.cssText = `height:${grid.height}px;--columns:${grid.columns};--column-width:${grid.columnWidth}px`;
+    element.innerHTML = `<header><span>${this.wordAt(cursor)}</span><span>${this.wordAt(next, -1)}</span></header><div>${columns.join('')}</div>`;
     return element;
   }
 

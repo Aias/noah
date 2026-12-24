@@ -25,22 +25,42 @@ const AFTER_HYPHEN = /(?<=[\p{L}\p{M}\p{N}′][-–—/])(?=[^-–—/])/u;
 const ENDS_IN_HYPHEN = /[\p{L}\p{M}\p{N}′][-–—/]$/u;
 
 const SCRIPT_SCALE = 0.7;
+/** The upright bold is another typeface, whose small letters are taller than those of the text. */
+const BOLD_SCALE = 0.88;
 /** Lines whose gaps grow no more than this are full enough without dividing a word. */
 const TIGHT_SLACK = 1;
+/** The least part of its column that the last line of a paragraph fills. */
+const SHORTEST_LAST_LINE = 0.25;
+/** To lengthen a last line, up to this many lines before it give up part of their width. */
+const LINES_BEFORE_LAST = 3;
+const SHORTENING_STEP = 0.01;
+const MOST_SHORTENING = 0.3;
+/** They give up no more words than widens their gaps by this. */
+const LOOSEST_SLACK = 8;
 
 const STYLE_CLASSES: ReadonlyArray<readonly [number, string]> = [
   [ITALIC, 'italic'],
   [BOLD, 'font-bold'],
   [SMALL_CAPS, 'sc'],
   [MUTED, 'text-muted-foreground'],
-  [SUPERSCRIPT, 'align-super text-[0.7em] leading-none'],
-  [SUBSCRIPT, 'align-sub text-[0.7em] leading-none'],
+  [SUPERSCRIPT, 'align-super'],
+  [SUBSCRIPT, 'align-sub'],
   [LATER, 'later'],
 ];
 
-const classNames = Array.from({ length: STYLE_COUNT }, (_, style) =>
-  STYLE_CLASSES.flatMap(([bit, name]) => (style & bit ? [name] : [])).join(' ')
+const scales = Array.from(
+  { length: STYLE_COUNT },
+  (_, style) =>
+    (style & (SUPERSCRIPT | SUBSCRIPT) ? SCRIPT_SCALE : 1) *
+    ((style & (BOLD | ITALIC)) === BOLD ? BOLD_SCALE : 1)
 );
+const attributes = scales.map((scale, style) => {
+  const names = STYLE_CLASSES.flatMap(([bit, name]) => (style & bit ? [name] : []));
+  return (
+    (names.length ? ` class="${names.join(' ')}"` : '') +
+    (scale === 1 ? '' : ` style="font-size:${scale}em"`)
+  );
+});
 
 export interface Picture {
   file: string;
@@ -72,6 +92,12 @@ export interface Line {
   end: Position;
   /** Pixels to add to each space so that the line fills its column. Infinite in a last line. */
   slack: number;
+  /** Width of the text without the added pixels. */
+  length: number;
+}
+
+export function startsParagraph({ tokens }: Chunk, { token, offset }: Position): boolean {
+  return !offset && (tokens[token] & 3) === PARAGRAPH;
 }
 
 export function escapeHtml(text: string): string {
@@ -86,7 +112,7 @@ export function escapeHtml(text: string): string {
 export class Typesetter {
   private context: CanvasRenderingContext2D;
   private words: string[] = [];
-  private numbers = classNames.map(() => new Map<string, number>());
+  private numbers = scales.map(() => new Map<string, number>());
   private widths = new Float32Array(1 << 19);
   private styles = new Uint8Array(1 << 19);
   /** The places where a word may be divided, last first: characters, width before, width after. */
@@ -103,16 +129,16 @@ export class Typesetter {
     const context = document.createElement('canvas').getContext('2d');
     if (!context) throw new Error('This browser cannot measure text');
     this.context = context;
-    this.fonts = classNames.map((_, style) =>
+    this.fonts = scales.map((scale, style) =>
       [
         style & ITALIC ? 'italic' : 'normal',
         style & SMALL_CAPS ? 'small-caps' : 'normal',
         style & BOLD ? '700' : '400',
-        `${size * (style & (SUPERSCRIPT | SUBSCRIPT) ? SCRIPT_SCALE : 1)}px`,
+        `${size * scale}px`,
         family,
       ].join(' ')
     );
-    this.spaces = Float32Array.from(classNames, (_, style) => this.measure(' ', style));
+    this.spaces = Float32Array.from(scales, (_, style) => this.measure(' ', style));
   }
 
   private measure(text: string, style: number): number {
@@ -210,8 +236,43 @@ export class Typesetter {
     return { tokens: Uint32Array.from(tokens), slugs, entries, links, pictures };
   }
 
-  /** Fits as much as possible in a line, dividing its last word where that fills it better. */
-  line({ tokens }: Chunk, start: Position, width: number): Line {
+  /** Breaks a line, and gives up some of its words when its paragraph would end in a stray word. */
+  line(chunk: Chunk, start: Position, width: number): Line {
+    let best = this.fit(chunk, start, width);
+    let longest = this.lastLine(chunk, best, width);
+    for (
+      let part = SHORTENING_STEP;
+      longest < SHORTEST_LAST_LINE * width && part < MOST_SHORTENING;
+      part += SHORTENING_STEP
+    ) {
+      const line = this.fit(chunk, start, width, part * width);
+      const last = this.lastLine(chunk, line, width, part * width);
+      if (last > longest) {
+        best = line;
+        longest = last;
+      }
+    }
+    return best;
+  }
+
+  /**
+   * Length of the last line when a paragraph goes on like this, infinite when that line is far off
+   * or is this one, and 0 when shortening leaves a line too loose.
+   */
+  private lastLine(chunk: Chunk, first: Line, width: number, shortened = 0): number {
+    let line = first;
+    for (let before = 0; before < LINES_BEFORE_LAST && line.slack < Infinity; before++) {
+      if (shortened && line.slack > LOOSEST_SLACK) return 0;
+      line = this.fit(chunk, line.end, width, shortened);
+    }
+    return line === first || line.slack < Infinity ? Infinity : line.length;
+  }
+
+  /**
+   * Fits as much as possible in a line, dividing its last word where that fills it better. The
+   * words of a shortened line are still spread over the whole width.
+   */
+  private fit({ tokens }: Chunk, start: Position, width: number, shortened = 0): Line {
     const { widths, styles, spaces } = this;
     let token = start.token;
     let word = tokens[token] >>> 2;
@@ -236,18 +297,19 @@ export class Typesetter {
       const gap = before === SPACE ? spaces[style === previousStyle ? style : 0] : 0;
       if (gap) gaps++;
       x += gap + widths[word];
-      if (x > width && end) {
+      if (x > width - shortened && end) {
         const slack = (width - endX) / endGaps;
         if (!(slack <= TIGHT_SLACK) && token === end)
           for (const [offset, divided] of this.divisions.get(word) ?? []) {
-            const left = width - (x - widths[word] + divided);
-            if (left >= 0) return { end: { token, offset }, slack: left / gaps };
+            const length = x - widths[word] + divided;
+            if (length <= width - shortened)
+              return { end: { token, offset }, slack: (width - length) / gaps, length };
           }
-        return { end: { token: end, offset: 0 }, slack };
+        return { end: { token: end, offset: 0 }, slack, length: endX };
       }
       previousStyle = style;
     }
-    return { end: { token, offset: 0 }, slack: Infinity };
+    return { end: { token, offset: 0 }, slack: Infinity, length: x };
   }
 
   lines(chunk: Chunk, width: number): string[] {
@@ -268,9 +330,9 @@ export class Typesetter {
     let runSlug = '';
     const finish = () => {
       if (!run) return;
-      const name = classNames[runStyle];
-      if (runSlug) html += `<a href="#${encodeURIComponent(runSlug)}" class="${name}">${run}</a>`;
-      else html += name ? `<span class="${name}">${run}</span>` : run;
+      const styled = attributes[runStyle];
+      if (runSlug) html += `<a href="#${encodeURIComponent(runSlug)}"${styled}>${run}</a>`;
+      else html += styled ? `<span${styled}>${run}</span>` : run;
       run = '';
     };
     for (let token = start.token; token < end.token + (end.offset ? 1 : 0); token++) {
