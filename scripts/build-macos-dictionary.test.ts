@@ -120,7 +120,7 @@ describe('macOS dictionary source', () => {
             content: [
               {
                 kind: 'sense',
-                number: '1.',
+                number: '(a)',
                 content: [
                   {
                     kind: 'quotation',
@@ -144,11 +144,12 @@ describe('macOS dictionary source', () => {
       entriesBySlug
     );
     expect(xml).toContain(
-      '<span class="partOfSpeech"><span class="later"><span class="added added-end">proper</span> </span>noun</span>'
+      '<span class="partOfSpeech"><span class="later"><span class="added added-end">prop.</span> </span>n.</span>'
     );
     expect(xml).toContain(
       '<blockquote class="q"><div class="attributed">A quiet caf&#xe9;. <span class="at-edge"><span class="rj author">Pope. Shak.<span class="later"> <span class="added added-end">(Lear)</span></span>.</span></span></div></blockquote>'
     );
+    expect(xml).toContain('<div class="number">(<em>a</em>)</div>');
     expect(xml).toContain('As in <span class="au">Dante</span>.');
     expect(xml).toContain(
       'Coffee. <span class="au author">Pope.</span> <span class="later"><span class="added">Also,</span> <span class="added-end">tea.</span></span>'

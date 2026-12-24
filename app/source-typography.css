@@ -1,4 +1,8 @@
 /* Typography classes from the Webster's 1913 source */
+.language {
+  font-variant-caps: all-small-caps;
+}
+
 .ex {
   font-style: italic;
 }

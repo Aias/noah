@@ -115,7 +115,6 @@ h2.headword {
 .pronunciation,
 .partOfSpeech,
 .header > .text,
-.sense > strong,
 .label,
 .etymology,
 .forms,
@@ -148,10 +147,20 @@ pre {
   margin-top: 1em;
 }
 
-.sense > strong {
+.number {
   position: absolute;
   left: 0;
   font-variant-numeric: tabular-nums;
+
+  & strong {
+    font-size: 0.875em;
+    line-height: 0;
+  }
+}
+
+:is(.adjf, .conjf, .decf, .plw, .singw) {
+  font-variant: small-caps;
+  font-weight: 400;
 }
 
 .compound {
@@ -214,8 +223,8 @@ blockquote.q {
   white-space: nowrap;
 }
 
-/* Text of the paragraph's size puts the smaller name on the paragraph's line. */
-.at-edge::before {
+/* Text of the paragraph's size puts the smaller type on the paragraph's line. */
+:is(.at-edge, .number)::before {
   content: '\200B';
 }
 
@@ -254,6 +263,6 @@ th {
   vertical-align: -0.2em;
 }
 
-:is(.headword, .sense > strong) > .added {
+:is(.headword, .number) .added {
   margin-left: -0.34em;
 }

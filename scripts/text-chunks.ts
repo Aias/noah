@@ -10,12 +10,14 @@ import {
   ENTRY,
   filingKey,
   ITALIC,
+  LANGUAGE,
   LINK,
   MUTED,
   NOTE,
   PICTURE,
   QUOTATION,
   SENSE,
+  SMALL,
   SMALL_CAPS,
   STYLE_BASE,
   STYLE_COUNT,
@@ -26,8 +28,10 @@ import {
   TIE,
   VERSE,
 } from '../app/(dictionary)/format';
+import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
 import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
+import { abbreviateSpeech, italicizeLetters, markLanguages } from './notation';
 import { Syllables } from './syllables';
 
 const CHUNK_CHARACTERS = 64_000;
@@ -39,9 +43,13 @@ const ITALIC_CLASSES = new Set(
     ' '
   )
 );
-const BOLD_CLASSES = new Set('adjf bold col colf conjf decf plw singw universbold wf'.split(' '));
+const BOLD_CLASSES = new Set(['bold', 'col', 'colf', 'universbold', 'wf']);
+const SMALL_CAPS_CLASSES = new Set(['adjf', 'conjf', 'decf', 'er', 'plw', 'sc', 'singw']);
 const MUTED_CLASSES = new Set(['au', 'mark', 'pos', 'rj']);
+const SMALL_CLASSES = new Set(['fld', 'mark']);
 const DERIVED_WORD = /^\s*<span class="wf"/;
+/** The plural after a noun, which "n. pl." without a semicolon would call a plural noun. */
+const PLURAL = /^(?:<[^>]*>)*pl\./;
 /** What stands before a name that belongs to a sentence, as in "mentioned in Rev. xiii. 18". */
 export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00C]*$/;
 const PART_OF_SPEECH = /class="pos"[^>]*>[^<]*<\/\w+>\s*$/;
@@ -58,6 +66,7 @@ interface OpenTag {
   style: number;
   hidden: boolean;
   isAuthor: boolean;
+  isSpeech: boolean;
 }
 
 /** The text of an entry with style switches, one line for each homograph. */
@@ -105,12 +114,17 @@ class EntryText {
   }
 
   addHtml(html: string, base: number, lineEnd = ' '): void {
-    const open: OpenTag[] = [{ tag: '', style: base, hidden: false, isAuthor: false }];
-    for (const match of html.matchAll(/<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g)) {
+    const open: OpenTag[] = [
+      { tag: '', style: base, hidden: false, isAuthor: false, isSpeech: false },
+    ];
+    for (const match of italicizeLetters(html).matchAll(
+      /<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g
+    )) {
       const [token, close, tag, attributes] = match;
-      const { style, hidden } = open[open.length - 1];
+      const { style, hidden, isSpeech } = open[open.length - 1];
       if (!tag) {
-        if (!hidden) this.add(ENTITIES.get(token) ?? token, style);
+        const text = ENTITIES.get(token) ?? token;
+        if (!hidden) this.add(isSpeech ? abbreviateSpeech(text) : text, style);
       } else if (tag === 'br') {
         if (lineEnd === ' ') this.add(' ', style);
         else this.mark(lineEnd);
@@ -134,6 +148,7 @@ class EntryText {
           style: tagStyle(tag, classes, style),
           hidden: hidden || classes.includes('pr-full'),
           isAuthor,
+          isSpeech: isSpeech || classes.includes('pos'),
         });
         const href = tag === 'a' && attributes.match(/href="\/entry\/([^"#]*)/)?.[1];
         if (href) this.text += LINK + decodeURIComponent(href) + LINK;
@@ -167,11 +182,13 @@ class EntryText {
 function tagStyle(tag: string, classes: string[], outer: number): number {
   let style = outer;
   if (classes.includes('plain')) style &= ~(ITALIC | BOLD | SMALL_CAPS);
-  if (classes.includes('pr')) style &= ~BOLD;
+  if (classes.includes('pr')) style &= ~(BOLD | SMALL_CAPS);
   if (classes.includes('qex')) style &= ~MUTED;
   if (classes.some((name) => MUTED_CLASSES.has(name))) style |= MUTED;
   if (classes.includes('later')) style |= LATER;
-  if (classes.includes('sc') || classes.includes('er')) style |= SMALL_CAPS;
+  if (classes.some((name) => SMALL_CLASSES.has(name))) style |= SMALL;
+  if (classes.some((name) => SMALL_CAPS_CLASSES.has(name))) style |= SMALL_CAPS;
+  if (classes.includes('language')) style |= LANGUAGE;
   if (tag === 'em' || classes.some((name) => ITALIC_CLASSES.has(name))) style |= ITALIC;
   if (tag === 'strong' || tag === 'th' || classes.some((name) => BOLD_CLASSES.has(name)))
     style |= BOLD;
@@ -184,16 +201,10 @@ function addHeader(text: EntryText, parts: ReadonlyArray<HeaderPart>): void {
   for (const [i, part] of parts.entries()) {
     const content = 'text' in part ? part.text : part.html;
     if (i > 0 && !/^[,.;:!?)]/.test(content)) text.add(' ', 0);
-    const style =
-      part.kind === 'headword'
-        ? BOLD
-        : part.kind === 'partOfSpeech'
-          ? MUTED | ITALIC
-          : part.kind === 'inline'
-            ? 0
-            : MUTED;
-    if (part.html) text.addHtml(part.html, style);
-    else if ('text' in part) text.add(part.text, style);
+    const html = part.html ?? escapeHtml(content);
+    if (part.kind === 'headword') text.addHtml(html, BOLD);
+    else if (part.kind === 'partOfSpeech') text.addHtml(`<span class="pos">${html}</span>`, 0);
+    else text.addHtml(html, part.kind === 'inline' ? 0 : MUTED);
   }
   text.add(' ', 0);
 }
@@ -209,7 +220,10 @@ function addContent(
         text.add(' ', 0);
         if (!inCompound && blocks.slice(0, index).some(({ kind }) => kind === 'sense'))
           text.mark(SENSE);
-        text.add(block.number, BOLD | (block.numberLater ? LATER : 0));
+        text.addHtml(
+          block.number.replace(/[a-z]/, '<em>$&</em>'),
+          (/[a-z]/.test(block.number) ? 0 : BOLD | SMALL) | (block.numberLater ? LATER : 0)
+        );
         text.add(TIE, 0);
         addContent(text, block.content, inCompound);
         break;
@@ -265,9 +279,13 @@ function addContent(
       case 'text':
         text.addHtml(block.html, 0);
         break;
-      default:
+      case 'label':
         text.add(' ', 0);
-        text.addHtml(block.html, block.kind === 'label' ? MUTED | ITALIC : MUTED);
+        text.addHtml(block.html, MUTED | ITALIC | SMALL);
+        break;
+      case 'etymology':
+        text.add(' ', 0);
+        text.addHtml(markLanguages(block.html), MUTED);
     }
   }
 }
@@ -276,6 +294,13 @@ export function entryText(entry: DictionaryEntry): string {
   const text = new EntryText(entry.later ? LATER : 0);
   for (const homograph of entry.homographs) {
     addHeader(text, homograph.header);
+    const next = homograph.content.find(({ kind }) => kind !== 'figure');
+    if (
+      homograph.header.at(-1)?.kind === 'partOfSpeech' &&
+      next?.kind === 'forms' &&
+      PLURAL.test(next.html)
+    )
+      text.add('; ', MUTED);
     addContent(text, homograph.content);
     text.endParagraph();
   }
@@ -287,7 +312,7 @@ export function entryText(entry: DictionaryEntry): string {
       .replace(/☞ /g, `☞${TIE}`)
       .replace(/\. (?=\.)/g, `.${TIE}`)
       .replace(/ (?=[\uE000-\uF000]* )/g, '')
-      .replace(/ (?=[\uE000-\uE0FF\uF00B\uF00C]*[,;] )/g, '')
+      .replace(/ (?=[\uE000-\uE0FF\uF00B\uF00C]*[,;][\uE000-\uE0FF]* )/g, '')
   );
 }
 

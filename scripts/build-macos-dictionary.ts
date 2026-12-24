@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import { type AnyNode, hasChildren, isText, type Text } from 'domhandler';
 import { LONGEST_AUTHOR } from '../app/(dictionary)/format';
+import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
 import {
   type CompoundForm,
@@ -15,6 +16,7 @@ import {
 import { readDictionarySource, sourceFingerprint } from './dictionary-source';
 import { entryAliases } from './entry-aliases';
 import { decodeEntryKey } from './entry-references';
+import { abbreviateSpeech, italicizeLetters, markLanguages } from './notation';
 import { INSIDE_SENTENCE } from './text-chunks';
 
 const ROOT = join(import.meta.dir, '..');
@@ -24,14 +26,6 @@ const OUTPUT = join(ROOT, 'build', 'macos');
 const BUNDLE_ID = 'org.websters1913.dictionary';
 const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
 const META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
-
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
 
 function textNodes(nodes: ReadonlyArray<AnyNode>): Text[] {
   return nodes.flatMap((node) =>
@@ -91,7 +85,7 @@ function markAdditions($: cheerio.CheerioAPI, texts: ReadonlyArray<Text>): void 
         .map((word, at) => {
           const corners = [starts && at === first && 'added', ends && at === last && 'added-end'];
           const names = corners.filter(Boolean).join(' ');
-          return names ? `<span class="${names}">${escapeXml(word)}</span>` : escapeXml(word);
+          return names ? `<span class="${names}">${escapeHtml(word)}</span>` : escapeHtml(word);
         })
         .join('')
     );
@@ -105,7 +99,7 @@ function renderHeader(parts: ReadonlyArray<HeaderPart>): string {
       const space = index > 0 && !/^[,.;:!?)]/.test(value) ? ' ' : '';
       if ('text' in part) {
         const tag = part.kind === 'headword' ? 'h2' : 'span';
-        return `${space}<${tag} class="${part.kind}">${part.html ?? escapeXml(part.text)}</${tag}>`;
+        return `${space}<${tag} class="${part.kind}">${part.html ?? escapeHtml(part.text)}</${tag}>`;
       }
       const tag = part.kind === 'forms' ? 'div' : 'span';
       return `${space}<${tag} class="${part.kind}">${part.html}</${tag}>`;
@@ -121,15 +115,17 @@ function renderContent(content: ReadonlyArray<LexicalBlock>): string {
   return content
     .map((block, index) => {
       if (block.kind === 'sense')
-        return `<div class="sense" style="--number-length: ${block.number.length}"${block.id ? ` id="${escapeXml(block.id)}"` : ''}><strong${block.numberLater ? ` class="later" title="${LATER_TITLE}"` : ''}>${escapeXml(block.number)}</strong> <div>${renderContent(block.content)}</div></div>`;
+        return `<div class="sense" style="--number-length: ${block.number.length}"${block.id ? ` id="${escapeHtml(block.id)}"` : ''}><div class="number${block.numberLater ? ` later" title="${LATER_TITLE}` : ''}">${/[a-z]/.test(block.number) ? block.number.replace(/[a-z]/, '<em>$&</em>') : `<strong>${block.number}</strong>`}</div> <div>${renderContent(block.content)}</div></div>`;
       if (block.kind === 'compound') return renderCompound(block);
       if (block.kind === 'section')
         return `<div class="section">${renderContent(block.content)}</div>`;
       if (block.kind === 'quotation')
-        return `<blockquote class="q">${block.html}${block.authors.length ? ` <span class="rj">${block.authors.map((author, i) => block.authorsHtml?.[i] ?? escapeXml(author)).join(' ')}</span>` : ''}</blockquote>`;
+        return `<blockquote class="q">${block.html}${block.authors.length ? ` <span class="rj">${block.authors.map((author, i) => block.authorsHtml?.[i] ?? escapeHtml(author)).join(' ')}</span>` : ''}</blockquote>`;
       if (block.kind === 'figure')
         return `<figure${block.wide ? ' class="wide"' : ''}>${block.html}</figure>`;
-      if (['etymology', 'forms', 'note', 'synonyms', 'usage'].includes(block.kind))
+      if (block.kind === 'etymology')
+        return `<div class="etymology">${markLanguages(block.html)}</div>`;
+      if (['forms', 'note', 'synonyms', 'usage'].includes(block.kind))
         return `<div class="${block.kind}">${block.html}</div>`;
       const separator = block.kind === 'label' && needsLeadingSpace(content[index + 1]) ? ' ' : '';
       return `<span class="${block.kind}">${block.html}</span>${separator}`;
@@ -140,7 +136,7 @@ function renderContent(content: ReadonlyArray<LexicalBlock>): string {
 function renderCompound({ id, headwordHtml, content }: CompoundForm): string {
   const start = content.findIndex((block) => block.kind !== 'figure' || block.wide);
   const text = content.slice(start);
-  return `<div class="compound"${id ? ` id="${escapeXml(id)}"` : ''}>${renderContent(content.slice(0, start))}<strong>${headwordHtml}</strong>${needsLeadingSpace(text[0]) ? ' ' : ''}${renderContent(text)}</div>`;
+  return `<div class="compound"${id ? ` id="${escapeHtml(id)}"` : ''}>${renderContent(content.slice(0, start))}<strong>${headwordHtml}</strong>${needsLeadingSpace(text[0]) ? ' ' : ''}${renderContent(text)}</div>`;
 }
 
 export function renderDictionaryEntry(
@@ -151,18 +147,15 @@ export function renderDictionaryEntry(
 ): string {
   const indexes = [...new Set([entry.key, ...terms])]
     .sort()
-    .map((term) => `<d:index d:value="${escapeXml(term)}" d:title="${escapeXml(entry.key)}"/>`)
+    .map((term) => `<d:index d:value="${escapeHtml(term)}" d:title="${escapeHtml(entry.key)}"/>`)
     .join('');
-  const $ = cheerio.load(
-    entry.homographs
-      .map(
-        ({ id, header, content }) =>
-          `<div class="homograph"${id ? ` id="${escapeXml(id)}"` : ''}><div class="header">${renderHeader(header)}</div> ${renderContent(content)}</div>`
-      )
-      .join(''),
-    {},
-    false
-  );
+  const html = entry.homographs
+    .map(
+      ({ id, header, content }) =>
+        `<div class="homograph"${id ? ` id="${escapeHtml(id)}"` : ''}><div class="header">${renderHeader(header)}</div> ${renderContent(content)}</div>`
+    )
+    .join('');
+  const $ = cheerio.load(italicizeLetters(html), {}, false);
   if (entry.later) $('.homograph').addClass('later').attr('title', LATER_TITLE);
   $('.pr-full').each((_, element) => {
     $(element).parent().attr('title', $(element).text()).removeAttr('tabindex');
@@ -176,6 +169,8 @@ export function renderDictionaryEntry(
   });
   $('[id]').attr('id', (_, id) => `${entryId}-${Buffer.from(id).toString('hex')}`);
   $(':is(div, em, span, strong):empty').remove();
+  for (const node of textNodes($('.pos, .partOfSpeech').toArray()))
+    node.data = abbreviateSpeech(node.data);
   $('math').attr('xmlns', 'http://www.w3.org/1998/Math/MathML');
   $('span:has(div, table, pre, blockquote)').each((_, element) => {
     element.tagName = 'div';
@@ -186,7 +181,7 @@ export function renderDictionaryEntry(
     markAuthors($, texts);
     markAdditions($, texts);
   });
-  return `<d:entry id="${entryId}" d:title="${escapeXml(entry.key)}">${indexes}${$.xml()}</d:entry>`;
+  return `<d:entry id="${entryId}" d:title="${escapeHtml(entry.key)}">${indexes}${$.xml()}</d:entry>`;
 }
 
 function main(): void {
@@ -259,8 +254,8 @@ function main(): void {
   writeFileSync(join(OUTPUT, 'Webster1913.xml'), xml);
   writeFileSync(
     join(OUTPUT, 'Webster1913.css'),
-    readFileSync(join(import.meta.dir, 'macos-dictionary.css'), 'utf8') +
-      readFileSync(join(ROOT, 'app', 'source-typography.css'), 'utf8')
+    readFileSync(join(ROOT, 'app', 'source-typography.css'), 'utf8') +
+      readFileSync(join(import.meta.dir, 'macos-dictionary.css'), 'utf8')
   );
   writeFileSync(
     join(OUTPUT, 'Webster1913.plist'),

@@ -7,6 +7,7 @@ import {
   END,
   ENTRY,
   ITALIC,
+  LANGUAGE,
   LINK,
   LONGEST_AUTHOR,
   MUTED,
@@ -82,6 +83,7 @@ const STYLE_CLASSES: ReadonlyArray<readonly [number, string]> = [
   [ITALIC, 'italic'],
   [BOLD, 'font-bold'],
   [SMALL_CAPS, 'sc'],
+  [LANGUAGE, 'language'],
   [MUTED, 'text-muted-foreground'],
   [SUPERSCRIPT, 'align-super'],
   [SUBSCRIPT, 'align-sub'],
@@ -262,7 +264,7 @@ export class Typesetter {
     this.fonts = scales.map((scale, style) =>
       [
         style & ITALIC ? 'italic' : 'normal',
-        style & SMALL_CAPS ? 'small-caps' : 'normal',
+        style & (SMALL_CAPS | LANGUAGE) ? 'small-caps' : 'normal',
         style & BOLD ? '700' : '400',
         `${size * scale * this.rem}px`,
         family,
@@ -276,7 +278,8 @@ export class Typesetter {
       this.context.font = this.fonts[style];
       this.measuring = style;
     }
-    return this.context.measureText(text).width / this.rem;
+    const drawn = style & LANGUAGE ? text.toLowerCase() : text;
+    return this.context.measureText(drawn).width / this.rem;
   }
 
   private word(marked: string, style: number): Word {
