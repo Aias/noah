@@ -165,7 +165,7 @@ export function SearchBar() {
                     e.preventDefault();
                     navigate(result.slug);
                   }}
-                  className={`flex items-baseline gap-2 px-4 py-1.5 ${i === activeIndex ? 'bg-accent text-accent-foreground' : 'text-foreground/80 hover:bg-accent/50'}`}
+                  className={`flex items-baseline gap-2 px-4 py-1.5 ${i === activeIndex ? 'bg-muted text-foreground' : 'text-foreground/80 hover:bg-muted/50'}`}
                 >
                   {result.key}
                   {result.partOfSpeech && (

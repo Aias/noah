@@ -1,6 +1,7 @@
 import 'server-only';
 import { join } from 'node:path';
 import BetterSqlite3 from 'better-sqlite3';
+import type { ChunkSummary } from '~/all/format';
 import { normalizeLookup, rankHeadwords } from './lookup';
 import { porterStem } from './stemmer';
 import type { Author, DictionaryEntry, OwnedQuotation, QuotedWord, SearchResult } from './types';
@@ -94,6 +95,20 @@ export function getRandomEntry(): DictionaryEntry | null {
     .prepare<[], { data: string }>('SELECT data FROM entries ORDER BY RANDOM() LIMIT 1')
     .get();
   return parseEntryRow(row);
+}
+
+/** Pieces of the whole dictionary's text, in alphabetical order. */
+export function getTextChunks(): Array<ChunkSummary> {
+  return getDb()
+    .prepare<[], ChunkSummary>('SELECT first, headword, characters FROM text_chunks ORDER BY id')
+    .all();
+}
+
+export function getTextChunk(id: number): string | null {
+  return (
+    getDb().prepare<[number], { text: string }>('SELECT text FROM text_chunks WHERE id = ?').get(id)
+      ?.text ?? null
+  );
 }
 
 const SELECT_AUTHORS = 'SELECT slug, name, quotation_count AS quotationCount FROM authors';

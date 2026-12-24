@@ -27,8 +27,7 @@
   --secondary-foreground: light-dark(oklch(26% 0.014 60), oklch(93% 0.014 80));
   --muted: light-dark(oklch(95% 0.011 85), oklch(30.43% 0.0097 53.5));
   --muted-foreground: light-dark(oklch(44% 0.016 65), oklch(75% 0.016 70));
-  --accent: light-dark(oklch(95% 0.011 85), oklch(30.43% 0.0097 53.5));
-  --accent-foreground: light-dark(oklch(26% 0.014 60), oklch(93% 0.014 80));
+  --accent: light-dark(oklch(47% 0.15 31), oklch(64% 0.15 33));
   --destructive: light-dark(oklch(63.68% 0.208 25.3), oklch(39.59% 0.133 25.7));
   --destructive-foreground: oklch(98.45% 0.001 106.4);
   --border: light-dark(oklch(90.5% 0.012 80), oklch(27.58% 0.0097 53.5));
@@ -75,7 +74,6 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);

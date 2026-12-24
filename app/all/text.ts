@@ -1,0 +1,513 @@
+import {
+  BOLD,
+  ENTRY,
+  ITALIC,
+  LATER,
+  LINK,
+  MUTED,
+  PICTURE,
+  SMALL_CAPS,
+  STYLE_BASE,
+  STYLE_COUNT,
+  SUBSCRIPT,
+  SUPERSCRIPT,
+  SYLLABLE,
+  TIE,
+} from './format';
+
+/** Where a line may break inside a word: after a hyphen or dash that follows a letter. */
+const AFTER_HYPHEN = /(?<=[\p{L}\p{M}\p{N}′][-–—/])(?=[^-–—/])/u;
+const ENDS_IN_HYPHEN = /[\p{L}\p{M}\p{N}′][-–—/]$/u;
+
+const SCRIPT_SCALE = 0.7;
+/** The upright bold is another typeface, whose small letters are taller than those of the text. */
+const BOLD_SCALE = 0.88;
+
+/** What a space may give up, and what it may gain before the line looks loose, in ems. */
+const SHRINK = 0.055;
+const STRETCH = 0.155;
+/** Lines whose spaces would gain more ems than this end where their text ends. */
+const WIDEST_SPACING = 0.85;
+/** The least part of its column that the last line of a paragraph should fill. */
+const SHORTEST_LAST_LINE = 0.25;
+/** What a line costs beside the cube of its looseness, on the scale of TeX's demerits. */
+const LINE_COST = 10;
+const HYPHEN_COST = 2500;
+const SECOND_HYPHEN_COST = 200_000;
+const UNEVEN_COST = 3000;
+const SHORT_LAST_LINE_COST = 20_000_000;
+const OVERFULL_COST = 1e12;
+
+/** The part of a mark that stands outside the column when a line ends or starts with it. */
+const HANGING_AT_END: Readonly<Record<string, number>> = {
+  '-': 0.6,
+  '.': 0.7,
+  ',': 0.7,
+  ';': 0.4,
+  ':': 0.4,
+  '’': 0.5,
+  '”': 0.5,
+  '—': 0.25,
+  ')': 0.15,
+  ']': 0.15,
+};
+const HANGING_AT_START: Readonly<Record<string, number>> = {
+  '‖': 1,
+  '‘': 0.6,
+  '“': 0.6,
+  '—': 0.25,
+  '(': 0.15,
+  '[': 0.15,
+};
+
+const STYLE_CLASSES: ReadonlyArray<readonly [number, string]> = [
+  [ITALIC, 'italic'],
+  [BOLD, 'font-bold'],
+  [SMALL_CAPS, 'sc'],
+  [MUTED, 'text-muted-foreground'],
+  [SUPERSCRIPT, 'align-super'],
+  [SUBSCRIPT, 'align-sub'],
+  [LATER, 'later'],
+];
+
+const scales = Array.from(
+  { length: STYLE_COUNT },
+  (_, style) =>
+    (style & (SUPERSCRIPT | SUBSCRIPT) ? SCRIPT_SCALE : 1) *
+    ((style & (BOLD | ITALIC)) === BOLD ? BOLD_SCALE : 1)
+);
+const attributes = scales.map((scale, style) => {
+  const names = STYLE_CLASSES.flatMap(([bit, name]) => (style & bit ? [name] : []));
+  return (
+    (names.length ? ` class="${names.join(' ')}"` : '') +
+    (scale === 1 ? '' : ` style="font-size:${scale}em"`)
+  );
+});
+
+export interface Picture {
+  file: string;
+  width: number;
+  height: number;
+  description: string;
+  caption: Chunk;
+}
+
+/** What stands before a word. A line may break at a space or a break. */
+type Before = 'space' | 'break' | 'tie' | 'nothing' | 'paragraph';
+
+/** A place where a word may be divided. */
+interface Division {
+  characters: number;
+  widthBefore: number;
+  widthAfter: number;
+}
+
+interface Word {
+  text: string;
+  style: number;
+  width: number;
+  hangingAtStart: number;
+  hangingAtEnd: number;
+  divisions: Division[];
+}
+
+export interface Chunk {
+  words: Word[];
+  before: Before[];
+  slugs: string[];
+  /** First word of each entry. */
+  entries: number[];
+  /** Slug that a word links to. */
+  links: Map<number, string>;
+  /** Pictures after a word. */
+  pictures: Map<number, Picture[]>;
+  /** The lines already planned for columns of `width`. */
+  lines: Map<string, Line[]>;
+  width: number;
+}
+
+/** A place in a chunk: a word, and the characters of it that stand before the place. */
+export interface Position {
+  word: number;
+  offset: number;
+}
+
+export interface Line {
+  start: Position;
+  end: Position;
+  /** Rems to add to each space. */
+  spacing: number;
+  /** Rems from the edge of the column to the text, negative when a mark hangs outside. */
+  indent: number;
+}
+
+/** A place where a line may end and the next one start, measured along the paragraph. */
+interface Break extends Position {
+  end: number;
+  endSpaces: number;
+  start: number;
+  startSpaces: number;
+  hangingAtEnd: number;
+  indent: number;
+  hyphen: boolean;
+}
+
+/** The best way found to set a paragraph up to a break. */
+interface Route {
+  at: Break;
+  lines: number;
+  /** 0 for a tight last line to 3 for a loose one. */
+  fit: number;
+  cost: number;
+  spacing: number;
+  before?: Route;
+}
+
+export function startsParagraph({ before }: Chunk, { word, offset }: Position): boolean {
+  return !offset && before[word] === 'paragraph';
+}
+
+export function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** Pixels in a rem, which follow the font size that the reader chose in the browser. */
+export function pixelsPerRem(): number {
+  return parseFloat(getComputedStyle(document.documentElement).fontSize);
+}
+
+/** Measures each distinct word once, in rems, and breaks lines by adding widths. */
+export class Typesetter {
+  private context: CanvasRenderingContext2D;
+  private words = scales.map(() => new Map<string, Word>());
+  private spaces: number[];
+  private fonts: string[];
+  private measuring = -1;
+  private rem = pixelsPerRem();
+
+  constructor(
+    family: string,
+    /** Size of the type in rems. */
+    private size: number,
+    /** Rems before the first word of a paragraph. */
+    private indent = 0,
+    readonly captions?: Typesetter
+  ) {
+    const context = document.createElement('canvas').getContext('2d');
+    if (!context) throw new Error('This browser cannot measure text');
+    this.context = context;
+    this.fonts = scales.map((scale, style) =>
+      [
+        style & ITALIC ? 'italic' : 'normal',
+        style & SMALL_CAPS ? 'small-caps' : 'normal',
+        style & BOLD ? '700' : '400',
+        `${size * scale * this.rem}px`,
+        family,
+      ].join(' ')
+    );
+    this.spaces = scales.map((_, style) => this.measure(' ', style));
+  }
+
+  private measure(text: string, style: number): number {
+    if (this.measuring !== style) {
+      this.context.font = this.fonts[style];
+      this.measuring = style;
+    }
+    return this.context.measureText(text).width / this.rem;
+  }
+
+  private word(marked: string, style: number): Word {
+    const pieces = marked.split(SYLLABLE);
+    const text = pieces.join('');
+    let word = this.words[style].get(text);
+    if (!word) {
+      const first = text[0];
+      const last = text[text.length - 1];
+      word = {
+        text,
+        style,
+        width: this.measure(text, style),
+        hangingAtStart:
+          first in HANGING_AT_START ? HANGING_AT_START[first] * this.measure(first, style) : 0,
+        hangingAtEnd: last in HANGING_AT_END ? HANGING_AT_END[last] * this.measure(last, style) : 0,
+        divisions: [],
+      };
+      this.words[style].set(text, word);
+    }
+    if (pieces.length > 1 && !word.divisions.length) {
+      let characters = 0;
+      word.divisions = pieces.slice(0, -1).map((piece) => {
+        characters += piece.length;
+        return {
+          characters,
+          widthBefore: this.measure(`${text.slice(0, characters)}-`, style),
+          widthAfter: this.measure(text.slice(characters), style),
+        };
+      });
+    }
+    return word;
+  }
+
+  read(text: string): Chunk {
+    const words: Word[] = [];
+    const befores: Before[] = [];
+    const slugs: string[] = [];
+    const entries: number[] = [];
+    const links = new Map<number, string>();
+    const pictures = new Map<number, Picture[]>();
+    let style = 0;
+    let slug = '';
+    let before: Before = 'paragraph';
+    for (const [part] of text.matchAll(
+      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE0FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[^ \n\u00A0\uE000-\uF002]+/g
+    )) {
+      const first = part[0];
+      if (first === TIE) before = 'tie';
+      else if (first === ' ') before = before === 'tie' ? before : 'space';
+      else if (first === '\n') {
+        style = 0;
+        before = 'paragraph';
+      } else if (first === LINK) slug = part.slice(1, -1);
+      else if (first === ENTRY) {
+        slugs.push(part.slice(1, -1));
+        entries.push(words.length);
+      } else if (first === PICTURE) {
+        const [, image, caption] = part.split(PICTURE);
+        const [file, width, height, description] = image.split('|');
+        if (!this.captions) continue;
+        const after = Math.max(0, words.length - 1);
+        pictures.set(after, [
+          ...(pictures.get(after) ?? []),
+          {
+            file,
+            width: Number(width),
+            height: Number(height),
+            description,
+            caption: this.captions.read(caption),
+          },
+        ]);
+      } else if (first >= '\uE000' && first <= '\uE0FF') style = first.charCodeAt(0) - STYLE_BASE;
+      else {
+        for (const segment of part.split(AFTER_HYPHEN)) {
+          if (slug) links.set(words.length, slug);
+          words.push(this.word(segment, style));
+          befores.push(before);
+          before = 'break';
+        }
+        if (!ENDS_IN_HYPHEN.test(part)) before = 'nothing';
+      }
+    }
+    return {
+      words,
+      before: befores,
+      slugs,
+      entries,
+      links,
+      pictures,
+      lines: new Map(),
+      width: 0,
+    };
+  }
+
+  /** The places from `from` to the end of its paragraph where a line may break. */
+  private breaks(chunk: Chunk, from: Position): Break[] {
+    const { words, before } = chunk;
+    const breaks: Break[] = [];
+    let x = 0;
+    let spaces = 0;
+    let index = from.word;
+    for (; index < words.length; index++) {
+      const word = words[index];
+      const first = index === from.word;
+      if (!first && before[index] === 'paragraph') break;
+      const previous = words[index - 1];
+      const end = x;
+      const endSpaces = spaces;
+      if (!first && (before[index] === 'space' || before[index] === 'tie')) {
+        x += this.spaces[word.style === previous.style ? word.style : 0];
+        spaces++;
+      }
+      if (first || before[index] === 'space' || before[index] === 'break')
+        breaks.push({
+          word: index,
+          offset: first ? from.offset : 0,
+          end,
+          endSpaces,
+          start: x,
+          startSpaces: spaces,
+          hangingAtEnd: first ? 0 : previous.hangingAtEnd,
+          indent:
+            (startsParagraph(chunk, { word: index, offset: from.offset }) ? this.indent : 0) -
+            (first && from.offset ? 0 : word.hangingAtStart),
+          hyphen: before[index] === 'break',
+        });
+      const divided = first ? from.offset : 0;
+      const { widthAfter: width } = word.divisions.find((at) => at.characters === divided) ?? {
+        widthAfter: word.width,
+      };
+      for (const { characters, widthBefore, widthAfter } of word.divisions)
+        if (characters > divided)
+          breaks.push({
+            word: index,
+            offset: characters,
+            end: x + widthBefore - (word.width - width),
+            endSpaces: spaces,
+            start: x + width - widthAfter,
+            startSpaces: spaces,
+            hangingAtEnd: HANGING_AT_END['-'] * this.measure('-', word.style),
+            indent: 0,
+            hyphen: true,
+          });
+      x += width;
+    }
+    breaks.push({
+      word: index,
+      offset: 0,
+      end: x,
+      endSpaces: spaces,
+      start: x,
+      startSpaces: spaces,
+      hangingAtEnd: words[index - 1].hangingAtEnd,
+      indent: 0,
+      hyphen: false,
+    });
+    return breaks;
+  }
+
+  /**
+   * Breaks the rest of a paragraph where its lines come out most even, by the method of Knuth and
+   * Plass. The first `narrowLines` lines are `narrowWidth` wide. A line ends at `until` if that is a
+   * place in the paragraph, and the lines after it are left out.
+   */
+  lines(
+    chunk: Chunk,
+    from: Position,
+    width: number,
+    narrowLines = 0,
+    narrowWidth = width,
+    until?: Position
+  ): Line[] {
+    if (chunk.width !== width) chunk.lines.clear();
+    chunk.width = width;
+    const { word, offset } = from;
+    const key = [word, offset, narrowLines, narrowWidth, until?.word, until?.offset].join();
+    const lines =
+      chunk.lines.get(key) ?? this.plan(chunk, from, width, narrowLines, narrowWidth, until);
+    chunk.lines.set(key, lines);
+    return lines;
+  }
+
+  private plan(
+    chunk: Chunk,
+    from: Position,
+    width: number,
+    narrowLines: number,
+    narrowWidth: number,
+    until?: Position
+  ): Line[] {
+    const [first, ...breaks] = this.breaks(chunk, from);
+    const cut = breaks.findIndex(
+      ({ word, offset }) => word === until?.word && offset === until.offset
+    );
+    const final = cut < 0 ? breaks.length - 1 : cut;
+    let routes: Route[] = [{ at: first, lines: 0, fit: 1, cost: 0, spacing: 0 }];
+    for (const [index, at] of breaks.slice(0, final + 1).entries()) {
+      const last = index === breaks.length - 1;
+      const best = new Map<number, Route>();
+      const open: Route[] = [];
+      for (const before of routes) {
+        const { at: start, lines } = before;
+        const column = lines < narrowLines ? narrowWidth : width;
+        const length = at.end - start.start;
+        const room = column + at.hangingAtEnd - start.indent - length;
+        const spaces = at.endSpaces - start.startSpaces;
+        const spacing = room / Math.max(spaces, 0.01) / this.size;
+        if (spacing < -SHRINK) continue;
+        open.push(before);
+        const looseness = Math.min(spacing, WIDEST_SPACING * (1 + (2 * room) / column));
+        const ratio = spacing < 0 ? -spacing / SHRINK : last ? 0 : looseness / STRETCH;
+        const fit = spacing < 0 && ratio > 0.5 ? 0 : ratio <= 0.5 ? 1 : ratio <= 1 ? 2 : 3;
+        let cost = before.cost + (LINE_COST + 100 * ratio ** 3) ** 2;
+        if (Math.abs(fit - before.fit) > 1) cost += UNEVEN_COST;
+        if (at.hyphen) cost += start.hyphen ? SECOND_HYPHEN_COST : HYPHEN_COST;
+        const shortest = SHORTEST_LAST_LINE * column;
+        if (last && lines && length < shortest)
+          cost += SHORT_LAST_LINE_COST * (1.2 - length / shortest);
+        const key = Math.min(lines, narrowLines) * 4 + fit;
+        if (cost < (best.get(key)?.cost ?? Infinity))
+          best.set(key, {
+            at,
+            lines: lines + 1,
+            fit,
+            cost,
+            spacing: spacing > WIDEST_SPACING || (last && spacing > 0) ? 0 : spacing * this.size,
+            before,
+          });
+      }
+      if (!open.length) {
+        const before = cheapest(routes);
+        best.set(0, {
+          at,
+          lines: before.lines + 1,
+          fit: 1,
+          cost: before.cost + OVERFULL_COST,
+          spacing: 0,
+          before,
+        });
+      }
+      routes = index === final ? [...best.values()] : [...open, ...best.values()];
+    }
+    const lines: Line[] = [];
+    for (let route = cheapest(routes); route.before; route = route.before)
+      lines.push({
+        start: route.before.at,
+        end: route.at,
+        spacing: route.spacing,
+        indent: route.before.at.indent,
+      });
+    return lines.reverse();
+  }
+
+  html({ words, before, links }: Chunk, { start, end }: Line): string {
+    let html = '';
+    let run = '';
+    let runStyle = 0;
+    let runSlug = '';
+    const finish = () => {
+      if (!run) return;
+      const styled = attributes[runStyle];
+      if (runSlug) html += `<a href="#${encodeURIComponent(runSlug)}"${styled}>${run}</a>`;
+      else html += styled ? `<span${styled}>${run}</span>` : run;
+      run = '';
+    };
+    for (let index = start.word; index < end.word + (end.offset ? 1 : 0); index++) {
+      const { text: whole, style } = words[index];
+      const slug = links.get(index) ?? '';
+      const divided = end.offset && index === end.word;
+      const text = escapeHtml(
+        whole.slice(index === start.word ? start.offset : 0, divided ? end.offset : undefined) +
+          (divided ? '-' : '')
+      );
+      const spaced = before[index] === 'space' || before[index] === 'tie';
+      const space = index > start.word && spaced ? ' ' : '';
+      if (style === runStyle && slug === runSlug) run += space + text;
+      else {
+        finish();
+        html += space;
+        run = text;
+        runStyle = style;
+        runSlug = slug;
+      }
+    }
+    finish();
+    return html;
+  }
+}
+
+function cheapest(routes: ReadonlyArray<Route>): Route {
+  return routes.reduce((best, route) => (route.cost < best.cost ? route : best));
+}

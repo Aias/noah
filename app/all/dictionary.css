@@ -1,0 +1,94 @@
+.dictionary {
+  font-size: 0.8125rem;
+
+  & section {
+    position: absolute;
+    inset-inline: 0;
+    height: var(--page-height);
+    padding: 0 1rem 1rem;
+  }
+
+  & .stops > div {
+    height: var(--page-height);
+    scroll-snap-align: start;
+  }
+
+  & header {
+    display: flex;
+    justify-content: space-between;
+    height: 1.5rem;
+    font-size: 0.625rem;
+    /* Taller than the header, so that the space above the words matches the space below them. */
+    line-height: 1.75rem;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+
+    /* Each word stands over an outer column, or over half of an only column. */
+    & span {
+      flex: 0 1 var(--column-width);
+    }
+
+    & span:only-child {
+      margin: auto;
+    }
+  }
+
+  & header + div {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), var(--column-width));
+    column-gap: 2.25rem;
+    white-space: nowrap;
+  }
+
+  & header + div > div {
+    position: relative;
+  }
+
+  & header + div > div + div::before {
+    position: absolute;
+    inset-block: 0;
+    left: -1.125rem;
+    border-left: 1px solid var(--border);
+    content: '';
+  }
+
+  & figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  & figure.beside {
+    position: absolute;
+    right: 0;
+  }
+
+  & figure img {
+    max-width: none;
+  }
+
+  & figcaption {
+    margin-top: 0.125rem;
+    font-size: 0.6875rem;
+    line-height: 0.8125rem;
+  }
+
+  /* Bold and small text would otherwise make its line taller than the others. */
+  & header + div :is(span, a) {
+    line-height: 0;
+  }
+
+  & [aria-current] {
+    color: var(--accent);
+  }
+
+  & a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.075em;
+    text-underline-offset: 0.175em;
+  }
+}

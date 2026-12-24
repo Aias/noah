@@ -26,13 +26,14 @@ import {
 import { markLaterAdditions, readLaterAdditions } from './later-additions';
 import { getHtml, getOuterHtml, getText, hasClass, isBr, isElement, isTag } from './source-dom';
 import { loadPreprocessedDocument } from './source-preprocessing';
+import { writeTextChunks } from './text-chunks';
 
 const ROOT = join(import.meta.dir, '..');
 const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
 const BUILD_META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
 const PROGRESS_EVERY = 10000;
 // Bump when parser/build output semantics change to force a rebuild.
-const PARSER_VERSION = 49;
+const PARSER_VERSION = 52;
 
 interface BuildMetadata {
   parserVersion: number;
@@ -827,6 +828,7 @@ function writeDatabase(sourceData: Map<string, string>, keys: ReadonlyArray<stri
     SELECT author_slug AS slug, MIN(author) AS name, COUNT(*) AS quotation_count
     FROM quotations GROUP BY author_slug
   `);
+  writeTextChunks(db);
   db.close();
 
   return { parsedCount, errorCount };
