@@ -21,6 +21,8 @@ const LONGEST_WALK = 8;
 const AREA_PER_CHARACTER = 0.4;
 /** Chrome misplaces text more than 2^24 device pixels down, and phones have up to 4 for each pixel. */
 const TALLEST_TRACK = 4_000_000;
+/** Milliseconds in which the page in view fades into the one that a click opens. */
+const FADE = 120;
 /** Pages to scroll through on each side where the track is too short for all of them. */
 const ROOM = 100;
 
@@ -55,10 +57,14 @@ export class Pages {
   private track = document.createElement('div');
   /** An empty box for each page on the track, where scrolling can stop before the page is drawn. */
   private stops = document.createElement('div');
+  /** The page that was in view, shown over the others until the one that replaces it is drawn. */
+  private cover?: HTMLElement;
   /** The word that starts the page after a resize. */
   private place: Cursor = { chunk: 0, word: 0, offset: 0, waiting: [] };
-  /** Where the page in view started, and its word, for each entry of the browser's history. */
-  private visited = new Map<string, { start: Cursor; place: Cursor }>();
+  /** The entry whose headword is marked. */
+  private opened?: Cursor;
+  /** Where the page in view started, and its words, for each entry of the browser's history. */
+  private visited = new Map<string, { start: Cursor; place: Cursor; opened?: Cursor }>();
   private entry = '';
   private visits = 0;
   /** The line that the reader clicked. */
@@ -182,7 +188,26 @@ export class Pages {
 
   private clear(): void {
     this.drawn.clear();
-    this.track.replaceChildren(this.stops);
+    this.track.replaceChildren(...(this.cover ? [this.cover] : []), this.stops);
+  }
+
+  /** Leaves the page in view where it is while the pages below it are replaced. */
+  private keepInView(): void {
+    if (!this.drawn.get(this.current)?.complete) return;
+    this.cover = document.createElement('div');
+    this.cover.className = 'cover';
+    for (const [number, { element }] of this.drawn) {
+      element.style.top = `${number * this.height - this.scroller.scrollTop}px`;
+      this.cover.append(element);
+    }
+  }
+
+  private uncover(): void {
+    const { cover } = this;
+    this.cover = undefined;
+    cover
+      ?.animate({ opacity: 0 }, { duration: FADE, easing: 'ease-out', fill: 'forwards' })
+      .addEventListener('finish', () => cover.remove());
   }
 
   /** How many pages some characters fill, or fewer if the track would be too tall. */
@@ -346,6 +371,11 @@ export class Pages {
     if (page) {
       page.element.innerHTML = html;
       page.complete = true;
+      if (this.opened)
+        page.element
+          .querySelector(`[data-start="${this.opened.chunk}-${this.opened.word}"] > *`)
+          ?.setAttribute('aria-current', 'location');
+      if (number === current) this.uncover();
     }
     this.schedule();
   }
@@ -369,13 +399,15 @@ export class Pages {
     this.number();
     const [start, end] = this.starts.slice(this.current - this.lowest);
     const entries = this.entriesBetween(start, end);
-    const { chunk, word } = this.place;
+    const { opened } = this;
     this.place =
-      entries.find((entry) => entry.chunk === chunk && entry.word === word) ?? entries[0] ?? start;
+      entries.find(({ chunk, word }) => chunk === opened?.chunk && word === opened.word) ??
+      entries[0] ??
+      start;
     const slug = this.wordAt(this.place);
     if (decodeURIComponent(location.hash.slice(1)) !== slug)
       history.replaceState(history.state, '', `#${encodeURIComponent(slug)}`);
-    this.visited.set(this.entry, { start, place: this.place });
+    this.visited.set(this.entry, { start, place: this.place, opened: this.opened });
   }
 
   private entriesBetween(start: Cursor, end: Cursor): Cursor[] {
@@ -408,6 +440,8 @@ export class Pages {
     const { clicked } = this;
     this.clicked = undefined;
     if (visited) {
+      this.opened = visited.opened;
+      this.keepInView();
       this.show(visited.start, visited.place);
       return;
     }
@@ -415,7 +449,7 @@ export class Pages {
     const key = filingKey(slug);
     const after = this.index.findIndex(({ first }) => first > key);
     const chunk = Math.max(0, (after < 0 ? this.index.length : after) - 1);
-    await this.load(chunk);
+    await Promise.all([this.load(chunk), clicked && chunk && this.load(chunk - 1)]);
     const text = this.chunks[chunk];
     if (!text || visit !== this.visits) return;
     let found = text.slugs.indexOf(slug);
@@ -430,6 +464,8 @@ export class Pages {
         await this.load(start.chunk);
         if (visit !== this.visits) return;
       }
+    this.opened = slug ? place : undefined;
+    this.keepInView();
     this.show(start, place);
   }
 }

@@ -168,7 +168,8 @@ export function layOutPage(
         break;
       }
       y += gap;
-      if (startsParagraph(text, start)) started.push({ chunk, ...start, y, rows });
+      const starts = startsParagraph(text, start);
+      if (starts) started.push({ chunk, ...start, y, rows });
       if (!lines.length)
         lines = typesetter.lines(
           text,
@@ -180,7 +181,7 @@ export function layOutPage(
         );
       const [line, ...rest] = lines;
       lines = rest;
-      html += `<div style="margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
+      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''} style="margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);
       ({ offset } = line.end);
       if (word === text.words.length) {

@@ -108,6 +108,7 @@ class EntryText {
 function tagStyle(tag: string, classes: string[], outer: number): number {
   let style = outer;
   if (classes.includes('plain')) style &= ~(ITALIC | BOLD | SMALL_CAPS);
+  if (classes.includes('pr')) style &= ~BOLD;
   if (classes.includes('qex')) style &= ~MUTED;
   if (classes.includes('later')) style |= LATER;
   if (classes.includes('sc') || classes.includes('er')) style |= SMALL_CAPS;

@@ -13,6 +13,17 @@
     scroll-snap-align: start;
   }
 
+  & .cover {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: var(--page-height);
+    margin-bottom: calc(-1 * var(--page-height));
+    overflow: hidden;
+    background: var(--background);
+    pointer-events: none;
+  }
+
   & header {
     display: flex;
     justify-content: space-between;
@@ -80,6 +91,10 @@
   /* Bold and small text would otherwise make its line taller than the others. */
   & header + div :is(span, a) {
     line-height: 0;
+  }
+
+  & [aria-current] {
+    color: AccentColor;
   }
 
   & a:hover {
