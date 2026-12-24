@@ -18,7 +18,8 @@
     justify-content: space-between;
     height: 1.5rem;
     font-size: 0.625rem;
-    line-height: 1.5rem;
+    /* Taller than the header, so that the space above the words matches the space below them. */
+    line-height: 1.75rem;
     letter-spacing: 0.18em;
     text-align: center;
     text-transform: uppercase;
