@@ -1,5 +1,6 @@
 import { getWordAtPoint, lookupWord } from '~/components/hover-links';
 import { filingKey, type ChunkSummary } from './format';
+import { keyLine, SHOWS_KEY } from './key-line';
 import {
   CAPTION_SIZE,
   FONT_SIZE,
@@ -20,7 +21,7 @@ const DRAWN = [0, 1, -1, 2, -2];
 /** A page at most this far from the known ones is reached by laying out those between. */
 const LONGEST_WALK = 8;
 /** Square rems that a character takes, on average over the whole dictionary. */
-const AREA_PER_CHARACTER = 0.4;
+const AREA_PER_CHARACTER = 0.43;
 /** Chrome misplaces text more than 2^24 device pixels down, and phones have up to 4 for each pixel. */
 const TALLEST_TRACK = 4_000_000;
 /** Pages to scroll through on each side where the track is too short for all of them. */
@@ -166,7 +167,7 @@ export class Pages {
     if (this.chunks[chunk]) return Promise.resolve();
     const known = this.loading.get(chunk);
     if (known) return known;
-    const loading = fetch(`/all/text/${chunk}`, { signal: this.stopped.signal })
+    const loading = fetch(`/api/text/${chunk}`, { signal: this.stopped.signal })
       .then((response) => response.text())
       .then((text) => {
         this.chunks[chunk] = this.typesetter.read(text);
@@ -325,11 +326,16 @@ export class Pages {
     if (number === this.highest) this.starts.push(next);
     const words = new Set([this.wordAt(start), this.wordAt(next, -1)]);
     const divs = columns.map((column) => `<div>${column}</div>`);
-    return `${this.head(words)}<div>${divs.join('')}</div>`;
+    const foot = SHOWS_KEY ? keyLine(number, this.scroller.clientWidth / pixelsPerRem()) : '';
+    return `${this.head(words)}<div>${divs.join('')}</div>${foot}`;
   }
 
   private head(words: Iterable<string>): string {
-    const spans = Array.from(words, (word) => `<span>${word.replace(/_/g, ' ')}</span>`);
+    const spans = Array.from(
+      words,
+      (word) =>
+        `<span><button type="button" aria-haspopup="dialog">${word.replace(/_/g, ' ')}</button></span>`
+    );
     return `<header>${spans.join('')}</header>`;
   }
 
@@ -436,7 +442,7 @@ export class Pages {
       page.complete = true;
       if (this.opened)
         page.element
-          .querySelector(`[data-start="${this.opened.chunk}-${this.opened.word}"] > *`)
+          .querySelector(`[data-start="${this.opened.chunk}-${this.opened.word}"] > :not(.added)`)
           ?.setAttribute('aria-current', 'location');
       if (number === current) this.arrive(page.element);
     }

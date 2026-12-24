@@ -163,7 +163,7 @@ export function HoverLinks({
       if (activeLinks.some((link) => link.contains(target))) return;
 
       // Skip if hovering over other excluded elements
-      if (target.closest('a, h2')) {
+      if (target.closest('a, h2, button')) {
         if (currentWord) cleanup();
         return;
       }

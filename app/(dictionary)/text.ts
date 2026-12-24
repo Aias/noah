@@ -1,18 +1,28 @@
 import {
+  ADDED,
+  ADDED_END,
+  AUTHOR,
   BOLD,
+  COMPOUND,
+  END,
   ENTRY,
   ITALIC,
-  LATER,
   LINK,
   MUTED,
+  NOTE,
   PICTURE,
+  QUOTATION,
+  SENSE,
+  SMALL,
   SMALL_CAPS,
   STYLE_BASE,
   STYLE_COUNT,
   SUBSCRIPT,
   SUPERSCRIPT,
   SYLLABLE,
+  SYNONYMS,
   TIE,
+  VERSE,
 } from './format';
 
 /** Where a line may break inside a word: after a hyphen or dash that follows a letter. */
@@ -22,6 +32,14 @@ const ENDS_IN_HYPHEN = /[\p{L}\p{M}\p{N}′][-–—/]$/u;
 const SCRIPT_SCALE = 0.7;
 /** The upright bold is another typeface, whose small letters are taller than those of the text. */
 const BOLD_SCALE = 0.88;
+/** The size of quotations, notes and authors beside that of the text. */
+export const SMALL_SCALE = 0.6875 / 0.8125;
+/** Ems that a corner mark takes, with the space around it. */
+const CORNER_WIDTH = 0.34;
+/** The least ems between a text and its author. */
+const AUTHOR_GAP = 0.75;
+/** Longer names than this run on after the text. */
+const LONGEST_AUTHOR = 40;
 
 /** What a space may give up, and what it may gain before the line looks loose, in ems. */
 const SHRINK = 0.055;
@@ -36,6 +54,7 @@ const HYPHEN_COST = 2500;
 const SECOND_HYPHEN_COST = 200_000;
 const UNEVEN_COST = 3000;
 const SHORT_LAST_LINE_COST = 20_000_000;
+const AUTHOR_ALONE_COST = 1_000_000;
 const OVERFULL_COST = 1e12;
 
 /** The part of a mark that stands outside the column when a line ends or starts with it. */
@@ -67,12 +86,12 @@ const STYLE_CLASSES: ReadonlyArray<readonly [number, string]> = [
   [MUTED, 'text-muted-foreground'],
   [SUPERSCRIPT, 'align-super'],
   [SUBSCRIPT, 'align-sub'],
-  [LATER, 'later'],
 ];
 
 const scales = Array.from(
   { length: STYLE_COUNT },
   (_, style) =>
+    (style & SMALL ? SMALL_SCALE : 1) *
     (style & (SUPERSCRIPT | SUBSCRIPT) ? SCRIPT_SCALE : 1) *
     ((style & (BOLD | ITALIC)) === BOLD ? BOLD_SCALE : 1)
 );
@@ -93,7 +112,24 @@ export interface Picture {
 }
 
 /** What stands before a word. A line may break at a space or a break. */
-type Before = 'space' | 'break' | 'tie' | 'nothing' | 'paragraph';
+type Before = 'space' | 'break' | 'tie' | 'nothing' | 'paragraph' | 'author';
+
+/** The rest of a paragraph stands after a quotation, without an indent. */
+type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note';
+
+/** The paragraphs that marks in the text start. */
+const STARTED_BY: Readonly<Record<string, Kind>> = {
+  [SENSE]: 'text',
+  [SYNONYMS]: 'text',
+  [NOTE]: 'note',
+  [QUOTATION]: 'quotation',
+  [END]: 'rest',
+};
+
+/** Whether all lines of a paragraph start at the edge that quotations and notes share. */
+function isInset(kind?: Kind): boolean {
+  return kind === 'quotation' || kind === 'verse' || kind === 'note';
+}
 
 /** A place where a word may be divided. */
 interface Division {
@@ -117,6 +153,8 @@ export interface Chunk {
   slugs: string[];
   /** First word of each entry. */
   entries: number[];
+  /** Kinds of the paragraphs, by their first words. */
+  paragraphs: Map<number, Kind>;
   /** Slug that a word links to. */
   links: Map<number, string>;
   /** Pictures after a word. */
@@ -139,6 +177,8 @@ export interface Line {
   spacing: number;
   /** Rems from the edge of the column to the text, negative when a mark hangs outside. */
   indent: number;
+  /** Rems between the text and its author. */
+  authorGap: number;
 }
 
 /** A place where a line may end and the next one start, measured along the paragraph. */
@@ -150,6 +190,10 @@ interface Break extends Position {
   hangingAtEnd: number;
   indent: number;
   hyphen: boolean;
+  /** Whether the author of the text comes next. */
+  author: boolean;
+  /** Whether the author stands before this place. */
+  afterAuthor: boolean;
 }
 
 /** The best way found to set a paragraph up to a break. */
@@ -160,11 +204,27 @@ interface Route {
   fit: number;
   cost: number;
   spacing: number;
+  authorGap: number;
   before?: Route;
 }
 
 export function startsParagraph({ before }: Chunk, { word, offset }: Position): boolean {
   return !offset && before[word] === 'paragraph';
+}
+
+export function startsEntry(chunk: Chunk, { word, offset }: Position): boolean {
+  return !offset && chunk.paragraphs.get(word) === 'entry';
+}
+
+function kindOf({ paragraphs }: Chunk, word: number): Kind | undefined {
+  let first = word;
+  while (first && !paragraphs.has(first)) first--;
+  return paragraphs.get(first);
+}
+
+/** Whether the whole paragraph around a place is set small. */
+export function isSmall(chunk: Chunk, { word }: Position): boolean {
+  return isInset(kindOf(chunk, word));
 }
 
 export function escapeHtml(text: string): string {
@@ -252,6 +312,20 @@ export class Typesetter {
     return word;
   }
 
+  /** A mark at a corner of words added after 1913, which hangs outside the column. */
+  private corner(mark: string, style: number, previous?: Word): Word {
+    const width = CORNER_WIDTH * this.size * scales[style];
+    const isEnd = mark === ADDED_END;
+    return {
+      text: mark,
+      style,
+      width,
+      hangingAtStart: isEnd ? 0 : width,
+      hangingAtEnd: isEnd ? width + (previous?.hangingAtEnd ?? 0) : 0,
+      divisions: [],
+    };
+  }
+
   read(text: string): Chunk {
     const words: Word[] = [];
     const befores: Before[] = [];
@@ -259,18 +333,78 @@ export class Typesetter {
     const entries: number[] = [];
     const links = new Map<number, string>();
     const pictures = new Map<number, Picture[]>();
+    const paragraphs = new Map<number, Kind>();
     let style = 0;
     let slug = '';
     let before: Before = 'paragraph';
+    let paragraph: { kind: Kind } = { kind: 'entry' };
+    let paragraphStart = 0;
+    /** First word of the author being read, or of the last one that ended the text. */
+    let author = -1;
+    let inAuthor = false;
+    let inCompounds = false;
+    const start = (next: Kind) => {
+      closeAuthor();
+      before = 'paragraph';
+      paragraph = { kind: next };
+    };
+    const put = (word: Word) => {
+      if (before === 'paragraph') {
+        paragraphStart = words.length;
+        paragraphs.set(paragraphStart, paragraph.kind);
+      }
+      words.push(word);
+      befores.push(before);
+    };
+    /** Leaves the author at the edge only if nothing follows, and keeps the name on one line. */
+    const closeAuthor = () => {
+      const name = words.slice(author);
+      const length = name.reduce((sum, word) => sum + word.text.length + 1, 0);
+      if (
+        author > 0 &&
+        author < words.length &&
+        !inAuthor &&
+        length <= LONGEST_AUTHOR &&
+        befores[author] !== 'paragraph'
+      ) {
+        befores[author] = 'author';
+        for (let index = author + 1; index < words.length; index++)
+          if (befores[index] === 'space') befores[index] = 'tie';
+      }
+      author = -1;
+    };
     for (const [part] of text.matchAll(
-      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE0FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[^ \n\u00A0\uE000-\uF002]+/g
+      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE0FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|[^ \n\u00A0\uE000-\uF00C]+/g
     )) {
       const first = part[0];
       if (first === TIE) before = 'tie';
-      else if (first === ' ') before = before === 'tie' ? before : 'space';
+      else if (first === ' ')
+        before = before === 'tie' || before === 'paragraph' ? before : 'space';
       else if (first === '\n') {
         style = 0;
-        before = 'paragraph';
+        inCompounds = false;
+        start('entry');
+      } else if (first === AUTHOR) {
+        inAuthor = !inAuthor;
+        if (inAuthor) {
+          if (author < 0) author = words.length;
+          if (before !== 'paragraph') before = 'space';
+        }
+      } else if (first === VERSE) {
+        paragraphs.set(paragraphStart, 'verse');
+        start('verse');
+      } else if (first === COMPOUND) {
+        if (!inCompounds) start('text');
+        else if (before !== 'paragraph') {
+          befores.push('space');
+          words.push(this.word('—', 0));
+          before = 'space';
+          author = -1;
+        }
+        inCompounds = true;
+      } else if (first in STARTED_BY) {
+        start(STARTED_BY[first]);
+        if (first !== QUOTATION && first !== END) inCompounds = false;
       } else if (first === LINK) slug = part.slice(1, -1);
       else if (first === ENTRY) {
         slugs.push(part.slice(1, -1));
@@ -292,20 +426,30 @@ export class Typesetter {
         ]);
       } else if (first >= '\uE000' && first <= '\uE0FF') style = first.charCodeAt(0) - STYLE_BASE;
       else {
+        if (!inAuthor && before !== 'paragraph') author = -1;
+        const small = isInset(paragraph.kind) ? SMALL : 0;
+        if (first === ADDED || first === ADDED_END) {
+          if (first === ADDED_END) before = 'nothing';
+          put(this.corner(first, small, words[words.length - 1]));
+          before = 'nothing';
+          continue;
+        }
+        const set = style | (inAuthor ? SMALL | ITALIC : small);
         for (const segment of part.split(AFTER_HYPHEN)) {
           if (slug) links.set(words.length, slug);
-          words.push(this.word(segment, style));
-          befores.push(before);
+          put(this.word(segment, set));
           before = 'break';
         }
         if (!ENDS_IN_HYPHEN.test(part)) before = 'nothing';
       }
     }
+    closeAuthor();
     return {
       words,
       before: befores,
       slugs,
       entries,
+      paragraphs,
       links,
       pictures,
       lines: new Map(),
@@ -313,9 +457,24 @@ export class Typesetter {
     };
   }
 
+  private spaceBefore(word: Word, previous: Word, isSmall: boolean): number {
+    return this.spaces[word.style === previous.style ? word.style : isSmall ? SMALL : 0];
+  }
+
+  /** Rems from the edge of the column to a line of the paragraph that a word belongs to. */
+  private indentOf(chunk: Chunk, word: number, isFirstLine: boolean): number {
+    const kind = kindOf(chunk, word);
+    if (isInset(kind)) return this.indent * (kind === 'verse' && !isFirstLine ? 2 : 1);
+    return isFirstLine && kind !== 'rest' ? this.indent : 0;
+  }
+
   /** The places from `from` to the end of its paragraph where a line may break. */
   private breaks(chunk: Chunk, from: Position): Break[] {
     const { words, before } = chunk;
+    const later = this.indentOf(chunk, from.word, false);
+    const indent = startsParagraph(chunk, from) ? this.indentOf(chunk, from.word, true) : later;
+    const small = isSmall(chunk, from);
+    let afterAuthor = false;
     const breaks: Break[] = [];
     let x = 0;
     let spaces = 0;
@@ -327,11 +486,13 @@ export class Typesetter {
       const previous = words[index - 1];
       const end = x;
       const endSpaces = spaces;
-      if (!first && (before[index] === 'space' || before[index] === 'tie')) {
-        x += this.spaces[word.style === previous.style ? word.style : 0];
+      const isAuthor = before[index] === 'author';
+      if (!first && isAuthor) x += AUTHOR_GAP * this.size;
+      else if (!first && (before[index] === 'space' || before[index] === 'tie')) {
+        x += this.spaceBefore(word, previous, small);
         spaces++;
       }
-      if (first || before[index] === 'space' || before[index] === 'break')
+      if (first || isAuthor || before[index] === 'space' || before[index] === 'break')
         breaks.push({
           word: index,
           offset: first ? from.offset : 0,
@@ -340,13 +501,14 @@ export class Typesetter {
           start: x,
           startSpaces: spaces,
           hangingAtEnd: first ? 0 : previous.hangingAtEnd,
-          indent:
-            (startsParagraph(chunk, { word: index, offset: from.offset }) ? this.indent : 0) -
-            (first && from.offset ? 0 : word.hangingAtStart),
+          indent: (first ? indent : later) - (first && from.offset ? 0 : word.hangingAtStart),
           hyphen: before[index] === 'break',
+          author: isAuthor,
+          afterAuthor,
         });
+      afterAuthor ||= isAuthor;
       const divided = first ? from.offset : 0;
-      const { widthAfter: width } = word.divisions.find((at) => at.characters === divided) ?? {
+      const { widthAfter: textWidth } = word.divisions.find((at) => at.characters === divided) ?? {
         widthAfter: word.width,
       };
       for (const { characters, widthBefore, widthAfter } of word.divisions)
@@ -354,15 +516,17 @@ export class Typesetter {
           breaks.push({
             word: index,
             offset: characters,
-            end: x + widthBefore - (word.width - width),
+            end: x + widthBefore - (word.width - textWidth),
             endSpaces: spaces,
-            start: x + width - widthAfter,
+            start: x + textWidth - widthAfter,
             startSpaces: spaces,
             hangingAtEnd: HANGING_AT_END['-'] * this.measure('-', word.style),
-            indent: 0,
+            indent: later,
             hyphen: true,
+            author: false,
+            afterAuthor,
           });
-      x += width;
+      x += textWidth;
     }
     breaks.push({
       word: index,
@@ -374,6 +538,8 @@ export class Typesetter {
       hangingAtEnd: words[index - 1].hangingAtEnd,
       indent: 0,
       hyphen: false,
+      author: false,
+      afterAuthor,
     });
     return breaks;
   }
@@ -410,13 +576,14 @@ export class Typesetter {
     until?: Position
   ): Line[] {
     const [first, ...breaks] = this.breaks(chunk, from);
+    const size = this.size * (isSmall(chunk, from) ? SMALL_SCALE : 1);
     const cut = breaks.findIndex(
       ({ word, offset }) => word === until?.word && offset === until.offset
     );
     const final = cut < 0 ? breaks.length - 1 : cut;
-    let routes: Route[] = [{ at: first, lines: 0, fit: 1, cost: 0, spacing: 0 }];
+    let routes: Route[] = [{ at: first, lines: 0, fit: 1, cost: 0, spacing: 0, authorGap: 0 }];
     for (const [index, at] of breaks.slice(0, final + 1).entries()) {
-      const last = index === breaks.length - 1;
+      const last = index === breaks.length - 1 || at.author;
       const best = new Map<number, Route>();
       const open: Route[] = [];
       for (const before of routes) {
@@ -425,7 +592,7 @@ export class Typesetter {
         const length = at.end - start.start;
         const room = column + at.hangingAtEnd - start.indent - length;
         const spaces = at.endSpaces - start.startSpaces;
-        const spacing = room / Math.max(spaces, 0.01) / this.size;
+        const spacing = room / Math.max(spaces, 0.01) / size;
         if (spacing < -SHRINK) continue;
         open.push(before);
         const looseness = Math.min(spacing, WIDEST_SPACING * (1 + (2 * room) / column));
@@ -435,7 +602,8 @@ export class Typesetter {
         if (Math.abs(fit - before.fit) > 1) cost += UNEVEN_COST;
         if (at.hyphen) cost += start.hyphen ? SECOND_HYPHEN_COST : HYPHEN_COST;
         const shortest = SHORTEST_LAST_LINE * column;
-        if (last && lines && length < shortest)
+        if (start.author || at.author) cost += AUTHOR_ALONE_COST / 2;
+        if (last && lines && !start.author && length < shortest)
           cost += SHORT_LAST_LINE_COST * (1.2 - length / shortest);
         const key = Math.min(lines, narrowLines) * 4 + fit;
         if (cost < (best.get(key)?.cost ?? Infinity))
@@ -444,7 +612,12 @@ export class Typesetter {
             lines: lines + 1,
             fit,
             cost,
-            spacing: spacing > WIDEST_SPACING || (last && spacing > 0) ? 0 : spacing * this.size,
+            spacing: spacing > WIDEST_SPACING || (last && spacing > 0) ? 0 : spacing * size,
+            authorGap: start.author
+              ? Math.max(0, room)
+              : at.afterAuthor && !start.afterAuthor
+                ? AUTHOR_GAP * this.size + Math.max(0, room)
+                : 0,
             before,
           });
       }
@@ -456,6 +629,7 @@ export class Typesetter {
           fit: 1,
           cost: before.cost + OVERFULL_COST,
           spacing: 0,
+          authorGap: 0,
           before,
         });
       }
@@ -467,12 +641,15 @@ export class Typesetter {
         start: route.before.at,
         end: route.at,
         spacing: route.spacing,
-        indent: route.before.at.indent,
+        indent: route.before.at.indent + (route.before.at.author ? route.authorGap : 0),
+        authorGap: route.before.at.author ? 0 : route.authorGap,
       });
     return lines.reverse();
   }
 
-  html({ words, before, links }: Chunk, { start, end }: Line): string {
+  html(chunk: Chunk, { start, end, authorGap }: Line): string {
+    const { words, before, links } = chunk;
+    const inherited = isSmall(chunk, start) ? SMALL : 0;
     let html = '';
     let run = '';
     let runStyle = 0;
@@ -485,7 +662,8 @@ export class Typesetter {
       run = '';
     };
     for (let index = start.word; index < end.word + (end.offset ? 1 : 0); index++) {
-      const { text: whole, style } = words[index];
+      const { text: whole, style: sized } = words[index];
+      const style = sized & ~inherited;
       const slug = links.get(index) ?? '';
       const divided = end.offset && index === end.word;
       const from = index === start.word ? start.offset : 0;
@@ -495,7 +673,14 @@ export class Typesetter {
           : escapeHtml(whole);
       const spaced = before[index] === 'space' || before[index] === 'tie';
       const space = index > start.word && spaced ? ' ' : '';
-      if (style === runStyle && slug === runSlug) run += space + text;
+      if (index > start.word && before[index] === 'author') {
+        finish();
+        html += `<span class="inline-block" style="width:${authorGap}rem"> </span>`;
+      }
+      if (whole === ADDED || whole === ADDED_END) {
+        finish();
+        html += `${space}<i class="${whole === ADDED ? 'added' : 'added-end'}"></i>`;
+      } else if (style === runStyle && slug === runSlug) run += space + text;
       else {
         finish();
         html += space;

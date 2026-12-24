@@ -5,7 +5,8 @@ export const SMALL_CAPS = 4;
 export const MUTED = 8;
 export const SUPERSCRIPT = 16;
 export const SUBSCRIPT = 32;
-export const LATER = 64;
+/** The smaller type of quotations and notes. It is never written in the text. */
+export const SMALL = 64;
 export const STYLE_BASE = 0xe000;
 export const STYLE_COUNT = 128;
 
@@ -16,6 +17,22 @@ export const ENTRY = '\uF001';
 
 /** Surrounds the file, size and description of a picture, then its caption. */
 export const PICTURE = '\uF002';
+
+/** Start the paragraphs inside an entry: a sense, a compound, a list of synonyms, a note, a quotation. */
+export const SENSE = '\uF003';
+export const COMPOUND = '\uF004';
+export const SYNONYMS = '\uF005';
+export const NOTE = '\uF006';
+export const QUOTATION = '\uF007';
+/** Ends a line of verse. */
+export const VERSE = '\uF008';
+/** Surrounds the author of the text before it. */
+export const AUTHOR = '\uF009';
+/** Ends a quotation or a note. */
+export const END = '\uF00A';
+/** Surround words added after 1913. */
+export const ADDED = '\uF00B';
+export const ADDED_END = '\uF00C';
 
 /** Where a word may be divided. Written only where the word first appears in a chunk. */
 export const SYLLABLE = '\u00AD';

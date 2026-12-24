@@ -1,5 +1,8 @@
+import { SHOWS_KEY } from './key-line';
 import {
   escapeHtml,
+  isSmall,
+  startsEntry,
   startsParagraph,
   type Chunk,
   type Line,
@@ -16,11 +19,16 @@ export const INDENT = 0.8125;
 /** Space above each headword. */
 const ENTRY_GAP = 0.25;
 const LINE_HEIGHT = 1;
+const SMALL_LINE_HEIGHT = 0.875;
+/** Space between text and the smaller type of a quotation or a note. */
+const SMALL_GAP = 0.125;
 const CAPTION_LINE_HEIGHT = 0.8125;
 const MIN_COLUMN = 19.5;
 const COLUMN_GAP = 2.25;
 const MARGIN = 1;
 const HEAD = 1.5;
+/** The line that explains the marks of pronunciation. */
+const FOOT = 1.75;
 const PICTURE_GAP = 0.75;
 const NARROWEST_CAPTION = 6;
 const NARROWEST_TEXT = 8.5;
@@ -70,7 +78,7 @@ export function pageGrid(windowWidth: number, windowHeight: number): Grid {
   return {
     columns,
     columnWidth: (width - (columns - 1) * COLUMN_GAP) / columns,
-    columnHeight: Math.max(LINE_HEIGHT, windowHeight - HEAD - MARGIN),
+    columnHeight: Math.max(LINE_HEIGHT, windowHeight - HEAD - (SHOWS_KEY ? FOOT : MARGIN)),
   };
 }
 
@@ -138,7 +146,8 @@ export function layOutPage(
     let rows = 0;
     let beside = 0;
     let besideUntil = 0;
-    let lineHeight = LINE_HEIGHT;
+    let leading = 0;
+    let wasSmall = false;
     const started: Array<Place & { y: number; rows: number }> = [];
     for (;;) {
       const text = chunks[chunk];
@@ -161,27 +170,32 @@ export function layOutPage(
         besideUntil = y + height;
         lines = [];
       }
-      const gap = !ended && y && startsParagraph(text, start) ? ENTRY_GAP : 0;
-      if (ended || y + gap + LINE_HEIGHT > grid.columnHeight) {
-        const leading = (grid.columnHeight - Math.max(y, besideUntil)) / rows;
-        if (leading < MOST_LEADING) lineHeight += leading;
+      const small = !ended && isSmall(text, start);
+      const height = small ? SMALL_LINE_HEIGHT : LINE_HEIGHT;
+      const gap =
+        ended || !y ? 0 : startsEntry(text, start) ? ENTRY_GAP : small === wasSmall ? 0 : SMALL_GAP;
+      if (ended || y + gap + height > grid.columnHeight) {
+        const share = (grid.columnHeight - Math.max(y, besideUntil)) / rows;
+        if (share < MOST_LEADING) leading = share;
+        if (y < besideUntil) lines = [];
         break;
       }
+      wasSmall = small;
       y += gap;
-      const starts = startsParagraph(text, start);
+      const starts = startsEntry(text, start);
       if (starts) started.push({ chunk, ...start, y, rows });
       if (!lines.length)
         lines = typesetter.lines(
           text,
           start,
           grid.columnWidth,
-          Math.max(0, Math.ceil((besideUntil - y) / LINE_HEIGHT)),
+          Math.max(0, Math.ceil((besideUntil - y) / height)),
           grid.columnWidth - beside,
           end?.chunk === chunk ? end : undefined
         );
       const [line, ...rest] = lines;
       lines = rest;
-      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''} style="margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
+      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${small ? ' class="small"' : ''} style="margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);
       ({ offset } = line.end);
       if (word === text.words.length) {
@@ -189,11 +203,13 @@ export function layOutPage(
         word = 0;
       }
       rows++;
-      y += LINE_HEIGHT;
+      y += height;
     }
-    columns.push(`<div style="line-height:${lineHeight}rem">${html}</div>`);
+    columns.push(
+      `<div style="--leading:${leading}rem;line-height:${LINE_HEIGHT + leading}rem">${html}</div>`
+    );
     for (const { y: above, rows: before, ...place } of started)
-      paragraphs.push({ ...place, column, top: above + before * (lineHeight - LINE_HEIGHT) });
+      paragraphs.push({ ...place, column, top: above + before * leading });
   }
   return { columns, paragraphs, next: { chunk, word, offset, waiting: pictures } };
 }

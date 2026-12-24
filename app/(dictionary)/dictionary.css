@@ -5,7 +5,7 @@
     position: absolute;
     inset-inline: 0;
     height: var(--page-height);
-    padding: 0 1rem 1rem;
+    padding: 0 1rem;
   }
 
   & .stops > div {
@@ -33,6 +33,20 @@
     & span:only-child {
       margin: auto;
     }
+
+    & button {
+      min-width: 2.75rem;
+      text-transform: inherit;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--foreground);
+      }
+
+      @media (pointer: coarse) {
+        width: 100%;
+      }
+    }
   }
 
   & header + div {
@@ -52,6 +66,53 @@
     left: -1.125rem;
     border-left: 1px solid var(--border);
     content: '';
+  }
+
+  & .small {
+    font-size: 0.6875rem;
+    line-height: calc(0.875rem + var(--leading));
+  }
+
+  & :is(.added, .added-end) {
+    display: inline-block;
+    position: relative;
+    width: 0.34em;
+
+    &::before {
+      position: absolute;
+      width: 0.2em;
+      height: 0.28em;
+      border: 0 solid color-mix(in oklab, var(--muted-foreground) 50%, var(--background));
+      content: '';
+    }
+  }
+
+  & .added::before {
+    left: 0.04em;
+    bottom: 0.5em;
+    border-width: 0.0625rem 0 0 0.0625rem;
+  }
+
+  & .added-end::before {
+    right: 0.04em;
+    bottom: -0.2em;
+    border-width: 0 0.0625rem 0.0625rem 0;
+  }
+
+  & footer {
+    position: absolute;
+    inset-inline: 1rem;
+    bottom: 0;
+    font-size: 0.6875rem;
+    line-height: 1.75rem;
+    text-align: center;
+    white-space: pre;
+    color: var(--muted-foreground);
+
+    & b {
+      font-weight: 400;
+      color: var(--foreground);
+    }
   }
 
   & figure {

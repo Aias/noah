@@ -1,26 +1,38 @@
 import { Database } from 'bun:sqlite';
 import { join } from 'node:path';
 import {
+  ADDED,
+  ADDED_END,
+  AUTHOR,
   BOLD,
+  COMPOUND,
+  END,
   ENTRY,
   filingKey,
   ITALIC,
-  LATER,
   LINK,
   MUTED,
+  NOTE,
   PICTURE,
+  QUOTATION,
+  SENSE,
   SMALL_CAPS,
   STYLE_BASE,
+  STYLE_COUNT,
   SUBSCRIPT,
   SUPERSCRIPT,
   SYLLABLE,
+  SYNONYMS,
   TIE,
-} from '../app/all/format';
+  VERSE,
+} from '../app/(dictionary)/format';
 import { normalizeLookup } from '../app/lib/lookup';
 import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
 import { Syllables } from './syllables';
 
 const CHUNK_CHARACTERS = 64_000;
+/** Marks text added after 1913, beside the bits of its style. */
+const LATER = STYLE_COUNT;
 
 const ITALIC_CLASSES = new Set(
   'altname altnpluf ant asp au class contr cref ets etsep ex examp fam fld gen isa mark member ord part parts phylum pluf pos prod ptcl qau sig spn stype subfam subord suborder uex var varn'.split(
@@ -28,6 +40,11 @@ const ITALIC_CLASSES = new Set(
   )
 );
 const BOLD_CLASSES = new Set('adjf bold col colf conjf decf plw singw universbold wf'.split(' '));
+const MUTED_CLASSES = new Set(['au', 'mark', 'pos', 'rj']);
+const DERIVED_WORD = /^\s*<span class="wf"/;
+/** What stands before a name that belongs to a sentence, as in "mentioned in Rev. xiii. 18". */
+const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00C]*$/;
+const PART_OF_SPEECH = /class="pos"[^>]*>[^<]*<\/\w+>\s*$/;
 const ENTITIES = new Map([
   ['&amp;', '&'],
   ['&lt;', '<'],
@@ -40,43 +57,83 @@ interface OpenTag {
   tag: string;
   style: number;
   hidden: boolean;
+  isAuthor: boolean;
 }
 
 /** The text of an entry with style switches, one line for each homograph. */
 class EntryText {
   text = '';
   private style = 0;
+  private inAuthor = false;
+  private inAddition = false;
+  /** Where the last words added after 1913 end. */
+  private additionEnd = 0;
 
-  add(value: string, style: number): void {
+  /** `base` is `LATER` for an entry that was added as a whole. */
+  constructor(private base = 0) {}
+
+  add(value: string, marked: number): void {
     const words = value.replace(/[^\S\u00A0]+/g, ' ');
     if (!words) return;
+    const style = marked & ~LATER;
+    const isAdded = ((marked | this.base) & LATER) > 0;
+    const text = words.trimStart();
+    if (text && !isAdded) this.endAddition();
     if (this.style !== style) {
       this.text += String.fromCharCode(STYLE_BASE + style);
       this.style = style;
     }
-    this.text += words;
+    this.text += words.slice(0, words.length - text.length);
+    if (text && isAdded && !this.inAddition) {
+      this.text += ADDED;
+      this.inAddition = true;
+    }
+    this.text += text;
+    if (text && isAdded) this.additionEnd = this.text.trimEnd().length;
   }
 
-  addHtml(html: string, base: number): void {
-    const open: OpenTag[] = [{ tag: '', style: base, hidden: false }];
-    for (const [token, close, tag, attributes] of html.matchAll(
-      /<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g
-    )) {
+  endAddition(): void {
+    if (!this.inAddition) return;
+    this.text =
+      this.text.slice(0, this.additionEnd) + ADDED_END + this.text.slice(this.additionEnd);
+    this.inAddition = false;
+  }
+
+  mark(mark: string): void {
+    if (mark === AUTHOR) this.inAuthor = !this.inAuthor;
+    this.text += mark;
+  }
+
+  addHtml(html: string, base: number, lineEnd = ' '): void {
+    const open: OpenTag[] = [{ tag: '', style: base, hidden: false, isAuthor: false }];
+    for (const match of html.matchAll(/<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g)) {
+      const [token, close, tag, attributes] = match;
       const { style, hidden } = open[open.length - 1];
       if (!tag) {
         if (!hidden) this.add(ENTITIES.get(token) ?? token, style);
-      } else if (tag === 'br' || tag === 'img') {
+      } else if (tag === 'br') {
+        if (lineEnd === ' ') this.add(' ', style);
+        else this.mark(lineEnd);
+      } else if (tag === 'img') {
         this.add(' ', style);
       } else if (close) {
         if (tag === 'a') this.text += LINK + LINK;
         if (/^(?:t[dhr]|caption|div|blockquote|table)$/.test(tag)) this.add(' ', style);
-        open.pop();
+        if (open.pop()?.isAuthor) this.mark(AUTHOR);
       } else {
         const classes = attributes.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
+        const isAuthor =
+          !this.inAuthor &&
+          (classes.includes('rj') ||
+            (classes.includes('au') &&
+              (!INSIDE_SENTENCE.test(this.text) ||
+                PART_OF_SPEECH.test(html.slice(0, match.index)))));
+        if (isAuthor) this.mark(AUTHOR);
         open.push({
           tag,
           style: tagStyle(tag, classes, style),
           hidden: hidden || classes.includes('pr-full'),
+          isAuthor,
         });
         const href = tag === 'a' && attributes.match(/href="\/entry\/([^"#]*)/)?.[1];
         if (href) this.text += LINK + decodeURIComponent(href) + LINK;
@@ -89,6 +146,7 @@ class EntryText {
     if (!image) throw new Error(`A picture without a size or description: ${html}`);
     const caption = new EntryText();
     caption.addHtml(html.match(/<figcaption>(.*)<\/figcaption>/s)?.[1] ?? '', 0);
+    caption.endAddition();
     const description = new EntryText();
     description.addHtml(image[4], 0);
     this.text += [
@@ -100,6 +158,7 @@ class EntryText {
   }
 
   endParagraph(): void {
+    this.endAddition();
     this.text = `${this.text.trimEnd()}\n`;
     this.style = 0;
   }
@@ -110,6 +169,7 @@ function tagStyle(tag: string, classes: string[], outer: number): number {
   if (classes.includes('plain')) style &= ~(ITALIC | BOLD | SMALL_CAPS);
   if (classes.includes('pr')) style &= ~BOLD;
   if (classes.includes('qex')) style &= ~MUTED;
+  if (classes.some((name) => MUTED_CLASSES.has(name))) style |= MUTED;
   if (classes.includes('later')) style |= LATER;
   if (classes.includes('sc') || classes.includes('er')) style |= SMALL_CAPS;
   if (tag === 'em' || classes.some((name) => ITALIC_CLASSES.has(name))) style |= ITALIC;
@@ -138,34 +198,65 @@ function addHeader(text: EntryText, parts: ReadonlyArray<HeaderPart>): void {
   text.add(' ', 0);
 }
 
-function addContent(text: EntryText, blocks: ReadonlyArray<LexicalBlock>): void {
-  for (const block of blocks) {
+function addContent(
+  text: EntryText,
+  blocks: ReadonlyArray<LexicalBlock>,
+  inCompound = false
+): void {
+  for (const [index, block] of blocks.entries()) {
     switch (block.kind) {
       case 'sense':
         text.add(' ', 0);
+        if (!inCompound && blocks.slice(0, index).some(({ kind }) => kind === 'sense'))
+          text.mark(SENSE);
         text.add(block.number, BOLD | (block.numberLater ? LATER : 0));
         text.add(TIE, 0);
-        addContent(text, block.content);
+        addContent(text, block.content, inCompound);
         break;
       case 'compound': {
-        text.add(' — ', 0);
+        text.add(' ', 0);
+        text.mark(COMPOUND);
         text.addHtml(block.headwordHtml, 0);
         const next = block.content.find((child) => child.kind !== 'figure');
         if (next && (!('html' in next) || !/^[\s,.;:!?)]/.test(next.html))) text.add(' ', 0);
-        addContent(text, block.content);
+        addContent(text, block.content, true);
         break;
       }
       case 'section':
-        text.add(' ', 0);
-        addContent(text, block.content);
+        text.add(block.content[0]?.kind === 'label' ? ' — ' : ' ', 0);
+        addContent(text, block.content, inCompound);
         break;
       case 'quotation':
         text.add(' ', 0);
-        text.addHtml(block.html, MUTED | ITALIC);
+        text.mark(QUOTATION);
+        text.addHtml(block.html, MUTED | ITALIC, VERSE);
         for (const [i, author] of block.authors.entries()) {
-          text.add(' ', 0);
+          text.mark(AUTHOR);
           text.addHtml(block.authorsHtml?.[i] ?? author, MUTED);
+          text.mark(AUTHOR);
         }
+        text.mark(END);
+        break;
+      case 'forms':
+        if (DERIVED_WORD.test(block.html)) {
+          text.add(/—\s*$/.test(text.text) ? ' ' : ' — ', 0);
+          text.addHtml(block.html, 0);
+          break;
+        }
+        text.add(' ', 0);
+        text.addHtml(block.html, MUTED);
+        break;
+      case 'note':
+        text.add(' ', 0);
+        text.mark(NOTE);
+        text.addHtml(block.html, MUTED);
+        text.mark(END);
+        break;
+      case 'synonyms':
+      case 'usage':
+        text.add(' ', 0);
+        text.mark(SYNONYMS);
+        text.addHtml(block.html, MUTED);
         break;
       case 'figure':
         text.addPicture(block.html);
@@ -182,7 +273,7 @@ function addContent(text: EntryText, blocks: ReadonlyArray<LexicalBlock>): void 
 }
 
 export function entryText(entry: DictionaryEntry): string {
-  const text = new EntryText();
+  const text = new EntryText(entry.later ? LATER : 0);
   for (const homograph of entry.homographs) {
     addHeader(text, homograph.header);
     addContent(text, homograph.content);
@@ -194,15 +285,16 @@ export function entryText(entry: DictionaryEntry): string {
     ENTRY +
     text.text
       .replace(/☞ /g, `☞${TIE}`)
+      .replace(/\. (?=\.)/g, `.${TIE}`)
       .replace(/ (?=[\uE000-\uF000]* )/g, '')
-      .replace(/ (?=[\uE000-\uE0FF]*[,.;:])/g, '')
+      .replace(/ (?=[\uE000-\uE0FF\uF00B\uF00C]*[,;] )/g, '')
   );
 }
 
 function markSyllables(text: string, syllables: Syllables): string {
   const seen = new Set<string>();
   return text.replace(
-    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[^ \n\u00A0\uE000-\uF002]+/g,
+    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[^ \n\u00A0\uE000-\uF00C]+/g,
     (part) => {
       if (/^[\uF000-\uF002]/.test(part) || seen.has(part)) return part;
       seen.add(part);
