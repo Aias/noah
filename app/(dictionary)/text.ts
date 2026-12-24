@@ -434,7 +434,7 @@ export class Typesetter {
           before = 'nothing';
           continue;
         }
-        const set = style | (inAuthor ? SMALL : small);
+        const set = style | (inAuthor ? SMALL | ITALIC : small);
         for (const segment of part.split(AFTER_HYPHEN)) {
           if (slug) links.set(words.length, slug);
           put(this.word(segment, set));
