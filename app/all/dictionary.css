@@ -11,8 +11,17 @@
     display: flex;
     justify-content: space-between;
     height: 1.5rem;
+    font-size: 0.625rem;
     line-height: 1.5rem;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-transform: uppercase;
     color: var(--muted-foreground);
+
+    /* Each word stands over an outer column, or over half of an only column. */
+    & span {
+      flex: 0 1 var(--column-width);
+    }
   }
 
   & header + div {
