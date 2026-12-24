@@ -98,7 +98,7 @@ function renderContent(
   return content
     .map((block, index) => {
       if (block.kind === 'sense')
-        return `<div class="sense"${block.id ? ` id="${fragmentId(entryId, block.id)}"` : ''}><strong${block.numberLater ? LATER_ATTRIBUTES : ''}>${escapeXml(block.number)}</strong> <div>${renderContent(block.content, entryId, entriesBySlug)}</div></div>`;
+        return `<div class="sense" style="--number-length: ${block.number.length}"${block.id ? ` id="${fragmentId(entryId, block.id)}"` : ''}><strong${block.numberLater ? LATER_ATTRIBUTES : ''}>${escapeXml(block.number)}</strong> <div>${renderContent(block.content, entryId, entriesBySlug)}</div></div>`;
       if (block.kind === 'compound') return renderCompound(block, entryId, entriesBySlug);
       if (block.kind === 'section')
         return `<div class="section">${renderContent(block.content, entryId, entriesBySlug)}</div>`;
