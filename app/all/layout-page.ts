@@ -24,6 +24,8 @@ const HEAD = 1.5;
 const PICTURE_GAP = 0.75;
 const NARROWEST_CAPTION = 6;
 const NARROWEST_TEXT = 8.5;
+/** What each line of a column may gain in height to end at its foot. */
+const MOST_LEADING = 0.15;
 
 /** Rems for each pixel of a picture, in proportion to the smaller type. */
 const PICTURE_SCALE = 0.75 / 16;
@@ -36,10 +38,17 @@ export interface Grid {
   columnHeight: number;
 }
 
-export interface Cursor extends Position {
+interface Place extends Position {
   chunk: number;
+}
+
+export interface Cursor extends Place {
   /** Pictures passed in the text that did not fit in its column. */
   waiting: ReadonlyArray<Picture>;
+}
+
+function isSamePlace(a: Place, b: Place): boolean {
+  return a.chunk === b.chunk && a.word === b.word && a.offset === b.offset;
 }
 
 interface PlacedPicture {
@@ -59,7 +68,7 @@ export function pageGrid(windowWidth: number, windowHeight: number): Grid {
   };
 }
 
-function placePicture(picture: Picture, captions: Typesetter, grid: Grid): PlacedPicture {
+function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): PlacedPicture {
   const besideText = grid.columnWidth - NARROWEST_TEXT - PICTURE_GAP;
   const scaled = picture.width * PICTURE_SCALE;
   let width =
@@ -67,9 +76,10 @@ function placePicture(picture: Picture, captions: Typesetter, grid: Grid): Place
       ? besideText
       : Math.min(scaled, grid.columnWidth);
   const captionWidth = Math.max(width, NARROWEST_CAPTION);
-  const caption = picture.caption.words.length
-    ? captions.lines(picture.caption, { word: 0, offset: 0 }, captionWidth)
-    : [];
+  const caption =
+    captions && picture.caption.words.length
+      ? captions.lines(picture.caption, { word: 0, offset: 0 }, captionWidth)
+      : [];
   const captionHeight = caption.length * CAPTION_LINE_HEIGHT;
   const tallest = grid.columnHeight - captionHeight - LINE_HEIGHT;
   width = Math.min(width, (tallest * picture.width) / picture.height);
@@ -78,7 +88,7 @@ function placePicture(picture: Picture, captions: Typesetter, grid: Grid): Place
   return {
     html:
       `<img class="dark:opacity-85 dark:invert" src="${picture.file}" alt="${escapeHtml(picture.description)}" style="width:${width}rem;height:${height}rem">` +
-      (caption.length
+      (captions && caption.length
         ? `<figcaption>${caption
             .map(
               (line) =>
@@ -95,19 +105,25 @@ function placePicture(picture: Picture, captions: Typesetter, grid: Grid): Place
  * Fills a page with the text from a cursor. A picture stands to the right of the text after it, or
  * across the column when little room is left. One that would not fit above the foot of its column
  * moves to the top of the next, as in the printed book. The lines of a full column spread to end at
- * its foot.
+ * its foot. When the page has to stop at `end`, the pictures that wait there are left for the page
+ * after it.
  */
 export function layOutPage(
   chunks: ReadonlyArray<Chunk | undefined>,
   cursor: Cursor,
   grid: Grid,
   typesetter: Typesetter,
-  captions: Typesetter
+  end?: Cursor
 ): { columns: string[]; next: Cursor } {
   let { chunk, word, offset } = cursor;
   let lines: Line[] = [];
-  const waiting = cursor.waiting.map((picture) => placePicture(picture, captions, grid));
-  const pictures = [...cursor.waiting];
+  const pictures: Picture[] = [];
+  const waiting: PlacedPicture[] = [];
+  const pass = (picture: Picture) => {
+    pictures.push(picture);
+    if (!end?.waiting.includes(picture)) waiting.push(placePicture(picture, typesetter, grid));
+  };
+  cursor.waiting.forEach(pass);
   const columns: string[] = [];
   for (let column = 0; column < grid.columns; column++) {
     let html = '';
@@ -117,6 +133,10 @@ export function layOutPage(
     let besideUntil = 0;
     let lineHeight = LINE_HEIGHT;
     for (;;) {
+      const text = chunks[chunk];
+      const start = { word, offset };
+      const ended = !text || (end && isSamePlace({ chunk, ...start }, end));
+      if (ended) y = Math.max(y, besideUntil);
       const [picture] = waiting;
       if (picture && y >= besideUntil && y + picture.rows * LINE_HEIGHT <= grid.columnHeight) {
         waiting.shift();
@@ -133,12 +153,10 @@ export function layOutPage(
         besideUntil = y + height;
         lines = [];
       }
-      const text = chunks[chunk];
-      if (!text) break;
-      const start = { word, offset };
-      const gap = y && startsParagraph(text, start) ? ENTRY_GAP : 0;
-      if (y + gap + LINE_HEIGHT > grid.columnHeight) {
-        lineHeight += (grid.columnHeight - Math.max(y, besideUntil)) / rows;
+      const gap = !ended && y && startsParagraph(text, start) ? ENTRY_GAP : 0;
+      if (ended || y + gap + LINE_HEIGHT > grid.columnHeight) {
+        const leading = (grid.columnHeight - Math.max(y, besideUntil)) / rows;
+        if (leading < MOST_LEADING) lineHeight += leading;
         break;
       }
       y += gap;
@@ -148,16 +166,13 @@ export function layOutPage(
           start,
           grid.columnWidth,
           Math.max(0, Math.ceil((besideUntil - y) / LINE_HEIGHT)),
-          grid.columnWidth - beside
+          grid.columnWidth - beside,
+          end?.chunk === chunk ? end : undefined
         );
       const [line, ...rest] = lines;
       lines = rest;
       html += `<div style="margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
-      for (; word < line.end.word; word++)
-        for (const passed of text.pictures.get(word) ?? []) {
-          pictures.push(passed);
-          waiting.push(placePicture(passed, captions, grid));
-        }
+      for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);
       ({ offset } = line.end);
       if (word === text.words.length) {
         chunk++;
@@ -169,4 +184,50 @@ export function layOutPage(
     columns.push(`<div style="line-height:${lineHeight}rem">${html}</div>`);
   }
   return { columns, next: { chunk, word, offset, waiting: pictures } };
+}
+
+/**
+ * Finds the earliest line from which the text up to `end` fits on one page. A picture too tall to
+ * stand below its own line there gets a page to itself. If the text has not loaded, the result is
+ * the start of the chunk to load.
+ */
+export function startOfPageBefore(
+  chunks: ReadonlyArray<Chunk | undefined>,
+  end: Cursor,
+  grid: Grid,
+  typesetter: Typesetter
+): Cursor {
+  const mostLines = grid.columns * Math.floor(grid.columnHeight / LINE_HEIGHT);
+  let starts: Cursor[] = [];
+  let { chunk, word, offset } = end;
+  while (starts.length < mostLines && (chunk || word || offset)) {
+    if (!word && !offset) word = chunks[--chunk]?.words.length ?? 0;
+    const text = chunks[chunk];
+    if (!text) return { chunk, word: 0, offset: 0, waiting: [] };
+    let first = offset ? word : word - 1;
+    while (!startsParagraph(text, { word: first, offset: 0 })) first--;
+    const paragraph = { word: first, offset: 0 };
+    const lines = typesetter.lines(text, paragraph, grid.columnWidth, 0, 0, { word, offset });
+    const at = chunk;
+    starts = [
+      ...lines.map(({ start }) => ({
+        chunk: at,
+        word: start.word,
+        offset: start.offset,
+        waiting: [],
+      })),
+      ...starts,
+    ];
+    ({ word, offset } = paragraph);
+  }
+  let first = 0;
+  let last = starts.length - 1;
+  while (first < last) {
+    const middle = (first + last) >> 1;
+    const { next } = layOutPage(chunks, starts[middle], grid, typesetter, end);
+    if (isSamePlace(next, end) && next.waiting.length === end.waiting.length) last = middle;
+    else first = middle + 1;
+  }
+  const { next } = layOutPage(chunks, starts[first], grid, typesetter, end);
+  return next.waiting.length > end.waiting.length ? next : starts[first];
 }

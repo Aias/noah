@@ -121,6 +121,9 @@ export interface Chunk {
   links: Map<number, string>;
   /** Pictures after a word. */
   pictures: Map<number, Picture[]>;
+  /** The lines already planned for columns of `width`. */
+  lines: Map<string, Line[]>;
+  width: number;
 }
 
 /** A place in a chunk: a word, and the characters of it that stand before the place. */
@@ -192,7 +195,7 @@ export class Typesetter {
     private size: number,
     /** Rems before the first word of a paragraph. */
     private indent = 0,
-    private captions?: Typesetter
+    readonly captions?: Typesetter
   ) {
     const context = document.createElement('canvas').getContext('2d');
     if (!context) throw new Error('This browser cannot measure text');
@@ -298,7 +301,16 @@ export class Typesetter {
         if (!ENDS_IN_HYPHEN.test(part)) before = 'nothing';
       }
     }
-    return { words, before: befores, slugs, entries, links, pictures };
+    return {
+      words,
+      before: befores,
+      slugs,
+      entries,
+      links,
+      pictures,
+      lines: new Map(),
+      width: 0,
+    };
   }
 
   /** The places from `from` to the end of its paragraph where a line may break. */
@@ -368,12 +380,42 @@ export class Typesetter {
 
   /**
    * Breaks the rest of a paragraph where its lines come out most even, by the method of Knuth and
-   * Plass. The first `narrowLines` lines are `narrowWidth` wide.
+   * Plass. The first `narrowLines` lines are `narrowWidth` wide. A line ends at `until` if that is a
+   * place in the paragraph, and the lines after it are left out.
    */
-  lines(chunk: Chunk, from: Position, width: number, narrowLines = 0, narrowWidth = width): Line[] {
+  lines(
+    chunk: Chunk,
+    from: Position,
+    width: number,
+    narrowLines = 0,
+    narrowWidth = width,
+    until?: Position
+  ): Line[] {
+    if (chunk.width !== width) chunk.lines.clear();
+    chunk.width = width;
+    const { word, offset } = from;
+    const key = [word, offset, narrowLines, narrowWidth, until?.word, until?.offset].join();
+    const lines =
+      chunk.lines.get(key) ?? this.plan(chunk, from, width, narrowLines, narrowWidth, until);
+    chunk.lines.set(key, lines);
+    return lines;
+  }
+
+  private plan(
+    chunk: Chunk,
+    from: Position,
+    width: number,
+    narrowLines: number,
+    narrowWidth: number,
+    until?: Position
+  ): Line[] {
     const [first, ...breaks] = this.breaks(chunk, from);
+    const cut = breaks.findIndex(
+      ({ word, offset }) => word === until?.word && offset === until.offset
+    );
+    const final = cut < 0 ? breaks.length - 1 : cut;
     let routes: Route[] = [{ at: first, lines: 0, fit: 1, cost: 0, spacing: 0 }];
-    for (const [index, at] of breaks.entries()) {
+    for (const [index, at] of breaks.slice(0, final + 1).entries()) {
       const last = index === breaks.length - 1;
       const best = new Map<number, Route>();
       const open: Route[] = [];
@@ -417,7 +459,7 @@ export class Typesetter {
           before,
         });
       }
-      routes = last ? [...best.values()] : [...open, ...best.values()];
+      routes = index === final ? [...best.values()] : [...open, ...best.values()];
     }
     const lines: Line[] = [];
     for (let route = cheapest(routes); route.before; route = route.before)

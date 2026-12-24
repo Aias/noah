@@ -2,8 +2,14 @@
   font-size: 0.8125rem;
 
   & section {
-    height: 100%;
+    position: absolute;
+    inset-inline: 0;
+    height: var(--page-height);
     padding: 0 1rem 1rem;
+  }
+
+  & .stops > div {
+    height: var(--page-height);
     scroll-snap-align: start;
   }
 
@@ -21,6 +27,10 @@
     /* Each word stands over an outer column, or over half of an only column. */
     & span {
       flex: 0 1 var(--column-width);
+    }
+
+    & span:only-child {
+      margin: auto;
     }
   }
 

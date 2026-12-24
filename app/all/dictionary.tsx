@@ -10,7 +10,7 @@ async function openWord({ target, clientX, clientY }: MouseEvent): Promise<void>
   if (!getSelection()?.isCollapsed) return;
   const hit = getWordAtPoint(clientX, clientY);
   const slug = hit && (await lookupWord(hit.word));
-  if (slug) location.hash = encodeURIComponent(slug);
+  if (slug) location.assign(`#${encodeURIComponent(slug)}`);
 }
 
 export function Dictionary({ chunks }: { chunks: ReadonlyArray<ChunkSummary> }) {
@@ -38,7 +38,7 @@ export function Dictionary({ chunks }: { chunks: ReadonlyArray<ChunkSummary> }) 
           tabIndex={0}
           role="document"
           aria-label="Dictionary"
-          className="h-dvh overflow-y-scroll outline-none"
+          className="h-dvh snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none]"
           onClick={(event) => void openWord(event)}
         />
       </HoverLinks>
