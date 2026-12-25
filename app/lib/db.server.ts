@@ -1,7 +1,7 @@
 import 'server-only';
 import { join } from 'node:path';
 import BetterSqlite3 from 'better-sqlite3';
-import type { ChunkSummary } from '~/(dictionary)/format';
+import { filingKey, type ChunkSummary } from '~/(dictionary)/format';
 import { normalizeLookup, rankHeadwords } from './lookup';
 import { porterStem } from './stemmer';
 import type { DictionaryEntry, SearchResult } from './types';
@@ -89,4 +89,19 @@ export function getTextChunk(id: number): string | null {
     getDb().prepare<[number], { text: string }>('SELECT text FROM text_chunks WHERE id = ?').get(id)
       ?.text ?? null
   );
+}
+
+/** Pairs of letters that fewer words start with are left out. */
+const FEWEST_WORDS = 10;
+
+/** The pairs of letters that many words start with, in alphabetical order. */
+export function getPairs(): string[] {
+  const words = new Map<string, number>();
+  for (const { slug } of getDb().prepare<[], { slug: string }>('SELECT slug FROM entries').all()) {
+    const pair = filingKey(slug).slice(0, 2);
+    words.set(pair, (words.get(pair) ?? 0) + 1);
+  }
+  return Array.from(words.keys())
+    .filter((pair) => /^[a-z]{2}$/.test(pair) && (words.get(pair) ?? 0) >= FEWEST_WORDS)
+    .sort();
 }

@@ -8,6 +8,7 @@ const webster = localFont({
   src: [
     { path: './fonts/OldStandard-Regular.woff2', weight: '400', style: 'normal' },
     { path: './fonts/OldStandard-Italic.woff2', weight: '400', style: 'italic' },
+    { path: './fonts/Besley-SemiBold-Capitals.woff2', weight: '600', style: 'normal' },
     { path: './fonts/Besley-ExtraBold.woff2', weight: '700', style: 'normal' },
     { path: './fonts/OldStandard-BoldItalic.woff2', weight: '700', style: 'italic' },
   ],

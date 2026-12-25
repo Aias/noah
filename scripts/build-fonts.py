@@ -221,16 +221,20 @@ def patch_besley(font, donor):
     FontBuilder(font=font).setupCharacterMap(cmap)
 
 
-def save(font, name):
-    assert not lacking(font), f'{name} lacks {" ".join(map(chr, lacking(font)))}. Add them to DONORS.'
+def save(font, name, characters):
     # macOS draws the edges of bold letters differently when their glyphs have no names.
     options = subset.Options(layout_features=['*'], name_IDs=['*'], notdef_outline=True, glyph_names=True)
     subsetter = subset.Subsetter(options)
-    subsetter.populate(unicodes=dictionary | INTERFACE | {codepoint for codepoint in font.getBestCmap() if parts(codepoint) <= dictionary})
+    subsetter.populate(unicodes=characters)
     subsetter.subset(font)
     font.recalcTimestamp = False
     font.flavor = 'woff2'
     font.save(OUT / f'{name}.woff2')
+
+
+def save_complete(font, name):
+    assert not lacking(font), f'{name} lacks {" ".join(map(chr, lacking(font)))}. Add them to DONORS.'
+    save(font, name, dictionary | INTERFACE | {codepoint for codepoint in font.getBestCmap() if parts(codepoint) <= dictionary})
 
 
 with sqlite3.connect(APP / 'data' / 'dictionary.db') as db:
@@ -246,8 +250,11 @@ for style, font in faces.items():
     for path, codepoints in DONORS.items():
         copy_glyphs(font, donors[path], codepoints)
     copy_glyphs(font, faces['Regular'], lacking(font))
-besley = instantiateVariableFont(TTFont(io.BytesIO(fetch(BESLEY))), {'wght': 800})
+variable = fetch(BESLEY)
+besley = instantiateVariableFont(TTFont(io.BytesIO(variable)), {'wght': 800})
 patch_besley(besley, faces['Bold'])
 for style in ('Regular', 'Italic', 'BoldItalic'):
-    save(faces[style], f'OldStandard-{style}')
-save(besley, 'Besley-ExtraBold')
+    save_complete(faces[style], f'OldStandard-{style}')
+save_complete(besley, 'Besley-ExtraBold')
+semibold = instantiateVariableFont(TTFont(io.BytesIO(variable)), {'wght': 600})
+save(semibold, 'Besley-SemiBold-Capitals', range(ord('A'), ord('Z') + 1))

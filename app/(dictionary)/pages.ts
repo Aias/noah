@@ -118,7 +118,9 @@ export class Pages {
 
   constructor(
     private scroller: HTMLElement,
-    private index: ReadonlyArray<ChunkSummary>
+    private index: ReadonlyArray<ChunkSummary>,
+    /** Hears the word of the page in view, or one from about there until its text is known. */
+    private onMove: (word: string) => void
   ) {
     const { fontFamily } = getComputedStyle(scroller);
     this.typesetter = new Typesetter(
@@ -411,6 +413,7 @@ export class Pages {
   private draw(): void {
     if (!this.starts.length) return;
     if (this.drawn.get(this.current)?.complete && !this.scrolling) this.updateAddress();
+    else this.onMove(this.wordNear(this.current));
     const { current, drawn } = this;
     const isLost = this.isFar(current) && !this.land(current);
     const numbers = DRAWN.map((step) => current + step).filter((number) => this.exists(number));
@@ -449,13 +452,16 @@ export class Pages {
     this.schedule();
   }
 
+  private wordNear(number: number): string {
+    return this.index[lastAtOrBefore(this.charactersBefore, this.guess(number))].headword;
+  }
+
   /** Draws a page whose text is not known yet, with a word from about that place. */
   private drawBlank(number: number): void {
     const { columns, columnWidth } = this.grid;
     const element = document.createElement('section');
     element.style.cssText = `top:${number * this.height}px;--columns:${columns};--column-width:${columnWidth}rem`;
-    const chunk = lastAtOrBefore(this.charactersBefore, this.guess(number));
-    element.innerHTML = this.head([this.index[chunk].headword]);
+    element.innerHTML = this.head([this.wordNear(number)]);
     this.track.append(element);
     this.drawn.set(number, { element, complete: false });
   }
@@ -477,6 +483,7 @@ export class Pages {
     if (decodeURIComponent(location.hash.slice(1)) !== slug)
       history.replaceState(history.state, '', `#${encodeURIComponent(slug)}`);
     this.visited.set(this.entry, { start, place: this.place, opened: this.opened });
+    this.onMove(slug);
   }
 
   private entriesBetween(start: Cursor, end: Cursor): Cursor[] {

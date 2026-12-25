@@ -1,0 +1,191 @@
+.rail,
+.edge,
+.bar {
+  color: var(--color-muted-foreground);
+  line-height: 1;
+  user-select: none;
+  -webkit-touch-callout: none;
+
+  & :is(a, button) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-foreground);
+    }
+
+    &[aria-current] {
+      color: var(--color-accent);
+      font-weight: bold;
+    }
+  }
+
+  & svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  & > ol {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 1.75rem;
+  font-size: 0.6875rem;
+
+  @media (width < 40rem) {
+    display: none;
+  }
+
+  & > :is(a, button) {
+    flex: none;
+    height: 1.75rem;
+  }
+
+  & svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  /* The edges fade as far as there is more to scroll to, after `scroll-fade` in shadcn/ui. */
+  & > ol {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    scroll-padding-block: 2.5rem;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent
+    );
+    animation:
+      fade-top 1ms ease-in-out both,
+      fade-bottom 1ms ease-in-out both;
+    animation-timeline: scroll(self y), scroll(self y);
+    animation-range:
+      0 6rem,
+      calc(100% - 6rem) 100%;
+  }
+
+  /* Every row shares the height of the rail, so the letters move closer to make room for pairs. */
+  & :is(li, li ol) {
+    display: contents;
+  }
+
+  & li > a {
+    flex: 1 0 0;
+    min-height: 1rem;
+
+    &[aria-current] {
+      color: var(--color-foreground);
+      font-weight: 600;
+    }
+  }
+
+  & li li > a {
+    flex-grow: 0.8;
+    min-height: 0.8rem;
+    max-height: 1.0625rem;
+    font-size: 0.625rem;
+
+    &[aria-current] {
+      color: var(--color-accent);
+      font-weight: bold;
+    }
+  }
+}
+
+@property --fade-top {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-bottom {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes fade-top {
+  to {
+    --fade-top: 2.5rem;
+  }
+}
+
+@keyframes fade-bottom {
+  from {
+    --fade-bottom: 2.5rem;
+  }
+}
+
+/* Overlaps the page's margin, so that a finger has more room than the letters take. */
+.edge {
+  display: flex;
+  z-index: 1;
+  width: 1.75rem;
+  margin-left: -1rem;
+  padding: 1.75rem 0 0.25rem 0.75rem;
+  font-size: 0.625rem;
+  touch-action: none;
+
+  @media (width >= 40rem) {
+    display: none;
+  }
+
+  & li {
+    position: relative;
+    display: flex;
+    flex: 1;
+  }
+
+  & output {
+    position: absolute;
+    top: 50%;
+    right: 1.9375rem;
+    display: grid;
+    place-items: center;
+    width: 3.125rem;
+    height: 3.125rem;
+    translate: 0 -50%;
+    border-radius: 0.5rem;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-weight: bold;
+    font-size: 1.5625rem;
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: -0.25rem;
+      width: 0.6875rem;
+      height: 0.6875rem;
+      translate: 0 -50%;
+      rotate: 45deg;
+      border-radius: 0 0.125rem 0 0;
+      background: inherit;
+      content: '';
+    }
+  }
+}
+
+.bar {
+  grid-column: 1 / -1;
+  display: flex;
+  height: 2.75rem;
+
+  @media (width >= 40rem) {
+    display: none;
+  }
+}
