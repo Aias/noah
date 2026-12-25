@@ -24,7 +24,7 @@ function Icon({ label, className, children }: IconProps) {
 
 function HomeLink() {
   return (
-    <a href="#a">
+    <a href="#">
       <Icon label="Home">
         <path d="M2.5 7.5 8 2.75l5.5 4.75M4 6.5v6.75h8V6.5" />
       </Icon>
@@ -117,7 +117,12 @@ export function Rail({
   }, [marked]);
 
   return (
-    <nav aria-label="Letters" className="rail">
+    <nav
+      aria-label="Letters"
+      className="rail"
+      // Leaves the focus on the page, so that keys still scroll it.
+      onMouseDown={(event) => event.preventDefault()}
+    >
       <HomeLink />
       <SearchButton onSearch={onSearch} />
       <Letters current={letter}>

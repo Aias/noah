@@ -13,6 +13,7 @@ import {
   type Spot,
 } from './layout-page';
 import { pixelsPerRem, Typesetter, type Chunk } from './text';
+import { TITLE_PAGE } from './title-page';
 import { fadeIn, fadeOut } from './transition';
 import { getWordAtPoint, lookupWord } from './words';
 
@@ -26,6 +27,9 @@ const AREA_PER_CHARACTER = 0.43;
 const TALLEST_TRACK = 4_000_000;
 /** Pages to scroll through on each side where the track is too short for all of them. */
 const ROOM = 100;
+/** Where the title page stands, before the first word. */
+const TITLE: Cursor = { chunk: -1, word: 0, offset: 0, waiting: [] };
+const FIRST: Cursor = { ...TITLE, chunk: 0 };
 /** Milliseconds that the pointer stays on a word before its page is laid out. */
 const REST = 50;
 
@@ -96,13 +100,14 @@ export class Pages {
   /** Lasts until the page in view has arrived. */
   private settling?: Promise<unknown>;
   /** The word that starts the page after a resize. */
-  private place: Cursor = { chunk: 0, word: 0, offset: 0, waiting: [] };
+  private place = TITLE;
   /** The entry whose headword is marked. */
   private opened?: Cursor;
   /** Where the page in view started, and its words, for each entry of the browser's history. */
   private visited = new Map<string, Page & { opened?: Cursor }>();
   private entry = '';
   private visits = 0;
+  private opening: Promise<void>;
   /** The line that the reader clicked. */
   private clicked?: Element;
   private hovered?: Hovered;
@@ -141,13 +146,14 @@ export class Pages {
     scroller.addEventListener('scrollend', () => this.scroll(false), { signal });
     scroller.addEventListener('pointermove', (event) => this.hover(event), { signal });
     scroller.addEventListener('click', ({ target }) => (this.clicked = lineOf(target)), { signal });
-    addEventListener('popstate', () => void this.open(), { signal });
+    addEventListener('popstate', () => void (this.opening = this.open()), { signal });
     this.resizing = new ResizeObserver(() => {
       if (this.measure()) this.show(this.place);
     });
     this.rem.style.cssText = 'position:absolute;width:1rem';
     scroller.after(this.rem);
-    void this.open().then(() => {
+    this.opening = this.open();
+    void this.opening.then(() => {
       this.resizing.observe(scroller);
       this.resizing.observe(this.rem);
     });
@@ -155,7 +161,7 @@ export class Pages {
 
   destroy(): void {
     this.stopped.abort();
-    this.visits++;
+    this.entry = '';
     this.resizing.disconnect();
     cancelAnimationFrame(this.frame);
     clearTimeout(this.resting);
@@ -186,7 +192,7 @@ export class Pages {
 
   /** Whether a chunk has loaded. If not, it is loaded next and the pages are drawn again. */
   private has(chunk: number): boolean {
-    if (this.chunks[chunk] || chunk === this.index.length) return true;
+    if (this.chunks[chunk] || chunk < 0 || chunk === this.index.length) return true;
     if (!this.loading.size) void this.load(chunk).then(() => this.schedule());
     return false;
   }
@@ -201,6 +207,7 @@ export class Pages {
   }
 
   private characterAt({ chunk, word }: Cursor): number {
+    if (chunk < 0) return 0;
     const text = this.chunks[chunk];
     const share = text ? word / text.words.length : 0;
     return this.charactersBefore[chunk] + (text ? share * this.index[chunk].characters : 0);
@@ -297,7 +304,7 @@ export class Pages {
   private number(): void {
     const { current, lowest, starts } = this;
     const all = this.charactersBefore[this.index.length];
-    const before = this.pagesFor(this.characterAt(starts[0]));
+    const before = starts[0].chunk < 0 ? 0 : 1 + this.pagesFor(this.characterAt(starts[0]));
     const after = this.pagesFor(all - this.characterAt(starts[starts.length - 1]));
     const shift = before - lowest;
     const total = before + starts.length - 1 + after;
@@ -321,12 +328,20 @@ export class Pages {
   /** Lays out a known page or the one before them, or returns nothing if its text has to load. */
   private layOut(number: number): string | undefined {
     if (number < this.lowest) {
-      const start = startOfPageBefore(this.chunks, this.starts[0], this.grid, this.typesetter);
+      const [first] = this.starts;
+      const isFirst = !first.chunk && !first.word;
+      const start = isFirst
+        ? TITLE
+        : startOfPageBefore(this.chunks, first, this.grid, this.typesetter);
       if (!this.has(start.chunk)) return undefined;
       this.starts.unshift(start);
       this.lowest--;
     }
     const [start, after] = this.starts.slice(number - this.lowest);
+    if (start === TITLE) {
+      if (!after) this.starts.push(FIRST);
+      return TITLE_PAGE;
+    }
     const end = number < this.anchor ? after : undefined;
     const { columns, next } = layOutPage(this.chunks, start, this.grid, this.typesetter, end);
     if (!this.has(next.chunk)) return undefined;
@@ -347,8 +362,7 @@ export class Pages {
   }
 
   private exists(number: number): boolean {
-    const [{ chunk, word }] = this.starts;
-    const isFirst = !chunk && !word;
+    const isFirst = this.starts[0] === TITLE;
     const isLast = this.starts[this.starts.length - 1].chunk === this.index.length;
     return number >= (isFirst ? this.lowest : 0) && number < (isLast ? this.highest : this.total);
   }
@@ -364,13 +378,12 @@ export class Pages {
 
   /** Whether the reader has gone too far from the known pages to lay out those between. */
   private isFar(number: number): boolean {
-    const [{ chunk, word }] = this.starts;
     const last = this.starts[this.starts.length - 1].chunk;
     return (
       number > this.highest + LONGEST_WALK ||
       number < this.lowest - LONGEST_WALK ||
       (this.guessed &&
-        ((number < LONGEST_WALK && chunk + word > 0) ||
+        ((number < LONGEST_WALK && this.starts[0] !== TITLE) ||
           (number >= this.total - LONGEST_WALK && last < this.index.length)))
     );
   }
@@ -382,8 +395,7 @@ export class Pages {
   private land(number: number): boolean {
     const isLast = number >= this.total - LONGEST_WALK;
     if (isLast || number < LONGEST_WALK) {
-      const chunk = isLast ? this.index.length : 0;
-      this.starts = [{ chunk, word: 0, offset: 0, waiting: [] }];
+      this.starts = [isLast ? { ...FIRST, chunk: this.index.length } : TITLE];
       this.lowest = this.anchor = isLast ? this.total : 0;
       this.clear();
       return true;
@@ -458,6 +470,7 @@ export class Pages {
   }
 
   private wordNear(number: number): string {
+    if (!number) return '';
     return this.index[lastAtOrBefore(this.charactersBefore, this.guess(number))].headword;
   }
 
@@ -486,7 +499,7 @@ export class Pages {
       start;
     const slug = this.wordAt(this.place);
     if (decodeURIComponent(location.hash.slice(1)) !== slug)
-      history.replaceState(history.state, '', `#${encodeURIComponent(slug)}`);
+      history.replaceState(history.state, '', slug ? `#${encodeURIComponent(slug)}` : '/');
     this.visited.set(this.entry, { start, place: this.place, opened: this.opened });
     this.onMove(slug);
   }
@@ -529,6 +542,7 @@ export class Pages {
 
   /** Loads the page for an entry, which stands near a line of the page in view if one is given. */
   private async find(slug: string, line?: Element): Promise<Page> {
+    if (!slug) return { start: TITLE, place: TITLE };
     const spot = line && spotOf(line);
     const key = filingKey(slug);
     const after = this.index.findIndex(({ first }) => first > key);
@@ -549,11 +563,18 @@ export class Pages {
     }
   }
 
-  /** Shows the word in the address, or the same page as before after Back and Forward. */
+  /**
+   * Shows the word in the address, or the same page as before after Back and Forward. A finger that
+   * slides over the letters replaces the address faster than some pages load, so each page has to
+   * appear first, and the letters passed in the meantime are left out.
+   */
   private async open(): Promise<void> {
     const visit = ++this.visits;
     const entry = navigation.currentEntry?.key ?? '';
-    const visited = entry === this.entry ? undefined : this.visited.get(entry);
+    const isReplaced = entry === this.entry;
+    if (isReplaced) await this.opening;
+    if (visit !== this.visits) return;
+    const visited = isReplaced ? undefined : this.visited.get(entry);
     this.entry = entry;
     const { clicked, prepared } = this;
     this.clicked = this.prepared = undefined;
@@ -567,7 +588,7 @@ export class Pages {
     const isPrepared = prepared?.slug === slug && prepared.line === clicked;
     if (!isPrepared) await Promise.all(this.hiding.map(({ ready }) => ready));
     const page = await (isPrepared ? prepared.page : this.find(slug, clicked)).catch(() => null);
-    if (visit !== this.visits) return;
+    if (entry !== this.entry) return;
     if (page) this.opened = slug ? page.place : undefined;
     this.show(page?.start ?? this.place, page?.place);
   }
