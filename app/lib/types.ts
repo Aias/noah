@@ -72,24 +72,3 @@ export interface SearchResult {
   slug: string;
   partOfSpeech: string | null;
 }
-
-export interface Author {
-  slug: string;
-  name: string;
-  quotationCount: number;
-}
-
-export interface QuotationOwner {
-  id: string;
-  label: string;
-}
-
-export interface OwnedQuotation extends Quotation {
-  owner: QuotationOwner | null;
-}
-
-export interface QuotedWord {
-  key: string;
-  slug: string;
-  quotations: ReadonlyArray<OwnedQuotation>;
-}

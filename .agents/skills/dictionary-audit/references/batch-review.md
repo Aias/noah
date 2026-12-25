@@ -14,7 +14,7 @@ Before edits, save:
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `plan.json`       | Baseline revision, source digest, ordered keys, direction, requested count, first and last keys, next key, and range ownership |
 | `entries.json`    | Frozen `{index, key, raw}` records                                                                                             |
-| `baseline.json`   | Actual `parseEntry` output and `EntryView` server-rendered HTML for each record                                                |
+| `baseline.json`   | Actual `parseEntry` output and `renderDictionaryEntry` HTML for each record                                                    |
 | `before/`         | Relevant source, parser, renderer, CSS, font, and asset snapshot                                                               |
 | `review-<range>/` | Reviewer ledgers, witness extracts, browser text, screenshots, and proposed patches                                            |
 
@@ -24,7 +24,7 @@ Place batch evidence beneath `.context/dictionary-audit/exhaustive/<batch>/` and
 
 ## Prepare the browser before bulk capture
 
-Export through the real `parseEntry` and `EntryView`. A static full-entry page is useful because the application scrolls its entry within `main`. Use the app's CSS, font faces, width, padding, and antialiasing. Verify the first capture and a long or notation-heavy entry before capturing the batch. See [Rendered comparison](rendered-comparison.md) for the browser checks.
+Export through the real `parseEntry` and `renderDictionaryEntry` to a static page for each entry. Use the macOS dictionary's CSS and font faces. Verify the first capture and a long or notation-heavy entry before capturing the batch. See [Rendered comparison](rendered-comparison.md) for the browser checks.
 
 Use named isolated browser sessions. Run task-owned servers under workspace-scoped PM2 names, following the repository's process rules. Keep one service owner so reviewers cannot restart a server during another reviewer's capture. Give reviewers the observed URLs and process boundaries, not guessed ports.
 

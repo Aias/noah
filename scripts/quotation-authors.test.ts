@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { parseEntry } from '../../scripts/build-db';
+import { parseEntry } from './build-db';
 import { entryQuotations, quotationAuthor } from './quotation-authors';
 
 describe('quotation authors', () => {

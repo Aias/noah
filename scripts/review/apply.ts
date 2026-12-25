@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
+import { readDictionarySource, writeDictionarySource } from '../dictionary-source.ts';
 import {
   appliedReviewIds,
   recordReviewReceipt,
   reviewDecisions,
   reviewItems,
   type ReviewReceipt,
-} from '../../app/lib/review-queue.ts';
-import { readDictionarySource, writeDictionarySource } from '../dictionary-source.ts';
+} from './queue.ts';
 
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 const decisions = reviewDecisions();

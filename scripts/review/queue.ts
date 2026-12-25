@@ -16,12 +16,13 @@ export type ReviewDecision = { id: string; new: string; decidedAt: string };
 
 export type ReviewReceipt = { id: string; key: string; oldSha256: string; newSha256: string };
 
-const DIRECTORY = join(process.cwd(), '.cache', 'review');
+const ROOT = join(import.meta.dir, '..', '..');
+const DIRECTORY = join(ROOT, '.cache', 'review');
 export const REVIEW_IMAGES = join(DIRECTORY, 'images');
 const ITEMS = join(DIRECTORY, 'items.jsonl');
 const DECISIONS = join(DIRECTORY, 'decisions.jsonl');
 const RECEIPTS = join(DIRECTORY, 'applied.jsonl');
-const SOURCE = join(process.cwd(), 'src', 'dict.jsonl');
+const SOURCE = join(ROOT, 'src', 'dict.jsonl');
 
 function lines(file: string): string[] {
   return existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];

@@ -1,4 +1,3 @@
-import { getWordAtPoint, lookupWord } from '~/components/hover-links';
 import { filingKey, type ChunkSummary } from './format';
 import { keyLine, SHOWS_KEY } from './key-line';
 import {
@@ -15,6 +14,7 @@ import {
 } from './layout-page';
 import { pixelsPerRem, Typesetter, type Chunk } from './text';
 import { fadeIn, fadeOut } from './transition';
+import { getWordAtPoint, lookupWord } from './words';
 
 /** The page in view and those drawn beside it, in the order in which they are laid out. */
 const DRAWN = [0, 1, -1, 2, -2];

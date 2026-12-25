@@ -66,7 +66,7 @@ Pictures are cut from the 1898 scan, or from the 1907 or 1895 scan where the 189
 
 ### Text from after 1913
 
-GCIDE added definitions, notes, and examples after 1913. We keep them in place. The page with the whole dictionary and the macOS dictionary put them between small corner marks, and the page of a single entry shows them on a shaded background. [`dictionary-later-additions.jsonl`](reports/dictionary-later-additions.jsonl) lists each addition with its origin, so the printed text can be separated from the rest. The same list covers the 1913 Supplement.
+GCIDE added definitions, notes, and examples after 1913. We keep them in place. The website and the macOS dictionary put them between small corner marks. [`dictionary-later-additions.jsonl`](reports/dictionary-later-additions.jsonl) lists each addition with its origin, so the printed text can be separated from the rest. The same list covers the 1913 Supplement.
 
 ### Missing text
 

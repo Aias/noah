@@ -82,8 +82,8 @@ const HANGING_AT_START: Readonly<Record<string, number>> = {
 const STYLE_CLASSES: ReadonlyArray<readonly [number, string]> = [
   [ITALIC, 'italic'],
   [BOLD, 'font-bold'],
-  [SMALL_CAPS, 'sc'],
-  [LANGUAGE, 'language'],
+  [SMALL_CAPS, '[font-variant-caps:small-caps]'],
+  [LANGUAGE, '[font-variant-caps:all-small-caps]'],
   [MUTED, 'text-muted-foreground'],
   [SUPERSCRIPT, 'align-super'],
   [SUBSCRIPT, 'align-sub'],

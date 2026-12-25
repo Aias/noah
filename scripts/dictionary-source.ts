@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const SOURCE_FILE = join(import.meta.dir, '..', 'src', 'dict.jsonl');
-const AUTHOR_NAMES_FILE = join(import.meta.dir, '..', 'app', 'lib', 'author-names.json');
+const AUTHOR_NAMES_FILE = join(import.meta.dir, 'author-names.json');
 export const LATER_ADDITIONS_FILE = join(
   import.meta.dir,
   '..',

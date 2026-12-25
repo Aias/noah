@@ -6,8 +6,8 @@
 src/dict.jsonl + scripts/dictionary-source.ts
     -> scripts/build-db.ts + source-preprocessing.ts + source-typography.ts + entry-references.ts + entry-aliases.ts
     -> app/data/dictionary.db
-    -> app/lib/db.server.ts
-    -> app/components/entry.tsx + app/globals.css + app/layout.tsx
+       website: scripts/text-chunks.ts -> app/lib/db.server.ts -> app/(dictionary)/
+       macOS:   scripts/build-macos-dictionary.ts + scripts/macos-dictionary.css
 ```
 
 Read `scripts/PARSING.md` and the corresponding current functions and tests. Use source patches for corrupt source, shared changes for valid source handled incorrectly, and harness fixes for misleading captures. Keep the original HTML notation and historical wording unless a witness supports a correction.

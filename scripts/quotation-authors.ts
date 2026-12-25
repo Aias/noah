@@ -1,6 +1,12 @@
+import type { DictionaryEntry, LexicalBlock, Quotation } from '../app/lib/types';
 import authorNames from './author-names.json';
 import { slugify } from './slug';
-import type { DictionaryEntry, LexicalBlock, OwnedQuotation, QuotationOwner } from './types';
+
+/** The sense, compound or homograph that a quotation illustrates. */
+interface QuotationOwner {
+  id: string;
+  label: string;
+}
 
 const SCRIPTURE =
   /^(?:(?:[1-4I]\.?\s*)?[A-Z][a-z]+\.?\s*(?:[ivxlcdm]+|\d+)(?:[.:,]\s*|\s+)\d+|(?:[23]\.?\s*John|Jude|Obad|Ob|Philem|Phil)\.?\s+\d+)/;
@@ -27,7 +33,7 @@ export function quotationAuthor(attribution: string, entryKey: string) {
 function* quotations(
   content: ReadonlyArray<LexicalBlock>,
   owner: QuotationOwner | null
-): Generator<OwnedQuotation> {
+): Generator<Quotation & { owner: QuotationOwner | null }> {
   for (const block of content) {
     if (block.kind === 'quotation') yield { ...block, owner };
     else if (block.kind === 'section') yield* quotations(block.content, owner);
