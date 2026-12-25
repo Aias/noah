@@ -1,11 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { getWordAtPoint, HoverLinks, lookupWord } from '~/components/hover-links';
-import { useSlash } from '~/components/search-bar';
 import type { ChunkSummary } from './format';
 import { Pages } from './pages';
 import { SearchDialog } from './search-dialog';
+import { getWordAtPoint, linkWords, lookupWord } from './words';
 
 async function openWord({ target, clientX, clientY }: MouseEvent): Promise<void> {
   if (target instanceof Element && target.closest('a')) return;
@@ -18,38 +17,50 @@ async function openWord({ target, clientX, clientY }: MouseEvent): Promise<void>
 export function Dictionary({ chunks }: { chunks: ReadonlyArray<ChunkSummary> }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [isSearching, setIsSearching] = useState(false);
-  useSlash(() => setIsSearching(true));
 
   useEffect(() => {
+    if (!scroller.current) return;
+    const { current } = scroller;
+    const unlinkWords = linkWords(current);
     let pages: Pages | null = null;
     let left = false;
     void Promise.all(Array.from(document.fonts, (font) => font.load())).then(() => {
-      if (left || !scroller.current) return;
-      pages = new Pages(scroller.current, chunks);
-      scroller.current.focus();
+      if (left) return;
+      pages = new Pages(current, chunks);
+      current.focus();
     });
     return () => {
       left = true;
+      unlinkWords();
       pages?.destroy();
     };
   }, [chunks]);
 
+  useEffect(() => {
+    function searchOnSlash(event: KeyboardEvent) {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.target instanceof HTMLInputElement) return;
+      event.preventDefault();
+      setIsSearching(true);
+    }
+    addEventListener('keydown', searchOnSlash);
+    return () => removeEventListener('keydown', searchOnSlash);
+  }, []);
+
   return (
-    <div className="dictionary fixed inset-0 z-10 overflow-hidden bg-background">
-      <HoverLinks linkTo="#">
-        <div
-          ref={scroller}
-          tabIndex={0}
-          role="document"
-          aria-label="Dictionary"
-          className="h-dvh snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none]"
-          onClick={(event) => {
-            if (event.target instanceof Element && event.target.closest('button'))
-              setIsSearching(true);
-            else void openWord(event);
-          }}
-        />
-      </HoverLinks>
+    <div className="dictionary fixed inset-0 overflow-hidden">
+      <div
+        ref={scroller}
+        tabIndex={0}
+        role="document"
+        aria-label="Dictionary"
+        className="h-dvh snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none]"
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest('button'))
+            setIsSearching(true);
+          else void openWord(event);
+        }}
+      />
       {isSearching && <SearchDialog onClose={() => setIsSearching(false)} />}
     </div>
   );

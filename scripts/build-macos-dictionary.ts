@@ -158,7 +158,7 @@ export function renderDictionaryEntry(
   const $ = cheerio.load(italicizeLetters(html), {}, false);
   if (entry.later) $('.homograph').addClass('later').attr('title', LATER_TITLE);
   $('.pr-full').each((_, element) => {
-    $(element).parent().attr('title', $(element).text()).removeAttr('tabindex');
+    $(element).parent().attr('title', $(element).text());
     $(element).remove();
   });
   $('a[href^="/entry/"]').attr('href', (_, href) => {
@@ -252,11 +252,7 @@ function main(): void {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<d:dictionary xmlns="http://www.w3.org/1999/xhtml" xmlns:d="http://www.apple.com/DTDs/DictionaryService-1.0.rng">\n${parsedEntries.map((entry) => renderDictionaryEntry(entry, termsByKey.get(entry.key) ?? [], entryIds.get(entry.slug) ?? '', entryIds)).join('\n')}\n</d:dictionary>\n`;
   mkdirSync(OUTPUT, { recursive: true });
   writeFileSync(join(OUTPUT, 'Webster1913.xml'), xml);
-  writeFileSync(
-    join(OUTPUT, 'Webster1913.css'),
-    readFileSync(join(ROOT, 'app', 'source-typography.css'), 'utf8') +
-      readFileSync(join(import.meta.dir, 'macos-dictionary.css'), 'utf8')
-  );
+  cpSync(join(import.meta.dir, 'macos-dictionary.css'), join(OUTPUT, 'Webster1913.css'));
   writeFileSync(
     join(OUTPUT, 'Webster1913.plist'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>CFBundleDevelopmentRegion</key><string>English</string><key>CFBundleDisplayName</key><string>Webster's 1913 Dictionary</string><key>CFBundleIdentifier</key><string>${BUNDLE_ID}</string><key>CFBundleName</key><string>Webster's 1913 Dictionary</string><key>CFBundleShortVersionString</key><string>1.0</string><key>DCSDictionaryManufacturerName</key><string>Webster's 1913 Dictionary</string></dict></plist>\n`

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { changeBetween, decodeFragment, encodeEdit, passageAround, tagsOf } from './review-text';
+import { changeBetween, decodeFragment, encodeEdit, passageAround, tagsOf } from './text';
 
 test('decodes entities and keeps tags', () => {
   expect(decodeFragment('<div class="ets">spe&#x304;dig</div> &#x2014; a')).toBe(

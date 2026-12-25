@@ -4,8 +4,6 @@ import { dirname, join } from 'node:path';
 import * as cheerio from 'cheerio';
 import type { AnyNode, Element } from 'domhandler';
 import { normalizeLookup } from '../app/lib/lookup';
-import { entryQuotations } from '../app/lib/quotation-authors';
-import { slugify } from '../app/lib/slug.ts';
 import type {
   CompoundForm,
   DictionaryEntry,
@@ -24,6 +22,8 @@ import {
   type EntryResolver,
 } from './entry-references';
 import { markLaterAdditions, readLaterAdditions } from './later-additions';
+import { entryQuotations } from './quotation-authors';
+import { slugify } from './slug';
 import { getHtml, getOuterHtml, getText, hasClass, isBr, isElement, isTag } from './source-dom';
 import { loadPreprocessedDocument } from './source-preprocessing';
 import { writeTextChunks } from './text-chunks';
@@ -33,7 +33,7 @@ const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
 const BUILD_META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
 const PROGRESS_EVERY = 10000;
 // Bump when parser/build output semantics change to force a rebuild.
-const PARSER_VERSION = 53;
+const PARSER_VERSION = 54;
 
 interface BuildMetadata {
   parserVersion: number;

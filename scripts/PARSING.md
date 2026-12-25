@@ -1,6 +1,6 @@
 # Dictionary HTML parsing
 
-`scripts/build-db.ts` converts `src/dict.jsonl` into the SQLite dictionary. `app/lib/types.ts` defines the stored shape, and `app/components/entry.tsx` renders it.
+`scripts/build-db.ts` converts `src/dict.jsonl` into the SQLite dictionary. `app/lib/types.ts` defines the stored shape. `scripts/text-chunks.ts` turns the entries into the text of the website, and `scripts/build-macos-dictionary.ts` turns them into the macOS dictionary.
 
 The source is stored as JSON Lines, one `{"key", "html"}` object per line, sorted by key in code-point order. `scripts/dictionary-source.ts` reads and writes the file, and a test checks that it stays in that form, so edits to different entries merge without conflicts.
 
@@ -8,16 +8,16 @@ The source is stored as JSON Lines, one `{"key", "html"}` object per line, sorte
 
 The parser reads the source as HTML with self-closing tags enabled. This matters for empty source wrappers such as `<div class="cs"/>`.
 
-| Source                                 | Normalized output                                                                           |
-| -------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `b`, `i`                               | `strong`, `em`                                                                              |
-| `div.q`                                | `blockquote`, including quotations nested in retained HTML                                  |
-| Other `div`                            | `span`, because dictionary fragments are often inline                                       |
-| `.er`                                  | A local `/entry/…` link                                                                     |
-| Leading and trailing inline whitespace | Moved outside the element without removing word boundaries                                  |
-| Attributes                             | `class`, local entry-link `href`, positive integer cell `colspan`, and `th` `scope` survive |
-| Image attributes                       | Local illustration `src`, `alt`, and positive integer `width` and `height` survive          |
-| Executable containers                  | `script`, `style`, `iframe`, `object`, `embed`, and `template` are removed                  |
+| Source                                 | Normalized output                                                                            |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `b`, `i`                               | `strong`, `em`                                                                               |
+| `div.q`                                | `blockquote`, including quotations nested in retained HTML                                   |
+| Other `div`                            | `span`, because dictionary fragments are often inline                                        |
+| `.er`                                  | A link to `/entry/<slug>#<sense>`, which the website and the macOS dictionary make their own |
+| Leading and trailing inline whitespace | Moved outside the element without removing word boundaries                                   |
+| Attributes                             | `class`, local entry-link `href`, positive integer cell `colspan`, and `th` `scope` survive  |
+| Image attributes                       | Local illustration `src`, `alt`, and positive integer `width` and `height` survive           |
+| Executable containers                  | `script`, `style`, `iframe`, `object`, `embed`, and `template` are removed                   |
 
 Verifier metadata (`.ver`) and GCIDE sense pointers such as `wryneck{1}` are omitted from lexical content. Character references are decoded. `data-missing` marks an element whose printed text no page at hand shows, and the class says what is missing: `<div class="pr" data-missing></div>` stands for a pronunciation and `<div class="grk" data-missing></div>` for a Greek word. The parser drops an empty one and shows nothing in its place. When the number of the guide's section is known, the element holds it, as in `<div class="pr" data-missing>(115)</div>`, and the number is shown. The attribute itself never reaches the parsed entry. Spaces before punctuation are closed without changing decimal notation, spaced ellipses, or preformatted tables.
 
@@ -75,7 +75,7 @@ A `.col` may specify its complete lexical identity with `data-headword` when the
 
 Structured quotations store authors inside `.qau` separately. An immediately following `.au`, `.qau`, or `.rj` attribution attaches to the preceding structured quotation. After a note, usage block, synonym list, or forms line, it closes that block, and it joins a quotation that ends the block. Punctuation-only text immediately after those blocks stays inside them. Other inline attributions remain in their original positions. Secondary sections retain trailing attributions with their final quotation. Quotations embedded in notes, usage and definitions retain native blockquote markup and share the same presentation as structured quotations.
 
-The authors index groups structured quotations by author, while entries keep their printed attributions. A printed form drops any cited work, such as `Milton (Comus).`, and every scripture reference is cited as the Bible. `app/lib/author-names.json` maps each printed form, keyed by its slug, to a full name in the form of its English Wikipedia article title. Names come from the dictionary's own List of Authors Quoted (pp. vii–xvi, as transcribed in GCIDE), checked against the quotations themselves. When the dictionary prints one form for different people, a key such as `gray@Adnate` names the author of the quotation in that entry. Different people with the same name carry their life dates. Unmapped forms appear as printed. Each structured quotation also records its owner, the nearest homograph, sense, or compound with an id, under a printed-style label such as `transitive verb 2.` or `Master touch (a)`. An author's page links each label to its owner.
+The `quotations` and `authors` tables group structured quotations by author, while entries keep their printed attributions. A printed form drops any cited work, such as `Milton (Comus).`, and every scripture reference is cited as the Bible. `scripts/author-names.json` maps each printed form, keyed by its slug, to a full name in the form of its English Wikipedia article title. Names come from the dictionary's own List of Authors Quoted (pp. vii–xvi, as transcribed in GCIDE), checked against the quotations themselves. When the dictionary prints one form for different people, a key such as `gray@Adnate` names the author of the quotation in that entry. Different people with the same name carry their life dates. Unmapped forms appear as printed. Each structured quotation also records its owner, the nearest homograph, sense, or compound with an id, under a printed-style label such as `transitive verb 2.` or `Master touch (a)`.
 
 Inline classes such as `.ets`, `.altname`, `.altnpluf`, `.member`, `.prod`, `.xex`, `.spn`, `.as`, and `.altsp` remain in the HTML. Part names marked `.part` or `.parts` retain the source tagset's italic styling. Embedded headwords in definitions and derived forms become `strong` elements rather than block headings.
 

@@ -28,13 +28,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" data-theme="auto" className={webster.variable} suppressHydrationWarning>
+    <html lang="en" className={webster.variable}>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}`,
-          }}
-        />
         {process.env.NODE_ENV === 'development' && (
           <Script
             src="//unpkg.com/react-grab/dist/index.global.js"
@@ -43,7 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           />
         )}
       </head>
-      <body className="font-serif antialiased">{children}</body>
+      <body className="bg-background font-serif text-foreground antialiased">{children}</body>
     </html>
   );
 }

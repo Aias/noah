@@ -19,13 +19,13 @@
     "lint": "oxlint --fix --type-aware .",
     "lint:check": "oxlint --type-aware .",
     "release": "sh scripts/release.sh",
+    "review": "bun run scripts/review/serve.tsx",
     "start": "next start",
     "test": "bun test",
     "type-check": "tsc --noEmit",
     "type-check:watch": "tsc --noEmit --watch"
   },
   "dependencies": {
-    "@phosphor-icons/react": "~2.1.10",
     "better-sqlite3": "13.2.0",
     "next": "16.4.6",
     "react": "19.3.1",
@@ -43,7 +43,6 @@
     "oxfmt": "0.79.0",
     "oxlint": "1.94.0",
     "oxlint-tsgolint": "7.0.2007",
-    "shadcn": "~4.23.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2"
   },

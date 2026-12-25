@@ -270,7 +270,7 @@ export function loadPreprocessedDocument(
     const full = loadPreprocessedDocument($(node).attr('data-full') ?? '').html();
     $(node)
       .removeAttr('data-full')
-      .wrapInner('<span class="pr-abbreviated" tabindex="0"></span>')
+      .wrapInner('<span class="pr-abbreviated"></span>')
       .children()
       .append(`<span class="pr-full">${full}</span>`);
   });

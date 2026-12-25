@@ -1,7 +1,7 @@
 import { normalizeLookup } from '../app/lib/lookup';
-import { slugify } from '../app/lib/slug';
 import type { DictionaryEntry, LexicalBlock } from '../app/lib/types';
 import { entryAliases, headwordMarks, unambiguousAliases } from './entry-aliases';
+import { slugify } from './slug';
 
 export interface ReferenceTarget {
   recorded?: string;

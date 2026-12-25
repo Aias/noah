@@ -4,7 +4,7 @@ import BetterSqlite3 from 'better-sqlite3';
 import type { ChunkSummary } from '~/(dictionary)/format';
 import { normalizeLookup, rankHeadwords } from './lookup';
 import { porterStem } from './stemmer';
-import type { Author, DictionaryEntry, OwnedQuotation, QuotedWord, SearchResult } from './types';
+import type { DictionaryEntry, SearchResult } from './types';
 
 // Next route/page code runs in the Node runtime; Bun's SQLite API is still used in scripts/build-db.ts.
 const DB_PATH = join(process.cwd(), 'app', 'data', 'dictionary.db');
@@ -19,12 +19,6 @@ function getDb(): BetterSqlite3.Database {
   return db;
 }
 
-function parseEntryRow(row: { data: string } | undefined): DictionaryEntry | null {
-  if (!row) return null;
-  const entry: DictionaryEntry = JSON.parse(row.data);
-  return entry;
-}
-
 function getEntry(word: string): DictionaryEntry | null {
   const query = getDb().prepare<[string], { data: string }>(
     'SELECT entries.data FROM aliases JOIN entries ON entries.key = aliases.key WHERE aliases.normalized_key = ?'
@@ -34,14 +28,8 @@ function getEntry(word: string): DictionaryEntry | null {
     .normalize('NFD')
     .replace(/\u0308/g, '')
     .normalize('NFC');
-  return parseEntryRow(query.get(normalized) ?? query.get(withoutDiaeresis));
-}
-
-export function getEntryBySlug(slug: string): DictionaryEntry | null {
-  const row = getDb()
-    .prepare<[string], { data: string }>('SELECT data FROM entries WHERE slug = ?')
-    .get(slug);
-  return parseEntryRow(row) ?? getEntry(slug.replace(/_/g, ' '));
+  const row = query.get(normalized) ?? query.get(withoutDiaeresis);
+  return row ? JSON.parse(row.data) : null;
 }
 
 let headwords: Array<string> | null = null;
@@ -65,8 +53,7 @@ export function searchEntries(query: string, limit = 20): Array<SearchResult> {
 
 /**
  * Fuzzy entry lookup: exact match → Porter stem → common headword variations.
- * Used by the hover-link lookup to resolve inflected forms (plurals, tenses)
- * back to their dictionary headword.
+ * Resolves the inflected forms on the page (plurals, tenses) to their headword.
  */
 export function findClosestEntry(word: string): DictionaryEntry | null {
   const exact = getEntry(word);
@@ -102,58 +89,4 @@ export function getTextChunk(id: number): string | null {
     getDb().prepare<[number], { text: string }>('SELECT text FROM text_chunks WHERE id = ?').get(id)
       ?.text ?? null
   );
-}
-
-const SELECT_AUTHORS = 'SELECT slug, name, quotation_count AS quotationCount FROM authors';
-
-export function getAuthors(): Array<Author> {
-  return getDb().prepare<[], Author>(`${SELECT_AUTHORS} ORDER BY quotation_count DESC, name`).all();
-}
-
-export function getAuthor(slug: string): Author | null {
-  return getDb().prepare<[string], Author>(`${SELECT_AUTHORS} WHERE slug = ?`).get(slug) ?? null;
-}
-
-export function getCitedForm(authorSlug: string): string | null {
-  return (
-    getDb()
-      .prepare<[string], { cited: string }>(
-        'SELECT cited FROM quotations WHERE author_slug = ? GROUP BY cited ORDER BY COUNT(*) DESC, cited LIMIT 1'
-      )
-      .get(authorSlug)?.cited ?? null
-  );
-}
-
-export function getQuotedWords(authorSlug: string): Array<QuotedWord> {
-  const rows = getDb()
-    .prepare<
-      [string],
-      {
-        key: string;
-        slug: string;
-        html: string;
-        citation: string | null;
-        ownerId: string | null;
-        ownerLabel: string | null;
-      }
-    >(
-      `SELECT entries.key, entries.slug, quotations.html, quotations.citation,
-              quotations.owner_id AS ownerId, quotations.owner_label AS ownerLabel
-       FROM quotations JOIN entries ON entries.key = quotations.key
-       WHERE quotations.author_slug = ?
-       ORDER BY entries.normalized_key, quotations.rowid`
-    )
-    .all(authorSlug);
-  const words = new Map<string, { key: string; slug: string; quotations: Array<OwnedQuotation> }>();
-  for (const { key, slug, html, citation, ownerId, ownerLabel } of rows) {
-    const word = words.get(key) ?? { key, slug, quotations: [] };
-    word.quotations.push({
-      kind: 'quotation',
-      html,
-      authors: citation ? [citation] : [],
-      owner: ownerId && ownerLabel ? { id: ownerId, label: ownerLabel } : null,
-    });
-    words.set(key, word);
-  }
-  return [...words.values()];
 }

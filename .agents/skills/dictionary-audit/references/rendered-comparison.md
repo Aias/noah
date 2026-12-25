@@ -2,7 +2,7 @@
 
 ## Match the real application
 
-Use server-rendered HTML from the actual `EntryView` and data from the actual parser for each revision. Run each exporter from inside the snapshot or worktree whose code it renders, so `react` and `react-dom/server` resolve to a single copy. A second copy fails with an invalid hook call in `HoverLinks`. Keep raw-source edits, parsed-data changes, visible text changes, and visual-only changes distinct. A corrected source wrapper may produce identical output. An italic or subscript change may preserve every character.
+Use the HTML of a single entry from `renderDictionaryEntry` in `scripts/build-macos-dictionary.ts` and data from the actual parser for each revision. Run each exporter from inside the snapshot or worktree whose code it renders. Keep raw-source edits, parsed-data changes, visible text changes, and visual-only changes distinct. A corrected source wrapper may produce identical output. An italic or subscript change may preserve every character.
 
 Freeze Before code, source, styles, and relevant assets. Export After from final integrated code and source. Pair records through explicit old/new key mappings rather than relying on equal array lengths or sorting independently. Represent a restored entry with an absent Before value rather than borrowing a neighboring record.
 
@@ -22,17 +22,15 @@ Read the installed `@pierre/diffs` source and types before changing its integrat
 
 ## Font and page fidelity
 
-Read `app/layout.tsx`, `app/globals.css`, and `app/fonts/` for the current stack. The application uses a Webster family with Old Standard regular/italic, Besley bold, and Old Standard bold italic, plus Cardo fallback. Loading only Cardo or a generic serif does not reproduce the entry.
-
-The app applies `font-serif` in `app/layout.tsx`. Tailwind 4 emits a theme variable such as `--font-serif` only when a scanned source uses it, so a stylesheet compiled from the renderer alone falls back to the sans-serif body font. Add `@source inline('font-serif')` or scan the layout, then check that the entry pane's computed family starts with `Webster`.
+Style each entry with `scripts/macos-dictionary.css` from its own revision, which names the font files in `app/fonts/`. The family has Old Standard regular, italic and bold italic, and Besley bold. A generic serif does not reproduce the entry.
 
 Serve review CSS and font files from the same origin, or explicitly verify cross-origin font access. Wait for `document.fonts.ready`, explicitly load the required family/style/weight faces, and check their loaded status and computed family before bulk capture. A family name in CSS alone does not establish that its font loaded.
 
-Keep before/after width, padding, font smoothing, font sizes, and baseline CSS faithful. A missing `antialiased` class or altered padding can create false weight and height changes. When sharing compiled CSS between panes, isolate actual revision differences deliberately. For a class without a baseline italic rule, inherit the appropriate parent style instead of forcing `normal` and erasing existing quotation italics. Remove previous-batch overrides once their changes are part of the new baseline. Pages that preview a reviewer's proposed patches need a stylesheet compiled from the same revision as the parser that renders them. A parser change can move presentation into CSS, as quotation styling moved to `blockquote.q`, and an older stylesheet then shows false regressions.
+Keep before/after width, padding, font smoothing, font sizes, and baseline CSS faithful. Different font smoothing or padding can create false weight and height changes. When sharing CSS between panes, isolate actual revision differences deliberately. For a class without a baseline italic rule, inherit the appropriate parent style instead of forcing `normal` and erasing existing quotation italics. Remove previous-batch overrides once their changes are part of the new baseline. Pages that preview a reviewer's proposed patches need the stylesheet from the same revision as the parser that renders them. A parser change can move presentation into CSS, as quotation styling moved to `blockquote.q`, and an older stylesheet then shows false regressions.
 
-Compile Tailwind with both snapshot renderers and the viewer shell in its source set so neither revision loses utility styles. Keep font and illustration URLs reachable after browser navigation. If a capture wrapper or font setup is wrong, fix it and replace the affected evidence before accepting a product defect.
+Keep font and illustration URLs reachable after browser navigation. If a capture wrapper or font setup is wrong, fix it and replace the affected evidence before accepting a product defect.
 
-The app's `main` is internally scrollable. A full-page screenshot may include only the visible entry portion. Either scroll that container through the entire entry or render the same entry HTML in a full-content static page. Inspect complete images at native resolution, including every segment of a long contact sheet. For unusually tall pages, verify bottom-region pixels against the actual viewport and check overlaps for repeated earlier rows. Plausible dimensions do not prove a full-page capture is complete. Use independently captured entry or viewport images when the capture path repeats or omits content, and replace affected evidence with explicit supplemental review.
+Render the entry HTML in a static page that shows all of it, because a screenshot of a scrolling container may include only the visible part. Inspect complete images at native resolution, including every segment of a long contact sheet. For unusually tall pages, verify bottom-region pixels against the actual viewport and check overlaps for repeated earlier rows. Plausible dimensions do not prove a full-page capture is complete. Use independently captured entry or viewport images when the capture path repeats or omits content, and replace affected evidence with explicit supplemental review.
 
 ## Character-level rendered highlighting
 
