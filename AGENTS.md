@@ -17,7 +17,7 @@ Agents auditing the dictionary at the same time work as one team and improve the
 
 ### Archived images
 
-Most page images and crops the audit produced are stored on another machine to save disk space. A crop folder missing from `.context/` is probably archived, so look for its path in `.context/mac-mini-archive/manifest.jsonl` before cutting or downloading it again. The README beside that file explains how to copy a folder back and how to clear it afterward. Clear it with the documented command, because many of these folders also hold ledgers that exist only in the workspace. If the workspace has no `.context/mac-mini-archive/`, ask the user where the archive is.
+Most page images and crops the audit produced are stored on another machine to save disk space. A crop folder missing from `.context/` is probably archived, so look for its path in `.context/mac-mini-archive/manifest.jsonl` before cutting or downloading it again. Paths recorded in the reports and audit ledgers can begin with a folder that does not exist here, so look a file up by the part of its path after `.context/`. The README beside that file explains how to copy a folder back and how to clear it afterward. Clear it with the documented command, because many of these folders also hold ledgers that exist only in the workspace. If the workspace has no `.context/mac-mini-archive/`, ask the user where the archive is.
 
 ### Print-source reconciliation track
 
