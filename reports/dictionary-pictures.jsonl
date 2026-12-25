@@ -1194,6 +1194,7 @@
 {"image": "fieldfare.png", "owner": "Fieldfare, noun, entry", "readIn": {"1898": [557]}, "rect": [553, 3261, 850, 3626]}
 {"image": "fifteen-celled-regma.png", "owner": "Regma, noun, entry", "readIn": {"1898": [1210]}, "rect": [2440, 2956, 2768, 3149]}
 {"image": "fig-marigold.png", "owner": "Mesembryanthemum, noun, entry", "readIn": {"1898": [915]}, "rect": [636, 2733, 924, 3078]}
+{"image": "figurate-numbers.png", "owner": "Figurate, adjective, compound Figurate numbers", "readIn": {"1907": [558]}, "rect": [194, 2668, 449, 2706]}
 {"image": "files.png", "owner": "File, noun 4, sense 1", "readIn": {"1898": [559]}, "rect": [90, 1747, 796, 2198]}
 {"image": "finial.png", "owner": "Finial, noun, entry", "readIn": {"1898": [561]}, "rect": [1475, 2589, 1699, 2901]}
 {"image": "fins.png", "owner": "Fin, noun 3, sense 1", "readIn": {"1898": [560]}, "rect": [727, 2903, 1150, 3127]}
@@ -1305,6 +1306,7 @@
 {"image": "gemsbok.png", "owner": "Gemsbok, noun, entry", "readIn": {"1898": [618]}, "rect": [827, 2528, 1113, 2989]}
 {"image": "genet.png", "owner": "Genette, noun, sense 1", "readIn": {"1898": [619]}, "rect": [1174, 835, 1711, 1119]}
 {"image": "gentian.png", "owner": "Gentian, noun, entry", "readIn": {"1898": [620]}, "rect": [725, 1992, 1129, 2436]}
+{"image": "geological-series.png", "owner": "Geology, noun, note", "readIn": {"1898": [621]}, "rect": [744, 488, 1856, 3738]}
 {"image": "geometric-spider.png", "owner": "Geometrical, adjective, compound Geometric spider", "readIn": {"1898": [621]}, "rect": [2168, 3118, 2530, 3484]}
 {"image": "geometrical-cone.png", "owner": "Cone, noun, sense 1", "readIn": {"1898": [299]}, "rect": [700, 2979, 920, 3369]}
 {"image": "geometrical-spiral.png", "owner": "Spiral, noun, sense 1", "readIn": {"1898": [1387]}, "rect": [1408, 723, 1717, 988]}

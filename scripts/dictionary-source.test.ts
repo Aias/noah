@@ -35,8 +35,8 @@ describe('dictionary source restoration', () => {
   test('restores the Jewish calendar definition and tabular note', () => {
     const $ = cheerio.load(entrySource('Jewish calendar'));
     expect($('.def').text()).toContain('A lunisolar calendar');
-    expect($('.note pre').text()).toContain('Tishri');
-    expect($('.note pre').text()).toContain('5696');
+    expect($('.note table').first().text()).toContain('Tishri');
+    expect($('.note table').last().text()).toContain('5696');
     expect($('.note').text()).toContain('defective leap year');
   });
 
@@ -139,16 +139,14 @@ test('keeps the Abominator definition and attribution separate from Abomination'
   expect(cheerio.load(entrySource('Abomination'))('.au').text()).not.toContain('Sir W. Scott.');
 });
 
-test('only ditto marks, codes, proportions and an open date have a space inside their marks', () => {
+test('only codes, proportions and an open date have a space inside their marks', () => {
   const inside =
     /(?:“|&#x201C;|[([])(?:<(?!br|img)[^>]*>)* | (?:<\/[^>]+>)*(?:”|&#x201D;|[)\]])|(?<![\s.>]\.) (?:<\/[^>]+>)*[,;:!?]/;
   expect([...source].filter(([, html]) => inside.test(html)).map(([key]) => key)).toEqual([
     'Continued',
     'Geusdism',
     'Inverse',
-    'Jewish calendar',
     "Mendel's law",
-    'Morse code',
     'Point',
     'Query',
     'Reciprocal',
