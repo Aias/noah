@@ -17,6 +17,7 @@ import {
   PICTURE,
   QUOTATION,
   SENSE,
+  SIGN,
   SMALL,
   SMALL_CAPS,
   STYLE_BASE,
@@ -38,6 +39,10 @@ const CHUNK_CHARACTERS = 64_000;
 /** Marks text added after 1913, beside the bits of its style. */
 const LATER = STYLE_COUNT;
 
+/** The room of each letter in a picture made of letters, in the pixels of the other pictures. */
+const LETTER_WIDTH = 21;
+const LETTER_HEIGHT = 12;
+
 const ITALIC_CLASSES = new Set(
   'altname altnpluf ant asp au class contr cref ets etsep ex examp fam fld gen isa mark member ord part parts phylum pluf pos prod ptcl qau sig spn stype subfam subord suborder uex var varn'.split(
     ' '
@@ -51,7 +56,7 @@ const DERIVED_WORD = /^\s*<span class="wf"/;
 /** The plural after a noun, which "n. pl." without a semicolon would call a plural noun. */
 const PLURAL = /^(?:<[^>]*>)*pl\./;
 /** What stands before a name that belongs to a sentence, as in "mentioned in Rev. xiii. 18". */
-export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00C]*$/;
+export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00D]*$/;
 const PART_OF_SPEECH = /class="pos"[^>]*>[^<]*<\/\w+>\s*$/;
 const ENTITIES = new Map([
   ['&amp;', '&'],
@@ -134,7 +139,9 @@ class EntryText {
         if (lineEnd === VERSE || open.some(({ tag }) => tag === 'pre')) this.mark(VERSE);
         else this.add(' ', style);
       } else if (tag === 'img') {
-        this.add(' ', style);
+        if (attributes.includes('class="inline"'))
+          this.text += SIGN + pictureOf(token).join('|') + SIGN;
+        else this.addPicture(token);
       } else if (close) {
         if (tag === 'a') this.text += LINK + LINK;
         if (/^(?:t[dh]|div|blockquote)$/.test(tag)) this.add(' ', style);
@@ -165,19 +172,10 @@ class EntryText {
   }
 
   addPicture(html: string): void {
-    const image = html.match(/src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]*)"/);
-    if (!image) throw new Error(`A picture without a size or description: ${html}`);
     const caption = new EntryText();
     caption.addHtml(html.match(/<figcaption>(.*)<\/figcaption>/s)?.[1] ?? '', 0);
     caption.endAddition();
-    const description = new EntryText();
-    description.addHtml(image[4], 0);
-    this.text += [
-      '',
-      [image[1], image[2], image[3], description.text].join('|'),
-      caption.text.trim(),
-      '',
-    ].join(PICTURE);
+    this.text += ['', pictureOf(html).join('|'), caption.text.trim(), ''].join(PICTURE);
   }
 
   endParagraph(): void {
@@ -185,6 +183,26 @@ class EntryText {
     this.text = `${this.text.trimEnd()}\n`;
     this.style = 0;
   }
+}
+
+/** The file, width, height and description of a picture, or the lines of one made of letters. */
+function pictureOf(html: string): string[] {
+  const lines = html
+    .match(/<pre>(.*)<\/pre>/s)?.[1]
+    .replace(/ /g, '')
+    .split('\n');
+  if (lines)
+    return [
+      '',
+      `${lines[0].length * LETTER_WIDTH}`,
+      `${lines.length * LETTER_HEIGHT}`,
+      lines.join(' '),
+    ];
+  const image = html.match(/src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]*)"/);
+  if (!image) throw new Error(`A picture without a size or description: ${html}`);
+  const description = new EntryText();
+  description.addHtml(image[4], 0);
+  return [image[1], image[2], image[3], description.text];
 }
 
 function tagStyle(tag: string, classes: string[], outer: number): number {
@@ -327,9 +345,9 @@ export function entryText(entry: DictionaryEntry): string {
 function markSyllables(text: string, syllables: Syllables): string {
   const seen = new Set<string>();
   return text.replace(
-    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[^ \n\u00A0\uE000-\uF00C]+/g,
+    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|\uF00D[^\uF00D]*\uF00D|[^ \n\u00A0\uE000-\uF00D]+/g,
     (part) => {
-      if (/^[\uF000-\uF002]/.test(part) || seen.has(part)) return part;
+      if (/^[\uF000-\uF002\uF00D]/.test(part) || seen.has(part)) return part;
       seen.add(part);
       return syllables.mark(part, SYLLABLE);
     }

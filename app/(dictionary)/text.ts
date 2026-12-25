@@ -15,6 +15,7 @@ import {
   PICTURE,
   QUOTATION,
   SENSE,
+  SIGN,
   SMALL,
   SMALL_CAPS,
   STYLE_BASE,
@@ -34,6 +35,8 @@ const ENDS_IN_HYPHEN = /[\p{L}\p{M}\p{N}′][-–—/]$/u;
 const SCRIPT_SCALE = 0.7;
 /** The upright bold is another typeface, whose small letters are taller than those of the text. */
 const BOLD_SCALE = 0.88;
+/** Rems for each pixel of a picture, in proportion to the smaller type. */
+export const PICTURE_SCALE = 0.75 / 16;
 /** The size of quotations, notes and authors beside that of the text. */
 export const SMALL_SCALE = 0.6875 / 0.8125;
 /** Ems that a corner mark takes, with the space around it. */
@@ -108,6 +111,7 @@ const attributes = scales.map((scale, style) => {
 });
 
 export interface Picture {
+  /** Empty for a picture made of letters, as beside Abracadabra, whose lines are the description. */
   file: string;
   width: number;
   height: number;
@@ -119,7 +123,7 @@ export interface Picture {
 type Before = 'space' | 'break' | 'tie' | 'nothing' | 'paragraph' | 'author';
 
 /** The rest of a paragraph stands after a quotation, without an indent. */
-type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'letters' | 'note';
+type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note';
 
 /** The paragraphs that marks in the text start. */
 const STARTED_BY: Readonly<Record<string, Kind>> = {
@@ -132,7 +136,7 @@ const STARTED_BY: Readonly<Record<string, Kind>> = {
 
 /** Whether all lines of a paragraph start at the edge that quotations and notes share. */
 function isInset(kind?: Kind): boolean {
-  return kind === 'quotation' || kind === 'verse' || kind === 'letters' || kind === 'note';
+  return kind === 'quotation' || kind === 'verse' || kind === 'note';
 }
 
 /** A place where a word may be divided. */
@@ -149,6 +153,10 @@ interface Word {
   hangingAtStart: number;
   hangingAtEnd: number;
   divisions: Division[];
+  /** Rems of a picture that is taller than the text. */
+  height?: number;
+  /** What draws a mark or a picture, which is not text. */
+  html?: string;
 }
 
 export interface Chunk {
@@ -183,6 +191,8 @@ export interface Line {
   indent: number;
   /** Rems between the text and its author. */
   authorGap: number;
+  /** Rems of its tallest picture. */
+  height: number;
 }
 
 /** A place where a line may end and the next one start, measured along the paragraph. */
@@ -229,11 +239,6 @@ function kindOf({ paragraphs }: Chunk, word: number): Kind | undefined {
 /** Whether the whole paragraph around a place is set small. */
 export function isSmall(chunk: Chunk, { word }: Position): boolean {
   return isInset(kindOf(chunk, word));
-}
-
-/** Whether a line stands in a figure made of letters, as under Abracadabra. */
-export function isLetters(chunk: Chunk, { word }: Position): boolean {
-  return kindOf(chunk, word) === 'letters';
 }
 
 export function escapeHtml(text: string): string {
@@ -333,13 +338,39 @@ export class Typesetter {
       hangingAtStart: isEnd ? 0 : width,
       hangingAtEnd: isEnd ? width + (previous?.hangingAtEnd ?? 0) : 0,
       divisions: [],
+      html: `<i class="${isEnd ? 'added-end' : 'added'}"></i>`,
     };
   }
 
   /** The mark of a foreign word, which hangs outside the text with the space after it. */
   private foreignMark(style: number): Word {
     const width = this.measure(FOREIGN, style) + FOREIGN_GAP * this.size;
-    return { text: FOREIGN, style, width, hangingAtStart: width, hangingAtEnd: 0, divisions: [] };
+    return {
+      text: FOREIGN,
+      style,
+      width,
+      hangingAtStart: width,
+      hangingAtEnd: 0,
+      divisions: [],
+      html: `<span class="foreign"><span${attributes[style]}>${FOREIGN}</span></span>`,
+    };
+  }
+
+  /** A picture in a line, which takes no height from it and shrinks to fit a narrow column. */
+  private sign(picture: string): Word {
+    const [file, pixelsWide, pixelsHigh, description] = picture.split('|');
+    const width = Number(pixelsWide) * PICTURE_SCALE;
+    const height = Number(pixelsHigh) * PICTURE_SCALE;
+    return {
+      text: '',
+      style: 0,
+      width,
+      hangingAtStart: 0,
+      hangingAtEnd: 0,
+      divisions: [],
+      height,
+      html: `<img class="inline align-middle dark:opacity-85 dark:invert" src="${file}" alt="${escapeHtml(description)}" style="width:min(${width}rem,var(--column-width) - 2.25rem);margin-block:${-height / 2}rem">`,
+    };
   }
 
   read(text: string): Chunk {
@@ -390,7 +421,7 @@ export class Typesetter {
       author = -1;
     };
     for (const [part] of text.matchAll(
-      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE0FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF00C]+/gu
+      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE0FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF00D]+/gu
     )) {
       const first = part[0];
       if (first === TIE) before = 'tie';
@@ -407,13 +438,7 @@ export class Typesetter {
           if (before !== 'paragraph') before = 'space';
         }
       } else if (first === VERSE) {
-        if (before !== 'paragraph')
-          paragraphs.set(
-            paragraphStart,
-            words.slice(paragraphStart).every(({ text }) => /^\p{L}$/u.test(text))
-              ? 'letters'
-              : 'verse'
-          );
+        if (before !== 'paragraph') paragraphs.set(paragraphStart, 'verse');
         start('verse');
       } else if (first === COMPOUND) {
         if (!inCompounds) start('text');
@@ -457,8 +482,8 @@ export class Typesetter {
           continue;
         }
         const set = style | (inAuthor ? SMALL | ITALIC : small);
-        if (first === FOREIGN && part === FOREIGN) {
-          put(this.foreignMark(set));
+        if (first === SIGN || part === FOREIGN) {
+          put(first === SIGN ? this.sign(part.slice(1, -1)) : this.foreignMark(set));
           before = 'nothing';
           continue;
         }
@@ -670,6 +695,10 @@ export class Typesetter {
         spacing: route.spacing,
         indent: route.before.at.indent + (route.before.at.author ? route.authorGap : 0),
         authorGap: route.before.at.author ? 0 : route.authorGap,
+        height: Math.max(
+          0,
+          ...chunk.words.slice(route.before.at.word, route.at.word).map(({ height = 0 }) => height)
+        ),
       });
     return lines.reverse();
   }
@@ -691,7 +720,7 @@ export class Typesetter {
       run = '';
     };
     for (let index = start.word; index < end.word + (end.offset ? 1 : 0); index++) {
-      const { text: whole, style: sized } = words[index];
+      const { text: whole, style: sized, html: drawn } = words[index];
       const style = sized & ~inherited;
       const slug = links.get(index) ?? '';
       const divided = end.offset && index === end.word;
@@ -706,12 +735,9 @@ export class Typesetter {
         finish();
         html += `<span class="inline-block" style="width:${authorGap}rem"> </span>`;
       }
-      if (whole === ADDED || whole === ADDED_END) {
+      if (drawn) {
         finish();
-        html += `${space}<i class="${whole === ADDED ? 'added' : 'added-end'}"></i>`;
-      } else if (whole === FOREIGN) {
-        finish();
-        html += `${space}<span class="foreign"><span${attributes[style]}>${FOREIGN}</span></span>`;
+        html += space + drawn;
       } else if (style === runStyle && slug === runSlug) run += space + text;
       else {
         finish();

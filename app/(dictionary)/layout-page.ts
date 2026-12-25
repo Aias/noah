@@ -1,8 +1,8 @@
 import { SHOWS_KEY } from './key-line';
 import {
   escapeHtml,
-  isLetters,
   isSmall,
+  PICTURE_SCALE,
   startsEntry,
   startsParagraph,
   type Chunk,
@@ -36,8 +36,6 @@ const NARROWEST_TEXT = 8.5;
 /** What each line of a column may gain in height to end at its foot. */
 const MOST_LEADING = 0.15;
 
-/** Rems for each pixel of a picture, in proportion to the smaller type. */
-const PICTURE_SCALE = 0.75 / 16;
 /** Pictures shrink to this scale at most to leave room for text beside them. */
 const SMALLEST_PICTURE_SCALE = 0.5 / 16;
 
@@ -83,6 +81,20 @@ export function pageGrid(windowWidth: number, windowHeight: number): Grid {
   };
 }
 
+/** Sets lines of letters below each other, every letter midway between two of the line above. */
+function letters({ width, height, description }: Picture, size: string): string {
+  const lines = description.split(' ');
+  const step = width / lines[0].length;
+  const rows = lines.map((line, row) => {
+    const x = Array.from(line, (_, letter) => width / 2 + (letter - (line.length - 1) / 2) * step);
+    return `<text x="${x.join(' ')}" y="${((row + 0.85) * height) / lines.length}">${line}</text>`;
+  });
+  return (
+    `<svg viewBox="0 0 ${width} ${height}" fill="currentColor" font-size="13" text-anchor="middle" ${size}>` +
+    `${rows.join('')}</svg>`
+  );
+}
+
 function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): PlacedPicture {
   const besideText = grid.columnWidth - NARROWEST_TEXT - PICTURE_GAP;
   const scaled = picture.width * PICTURE_SCALE;
@@ -100,9 +112,12 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
   width = Math.min(width, (tallest * picture.width) / picture.height);
   const height = (width * picture.height) / picture.width;
   const rows = Math.ceil((height + captionHeight + LINE_HEIGHT / 2) / LINE_HEIGHT);
+  const size = `style="width:${width}rem;height:${height}rem"`;
   return {
     html:
-      `<img class="dark:opacity-85 dark:invert" src="${picture.file}" alt="${escapeHtml(picture.description)}" style="width:${width}rem;height:${height}rem">` +
+      (picture.file
+        ? `<img class="dark:opacity-85 dark:invert" src="${picture.file}" alt="${escapeHtml(picture.description)}" ${size}>`
+        : letters(picture, size)) +
       (captions && caption.length
         ? `<figcaption>${caption
             .map(
@@ -172,9 +187,19 @@ export function layOutPage(
         lines = [];
       }
       const small = !ended && isSmall(text, start);
-      const height = small ? SMALL_LINE_HEIGHT : LINE_HEIGHT;
+      const lineHeight = small ? SMALL_LINE_HEIGHT : LINE_HEIGHT;
       const gap =
         ended || !y ? 0 : startsEntry(text, start) ? ENTRY_GAP : small === wasSmall ? 0 : SMALL_GAP;
+      if (!ended && !lines.length)
+        lines = typesetter.lines(
+          text,
+          start,
+          grid.columnWidth,
+          Math.max(0, Math.ceil((besideUntil - y - gap) / lineHeight)),
+          grid.columnWidth - beside,
+          end?.chunk === chunk ? end : undefined
+        );
+      const height = Math.max(lineHeight, ended ? 0 : lines[0].height);
       if (ended || y + gap + height > grid.columnHeight) {
         const share = (grid.columnHeight - Math.max(y, besideUntil)) / rows;
         if (share < MOST_LEADING) leading = share;
@@ -185,23 +210,10 @@ export function layOutPage(
       y += gap;
       const starts = startsEntry(text, start);
       if (starts) started.push({ chunk, ...start, y, rows });
-      if (!lines.length)
-        lines = typesetter.lines(
-          text,
-          start,
-          grid.columnWidth,
-          Math.max(0, Math.ceil((besideUntil - y) / height)),
-          grid.columnWidth - beside,
-          end?.chunk === chunk ? end : undefined
-        );
       const [line, ...rest] = lines;
       lines = rest;
-      const type = isLetters(text, start)
-        ? ' class="small text-center"'
-        : small
-          ? ' class="small"'
-          : '';
-      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${type} style="margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
+      const tall = height > lineHeight ? `line-height:calc(${height}rem + var(--leading));` : '';
+      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${small ? ' class="small"' : ''} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);
       ({ offset } = line.end);
       if (word === text.words.length) {

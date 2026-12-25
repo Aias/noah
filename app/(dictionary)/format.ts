@@ -40,6 +40,8 @@ export const END = '\uF00A';
 /** Surround words added after 1913. */
 export const ADDED = '\uF00B';
 export const ADDED_END = '\uF00C';
+/** Surrounds the file, size and description of a picture that stands in a line like a word. */
+export const SIGN = '\uF00D';
 
 /** Where a word may be divided. Written only where the word first appears in a chunk. */
 export const SYLLABLE = '\u00AD';
