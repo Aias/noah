@@ -56,7 +56,7 @@
     height: 0.875rem;
   }
 
-  /* The edges fade as far as there is more to scroll to, after `scroll-fade` in shadcn/ui. */
+  /* An edge fades while there is more to scroll to, after `scroll-fade` in shadcn/ui. */
   & > ol {
     overflow-y: auto;
     overscroll-behavior: contain;
