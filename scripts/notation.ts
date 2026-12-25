@@ -49,7 +49,7 @@ export function abbreviateSpeech(text: string): string {
 /** Marks the languages that an etymology names by their initials, as in "AS." */
 export function markLanguages(etymology: string): string {
   return etymology.replace(
-    /(?<![\p{L}.])\p{Lu}{2,}\.(?!\p{L})/gu,
+    /(?<![\p{L}.])(?![IVX]+\.)\p{Lu}{2,}\.(?!\p{L})/gu,
     '<span class="language">$&</span>'
   );
 }
