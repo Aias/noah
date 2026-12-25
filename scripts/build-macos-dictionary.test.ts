@@ -28,7 +28,7 @@ describe('macOS dictionary source', () => {
     expect(xml).toContain('d:value="Coffee &amp; tea" d:title="Café"');
     expect(xml).toContain('Coffee &amp; tea &lt;3');
     expect(xml).toContain('d:title="Café"');
-    expect(xml).toContain('<div class="header"><h2 class="headword">Café</h2>');
+    expect(xml).toContain('<div class="header"><h2 class="headword">Caf&#xe9;</h2>');
   });
 
   test('uses a block wrapper for tables', () => {
@@ -98,7 +98,7 @@ describe('macOS dictionary source', () => {
     expect(xml).toContain('<strong>Caf&#xe9; noir</strong><span class="text">, </span>');
   });
 
-  test('sets a quotation apart with each author on a line', () => {
+  test('marks the names of authors and the words added after 1913', () => {
     const xml = renderDictionaryEntry(
       {
         key: 'Café',
@@ -120,13 +120,18 @@ describe('macOS dictionary source', () => {
             content: [
               {
                 kind: 'sense',
-                number: '1.',
+                number: '(a)',
                 content: [
                   {
                     kind: 'quotation',
                     html: 'A quiet café.',
                     authors: ['Pope.', 'Shak. (Lear).'],
                     authorsHtml: { 1: 'Shak.<span class="later"> (Lear)</span>.' },
+                  },
+                  { kind: 'text', html: 'As in <span class="au">Dante</span>. ' },
+                  {
+                    kind: 'definition',
+                    html: 'Coffee. <span class="au">Pope.</span> <span class="later">Also, tea.</span>',
                   },
                 ],
               },
@@ -139,10 +144,15 @@ describe('macOS dictionary source', () => {
       entriesBySlug
     );
     expect(xml).toContain(
-      '<span class="partOfSpeech"><span class="later">proper </span>noun</span>'
+      '<span class="partOfSpeech"><span class="later"><span class="added added-end">prop.</span> </span>n.</span>'
     );
     expect(xml).toContain(
-      '<strong>1.</strong> <div><blockquote class="q">A quiet caf&#xe9;. <span class="quotation-author">— Pope.</span> <span class="quotation-author">— Shak.<span class="later"> (Lear)</span>.</span></blockquote></div>'
+      '<blockquote class="q"><div class="attributed">A quiet caf&#xe9;. <span class="at-edge"><span class="rj author">Pope. Shak.<span class="later"> <span class="added added-end">(Lear)</span></span>.</span></span></div></blockquote>'
+    );
+    expect(xml).toContain('<div class="number">(<em>a</em>)</div>');
+    expect(xml).toContain('As in <span class="au">Dante</span>.');
+    expect(xml).toContain(
+      'Coffee. <span class="au author">Pope.</span> <span class="later"><span class="added">Also,</span> <span class="added-end">tea.</span></span>'
     );
   });
 

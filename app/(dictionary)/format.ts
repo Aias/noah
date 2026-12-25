@@ -5,10 +5,12 @@ export const SMALL_CAPS = 4;
 export const MUTED = 8;
 export const SUPERSCRIPT = 16;
 export const SUBSCRIPT = 32;
-/** The smaller type of quotations and notes. It is never written in the text. */
+/** The smaller type of quotations, notes, labels and numbers. */
 export const SMALL = 64;
+/** The initials of a language, in small capitals throughout. */
+export const LANGUAGE = 128;
 export const STYLE_BASE = 0xe000;
-export const STYLE_COUNT = 128;
+export const STYLE_COUNT = 256;
 
 /** Surrounds the slug that the following text links to. An empty slug ends the link. */
 export const LINK = '\uF000';
@@ -28,6 +30,8 @@ export const QUOTATION = '\uF007';
 export const VERSE = '\uF008';
 /** Surrounds the author of the text before it. */
 export const AUTHOR = '\uF009';
+/** Longer names than this run on after the text. */
+export const LONGEST_AUTHOR = 40;
 /** Ends a quotation or a note. */
 export const END = '\uF00A';
 /** Surround words added after 1913. */
