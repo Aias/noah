@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { GUIDE_FILE } from '../app/lib/pronunciation-guide';
 
 export const SOURCE_FILE = join(import.meta.dir, '..', 'src', 'dict.jsonl');
 const AUTHOR_NAMES_FILE = join(import.meta.dir, 'author-names.json');
@@ -46,7 +47,7 @@ export function writeDictionarySource(source: ReadonlyMap<string, string>): void
 }
 
 export function sourceFingerprint(
-  files: ReadonlyArray<string> = [SOURCE_FILE, AUTHOR_NAMES_FILE, LATER_ADDITIONS_FILE]
+  files: ReadonlyArray<string> = [SOURCE_FILE, AUTHOR_NAMES_FILE, LATER_ADDITIONS_FILE, GUIDE_FILE]
 ): string {
   const hash = createHash('sha256');
   for (const file of files) hash.update(readFileSync(file));

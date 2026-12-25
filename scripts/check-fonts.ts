@@ -1,14 +1,18 @@
 import { Database } from 'bun:sqlite';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { GUIDE_FILE } from '../app/lib/pronunciation-guide';
 
 const APP = join(import.meta.dir, '..', 'app');
 
 const included = new Set(readFileSync(join(APP, 'fonts', 'characters.txt'), 'utf8'));
 const db = new Database(join(APP, 'data', 'dictionary.db'), { readonly: true });
 const used = new Set<string>();
+const read = (text: string) =>
+  text.match(/[^\0-\x7F]/gu)?.forEach((character) => used.add(character));
+read(readFileSync(GUIDE_FILE, 'utf8'));
 for (const { data } of db.query<{ data: string }, []>('SELECT data FROM entries').iterate())
-  for (const [character] of data.matchAll(/[^\0-\x7F]/gu)) used.add(character);
+  read(data);
 const missing = [...used].filter((character) => !included.has(character));
 if (missing.length)
   throw new Error(

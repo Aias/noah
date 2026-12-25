@@ -78,14 +78,14 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
           role="combobox"
           autoComplete="off"
           aria-autocomplete="list"
-          className="w-full rounded-lg border border-border bg-background px-4 py-2 font-sans focus:ring-2 focus:ring-ring focus:outline-none"
+          className="w-full rounded-xs border border-border bg-background px-4 py-2 font-sans focus:ring-2 focus:ring-ring focus:outline-none"
         />
         {results && (
           <ul
             ref={list}
             id="search-results"
             role="listbox"
-            className="absolute z-10 mt-1 max-h-64 w-full overflow-y-auto overscroll-contain rounded-lg border border-border bg-background py-1 shadow-lg"
+            className="absolute z-10 mt-1 max-h-64 w-full overflow-y-auto overscroll-contain rounded-xs border border-border bg-background py-1"
           >
             {!results.length && (
               <li className="px-4 py-1.5 text-muted-foreground">No entries found</li>

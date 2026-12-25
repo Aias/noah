@@ -220,7 +220,7 @@ Both page readings pair 1,724 of the record's 1,797 alternative-heading groups. 
 
 ### Restore the front and back matter
 
-The printed book has introductory matter before page 1 and an appendix after page 1681, and the record has neither. The owner ruled on 2026-12-21 that both belong in the dictionary for completeness, after the transcription of the entries. No section has been started. The table follows the contents page of the 1907 printing (volume 1, scan n12).
+The printed book has introductory matter before page 1 and an appendix after page 1681, and the record has one section of it, the guide to pronunciation. The owner ruled on 2026-12-21 that both belong in the dictionary for completeness, after the transcription of the entries. The table follows the contents page of the 1907 printing (volume 1, scan n12).
 
 | Section                                                            | Printed pages  |
 | ------------------------------------------------------------------ | -------------- |
@@ -248,8 +248,9 @@ The printed book has introductory matter before page 1 and an appendix after pag
 | A classified selection of pictorial illustrations                  | 1929-2011      |
 
 - **Printing:** the introductory pages on file are of the 1907 printing and the appendix pages of the 1895 printing. No page of the 1913 printing is open, so each section names the printing it is taken from.
-- **Order:** the guide to pronunciation comes first. It explains the marks of every respelling, and the figures inside a pronunciation, such as "277", are the numbers of its sections.
-- **Form:** each section is a page of its own on the site, and the macOS dictionary has a place for front matter (`DCSDictionaryFrontMatterReferenceID`).
+- **Guide to pronunciation:** [`src/pronunciation-guide.jsonl`](../src/pronunciation-guide.jsonl) has the whole guide, with a row for each section, heading and drawing and for each word in the table of § 277. Two readers transcribed the 1907 pages separately, and each disagreement was settled on the 1907 and 1898 scans. The figures inside a pronunciation, such as "277", are the numbers of its sections, and 2,899 of them in the entries link to it.
+- **Open ends of § 277:** National and Paragraphist cite § 277 and are not in its table. The table has six words that the entries lack as headwords: Envelope (noun), Erring, Leaped or Leapt, Scathe, Strophiolate and Toupee.
+- **Form:** each section is a page of its own on the site, and the macOS dictionary shows the guide as its front matter (`DCSDictionaryFrontMatterReferenceID`).
 - **Use before then:** a section serves as evidence for the entries now, as the key to the symbols does.
 
 ### Check the Supplement against its pages

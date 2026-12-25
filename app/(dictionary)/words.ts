@@ -100,7 +100,7 @@ function unwrap(link: HTMLAnchorElement) {
 }
 
 /** Milliseconds that the pointer stays on a word before it becomes a link. */
-const HOVER_DELAY = 300;
+export const HOVER_DELAY = 300;
 
 /** Makes the word under the pointer a link to its entry, until the returned function is called. */
 export function linkWords(container: HTMLElement): () => void {

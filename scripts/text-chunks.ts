@@ -150,8 +150,8 @@ class EntryText {
           isAuthor,
           isSpeech: isSpeech || classes.includes('pos'),
         });
-        const href = tag === 'a' && attributes.match(/href="\/entry\/([^"#]*)/)?.[1];
-        if (href) this.text += LINK + decodeURIComponent(href) + LINK;
+        const href = attributes.match(/href="(?:\/entry\/([^"#]*)|(\/pronunciation#[^"]*))/);
+        if (href) this.text += LINK + decodeURIComponent(href[1] ?? href[2]) + LINK;
       }
     }
   }

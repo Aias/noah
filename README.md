@@ -82,7 +82,7 @@ The [roadmap](ROADMAP.md) lists what we plan to do next.
 - **Pronunciations:** the printed pronunciations have been added and checked, apart from the open questions.
 - **Pictures:** the engravings and diagrams of the main vocabulary are in their entries, about 3,600 of them.
 - **1913 Supplement:** present as typed text. Checking it waits for a readable scan.
-- **Front and back matter:** not started. This includes the guide to pronunciation and the lists at the end of the book.
+- **Front and back matter:** the guide to pronunciation is in [`src/pronunciation-guide.jsonl`](src/pronunciation-guide.jsonl), and the numbers inside pronunciations link to its sections. The rest is not started.
 
 ## License
 

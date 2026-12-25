@@ -13,6 +13,7 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
@@ -40,6 +41,7 @@ OUT = APP / 'fonts'
 # Latin letters and punctuation, for the text of the site itself.
 INTERFACE = {*range(0x20, 0x180), *range(0x2010, 0x2050)}
 DOTLESS = {0x69: 0x131, 0x6A: 0x237}
+BARRED = {0xA792: 'C', 0xA793: 'c'}
 
 
 def fetch(url):
@@ -77,6 +79,29 @@ def add_glyph(font, codepoint, advance, draw):
     font['hmtx'][name] = (advance, round(box.bounds[0]))
     font['GDEF'].table.GlyphClassDef.classDefs[name] = 3 if unicodedata.combining(chr(codepoint)) else 1
     map_codepoint(font, codepoint, name)
+
+
+def barred(glyphs, letter, macron):
+    """Draws a letter with a bar as heavy as a macron, from outside its back to near its opening."""
+    outline, box, bar, area = DecomposingRecordingPen(glyphs), BoundsPen(glyphs), BoundsPen(glyphs), AreaPen(glyphs)
+    for pen in (outline, box, area):
+        glyphs[letter].draw(pen)
+    glyphs[macron].draw(bar)
+    left, low, right, high = box.bounds
+    weight, middle = bar.bounds[3] - bar.bounds[1], (low + high) / 2
+    x0, x1 = round(left - 0.12 * (right - left)), round(right - 0.2 * (right - left))
+    y0, y1 = round(middle - weight / 2), round(middle + weight / 2)
+    corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    start, *others = corners if area.value > 0 else corners[::-1]
+
+    def draw(pen):
+        outline.replay(pen)
+        pen.moveTo(start)
+        for point in others:
+            pen.lineTo(point)
+        pen.closePath()
+
+    return draw
 
 
 def patch_old_standard(font):
@@ -185,6 +210,9 @@ def patch_old_standard(font):
 
         add_glyph(font, codepoint, font['hmtx'][base][0], draw_letter)
 
+    for codepoint, letter in BARRED.items():
+        add_glyph(font, codepoint, font['hmtx'][cmap[ord(letter)]][0], barred(glyphs, cmap[ord(letter)], macron))
+
     t, h = cmap[0x74], cmap[0x68]
     _, low, _, high = bounds(cmap[0x331])
     left, right = bounds(t)[0] - font['hmtx'][t][0], bounds(h)[2]
@@ -204,13 +232,48 @@ def copy_glyphs(font, donor, codepoints):
 def patch_besley(font, donor):
     cmap, donor_cmap, donor_glyphs, glyf = font.getBestCmap(), donor.getBestCmap(), donor.getGlyphSet(), font['glyf']
     scale = font['OS/2'].sCapHeight / donor['OS/2'].sCapHeight
-    for codepoint in lacking(font):
+
+    def add(codepoint, advance, draw):
         name, pen = f'uni{codepoint:04X}', TTGlyphPen(None)
-        donor_glyphs[donor_cmap[codepoint]].draw(TransformPen(Cu2QuPen(pen, 1, reverse_direction=True), (scale, 0, 0, scale, 0, 0)))
+        draw(pen)
         glyf[name] = glyph = pen.glyph()
         glyph.recalcBounds(glyf)
-        font['hmtx'][name] = (round(donor['hmtx'][donor_cmap[codepoint]][0] * scale), glyph.xMin)
+        font['hmtx'][name] = (advance, glyph.xMin)
         cmap[codepoint] = name
+
+    for codepoint, letter in BARRED.items():
+        add(codepoint, font['hmtx'][cmap[ord(letter)]][0], barred(font.getGlyphSet(), cmap[ord(letter)], cmap[0xAF]))
+    marks = next(st for lookup in font['GPOS'].table.LookupList.Lookup if lookup.LookupType == 4 for st in lookup.SubTable)
+    glyphs = font.getGlyphSet()
+
+    def bounds(codepoint):
+        pen = BoundsPen(glyphs)
+        glyphs[cmap[codepoint]].draw(pen)
+        return pen.bounds
+
+    def middle(codepoint):
+        return sum(bounds(codepoint)[0::2]) / 2
+
+    def mark_offset(letter, mark):
+        if cmap[mark] not in marks.MarkCoverage.glyphs or cmap[letter] not in marks.BaseCoverage.glyphs:
+            return round(middle(letter) - middle(mark)), 0
+        record = marks.MarkArray.MarkRecord[marks.MarkCoverage.glyphs.index(cmap[mark])]
+        anchor = marks.BaseArray.BaseRecord[marks.BaseCoverage.glyphs.index(cmap[letter])].BaseAnchor[record.Class]
+        return anchor.XCoordinate - record.MarkAnchor.XCoordinate, anchor.YCoordinate - record.MarkAnchor.YCoordinate
+
+    for codepoint in sorted(dictionary - cmap.keys()):
+        letter, *rest = map(ord, unicodedata.normalize('NFD', chr(codepoint)))
+        if len(rest) == 1 and cmap.keys() >= {letter, *rest}:
+            mark, = rest
+
+            def draw(pen):
+                glyphs[cmap[letter]].draw(pen)
+                glyphs[cmap[mark]].draw(TransformPen(pen, (1, 0, 0, 1, *mark_offset(letter, mark))))
+
+            add(codepoint, font['hmtx'][cmap[letter]][0], draw)
+        elif not parts(codepoint) <= cmap.keys():
+            copy = lambda pen: donor_glyphs[donor_cmap[codepoint]].draw(TransformPen(Cu2QuPen(pen, 1), (scale, 0, 0, scale, 0, 0)))
+            add(codepoint, round(donor['hmtx'][donor_cmap[codepoint]][0] * scale), copy)
     tabular, advance = font['hmtx']['uniFF11'][0], font['hmtx']['zero'][0]
     pen = TTGlyphPen(font.getGlyphSet())
     pen.addComponent('zero', (1, 0, 0, 1, round((tabular - advance) / 2), 0))
@@ -219,6 +282,24 @@ def patch_besley(font, donor):
     font['hmtx']['uniFF10'] = (tabular, zero.xMin)
     font.setGlyphOrder(glyf.glyphOrder)
     FontBuilder(font=font).setupCharacterMap(cmap)
+
+    def anchor(x, y):
+        point = ot.Anchor()
+        point.Format, point.XCoordinate, point.YCoordinate = 1, round(x), round(y)
+        return point
+
+    above, tick = marks.MarkArray.MarkRecord[marks.MarkCoverage.glyphs.index(cmap[0x304])].Class, ot.MarkRecord()
+    tick.Class, tick.MarkAnchor = above, anchor(middle(0x30D), bounds(0x30D)[1])
+    marks.MarkCoverage.glyphs.append(cmap[0x30D])
+    marks.MarkArray.MarkRecord.append(tick)
+    marks.MarkArray.MarkCount += 1
+    bases = dict(zip(marks.BaseCoverage.glyphs, marks.BaseArray.BaseRecord))
+    for letter in map(ord, 'āēīōūĀĒĪŌŪ'):
+        record = bases[cmap[letter]] = ot.BaseRecord()
+        record.BaseAnchor = [anchor(middle(letter), bounds(letter)[3]) if kind == above else None for kind in range(marks.ClassCount)]
+    marks.BaseCoverage.glyphs = sorted(bases, key=font.getGlyphID)
+    marks.BaseArray.BaseRecord = [bases[glyph] for glyph in marks.BaseCoverage.glyphs]
+    marks.BaseArray.BaseCount = len(bases)
 
 
 def save(font, name, characters):
@@ -239,6 +320,7 @@ def save_complete(font, name):
 
 with sqlite3.connect(APP / 'data' / 'dictionary.db') as db:
     dictionary = {ord(c) for (entry,) in db.execute('SELECT data FROM entries') for c in entry}
+dictionary |= {ord(c) for line in (APP.parent / 'src' / 'pronunciation-guide.jsonl').open() for c in line.rstrip()}
 (OUT / 'characters.txt').write_text('\n'.join(map(chr, sorted(dictionary))) + '\n')
 
 archive = zipfile.ZipFile(io.BytesIO(fetch(OLD_STANDARD)))

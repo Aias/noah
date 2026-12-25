@@ -568,13 +568,27 @@ describe('lexical presentation fidelity', () => {
     });
   });
 
+  test('links sections of the guide to pronunciation, but not senses', () => {
+    const { header } = parseEntry(
+      'Picked',
+      '<h2 class="hw">Picked</h2><div class="pr">(p&#x12D;kt; <i>often</i> p&#x12D;k&#x2032;&#x115;d, esp. in senses 1 &amp; 4; 74, 277)</div>'
+    ).homographs[0];
+    expect(header[1]).toEqual({
+      kind: 'pronunciation',
+      html: '(pĭkt; <em>often</em> pĭk′ĕd, esp. in senses 1 &amp; 4; <a href="/pronunciation#74">74</a>, <a href="/pronunciation#277">277</a>)',
+    });
+  });
+
   test('shows nothing for a missing pronunciation or Greek word and keeps a guide reference', () => {
     const entry = parseEntry(
       'Example',
       '<h2 class="hw">First</h2><div class="pr" data-missing></div>, <h2 class="hw">Example</h2><div class="pr" data-missing>(277)</div>, <div class="pos">noun</div>; <div class="plu">pl. <div class="plw">Examples</div><div class="pr" data-missing></div></div>. <div class="ety">[Thermo- + <div class="grk" data-missing></div>color.]</div><div class="def">Meaning.</div>'
     );
     expect(entry.homographs[0].pronunciation).toBeNull();
-    expect(entry.homographs[0].header).toContainEqual({ kind: 'pronunciation', html: '(277)' });
+    expect(entry.homographs[0].header).toContainEqual({
+      kind: 'pronunciation',
+      html: '(<a href="/pronunciation#277">277</a>)',
+    });
     expect(text(entry.homographs[0].content)).toBe('pl. Examples. [Thermo- + color.]Meaning.');
     expect(JSON.stringify(entry)).not.toContain('data-missing');
   });
