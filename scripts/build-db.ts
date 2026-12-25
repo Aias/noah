@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import * as cheerio from 'cheerio';
 import type { AnyNode, Element } from 'domhandler';
 import { normalizeLookup } from '../app/lib/lookup';
+import { readGuide } from '../app/lib/pronunciation-guide';
 import type {
   CompoundForm,
   DictionaryEntry,
@@ -33,7 +34,11 @@ const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
 const BUILD_META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
 const PROGRESS_EVERY = 10000;
 // Bump when parser/build output semantics change to force a rebuild.
-const PARSER_VERSION = 54;
+const PARSER_VERSION = 55;
+/** The rows of the table in § 277 of the guide to pronunciation, by the entries that they are for. */
+const SYNOPSIS_ROWS = new Map(
+  readGuide().flatMap(({ id, slugs = [] }) => slugs.map((slug) => [slug, id] as const))
+);
 
 interface BuildMetadata {
   parserVersion: number;
@@ -672,7 +677,10 @@ function identify(
 
 export function parseEntry(key: string, rawHtml: string, resolve?: EntryResolver): DictionaryEntry {
   const decodedKey = decodeEntryKey(key);
+  const slug = slugify(decodedKey);
   const $ = loadPreprocessedDocument(rawHtml, resolve);
+  const row = SYNOPSIS_ROWS.get(slug);
+  if (row) $('a[href="/pronunciation#277"]').attr('href', `/pronunciation#${row}`);
   const sections: AnyNode[][] = [[]];
   let current = sections[0];
   let hasHeadword = false;
@@ -717,7 +725,7 @@ export function parseEntry(key: string, rawHtml: string, resolve?: EntryResolver
   }
   return {
     key: decodedKey,
-    slug: slugify(decodedKey),
+    slug,
     homographs: sections.map((nodes, index) => {
       const homograph = parseHomograph($, decodedKey, nodes, grouped);
       const prefix = sections.length > 1 ? String(index + 1) : '';

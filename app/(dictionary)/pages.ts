@@ -500,7 +500,10 @@ export class Pages {
   /** Lays out the page for the word under the pointer, so that a click can show it at once. */
   private hover({ target, clientX, clientY, pointerType }: PointerEvent): void {
     const line = lineOf(target);
-    const hash = target instanceof Element ? target.closest('a')?.hash : undefined;
+    const hash =
+      target instanceof Element
+        ? target.closest<HTMLAnchorElement>('a[href^="#"]')?.hash
+        : undefined;
     const word = hash ?? getWordAtPoint(clientX, clientY)?.word;
     if (word === this.hovered?.word && line === this.hovered?.line) return;
     const hovered = word && line && pointerType !== 'touch' ? { word, line } : undefined;

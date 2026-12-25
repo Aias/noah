@@ -156,7 +156,7 @@ export interface Chunk {
   entries: number[];
   /** Kinds of the paragraphs, by their first words. */
   paragraphs: Map<number, Kind>;
-  /** Slug that a word links to. */
+  /** Slug of the entry that a word links to, or the address of a section of the guide. */
   links: Map<number, string>;
   /** Pictures after a word. */
   pictures: Map<number, Picture[]>;
@@ -659,8 +659,10 @@ export class Typesetter {
     const finish = () => {
       if (!run) return;
       const styled = attributes[runStyle];
-      if (runSlug) html += `<a href="#${encodeURIComponent(runSlug)}"${styled}>${run}</a>`;
-      else html += styled ? `<span${styled}>${run}</span>` : run;
+      if (runSlug) {
+        const href = runSlug.startsWith('/') ? runSlug : `#${encodeURIComponent(runSlug)}`;
+        html += `<a href="${href}"${styled}>${run}</a>`;
+      } else html += styled ? `<span${styled}>${run}</span>` : run;
       run = '';
     };
     for (let index = start.word; index < end.word + (end.offset ? 1 : 0); index++) {

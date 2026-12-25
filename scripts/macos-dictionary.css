@@ -23,9 +23,10 @@
 }
 
 :root {
-  --foreground: CanvasText;
-  --muted-foreground: color-mix(in srgb, CanvasText 75%, transparent);
-  --border: color-mix(in srgb, CanvasText 10%, transparent);
+  --color-foreground: CanvasText;
+  --color-muted-foreground: color-mix(in srgb, CanvasText 75%, transparent);
+  --color-background: Canvas;
+  --color-border: color-mix(in srgb, CanvasText 10%, transparent);
   --font-sans: system-ui;
 }
 
@@ -51,7 +52,7 @@ img:not(.inline) {
 }
 
 .qex {
-  color: var(--foreground);
+  color: var(--color-foreground);
 }
 
 .xex {
@@ -221,7 +222,7 @@ h2.headword {
 .note,
 .usage,
 blockquote.q {
-  color: var(--muted-foreground);
+  color: var(--color-muted-foreground);
 }
 
 .label,
@@ -287,19 +288,19 @@ pre {
 }
 
 .usage {
-  border-left: 2px solid var(--border);
+  border-left: 2px solid var(--color-border);
   padding-left: 0.75em;
 }
 
 blockquote.q {
   margin: 0.75em 0 0;
-  border-left: 3px solid var(--border);
+  border-left: 3px solid var(--color-border);
   padding-left: 0.875em;
   font-style: italic;
 }
 
 .author {
-  color: var(--muted-foreground);
+  color: var(--color-muted-foreground);
   font-size: 0.875em;
   font-style: italic;
 }
@@ -360,4 +361,34 @@ th {
 
 :is(.headword, .number) .added {
   margin-left: -0.34em;
+}
+
+:is(.pronunciation, .guide) a {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.guide {
+  & :is(h1, h2, h3, p, figure) {
+    margin: 0;
+    font-size: 1em;
+    font-weight: 400;
+  }
+
+  & table {
+    border-spacing: 0;
+    font-size: 1em;
+  }
+
+  & figure {
+    float: none;
+    width: auto;
+  }
+
+  & figcaption {
+    width: auto;
+  }
 }

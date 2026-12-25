@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
 import type { AnyNode } from 'domhandler';
+import { escapeHtml } from '../app/(dictionary)/text';
 import { entryReferenceSlug, type EntryResolver } from './entry-references';
 import { getOuterHtml, getText, hasClass, isElement } from './source-dom';
 import { normalizeSourceTypography } from './source-typography';
@@ -36,6 +37,31 @@ function listedReferenceLead(node: AnyNode): string | undefined {
     before = before.previousSibling.previousSibling;
   }
   return listed && before?.type === 'text' ? before.data : undefined;
+}
+
+const SECTIONS = String.raw`\d+(?:[-–]\d+)?(?:(?:,|,?\s+and)\s+\d+(?:[-–]\d+)?)*(?!\w)`;
+/** Sections named in a pronunciation, but not senses, as in "in senses 8, 9", "senses 1 & 4" or "; 2d sense". */
+const IN_PRONUNCIATION = new RegExp(
+  String.raw`(?<=(?:[([§]|(?<!&amp);|(?<!\d),)\s*)${SECTIONS}`,
+  'g'
+);
+const ELSEWHERE = new RegExp(String.raw`(?<=§\s*)${SECTIONS}`, 'g');
+
+/** Links the numbers of sections to the guide to pronunciation. */
+function linkSections($: cheerio.CheerioAPI): void {
+  $.root()
+    .find('*')
+    .addBack()
+    .contents()
+    .each((_, node) => {
+      if (node.type !== 'text' || !/\d/.test(node.data)) return;
+      const text = escapeHtml(node.data);
+      const linked = text.replace(
+        $(node).closest('.pr').length ? IN_PRONUNCIATION : ELSEWHERE,
+        (list) => list.replace(/(\d+)(?:[-–]\d+)?/g, '<a href="/pronunciation#$1">$&</a>')
+      );
+      if (linked !== text) $(node).replaceWith(linked);
+    });
 }
 
 export function loadPreprocessedDocument(
@@ -266,6 +292,7 @@ export function loadPreprocessedDocument(
         node.data = node.data.replace(/(?<=\p{L})\{\d+\}/gu, '');
       }
     });
+  linkSections($);
   $('.pr[data-full]').each((_, node) => {
     const full = loadPreprocessedDocument($(node).attr('data-full') ?? '').html();
     $(node)

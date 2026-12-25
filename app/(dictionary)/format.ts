@@ -12,7 +12,10 @@ export const LANGUAGE = 128;
 export const STYLE_BASE = 0xe000;
 export const STYLE_COUNT = 256;
 
-/** Surrounds the slug that the following text links to. An empty slug ends the link. */
+/**
+ * Surrounds the slug that the following text links to, or the address of a section of the guide.
+ * An empty slug ends the link.
+ */
 export const LINK = '\uF000';
 /** Surrounds the slug of an entry, before its first paragraph. */
 export const ENTRY = '\uF001';

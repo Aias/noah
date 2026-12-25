@@ -43,3 +43,7 @@ The crops are unchanged. Their bounds are pixels of a scan of 2399 × 3371 pixel
 ## Captioned pictures
 
 These pictures are cut from _Webster’s International Dictionary_ (1898), [Internet Archive scan](https://archive.org/details/webstersinternat00port), whose engravings match the 1907 and 1895 volumes and keep more of their fine lines. Neighboring text inside the bounds is erased, the paper is evened to white and made transparent, and the ink is saved as black in 16 levels of opacity at the size of the scan. The entry gives each image its printed size on the same scale as the type specimens, and sets its caption as text. Where the 1898 page is worn or clogged with ink, the picture comes from the [1907](https://archive.org/details/webstersinternat01webs) scan of Volume I or the [1895](https://archive.org/details/webstersinternat02websuoft) scan of Volume II.
+
+## Vocal organs
+
+`vocal-organs-fig-1.png` to `vocal-organs-fig-5.png` are the five views of the vocal organs in the guide to pronunciation, printed page lviii. The first four are from the 1898 scan. The fifth is from the 1907 scan, because its hatching is clogged with ink in 1898. They are cut like the captioned pictures and set upright, which turned only the fifth, by 0.8°.
