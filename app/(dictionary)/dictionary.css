@@ -25,19 +25,37 @@
     text-transform: uppercase;
     color: var(--color-muted-foreground);
 
-    /* Each word stands over an outer column, or over half of an only column. */
+    /* Each word stands over an outer column, or at an edge of an only column. */
     & span {
       flex: 0 1 var(--column-width);
+
+      @media (width < 40rem) {
+        flex: none;
+      }
     }
 
     & span:only-child {
       margin: auto;
+
+      @media (width < 40rem) {
+        margin: 0;
+      }
     }
 
     & button {
       min-width: 2.75rem;
       text-transform: inherit;
       cursor: pointer;
+
+      @media (width < 40rem) {
+        text-align: start;
+
+        span + span > & {
+          /* Leaves out the space after the last letter. */
+          margin-right: -0.18em;
+          text-align: end;
+        }
+      }
 
       &:hover {
         color: var(--color-foreground);

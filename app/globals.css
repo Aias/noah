@@ -1,7 +1,26 @@
 @import 'tailwindcss';
 
+@custom-variant dark {
+  :root[data-theme='dark'] & {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme='auto'] & {
+      @slot;
+    }
+  }
+}
+
 :root {
   color-scheme: light dark;
+
+  &[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  &[data-theme='dark'] {
+    color-scheme: dark;
+  }
 }
 
 @theme static {

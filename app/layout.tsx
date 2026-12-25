@@ -8,6 +8,7 @@ const webster = localFont({
   src: [
     { path: './fonts/OldStandard-Regular.woff2', weight: '400', style: 'normal' },
     { path: './fonts/OldStandard-Italic.woff2', weight: '400', style: 'italic' },
+    { path: './fonts/Besley-SemiBold-Capitals.woff2', weight: '600', style: 'normal' },
     { path: './fonts/Besley-ExtraBold.woff2', weight: '700', style: 'normal' },
     { path: './fonts/OldStandard-BoldItalic.woff2', weight: '700', style: 'italic' },
   ],
@@ -28,8 +29,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={webster.variable}>
+    <html lang="en" data-theme="auto" className={webster.variable} suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}`,
+          }}
+        />
         {process.env.NODE_ENV === 'development' && (
           <Script
             src="//unpkg.com/react-grab/dist/index.global.js"
