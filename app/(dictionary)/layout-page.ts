@@ -81,14 +81,17 @@ export function pageGrid(windowWidth: number, windowHeight: number): Grid {
   };
 }
 
-/** Sets lines of letters below each other, every letter midway between two of the line above. */
+/** Sets the letters of a picture where they stand in its lines. */
 function letters({ width, height, description }: Picture, size: string): string {
   const lines = description.split(' ');
-  const step = width / lines[0].length;
-  const rows = lines.map((line, row) => {
-    const x = Array.from(line, (_, letter) => width / 2 + (letter - (line.length - 1) / 2) * step);
-    return `<text x="${x.join(' ')}" y="${((row + 0.85) * height) / lines.length}">${line}</text>`;
-  });
+  const column = width / Math.max(...lines.map((line) => line.length));
+  const rows = lines.flatMap((line, row) =>
+    Array.from(
+      line.matchAll(/[^\u00A0]+/g),
+      ({ 0: text, index }) =>
+        `<text x="${(index + text.length / 2) * column}" y="${((row + 0.85) * height) / lines.length}">${text}</text>`
+    )
+  );
   return (
     `<svg viewBox="0 0 ${width} ${height}" fill="currentColor" font-size="13" text-anchor="middle" ${size}>` +
     `${rows.join('')}</svg>`

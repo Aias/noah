@@ -204,6 +204,10 @@ figcaption {
   margin-bottom: 0.5em;
 }
 
+.vinc {
+  text-decoration: overline;
+}
+
 h2.headword {
   display: inline;
   margin: 0;

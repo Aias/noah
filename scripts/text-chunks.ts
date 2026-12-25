@@ -5,6 +5,7 @@ import {
   ADDED_END,
   AUTHOR,
   BOLD,
+  CELL,
   COMPOUND,
   END,
   ENTRY,
@@ -14,6 +15,7 @@ import {
   LINK,
   MUTED,
   NOTE,
+  OVERLINE,
   PICTURE,
   QUOTATION,
   SENSE,
@@ -39,9 +41,9 @@ const CHUNK_CHARACTERS = 64_000;
 /** Marks text added after 1913, beside the bits of its style. */
 const LATER = STYLE_COUNT;
 
-/** The room of each letter in a picture made of letters, in the pixels of the other pictures. */
-const LETTER_WIDTH = 21;
-const LETTER_HEIGHT = 12;
+/** The grid of a picture made of letters, in the pixels of the other pictures. */
+const GRID_COLUMN = 10.5;
+const GRID_ROW = 12;
 
 const ITALIC_CLASSES = new Set(
   'altname altnpluf ant asp au class contr cref ets etsep ex examp fam fld gen isa mark member ord part parts phylum pluf pos prod ptcl qau sig spn stype subfam subord suborder uex var varn'.split(
@@ -56,7 +58,7 @@ const DERIVED_WORD = /^\s*<span class="wf"/;
 /** The plural after a noun, which "n. pl." without a semicolon would call a plural noun. */
 const PLURAL = /^(?:<[^>]*>)*pl\./;
 /** What stands before a name that belongs to a sentence, as in "mentioned in Rev. xiii. 18". */
-export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00D]*$/;
+export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00E]*$/;
 const PART_OF_SPEECH = /class="pos"[^>]*>[^<]*<\/\w+>\s*$/;
 const ENTITIES = new Map([
   ['&amp;', '&'],
@@ -72,6 +74,8 @@ interface OpenTag {
   hidden: boolean;
   isAuthor: boolean;
   isSpeech: boolean;
+  /** Columns of a table that a cell takes after its own. */
+  spanned: number;
 }
 
 /** The text of an entry with style switches, one line for each homograph. */
@@ -79,6 +83,7 @@ class EntryText {
   text = '';
   private style = 0;
   private inAuthor = false;
+  private inNote = false;
   private inAddition = false;
   /** Where the last words added after 1913 end. */
   private additionEnd = 0;
@@ -115,12 +120,13 @@ class EntryText {
 
   mark(mark: string): void {
     if (mark === AUTHOR) this.inAuthor = !this.inAuthor;
+    if (mark === NOTE || mark === END) this.inNote = mark === NOTE;
     this.text += mark;
   }
 
   addHtml(html: string, base: number, lineEnd = ' '): void {
     const open: OpenTag[] = [
-      { tag: '', style: base, hidden: false, isAuthor: false, isSpeech: false },
+      { tag: '', style: base, hidden: false, isAuthor: false, isSpeech: false, spanned: 0 },
     ];
     for (const match of italicizeLetters(html).matchAll(
       /<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g
@@ -136,20 +142,22 @@ class EntryText {
           this.add(isSpeech ? abbreviateSpeech(line) : line, style);
         }
       } else if (tag === 'br') {
-        if (lineEnd === VERSE || open.some(({ tag }) => tag === 'pre')) this.mark(VERSE);
-        else this.add(' ', style);
+        if (open.some(({ tag }) => /^t[dh]$/.test(tag))) this.add(' ', style);
+        else this.mark(open.some(({ tag }) => /^(?:pre|caption)$/.test(tag)) ? VERSE : lineEnd);
       } else if (tag === 'img') {
         if (attributes.includes('class="inline"'))
           this.text += SIGN + pictureOf(token).join('|') + SIGN;
         else this.addPicture(token);
       } else if (close) {
+        for (let { spanned } = open[open.length - 1]; spanned > 0; spanned--) this.mark(CELL);
         if (tag === 'a') this.text += LINK + LINK;
         if (/^(?:t[dh]|div|blockquote)$/.test(tag)) this.add(' ', style);
         if (/^(?:tr|caption|pre)$/.test(tag)) this.mark(VERSE);
-        if (tag === 'pre' || tag === 'table') this.mark(END);
+        if (tag === 'pre' || tag === 'table') this.mark(this.inNote ? NOTE : END);
         if (open.pop()?.isAuthor) this.mark(AUTHOR);
       } else {
         if (tag === 'pre' || tag === 'table') this.mark(QUOTATION);
+        if (/^t[dh]$/.test(tag)) this.mark(CELL);
         const classes = attributes.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
         const isAuthor =
           !this.inAuthor &&
@@ -164,6 +172,7 @@ class EntryText {
           hidden: hidden || classes.includes('pr-full'),
           isAuthor,
           isSpeech: isSpeech || classes.includes('pos'),
+          spanned: Number(attributes.match(/colspan="(\d+)"/)?.[1] ?? 1) - 1,
         });
         const href = attributes.match(/href="(?:\/entry\/([^"#]*)|(\/pronunciation#[^"]*))/);
         if (href) this.text += LINK + decodeURIComponent(href[1] ?? href[2]) + LINK;
@@ -189,13 +198,13 @@ class EntryText {
 function pictureOf(html: string): string[] {
   const lines = html
     .match(/<pre>(.*)<\/pre>/s)?.[1]
-    .replace(/ /g, '')
+    .replace(/ /g, TIE)
     .split('\n');
   if (lines)
     return [
       '',
-      `${lines[0].length * LETTER_WIDTH}`,
-      `${lines.length * LETTER_HEIGHT}`,
+      `${Math.max(...lines.map(({ length }) => length)) * GRID_COLUMN}`,
+      `${lines.length * GRID_ROW}`,
       lines.join(' '),
     ];
   const image = html.match(/src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]*)"/);
@@ -216,10 +225,10 @@ function tagStyle(tag: string, classes: string[], outer: number): number {
   if (classes.some((name) => SMALL_CAPS_CLASSES.has(name))) style |= SMALL_CAPS;
   if (classes.includes('language')) style |= LANGUAGE;
   if (tag === 'em' || classes.some((name) => ITALIC_CLASSES.has(name))) style |= ITALIC;
-  if (tag === 'strong' || tag === 'th' || classes.some((name) => BOLD_CLASSES.has(name)))
-    style |= BOLD;
+  if (tag === 'strong' || classes.some((name) => BOLD_CLASSES.has(name))) style |= BOLD;
   if (tag === 'sup') style |= SUPERSCRIPT;
   if (tag === 'sub') style |= SUBSCRIPT;
+  if (classes.includes('vinc')) style |= OVERLINE;
   return style;
 }
 
@@ -289,7 +298,7 @@ function addContent(
       case 'note':
         text.add(' ', 0);
         text.mark(NOTE);
-        text.addHtml(block.html, MUTED);
+        text.addHtml(block.html, MUTED, NOTE);
         text.mark(END);
         break;
       case 'synonyms':
@@ -338,14 +347,14 @@ export function entryText(entry: DictionaryEntry): string {
       .replace(/☞ /g, `☞${TIE}`)
       .replace(/\. (?=\.)/g, `.${TIE}`)
       .replace(/ (?=[\uE000-\uF000]* )/g, '')
-      .replace(/ (?=[\uE000-\uE0FF\uF00B\uF00C]*[,;][\uE000-\uE0FF]* )/g, '')
+      .replace(/ (?=[\uE000-\uE1FF\uF00B\uF00C]*[,;][\uE000-\uE1FF]* )/g, '')
   );
 }
 
 function markSyllables(text: string, syllables: Syllables): string {
   const seen = new Set<string>();
   return text.replace(
-    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|\uF00D[^\uF00D]*\uF00D|[^ \n\u00A0\uE000-\uF00D]+/g,
+    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|\uF00D[^\uF00D]*\uF00D|[^ \n\u00A0\uE000-\uF00E]+/g,
     (part) => {
       if (/^[\uF000-\uF002\uF00D]/.test(part) || seen.has(part)) return part;
       seen.add(part);

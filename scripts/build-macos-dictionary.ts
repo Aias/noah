@@ -197,7 +197,6 @@ export function renderDictionaryEntry(
   $(':is(div, em, span, strong):empty').remove();
   for (const node of textNodes($('.pos, .partOfSpeech').toArray()))
     node.data = abbreviateSpeech(node.data);
-  $('math').attr('xmlns', 'http://www.w3.org/1998/Math/MathML');
   $('span:has(div, table, pre, blockquote)').each((_, element) => {
     element.tagName = 'div';
   });

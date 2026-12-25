@@ -156,29 +156,6 @@ describe('macOS dictionary source', () => {
     );
   });
 
-  test('preserves MathML namespace', () => {
-    const xml = renderDictionaryEntry(
-      {
-        key: 'Café',
-        slug: 'cafe',
-        homographs: [
-          {
-            headword: 'Café',
-            alternateHeadwords: [],
-            pronunciation: null,
-            partOfSpeech: null,
-            header: [{ kind: 'headword', text: 'Café' }],
-            content: [{ kind: 'definition', html: '<math><mrow><mi>x</mi></mrow></math>' }],
-          },
-        ],
-      },
-      [],
-      'e1',
-      entriesBySlug
-    );
-    expect(xml).toContain('<math xmlns="http://www.w3.org/1998/Math/MathML">');
-  });
-
   test('links a sense reference to its entry', () => {
     const xml = renderDictionaryEntry(
       parseEntry(

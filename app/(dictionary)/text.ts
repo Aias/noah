@@ -3,6 +3,7 @@ import {
   ADDED_END,
   AUTHOR,
   BOLD,
+  CELL,
   COMPOUND,
   END,
   ENTRY,
@@ -12,6 +13,7 @@ import {
   LONGEST_AUTHOR,
   MUTED,
   NOTE,
+  OVERLINE,
   PICTURE,
   QUOTATION,
   SENSE,
@@ -47,6 +49,9 @@ const FOREIGN = '‖';
 const FOREIGN_GAP = 0.08;
 /** The least ems between a text and its author. */
 const AUTHOR_GAP = 0.75;
+/** The most ems between two columns of a table. */
+const CELL_GAP = 1;
+const FIGURES = /^[−-]?[\d.,]*\d[\d.,]*$|^—$/;
 
 /** What a space may give up, and what it may gain before the line looks loose, in ems. */
 const SHRINK = 0.055;
@@ -171,6 +176,8 @@ export interface Chunk {
   links: Map<number, string>;
   /** Pictures after a word. */
   pictures: Map<number, Picture[]>;
+  /** What stands before each cell of each table. */
+  tables: number[][];
   /** The lines already planned for columns of `width`. */
   lines: Map<string, Line[]>;
   width: number;
@@ -381,6 +388,8 @@ export class Typesetter {
     const links = new Map<number, string>();
     const pictures = new Map<number, Picture[]>();
     const paragraphs = new Map<number, Kind>();
+    const tables: number[][] = [];
+    let isTable = false;
     let style = 0;
     let slug = '';
     let before: Before = 'paragraph';
@@ -421,7 +430,7 @@ export class Typesetter {
       author = -1;
     };
     for (const [part] of text.matchAll(
-      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE0FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF00D]+/gu
+      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE1FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|\uF00E|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF00E]+/gu
     )) {
       const first = part[0];
       if (first === TIE) before = 'tie';
@@ -449,7 +458,14 @@ export class Typesetter {
           author = -1;
         }
         inCompounds = true;
+      } else if (first === CELL) {
+        if (!isTable) tables.push([]);
+        isTable = true;
+        tables[tables.length - 1].push(words.length);
+        put({ ...this.word('', SMALL) });
+        before = 'nothing';
       } else if (first in STARTED_BY) {
+        isTable = false;
         start(STARTED_BY[first]);
         if (first !== QUOTATION && first !== END) inCompounds = false;
       } else if (first === LINK) slug = part.slice(1, -1);
@@ -471,7 +487,7 @@ export class Typesetter {
             caption: this.captions.read(caption),
           },
         ]);
-      } else if (first >= '\uE000' && first <= '\uE0FF') style = first.charCodeAt(0) - STYLE_BASE;
+      } else if (first >= '\uE000' && first <= '\uE1FF') style = first.charCodeAt(0) - STYLE_BASE;
       else {
         if (!inAuthor && before !== 'paragraph') author = -1;
         const small = isInset(paragraph.kind) ? SMALL : 0;
@@ -504,6 +520,7 @@ export class Typesetter {
       paragraphs,
       links,
       pictures,
+      tables,
       lines: new Map(),
       width: 0,
     };
@@ -518,6 +535,56 @@ export class Typesetter {
     const kind = kindOf(chunk, word);
     if (isInset(kind)) return this.indent * (kind === 'verse' && !isFirstLine ? 2 : 1);
     return isFirstLine && kind !== 'rest' ? this.indent : 0;
+  }
+
+  /** Sets the cells of a table below each other, or apart where its rows are wider than the column. */
+  private alignTables({ words, before, tables }: Chunk, width: number): void {
+    const space = this.spaces[SMALL];
+    for (const table of tables) {
+      const widths: number[] = [];
+      /** Cells of each column that are figures, less four for each other one that is not empty. */
+      const figures: number[] = [];
+      let column = 0;
+      const cells = table.map((index, cell) => {
+        column = before[index] === 'paragraph' ? 0 : column + 1;
+        let end = index + 1;
+        let length = 0;
+        for (; end < (table[cell + 1] ?? words.length) && before[end] !== 'paragraph'; end++) {
+          const spaced = before[end] === 'space' || before[end] === 'tie';
+          length +=
+            words[end].width + (spaced ? this.spaceBefore(words[end], words[end - 1], true) : 0);
+        }
+        widths[column] ??= 0;
+        figures[column] ??= 0;
+        if (length)
+          figures[column] += end === index + 2 && FIGURES.test(words[index + 1].text) ? 1 : -4;
+        return { index, column, length, span: 1 };
+      });
+      for (let cell = cells.length - 2; cell >= 0; cell--)
+        if (before[cells[cell + 1].index] === 'nothing') cells[cell].span += cells[cell + 1].span;
+      const room = (from: number, to: number, gap: number) =>
+        widths.slice(from, to).reduce((sum, each) => sum + each + gap, 0);
+      for (const { column, length, span } of [...cells].sort((a, b) => a.span - b.span))
+        widths[column + span - 1] += Math.max(
+          0,
+          length + space - room(column, column + span, space)
+        );
+      const gap = Math.min(
+        CELL_GAP * this.size,
+        (width - this.indent - room(0, widths.length, 0)) / Math.max(1, widths.length - 1)
+      );
+      let x = 0;
+      for (const { index, column, length } of cells) {
+        if (!column) x = 0;
+        const at = room(0, column, gap) + (figures[column] >= 0 ? widths[column] - length : 0);
+        const next = gap >= space ? at - x : before[index] === 'space' ? CELL_GAP * this.size : 0;
+        const wide = Math.max(0, next - (before[index] === 'space' ? space : 0));
+        words[index].width = wide;
+        words[index].hangingAtStart = gap < space ? wide : 0;
+        words[index].html = `<span class="inline-block" style="width:${wide}rem"></span>`;
+        x = Math.max(x, at) + length;
+      }
+    }
   }
 
   /** The places from `from` to the end of its paragraph where a line may break. */
@@ -609,7 +676,10 @@ export class Typesetter {
     narrowWidth = width,
     until?: Position
   ): Line[] {
-    if (chunk.width !== width) chunk.lines.clear();
+    if (chunk.width !== width) {
+      chunk.lines.clear();
+      this.alignTables(chunk, width);
+    }
     chunk.width = width;
     const { word, offset } = from;
     const key = [word, offset, narrowLines, narrowWidth, until?.word, until?.offset].join();
@@ -730,7 +800,16 @@ export class Typesetter {
           ? pieceOf(whole, index, from, divided ? end.offset : whole.length)
           : escapeHtml(whole);
       const spaced = before[index] === 'space' || before[index] === 'tie';
-      const space = index > start.word && spaced ? ' ' : '';
+      let space = index > start.word && spaced ? ' ' : '';
+      if ((style & OVERLINE) !== (runStyle & OVERLINE)) {
+        finish();
+        html += (runStyle & OVERLINE ? '</span>' : '') + space;
+        if (style & OVERLINE)
+          html +=
+            '<span class="bg-[linear-gradient(currentColor,currentColor)] bg-size-[100%_1px] bg-position-[0_4%] bg-no-repeat">';
+        runStyle = style;
+        space = '';
+      }
       if (index > start.word && before[index] === 'author') {
         finish();
         html += `<span class="inline-block" style="width:${authorGap}rem"> </span>`;
@@ -748,7 +827,7 @@ export class Typesetter {
       }
     }
     finish();
-    return html;
+    return html + (runStyle & OVERLINE ? '</span>' : '');
   }
 }
 

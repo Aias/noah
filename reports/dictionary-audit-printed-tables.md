@@ -80,11 +80,15 @@ The crops come from printed page 1558 of the 1895 printing, and the [illustratio
 
 The Brilliant line is legible at both widths. On the dark theme the crops keep the color of the paper, as the other illustrations do. The macOS stylesheet keeps every illustration within the window's width and sets all but the inline ones on lines of their own, as the site does.
 
-## Held
+## Arranged text
 
-Three entries keep GCIDE's table markup, each with a hold in group 12.
+The `arranged-text` batch sets again what the page arranges and the record had run together, so that it read as a string of loose letters, figures or names. [`dictionary-audit-arranged-text.jsonl`](dictionary-audit-arranged-text.jsonl) lists each edit with its printed page.
 
-- **Hindu calendar, Legislature and Perpetual calendar** (`printed-tables-2-Hindu-calendar-table`, `printed-tables-2-Legislature-table`, `printed-tables-2-Perpetual-calendar-table`). These are 1913 Supplement tables, and no printed page of them is at hand. The downloaded pages of the 1907 printing's supplement do not reach them. Archive.org's text of the 1913 printing shows Legislature's table with cells the record leaves empty, such as Austria's upper house, the Herrenhaus.
+- **Letters and figures in a square or a row.** Word's square of five words stands beside its text as Abracadabra's triangle does. Determinant's nine numbers and Skew's two determinants stand between their bars. Determinant's expansion has all six terms, of which the record had lost parts of two. Figurate's points are a crop of the page, and its three lines of numbers are a table. Progression's rising numbers stand over its falling ones, which the record had as a formula that the site ran together ("246810108642"). That edit is in [the odd-text ledger](dictionary-audit-odd-text.jsonl).
+- **Bars and roots.** Vinculum, Impedance, Subduplicate and Subtriplicate have the bar over the grouped letters (`<div class="vinc">`), and Unit and Impedance have the root sign.
+- **Supplement tables, from the pages of the 1915 New International.** Hindu, Greek, Mohammedan and Jewish calendar, Morse code, Perpetual calendar and Legislature. The record had four of the perpetual calendar's 31 lines of years and five filled rows of Legislature's 22, so these two take the whole table of that dictionary and name it in the caption. The Jewish calendar has the page's Iyar, Tammuz, September 9, 1907 and September 21, 1933. A computed calendar gives the same day and class for all 36 Jewish years and the same column for all 212 years of the perpetual calendar.
+- **Text that belongs elsewhere.** The chart of the geological series and its note stood under Geolatry, because the page sets the chart between two columns. They stand under Geology, whose first sense refers to them. A second copy of Monogram's caption and the menu label "Zimbabwe Menu" in Roller are gone.
+- **Quotations inside a note or definition.** 23 quotations in Accomplish, Alembic, Anguish, Down, Fear, Octameter, Other, Parallelism and Tautology stand on their own lines, as the page sets them.
 
 ## Remaining
 
