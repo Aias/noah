@@ -116,7 +116,7 @@ export interface Picture {
 type Before = 'space' | 'break' | 'tie' | 'nothing' | 'paragraph' | 'author';
 
 /** The rest of a paragraph stands after a quotation, without an indent. */
-type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note';
+type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'letters' | 'note';
 
 /** The paragraphs that marks in the text start. */
 const STARTED_BY: Readonly<Record<string, Kind>> = {
@@ -129,7 +129,7 @@ const STARTED_BY: Readonly<Record<string, Kind>> = {
 
 /** Whether all lines of a paragraph start at the edge that quotations and notes share. */
 function isInset(kind?: Kind): boolean {
-  return kind === 'quotation' || kind === 'verse' || kind === 'note';
+  return kind === 'quotation' || kind === 'verse' || kind === 'letters' || kind === 'note';
 }
 
 /** A place where a word may be divided. */
@@ -226,6 +226,11 @@ function kindOf({ paragraphs }: Chunk, word: number): Kind | undefined {
 /** Whether the whole paragraph around a place is set small. */
 export function isSmall(chunk: Chunk, { word }: Position): boolean {
   return isInset(kindOf(chunk, word));
+}
+
+/** Whether a line stands in a figure made of letters, as under Abracadabra. */
+export function isLetters(chunk: Chunk, { word }: Position): boolean {
+  return kindOf(chunk, word) === 'letters';
 }
 
 export function escapeHtml(text: string): string {
@@ -393,7 +398,13 @@ export class Typesetter {
           if (before !== 'paragraph') before = 'space';
         }
       } else if (first === VERSE) {
-        paragraphs.set(paragraphStart, 'verse');
+        if (before !== 'paragraph')
+          paragraphs.set(
+            paragraphStart,
+            words.slice(paragraphStart).every(({ text }) => /^\p{L}$/u.test(text))
+              ? 'letters'
+              : 'verse'
+          );
         start('verse');
       } else if (first === COMPOUND) {
         if (!inCompounds) start('text');

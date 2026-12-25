@@ -1,6 +1,7 @@
 import { SHOWS_KEY } from './key-line';
 import {
   escapeHtml,
+  isLetters,
   isSmall,
   startsEntry,
   startsParagraph,
@@ -195,7 +196,12 @@ export function layOutPage(
         );
       const [line, ...rest] = lines;
       lines = rest;
-      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${small ? ' class="small"' : ''} style="margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
+      const type = isLetters(text, start)
+        ? ' class="small text-center"'
+        : small
+          ? ' class="small"'
+          : '';
+      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${type} style="margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);
       ({ offset } = line.end);
       if (word === text.words.length) {
