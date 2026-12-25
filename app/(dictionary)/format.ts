@@ -9,8 +9,10 @@ export const SUBSCRIPT = 32;
 export const SMALL = 64;
 /** The initials of a language, in small capitals throughout. */
 export const LANGUAGE = 128;
+/** A bar over the letters, as in a root or a vinculum. */
+export const OVERLINE = 256;
 export const STYLE_BASE = 0xe000;
-export const STYLE_COUNT = 256;
+export const STYLE_COUNT = 512;
 
 /**
  * Surrounds the slug that the following text links to, or the address of a section of the guide.
@@ -42,6 +44,8 @@ export const ADDED = '\uF00B';
 export const ADDED_END = '\uF00C';
 /** Surrounds the file, size and description of a picture that stands in a line like a word. */
 export const SIGN = '\uF00D';
+/** Starts a cell in a row of a table. */
+export const CELL = '\uF00E';
 
 /** Where a word may be divided. Written only where the word first appears in a chunk. */
 export const SYLLABLE = '\u00AD';

@@ -20,6 +20,18 @@ The unchanged 5 × 18 pixel crop of the 2399 × 3371 pixel scan is bounded by (1
 
 The unchanged 58 × 27 pixel crop of the 2399 × 3371 pixel scan is bounded by (2046, 504) and (2104, 531). Two heavy downstrokes joined by hairlines form a zigzag with a hairline lead-in and tail.
 
+## Figurate numbers
+
+`figurate-numbers.png` is the row of points set as triangles of one, three, six and ten under _Figurate numbers_ in _Webster’s International Dictionary_ (1907), printed page 558, [Internet Archive scan n663](https://archive.org/download/webstersinternat01webs/page/n663.jpg?scale=1).
+
+The 255 × 38 pixel crop of the 2399 × 3371 pixel scan is bounded by (194, 2668) and (449, 2706), with the gray of the paper set to white. The printed “etc.” after the points and the three lines of numbers beside them are text in the entry.
+
+## Geological series
+
+`geological-series.png` is the chart of _The Geological Series_ that the page sets between two columns for _Geology_ in _Webster’s International Dictionary_ (1898), printed page 621.
+
+The 1112 × 3250 pixel crop is bounded by (744, 488) and (1856, 3738), with the gray of the paper set to white. The note above the chart and the caption are text in the entry.
+
 ## Ionic type
 
 `ionic-type-specimen.png` is the heavy-faced type specimen following _Ionic type_ in _Webster’s International Dictionary_ (1907), printed page 787, [Internet Archive scan n892](https://archive.org/download/webstersinternat01webs/page/n892.jpg?scale=1).
