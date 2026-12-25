@@ -16,7 +16,7 @@ To update, replace the file in the same folder.
 
 ## Still incomplete
 
-The 1913 Supplement has not been checked against the page, and the front and back matter are not included. The [roadmap](https://github.com/Aias/noah/blob/main/ROADMAP.md) lists what is planned.
+The 1913 Supplement has not been checked against the page. Of the front and back matter, only the guide to pronunciation is included. The [roadmap](https://github.com/Aias/noah/blob/main/ROADMAP.md) lists what is planned.
 
 ## Sources and license
 
