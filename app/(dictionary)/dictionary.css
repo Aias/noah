@@ -91,6 +91,14 @@
     line-height: calc(0.875rem + var(--leading));
   }
 
+  & :is(.added, .added-end, .foreign) {
+    color: color-mix(in oklab, var(--color-muted-foreground) 50%, var(--color-background));
+  }
+
+  & .foreign {
+    margin-right: 0.08em;
+  }
+
   & :is(.added, .added-end) {
     display: inline-block;
     position: relative;
@@ -100,8 +108,7 @@
       position: absolute;
       width: 0.2em;
       height: 0.28em;
-      border: 0 solid
-        color-mix(in oklab, var(--color-muted-foreground) 50%, var(--color-background));
+      border: 0 solid;
       content: '';
     }
   }

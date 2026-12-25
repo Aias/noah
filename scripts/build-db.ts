@@ -36,7 +36,7 @@ const WORD_LIST_FILE = join(ROOT, 'app', 'data', 'words.txt');
 const BUILD_META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
 const PROGRESS_EVERY = 10000;
 // Bump when parser/build output semantics change to force a rebuild.
-const PARSER_VERSION = 55;
+const PARSER_VERSION = 56;
 /** The rows of the table in § 277 of the guide to pronunciation, by the entries that they are for. */
 const SYNOPSIS_ROWS = new Map(
   readGuide().flatMap(({ id, slugs = [] }) => slugs.map((slug) => [slug, id] as const))
