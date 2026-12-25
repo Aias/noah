@@ -61,7 +61,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    scroll-padding-block: 2.5rem;
+    scroll-padding-block: 5rem;
     mask-image: linear-gradient(
       to bottom,
       transparent,
@@ -74,8 +74,8 @@
       fade-bottom 1ms ease-in-out both;
     animation-timeline: scroll(self y), scroll(self y);
     animation-range:
-      0 6rem,
-      calc(100% - 6rem) 100%;
+      0 0.5rem,
+      calc(100% - 0.5rem) 100%;
   }
 
   /* Every row shares the height of the rail, so the letters move closer to make room for pairs. */
@@ -85,7 +85,7 @@
 
   & li > a {
     flex: 1 0 0;
-    min-height: 1rem;
+    min-height: 1.1875rem;
 
     &[aria-current] {
       color: var(--color-foreground);
@@ -95,7 +95,7 @@
 
   & li li > a {
     flex-grow: 0.8;
-    min-height: 0.8rem;
+    min-height: 0.95rem;
     max-height: 1.0625rem;
     font-size: 0.625rem;
 
