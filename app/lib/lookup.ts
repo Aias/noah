@@ -1,3 +1,5 @@
+import { porterStem } from './stemmer';
+
 export function normalizeLookup(value: string): string {
   return value
     .normalize('NFC')
@@ -50,4 +52,22 @@ export function rankHeadwords(
     )
     .slice(0, limit)
     .map(({ headword }) => headword);
+}
+
+/** Names that a word in the text may stand under: itself, then its stem, so that plurals and tenses find their headword. */
+export function closestNames(word: string): string[] {
+  const name = normalizeLookup(word);
+  const stem = porterStem(name);
+  const stems = [
+    stem,
+    `${stem}e`, // Porter strips silent -e (besiege → besieg, derive → deriv)
+    stem.replace(/i$/, 'y'), // Porter converts -y → -i (fly → fli, apply → appli)
+  ];
+  return [name, ...(stem === name ? [] : stems)].flatMap((candidate) => [
+    candidate,
+    candidate
+      .normalize('NFD')
+      .replace(/\u0308/g, '')
+      .normalize('NFC'),
+  ]);
 }

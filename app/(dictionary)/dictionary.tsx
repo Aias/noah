@@ -5,7 +5,7 @@ import { filingKey, type ChunkSummary } from './format';
 import { Pages } from './pages';
 import { Bar, Edge, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
-import { getWordAtPoint, linkWords, lookupWord } from './words';
+import { getWordAtPoint, linkWords, loadWords, lookupWord } from './words';
 
 async function openWord({ target, clientX, clientY }: MouseEvent): Promise<void> {
   if (target instanceof Element && target.closest('a')) return;
@@ -36,6 +36,7 @@ export function Dictionary({
     void Promise.all(Array.from(document.fonts, (font) => font.load())).then(() => {
       if (left) return;
       pages = new Pages(current, chunks, (word) => setPair(filingKey(word).slice(0, 2)));
+      loadWords();
       current.focus();
     });
     return () => {

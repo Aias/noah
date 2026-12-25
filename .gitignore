@@ -2,6 +2,8 @@ node_modules
 
 /.cache
 /.next
+/.wrangler
+/out
 /build
 *.tsbuildinfo
 next-env.d.ts
@@ -13,3 +15,4 @@ next-env.d.ts
 # Generated database (rebuild with: bun run build:db)
 app/data/dictionary.db
 app/data/dictionary.build-meta.json
+app/data/words.txt

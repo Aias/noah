@@ -169,8 +169,13 @@ export class Pages {
     if (this.chunks[chunk]) return Promise.resolve();
     const known = this.loading.get(chunk);
     if (known) return known;
-    const loading = fetch(`/api/text/${chunk}`, { signal: this.stopped.signal })
-      .then((response) => response.text())
+    const loading = fetch(`/text/${this.index[chunk].file}`, { signal: this.stopped.signal })
+      .then((response) => {
+        // The files of an older version are gone once a newer one is published.
+        if (response.status === 404) location.reload();
+        if (!response.ok) throw new Error(`Text ${chunk} did not load`);
+        return response.text();
+      })
       .then((text) => {
         this.chunks[chunk] = this.typesetter.read(text);
       })

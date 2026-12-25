@@ -52,6 +52,8 @@ export interface ChunkSummary {
   first: string;
   headword: string;
   characters: number;
+  /** The file in `/text` that contains it. */
+  file: string;
 }
 
 /** Alphabetical order as printed: letters only, so "-able" stands beside "Able". */

@@ -4,7 +4,7 @@ Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 
 
 - **`Webster1913.dictionary.zip`** is the dictionary for the Dictionary app and Look Up on a Mac.
 - **`dict.jsonl.gz`** holds every entry, with one JSON record per line.
-- **`dictionary.db.gz`** is the SQLite database that the website reads.
+- **`dictionary.db.gz`** is an SQLite database of the entries, which the website is built from.
 
 ## Install on a Mac
 

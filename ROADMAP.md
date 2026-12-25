@@ -17,4 +17,3 @@ If you know of a readable scan of either of these, please open an issue.
 - **Pictures in the dark theme.** They are shown as plain negatives for now. We would like a version that keeps the light and shade of the engraving.
 - **Type samples.** The entries that show typefaces use crops of the page. We may set them in the original typefaces instead, if we can identify them.
 - **Search by meaning.** The search looks only at headwords for now. We would like a reader to find a word by describing it, such as "fear of heights", and to see related words beside an entry. [PR #6](https://github.com/Aias/noah/pull/6) has an early version that runs a small model on the server.
-- **A fuller API.** The website can search and look up a word, but it does not yet return the entry itself as data.
