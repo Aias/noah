@@ -19,8 +19,12 @@ const webster = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Webster's 1913",
-  description: "Webster's Unabridged Dictionary, 1913 edition",
+  metadataBase: new URL('https://noah.barnsworthburning.net'),
+  title: 'Webster’s 1913',
+  description:
+    'Webster’s Revised Unabridged Dictionary of 1913, corrected against scans of the printed pages, with its pronunciations and about 3,600 engravings.',
+  alternates: { canonical: './' },
+  openGraph: { type: 'website', siteName: 'Noah', locale: 'en_US', url: './' },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
