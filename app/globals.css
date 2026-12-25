@@ -5,7 +5,7 @@
     @slot;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) & {
+    :root[data-theme='auto'] & {
       @slot;
     }
   }

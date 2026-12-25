@@ -58,7 +58,7 @@ export function Dictionary({
 
   return (
     <div className="fixed inset-0 grid grid-cols-[auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
-      <Rail pair={pair} pairs={pairs} />
+      <Rail pair={pair} pairs={pairs} onSearch={() => setIsSearching(true)} />
       <div
         ref={scroller}
         tabIndex={0}

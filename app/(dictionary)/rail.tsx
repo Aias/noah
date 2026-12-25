@@ -1,8 +1,22 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 
-function Icon({ children }: { children: ReactNode }) {
+interface IconProps {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}
+
+function Icon({ label, className, children }: IconProps) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden>
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.25"
+      role="img"
+      aria-label={label}
+      className={className}
+    >
       {children}
     </svg>
   );
@@ -10,29 +24,48 @@ function Icon({ children }: { children: ReactNode }) {
 
 function HomeLink() {
   return (
-    <a href="#a" aria-label="Home">
-      <Icon>
+    <a href="#a">
+      <Icon label="Home">
         <path d="M2.5 7.5 8 2.75l5.5 4.75M4 6.5v6.75h8V6.5" />
       </Icon>
     </a>
   );
 }
 
+function SearchButton({ onSearch }: { onSearch: () => void }) {
+  return (
+    <button type="button" aria-haspopup="dialog" onClick={onSearch}>
+      <Icon label="Look up a word">
+        <circle cx="7" cy="7" r="4.25" />
+        <path d="m10.25 10.25 3.25 3.25" />
+      </Icon>
+    </button>
+  );
+}
+
+const THEMES = ['auto', 'dark', 'light'];
+
+function switchTheme(): void {
+  const { dataset } = document.documentElement;
+  const theme = THEMES[(THEMES.indexOf(dataset.theme ?? '') + 1) % THEMES.length];
+  dataset.theme = theme;
+  localStorage.setItem('theme', theme);
+}
+
+/** Shows the theme in use. */
 function ThemeSwitch() {
   return (
-    <button
-      type="button"
-      aria-label="Switch between light and dark"
-      onClick={() => {
-        const { dataset } = document.documentElement;
-        const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
-        dataset.theme =
-          (dataset.theme ?? (isDark ? 'dark' : 'light')) === 'dark' ? 'light' : 'dark';
-      }}
-    >
-      <Icon>
+    <button type="button" onClick={switchTheme}>
+      <Icon label="System theme" className="hidden in-data-[theme=auto]:block">
         <circle cx="8" cy="8" r="5.25" />
         <path d="M8 2.75a5.25 5.25 0 0 1 0 10.5z" fill="currentColor" />
+      </Icon>
+      <Icon label="Dark theme" className="hidden in-data-[theme=dark]:block">
+        <path d="M13.25 9.5A5.5 5.5 0 1 1 6.5 2.75a4.4 4.4 0 0 0 6.75 6.75z" />
+      </Icon>
+      <Icon label="Light theme" className="hidden in-data-[theme=light]:block">
+        <circle cx="8" cy="8" r="2.75" />
+        <path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06" />
       </Icon>
     </button>
   );
@@ -60,7 +93,15 @@ function Letters({ current, children }: { current: string; children: ReactNode }
  * Letters beside the page. The current one opens into the pairs of letters that many words start
  * with, and the pair of the word in view.
  */
-export function Rail({ pair, pairs }: { pair: string; pairs: ReadonlyArray<string> }) {
+export function Rail({
+  pair,
+  pairs,
+  onSearch,
+}: {
+  pair: string;
+  pairs: ReadonlyArray<string>;
+  onSearch: () => void;
+}) {
   const letter = pair.slice(0, 1);
   const own = Array.from(new Set(pairs).add(pair))
     .filter((other) => other.length === 2 && other.startsWith(letter))
@@ -78,6 +119,7 @@ export function Rail({ pair, pairs }: { pair: string; pairs: ReadonlyArray<strin
   return (
     <nav aria-label="Letters" className="rail">
       <HomeLink />
+      <SearchButton onSearch={onSearch} />
       <Letters current={letter}>
         <ol>
           {own.map((other) => (
@@ -139,12 +181,7 @@ export function Bar({ onSearch }: { onSearch: () => void }) {
   return (
     <nav aria-label="Dictionary" className="bar">
       <HomeLink />
-      <button type="button" aria-label="Look up a word" onClick={onSearch}>
-        <Icon>
-          <circle cx="7" cy="7" r="4.25" />
-          <path d="m10.25 10.25 3.25 3.25" />
-        </Icon>
-      </button>
+      <SearchButton onSearch={onSearch} />
       <ThemeSwitch />
     </nav>
   );
