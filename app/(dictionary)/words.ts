@@ -1,27 +1,31 @@
-// ─── Lookup cache ────────────────────────────────────────
+import type { SearchResult } from '~/lib/types';
+import type { Question } from './words.worker';
 
-/** normalized word → entry slug (or null if not found) */
-const cache = new Map<string, string | null>();
+// ─── Search and lookup ───────────────────────────────────
 
-export async function lookupWord(word: string, signal?: AbortSignal): Promise<string | null> {
-  const normalized = word.toLowerCase();
+let worker: Worker | undefined;
 
-  const cached = cache.get(normalized);
-  if (cached !== undefined) return cached;
+/** Starts to load the list of words, which the first search or lookup does otherwise. */
+export function loadWords(): Worker {
+  return (worker ??= new Worker(new URL('./words.worker.ts', import.meta.url)));
+}
 
-  try {
-    const res = await fetch(`/api/lookup/${encodeURIComponent(normalized)}`, {
-      signal,
-    });
-    if (!res.ok) return null;
-    const data: { exists: boolean; slug?: string } = await res.json();
-    const slug = data.exists && data.slug ? data.slug : null;
-    cache.set(normalized, slug);
-    return slug;
-  } catch {
-    // Aborted or network error — don't cache
-    return null;
-  }
+function ask(question: Question): Promise<SearchResult[]> {
+  return new Promise((resolve) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = ({ data }: MessageEvent<SearchResult[]>) => resolve(data);
+    loadWords().postMessage(question, [port2]);
+  });
+}
+
+export function searchWords(text: string): Promise<SearchResult[]> {
+  return ask({ kind: 'search', text });
+}
+
+/** The slug of the entry for a word in the text. */
+export async function lookupWord(text: string): Promise<string | undefined> {
+  const [entry] = await ask({ kind: 'lookup', text });
+  return entry?.slug;
 }
 
 // ─── Word detection ──────────────────────────────────────
@@ -108,11 +112,9 @@ export function linkWords(container: HTMLElement): () => void {
   let links: HTMLAnchorElement[] = [];
   let timer = 0;
   let frame = 0;
-  let lookup = new AbortController();
 
   function clear() {
     clearTimeout(timer);
-    lookup.abort();
     links.forEach(unwrap);
     links = [];
     currentWord = '';
@@ -126,12 +128,11 @@ export function linkWords(container: HTMLElement): () => void {
     clear();
     if (!hit) return;
     currentWord = hit.word;
-    lookup = new AbortController();
-    const { signal } = lookup;
     timer = window.setTimeout(() => {
-      void lookupWord(hit.word, signal).then((slug) => {
+      void lookupWord(hit.word).then((slug) => {
         // The ranges collapse when the page is drawn again.
-        if (signal.aborted || !slug || hit.ranges.some(({ collapsed }) => collapsed)) return;
+        if (currentWord !== hit.word || !slug || hit.ranges.some(({ collapsed }) => collapsed))
+          return;
         links = hit.ranges.map((range) => wrapInLink(range, slug));
       });
     }, HOVER_DELAY);

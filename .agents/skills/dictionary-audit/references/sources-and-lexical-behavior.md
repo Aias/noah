@@ -7,6 +7,7 @@ src/dict.jsonl + scripts/dictionary-source.ts
     -> scripts/build-db.ts + source-preprocessing.ts + source-typography.ts + entry-references.ts + entry-aliases.ts
     -> app/data/dictionary.db
        website: scripts/text-chunks.ts -> app/lib/db.server.ts -> app/(dictionary)/
+       search:  scripts/word-list.ts -> app/data/words.txt -> app/(dictionary)/words.worker.ts
        macOS:   scripts/build-macos-dictionary.ts + scripts/macos-dictionary.css
 ```
 

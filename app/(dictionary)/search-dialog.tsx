@@ -7,12 +7,12 @@ import {
   type SubmitEvent,
 } from 'react';
 import type { SearchResult } from '~/lib/types';
+import { searchWords } from './words';
 
 /** A search field over the page. */
 export function SearchDialog({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLUListElement>(null);
-  const request = useRef<AbortController>(null);
   /** The results for what was typed last, so that a quick Enter opens the right entry. */
   const latest = useRef<Promise<SearchResult[]>>(Promise.resolve([]));
   const [results, setResults] = useState<SearchResult[]>();
@@ -26,24 +26,17 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   }
 
   function search({ target: { value } }: ChangeEvent<HTMLInputElement>) {
-    request.current?.abort();
-    request.current = new AbortController();
-    const { signal } = request.current;
-    latest.current = fetch(`/api/search?q=${encodeURIComponent(value)}`, { signal }).then(
-      (response) => response.json()
-    );
-    latest.current.then(
-      (found) => {
-        setActive(0);
-        setResults(value.trim() ? found : undefined);
-      },
-      () => {}
-    );
+    const isEmpty = !value.trim();
+    latest.current = isEmpty ? Promise.resolve([]) : searchWords(value);
+    void latest.current.then((found) => {
+      setActive(0);
+      setResults(isEmpty ? undefined : found);
+    });
   }
 
   async function submit(event: SubmitEvent) {
     event.preventDefault();
-    const found = await latest.current.catch(() => []);
+    const found = await latest.current;
     if (found.length) open(found[active].slug);
   }
 

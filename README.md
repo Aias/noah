@@ -1,6 +1,6 @@
 # Noah
 
-Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 printing. The dictionary is stored as one JSON record per entry in [`src/dict.jsonl`](src/dict.jsonl), about 101,000 entries in all. From that file we build a website, a small lookup API, and a native dictionary for macOS.
+Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 printing. The dictionary is stored as one JSON record per entry in [`src/dict.jsonl`](src/dict.jsonl), about 101,000 entries in all. From that file we build [a website](https://noah.barnsworthburning.net) and a native dictionary for macOS.
 
 Free electronic copies of this dictionary have circulated since the 1990s. Volunteers typed them by hand, and they left out most pronunciations and nearly all of the pictures. They also contain typing errors, damaged characters, and later rewrites mixed in with the printed text. Noah starts from those copies and corrects them against scans of the printed pages.
 
@@ -98,7 +98,8 @@ Anyone may use, change, and share this work.
 - Next.js 16 (App Router, Turbopack default)
 - React 19
 - Tailwind CSS v4
-- Node.js 26 runs the Next.js server (`bun run` honors the `next` binary's `node` shebang)
+- Node.js 26 runs the Next.js build (`bun run` honors the `next` binary's `node` shebang)
+- Cloudflare Workers hosts the finished files
 - Bun for package management, `build:db`, and tests
 - TypeScript 7 + `oxlint` + `oxfmt`
 
@@ -122,20 +123,13 @@ bun run dev
 bun run build
 ```
 
-`build` refreshes the SQLite dictionary and portable macOS Dictionary source, then runs `next build`.
+`build` refreshes the SQLite dictionary and portable macOS Dictionary source, then runs `next build`, which writes the website to `out/`.
 
 ```sh
 bun run build:db:force
 ```
 
 Use `build:db:force` to rebuild regardless of source fingerprint checks.
-
-## API
-
-The website serves JSON from two routes:
-
-- `GET /api/search?q=<text>` returns up to 20 matching entries.
-- `GET /api/lookup/<word>` reports whether a word has an entry, and under which name.
 
 ## macOS Dictionary
 
@@ -179,14 +173,17 @@ bun run format:check
 
 ## Production
 
+The website is a folder of files, so it doesn't need a server of its own. After a build, this command publishes it to [noah.barnsworthburning.net](https://noah.barnsworthburning.net):
+
 ```sh
-bun run start
+bunx wrangler deploy
 ```
 
-`ecosystem.config.cjs` runs this under pm2 on port 3031.
+`bunx wrangler dev` serves the same files on your computer.
 
 ## Data Notes
 
-- Runtime reads use `better-sqlite3` in Next server code.
+- `next build` reads the database with `better-sqlite3`.
+- The browser loads the text in pieces as the reader moves through the book. It searches a list of all the words (`scripts/word-list.ts`) in a worker.
 - Database generation (`build:db`) uses Bun's built-in SQLite API.
 - Build metadata stores both source fingerprint and parser version for skip decisions.

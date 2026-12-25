@@ -20,7 +20,6 @@
     "lint:check": "oxlint --type-aware .",
     "release": "sh scripts/release.sh",
     "review": "bun run scripts/review/serve.tsx",
-    "start": "next start",
     "test": "bun test",
     "type-check": "tsc --noEmit",
     "type-check:watch": "tsc --noEmit --watch"

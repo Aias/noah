@@ -1,0 +1,11 @@
+{
+  "name": "noah",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+  },
+  "routes": [{ "pattern": "noah.barnsworthburning.net", "custom_domain": true }],
+  "preview_urls": true,
+  "previews": {},
+}

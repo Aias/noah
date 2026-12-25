@@ -1,6 +1,6 @@
 # Dictionary HTML parsing
 
-`scripts/build-db.ts` converts `src/dict.jsonl` into the SQLite dictionary. `app/lib/types.ts` defines the stored shape. `scripts/text-chunks.ts` turns the entries into the text of the website, and `scripts/build-macos-dictionary.ts` turns them into the macOS dictionary.
+`scripts/build-db.ts` converts `src/dict.jsonl` into the SQLite dictionary. `app/lib/types.ts` defines the stored shape. `scripts/text-chunks.ts` turns the entries into the text of the website, `scripts/word-list.ts` lists the names that its search looks through, and `scripts/build-macos-dictionary.ts` turns them into the macOS dictionary.
 
 The source is stored as JSON Lines, one `{"key", "html"}` object per line, sorted by key in code-point order. `scripts/dictionary-source.ts` reads and writes the file, and a test checks that it stays in that form, so edits to different entries merge without conflicts.
 

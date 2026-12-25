@@ -28,9 +28,11 @@ import { slugify } from './slug';
 import { getHtml, getOuterHtml, getText, hasClass, isBr, isElement, isTag } from './source-dom';
 import { loadPreprocessedDocument } from './source-preprocessing';
 import { writeTextChunks } from './text-chunks';
+import { wordList } from './word-list';
 
 const ROOT = join(import.meta.dir, '..');
 const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
+const WORD_LIST_FILE = join(ROOT, 'app', 'data', 'words.txt');
 const BUILD_META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
 const PROGRESS_EVERY = 10000;
 // Bump when parser/build output semantics change to force a rebuild.
@@ -95,7 +97,7 @@ function readBuildMetadata(): BuildMetadata | null {
 }
 
 function shouldSkipBuild(sourceHash: string, parserVersion: number): boolean {
-  if (!existsSync(DB_FILE)) return false;
+  if (!existsSync(DB_FILE) || !existsSync(WORD_LIST_FILE)) return false;
   const metadata = readBuildMetadata();
   if (!metadata) return false;
 
@@ -837,6 +839,7 @@ function writeDatabase(sourceData: Map<string, string>, keys: ReadonlyArray<stri
     FROM quotations GROUP BY author_slug
   `);
   writeTextChunks(db);
+  writeFileSync(WORD_LIST_FILE, wordList(db));
   db.close();
 
   return { parsedCount, errorCount };
