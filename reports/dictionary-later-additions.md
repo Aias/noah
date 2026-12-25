@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,705 rows over 10,518 keys.
+17,697 rows over 10,511 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
-| `wordnet`            |    34 |     69 |    103 |
-| `gcide-editor`       |    34 |    192 |    226 |
+| `wordnet`            |    34 |     68 |    102 |
+| `gcide-editor`       |    34 |    190 |    224 |
 | `supplement-1913`    | 3,489 |  4,496 |  7,985 |
-| `later-unattributed` | 2,067 |  7,095 |  9,162 |
+| `later-unattributed` | 2,067 |  7,090 |  9,157 |
 | `uncertain`          |    47 |    145 |    192 |
 | `modernized`         |     0 |     37 |     37 |
-| total                | 5,671 | 12,034 | 17,705 |
+| total                | 5,671 | 12,026 | 17,697 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 12,034 span rows, 12,034 have an `owner` pointer and 0 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 12,026 span rows, 12,026 have an `owner` pointer and 0 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -116,6 +116,27 @@ The key's printed homographs come first, then the Supplement's in the Supplement
 GCIDE's own words inside a Supplement entry have rows of their own category, so a moved homograph with its marked text taken out reads as its book 670 paragraph. Par's golf sense keeps "If par for one hole is 5, a bogey is 6" marked, for example, and Reichstag its "[archaic]". Where GCIDE had merged the two entries into one definition, each homograph has its own wording: Pelisse's printed noun ends with "a lady's outer garment", and its Supplement noun is "A lady's or child's long outer garment". Where GCIDE rewrote a Supplement definition, the Supplement's returns and GCIDE's follows it, marked: Destroyer's Supplement noun is "= Torpedo-boat destroyer." before GCIDE's "a small fast warship". If GCIDE's wording repeats most of the printed sentence, it is kept in a row's `later` field instead, as for Cabaret and Electron.
 
 Some Supplement text had no row. A search of the record for each book 670 paragraph found 56 entries where all or part of it had none. Their Supplement homographs now have rows (Angioma, Ion, Travail), and so do the whole entries Jim Crow, Tee-to-tum, Throw back and Wash stand. Teetotum and Washstand were labelled as the Supplement's by mistake, because the main vocabulary has both, and those two rows are retired. X-ray opens with the Supplement's "The Röntgen rays", and GCIDE's own entry follows it, marked.
+
+## Removed notes
+
+Text added after 1913 stays in the dictionary, with one exception that the owner ruled on December 25, 2026: a note that GCIDE's editors wrote to themselves about their own work is removed. Such a note asks an open question, compares the entry with another edition or a web page, or says where a passage was copied from. These are the removed words:
+
+| Entry                | Removed                                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Acutorsion           | [Not in Stedman — an obsolete procedure?]                                                                                                               |
+| Amber fish           | Seriola Carolinensis was the species name given in the 1890 Webster: same fish or different?                                                            |
+| Bottle-nosed dolphin | Also Tursiops truncatus — a synonym?                                                                                                                    |
+| Hollyhock            | Rose mallow is listed as a variety of Hibiscus, not Hollyhock in several Web pages.                                                                     |
+| Infusoria            | (From 1913 dictionary):                                                                                                                                 |
+| Monodynamism         | A philosophical form of the grand unified theory?                                                                                                       |
+| Palolo worm          | In the 1890 Webster, called palola and Palola viridis. A misspelling?                                                                                   |
+| Reichstag, twice     | [Note: from the 1913 definition]                                                                                                                        |
+| Teache               | The 1890 edition had the following etymology for teache: [Cf. Ir. teaghaim, Gael. teasaich, to heat.]. Presumably a speculation which proved incorrect? |
+| Vesbium              | Actual identity?                                                                                                                                        |
+| Wollaston's doublet  | Under "wollastonite" the eponymous inventor is described as a chemist.                                                                                  |
+| Zenick               | This term is not found on the internet.                                                                                                                 |
+
+Teache still has that etymology, because the page prints it. The initials PJC of one editor are also removed from Blue, Capful and Mizzenmast. Notes that tell a reader something, such as Religion's on Noah Porter and Zymosis's on the medical use, stay with their signatures. The [ledger](dictionary-audit-odd-text.jsonl) has the exact markup of each removal.
 
 ## Display
 
