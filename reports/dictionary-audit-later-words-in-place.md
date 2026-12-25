@@ -41,6 +41,19 @@ Rewording and left-out rows keep GCIDE's wording in `later`. The 42 left out are
 
 Rewording rows whose printed stretch a returned run now divides take the record's words for that stretch, so each still lies inside its owner. Powwow's noun and verb had identical rows, and the third landing converted only one of them. The holds landing gives the noun's run its row.
 
+## Clauses that had moved to the end of their sense
+
+The moved-text batches had set GCIDE's clauses and examples after the last printed text of the sense, often behind a citation or a quotation, before the ruling that later words stay where GCIDE set them. Kill-joy read "a dispiriting person. W. Black. a spoilsport." The user confirmed on 2026-12-25 that these belong back in their sentences. 1,071 of the 1,255 moves return, in 984 entries, and Kill-joy reads "a dispiriting person; **a spoilsport**. W. Black." The [ledger](dictionary-audit-later-clauses-in-place.jsonl) has a row for each move.
+
+A script undoes each move, aligns the printed words of the entry before and after, and writes a row for each run that now differs. Hiding the marked words leaves the same printed words in all 984 entries. The printed marks differ in 58, where an unmarked dash or period belonged to the later words. Twenty-three entries were set by hand, twelve of them because one move held both a clause and a separate note.
+
+184 moves stay as they were:
+
+- **106 are units of their own**, such as an added sense, a compound, a synonym list or an "[Also spelled …]" note, or would open the printed definition, as Pennoncelle's "A small pennon borne on a lance." would before "See Pencel."
+- **45 open a definition whose printed first word has a capital**, such as Moslem's "An adherent of Islam" before "A Mussulman".
+- **6 stand where GCIDE changed a printed mark**, as in Over's "as, when will the play be over?" for the printed period.
+- **27 stand where a later batch rewrote the text.**
+
 ## Holds
 
 17 holds on later words in an etymology or at the end of a printed sentence close under the ruling.
