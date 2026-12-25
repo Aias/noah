@@ -463,7 +463,7 @@ export class Pages {
       if (this.opened)
         page.element
           .querySelector(
-            `[data-start="${this.opened.chunk}-${this.opened.word}"] > :not(.added, .text-muted-foreground)`
+            `[data-start="${this.opened.chunk}-${this.opened.word}"] > :not(.added, .foreign)`
           )
           ?.setAttribute('aria-current', 'location');
       if (number === current) this.arrive(page.element);

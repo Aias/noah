@@ -31,7 +31,7 @@ import {
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
 import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
-import { abbreviateSpeech, italicizeLetters, markForeignWords, markLanguages } from './notation';
+import { abbreviateSpeech, italicizeLetters, markLanguages } from './notation';
 import { Syllables } from './syllables';
 
 const CHUNK_CHARACTERS = 64_000;
@@ -45,7 +45,7 @@ const ITALIC_CLASSES = new Set(
 );
 const BOLD_CLASSES = new Set(['bold', 'col', 'colf', 'universbold', 'wf']);
 const SMALL_CAPS_CLASSES = new Set(['adjf', 'conjf', 'decf', 'er', 'plw', 'sc', 'singw']);
-const MUTED_CLASSES = new Set(['au', 'foreign', 'mark', 'pos', 'rj']);
+const MUTED_CLASSES = new Set(['au', 'mark', 'pos', 'rj']);
 const SMALL_CLASSES = new Set(['fld', 'mark']);
 const DERIVED_WORD = /^\s*<span class="wf"/;
 /** The plural after a noun, which "n. pl." without a semicolon would call a plural noun. */
@@ -117,7 +117,7 @@ class EntryText {
     const open: OpenTag[] = [
       { tag: '', style: base, hidden: false, isAuthor: false, isSpeech: false },
     ];
-    for (const match of markForeignWords(italicizeLetters(html)).matchAll(
+    for (const match of italicizeLetters(html).matchAll(
       /<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g
     )) {
       const [token, close, tag, attributes] = match;

@@ -38,6 +38,10 @@ const BOLD_SCALE = 0.88;
 export const SMALL_SCALE = 0.6875 / 0.8125;
 /** Ems that a corner mark takes, with the space around it. */
 const CORNER_WIDTH = 0.34;
+/** Stands before a foreign word. */
+const FOREIGN = '‖';
+/** Ems between that mark and the word. */
+const FOREIGN_GAP = 0.08;
 /** The least ems between a text and its author. */
 const AUTHOR_GAP = 0.75;
 
@@ -71,7 +75,6 @@ const HANGING_AT_END: Readonly<Record<string, number>> = {
   ']': 0.15,
 };
 const HANGING_AT_START: Readonly<Record<string, number>> = {
-  '‖': 1,
   '‘': 0.6,
   '“': 0.6,
   '—': 0.25,
@@ -333,6 +336,12 @@ export class Typesetter {
     };
   }
 
+  /** The mark of a foreign word, which hangs outside the text with the space after it. */
+  private foreignMark(style: number): Word {
+    const width = this.measure(FOREIGN, style) + FOREIGN_GAP * this.size;
+    return { text: FOREIGN, style, width, hangingAtStart: width, hangingAtEnd: 0, divisions: [] };
+  }
+
   read(text: string): Chunk {
     const words: Word[] = [];
     const befores: Before[] = [];
@@ -381,7 +390,7 @@ export class Typesetter {
       author = -1;
     };
     for (const [part] of text.matchAll(
-      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE0FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|[^ \n\u00A0\uE000-\uF00C]+/g
+      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE0FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF00C]+/gu
     )) {
       const first = part[0];
       if (first === TIE) before = 'tie';
@@ -448,6 +457,11 @@ export class Typesetter {
           continue;
         }
         const set = style | (inAuthor ? SMALL | ITALIC : small);
+        if (first === FOREIGN && part === FOREIGN) {
+          put(this.foreignMark(set));
+          before = 'nothing';
+          continue;
+        }
         for (const segment of part.split(AFTER_HYPHEN)) {
           if (slug) links.set(words.length, slug);
           put(this.word(segment, set));
@@ -695,6 +709,9 @@ export class Typesetter {
       if (whole === ADDED || whole === ADDED_END) {
         finish();
         html += `${space}<i class="${whole === ADDED ? 'added' : 'added-end'}"></i>`;
+      } else if (whole === FOREIGN) {
+        finish();
+        html += `${space}<span class="foreign"><span${attributes[style]}>${FOREIGN}</span></span>`;
       } else if (style === runStyle && slug === runSlug) run += space + text;
       else {
         finish();

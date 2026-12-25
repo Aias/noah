@@ -58,8 +58,3 @@ export function markLanguages(etymology: string): string {
 export function italicizeLetters(html: string): string {
   return html.replace(/(?<=class="sd"[^>]*>\()[a-z](?=\))/g, '<em>$&</em>');
 }
-
-/** Sets the mark of a foreign word apart from the word, as in "‖Aam". */
-export function markForeignWords(html: string): string {
-  return html.replace(/‖(?=\p{L})/gu, '<span class="foreign">$&</span>');
-}
