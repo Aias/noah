@@ -29,17 +29,12 @@ export function readGuide(): GuidePart[] {
     .map((line) => {
       const part: unknown = JSON.parse(line);
       if (!isGuidePart(part)) throw new Error(`Invalid line in the guide: ${line.slice(0, 80)}`);
-      return part;
+      const html = part.html
+        .replace('<img ', '<img class="dark:opacity-85 dark:invert" ')
+        // A word joiner stops a line from ending after the hyphen of a suffix.
+        .replace(/(?<=[\s(>])-(?=\p{L})/gu, '-\u2060');
+      return { ...part, html };
     });
-}
-
-/** A part by itself, with the number of its section as a link to its place in the guide. */
-export function partHtml({ id, slugs, html }: GuidePart): string {
-  if (!id || !/^\d/.test(id)) return html;
-  const number = `<a href="/pronunciation#${id}">§ ${parseInt(id)}.</a> `;
-  return slugs
-    ? `${number}<table class="synopsis">${html}</table>`
-    : html.replace(/^<\w+>/, `$&${number}`);
 }
 
 const AUTHORITIES = [
@@ -51,6 +46,29 @@ const AUTHORITIES = [
   'Imperial Dict.',
   'Encyc. Dict.',
 ];
+
+/** The rows of a word, with each pronunciation once beside the authorities that give it. */
+function wordHtml(rows: string, link: string): string {
+  const words = Array.from(
+    rows.matchAll(/<th scope="row">(.*?)<\/th>(.*?)<\/tr>/g),
+    ([, word, cells]) => {
+      const given = Array.from(cells.matchAll(/<td>(.*?)<\/td>/g), ([, said]) => said);
+      const said = [...new Set(given)].filter(Boolean).map((one) => {
+        const by = AUTHORITIES.filter((_, i) => given[i] === one).join(', ');
+        return `<tr><td>${one}</td><td>${by}</td></tr>`;
+      });
+      return `<tr><th scope="col">${word}</th><th>${link}</th></tr>${said.join('')}`;
+    }
+  );
+  return `<table class="word">${words.map((word) => `<tbody>${word}</tbody>`).join('')}</table>`;
+}
+
+/** A part by itself, with the number of its section as a link to its place in the guide. */
+export function partHtml({ id, slugs, html }: GuidePart): string {
+  if (!id || !/^\d/.test(id)) return html;
+  const link = `<a href="/pronunciation#${id}">§ ${parseInt(id)}</a>`;
+  return slugs ? wordHtml(html, link) : html.replace(/^<\w+>/, `$&${link}. `);
+}
 
 /** The whole guide, in the order of the book. */
 export function guideHtml(): string {
