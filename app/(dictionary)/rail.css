@@ -21,6 +21,15 @@
       color: var(--color-accent);
       font-weight: bold;
     }
+
+    &[aria-pressed='true'] path {
+      fill: currentColor;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
   }
 
   & svg {

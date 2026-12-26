@@ -86,6 +86,48 @@
     content: '';
   }
 
+  & [data-start] {
+    position: relative;
+
+    & > :nth-child(1 of .font-bold) {
+      cursor: pointer;
+    }
+
+    &:has(> :nth-child(1 of .font-bold):hover) > .favorite,
+    & > .favorite:is(:hover, :focus-visible, [aria-pressed='true']) {
+      opacity: 1;
+    }
+  }
+
+  & .favorite {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    display: grid;
+    place-items: center start;
+    width: 0.8125rem;
+    height: 100%;
+    color: var(--color-muted-foreground);
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.15s ease-out;
+
+    & svg {
+      width: 0.6875rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.25;
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--color-accent);
+
+      & svg {
+        fill: currentColor;
+      }
+    }
+  }
+
   & .small {
     font-size: 0.6875rem;
     line-height: calc(0.875rem + var(--leading));

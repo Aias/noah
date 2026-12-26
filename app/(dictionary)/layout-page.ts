@@ -1,3 +1,4 @@
+import { FAVORITE_PATH } from './favorites';
 import { SHOWS_KEY } from './key-line';
 import {
   escapeHtml,
@@ -68,6 +69,20 @@ interface PlacedPicture {
   html: string;
   width: number;
   rows: number;
+}
+
+export function lastAtOrBefore(sorted: ReadonlyArray<number>, value: number): number {
+  const after = sorted.findIndex((item) => item > value);
+  return (after < 0 ? sorted.length : after) - 1;
+}
+
+/** The mark of a favorite, which stands in the indent before the headword. */
+function favoriteButton({ slugs, entries }: Chunk, word: number): string {
+  const slug = slugs[lastAtOrBefore(entries, word)];
+  return (
+    `<button type="button" class="favorite" value="${slug}" aria-label="Favorite ${slug.replace(/_/g, ' ')}">` +
+    `<svg viewBox="0 0 16 16"><path d="${FAVORITE_PATH}"/></svg></button>`
+  );
 }
 
 /** Divides a window into as many columns as fit. */
@@ -216,7 +231,7 @@ export function layOutPage(
       const [line, ...rest] = lines;
       lines = rest;
       const tall = height > lineHeight ? `line-height:calc(${height}rem + var(--leading));` : '';
-      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${small ? ' class="small"' : ''} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
+      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${small ? ' class="small"' : ''} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${starts ? favoriteButton(text, word) : ''}${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);
       ({ offset } = line.end);
       if (word === text.words.length) {
