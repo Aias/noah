@@ -86,12 +86,20 @@ The proofreaders also found that the rule had put a closing period outside a def
 
 **Ligature capitals.** Eleven confirmed capitals stood on shapes the rule could not draft: ten on words that begin with a ligature, which the record writes as an entity, and one on a word that markup divides, the "Pinus" in Pimaric's etymology. The rule now exchanges a ligature's case, and the divided word was drafted by hand. The changes are "Æons" under Aeon, the references "Ædile" under Edile, "Æruginous" under Eruginous, "Æsthetics" under Anaesthesia, "Œnanthylic" under Oenanthic and "Œstrus" under Oestrual, the four references under Esthetics, and the lower-case "ægilops" under Egilopical and "œnanthic" under Oil.
 
+**Places the strips missed.** For 563 of the 6,631 differences, the strip of the 1898 printing did not show the place, and the pass kept the record. A missing strip says nothing about the print, so each place was looked up again on the 1898 page. Two of them, under Archive and Cub, are corrected in the [ellipses ledger](dictionary-audit-ellipses.jsonl). The [ledger of the other 561](dictionary-audit-unconfirmed-punctuation.jsonl) corrects 310, 173 in punctuation and 137 in capitals:
+
+- Agents who had not seen the record read a new crop of each place. Others drafted the changes, and a third group proofread every draft and every place the drafters kept. The last 30 places, which the new crops also missed, were read by eye on crops cut from the headword.
+- Of the 250 that keep the record, 137 already read as the page because later batches had corrected them, 51 are in text a later editor rewrote, and 18 read as the record in the 1898 or 1913 printing. The others are the record's own conventions, misprints, or no difference once the markup is set aside.
+- Where the 1898 page words the passage differently or is damaged, the text search of the 1913 printing settles the place: Knife, Fustet and Dynamics take the printed mark, and Dopper and Crystalline stay. Joule's "(Physics.)" is held.
+- Eight slips beside these places are corrected from the same pages. Paragraph and Pilcrow show ¶ where the record had §, Calefy has its author, Alinement has "Fr[ench]", and Century's three "A. D." are small capitals and no longer link to the entries A and D.
+
 ## Cost
 
 | Step                                      | Tokens       | Model time |
 | ----------------------------------------- | ------------ | ---------- |
 | Readings of 6,631 strips of 1898 (Opus)   | 29.6 million | 6.5 hours  |
 | Hand drafting and proofreading, 56 agents | 10.4 million | 9.7 hours  |
+| Places the strips missed, 26 agents       | 2.7 million  | not summed |
 
 No page was read again. The integrating session's own usage was not measured.
 
