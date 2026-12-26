@@ -70,6 +70,13 @@ export interface ChunkSummary {
   file: string;
 }
 
+export interface DictionaryChunk extends ChunkSummary {
+  /** The file in `/text` with the synonyms of each headword. */
+  synonyms: string;
+  /** The same entries in the thesaurus. */
+  thesaurus: Pick<ChunkSummary, 'characters' | 'file'>;
+}
+
 /** Alphabetical order as printed: letters only, so "-able" stands beside "Able". */
 export function filingKey(word: string): string {
   return word
@@ -78,4 +85,10 @@ export function filingKey(word: string): string {
     .replace(/œ/g, 'oe')
     .normalize('NFD')
     .replace(/[^a-z0-9]/g, '');
+}
+
+/** The chunk that an entry stands in, or would if there were one. */
+export function chunkFor(key: string, index: ReadonlyArray<ChunkSummary>): number {
+  const after = index.findIndex(({ first }) => first > key);
+  return Math.max(0, (after < 0 ? index.length : after) - 1);
 }

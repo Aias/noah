@@ -51,13 +51,31 @@ function SearchButton({ onSearch }: { onSearch: () => void }) {
   );
 }
 
-interface FavoritesProps {
+interface Switches {
   /** Whether only the favorites are shown. */
   isFavorites: boolean;
+  /** Whether the thesaurus is shown instead of the dictionary. */
+  isThesaurus: boolean;
   onSwitchFavorites: () => void;
+  onSwitchThesaurus: () => void;
 }
 
-function FavoritesSwitch({ isFavorites, onSwitchFavorites }: FavoritesProps) {
+function ThesaurusSwitch({ isThesaurus, onSwitchThesaurus }: Switches) {
+  return (
+    <button
+      type="button"
+      aria-pressed={isThesaurus}
+      className="thesaurus-switch"
+      onClick={onSwitchThesaurus}
+    >
+      <Icon label="Thesaurus">
+        <path d="M2.5 6.25c1.8-2.2 3.7-2.2 5.5 0s3.7 2.2 5.5 0M2.5 10.75c1.8-2.2 3.7-2.2 5.5 0s3.7 2.2 5.5 0" />
+      </Icon>
+    </button>
+  );
+}
+
+function FavoritesSwitch({ isFavorites, onSwitchFavorites }: Switches) {
   const favorites = useSyncExternalStore(followFavorites, readFavorites, () => '');
   return (
     <button
@@ -127,8 +145,8 @@ export function Rail({
   pair,
   pairs,
   onSearch,
-  ...favorites
-}: FavoritesProps & {
+  ...switches
+}: Switches & {
   pair: string;
   pairs: ReadonlyArray<string>;
   onSearch: () => void;
@@ -171,7 +189,8 @@ export function Rail({
           ))}
         </ol>
       </Letters>
-      <FavoritesSwitch {...favorites} />
+      <ThesaurusSwitch {...switches} />
+      <FavoritesSwitch {...switches} />
       <ThemeSwitch />
     </nav>
   );
@@ -214,12 +233,13 @@ export function Edge({ pair }: { pair: string }) {
   );
 }
 
-export function Bar({ onSearch, ...favorites }: FavoritesProps & { onSearch: () => void }) {
+export function Bar({ onSearch, ...switches }: Switches & { onSearch: () => void }) {
   return (
     <nav aria-label="Dictionary" className="bar">
       <HomeLink />
       <SearchButton onSearch={onSearch} />
-      <FavoritesSwitch {...favorites} />
+      <ThesaurusSwitch {...switches} />
+      <FavoritesSwitch {...switches} />
       <ThemeSwitch />
     </nav>
   );

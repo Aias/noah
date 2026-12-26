@@ -1,9 +1,9 @@
-import { getText, getTextChunks } from '~/lib/db.server';
+import { getText, getTextFiles } from '~/lib/db.server';
 
 export const dynamic = 'force-static';
 
 export function generateStaticParams(): Array<{ file: string }> {
-  return getTextChunks().map(({ file }) => ({ file }));
+  return getTextFiles().map((file) => ({ file }));
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ file: string }> }) {

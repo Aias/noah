@@ -22,8 +22,12 @@
       font-weight: bold;
     }
 
-    &[aria-pressed='true'] path {
+    &[aria-pressed='true']:not(.thesaurus-switch) path {
       fill: currentColor;
+    }
+
+    &.thesaurus-switch[aria-pressed='true'] {
+      color: var(--color-accent);
     }
 
     &:disabled {

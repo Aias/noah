@@ -72,3 +72,28 @@ export interface SearchResult {
   slug: string;
   partOfSpeech: string | null;
 }
+
+/**
+ * Where a synonym comes from: the book's own list, the word's definition, the entry of the synonym,
+ * the dictionaries of Soule (1871) and Ordway (1913), or a likeness between the two definitions.
+ */
+export type SynonymSource = 'list' | 'definition' | 'entry' | 'soule' | 'ordway' | 'nearest';
+
+export interface Synonym {
+  word: string;
+  /** The entry of the synonym, if it has one. */
+  slug?: string;
+  sources: SynonymSource[];
+  /** The number of the sense that it stands for. */
+  sense?: string;
+  /** Says that the word is used this way only in some times or places, such as "Obs." */
+  label?: string;
+  later?: boolean;
+}
+
+export interface Synonyms {
+  synonyms: Synonym[];
+  opposites: Synonym[];
+  /** The words nearest in meaning to a word that has no synonym. */
+  related: Synonym[];
+}

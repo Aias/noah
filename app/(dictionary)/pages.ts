@@ -1,5 +1,5 @@
 import { favoriteKey, HEADWORD, readFavorites } from './favorites';
-import { ENTRY, filingKey, type ChunkSummary } from './format';
+import { chunkFor, ENTRY, filingKey, type ChunkSummary, type DictionaryChunk } from './format';
 import { keyLine, SHOWS_KEY } from './key-line';
 import {
   CAPTION_SIZE,
@@ -43,13 +43,16 @@ interface Edition {
   chunks: Array<Chunk | undefined>;
   /** Characters before each chunk, and in all of them. */
   charactersBefore: number[];
+  loading: Map<number, Promise<void>>;
+  /** The book that the reader's favorites were taken from. */
+  whole?: Edition;
 }
 
 function editionOf(index: ReadonlyArray<ChunkSummary>, chunks: Chunk[] = []): Edition {
   const charactersBefore = [0];
   for (const [i, { characters }] of index.entries())
     charactersBefore.push(charactersBefore[i] + characters);
-  return { index, chunks, charactersBefore };
+  return { index, chunks, charactersBefore, loading: new Map() };
 }
 
 interface Page {
@@ -84,12 +87,6 @@ function spotOf(line: Element): Spot {
   };
 }
 
-/** The chunk that an entry stands in, or would if there were one. */
-function chunkFor(key: string, { index }: Edition): number {
-  const after = index.findIndex(({ first }) => first > key);
-  return Math.max(0, (after < 0 ? index.length : after) - 1);
-}
-
 /**
  * Shows the dictionary as pages the size of the window. The word in the address starts a page, and
  * the others are laid out from there in both directions as the reader scrolls. The track that they
@@ -99,10 +96,10 @@ export class Pages {
   private typesetter: Typesetter;
   private height = 0;
   private grid: Grid = { columns: 0, columnWidth: 0, columnHeight: 0 };
-  private whole: Edition;
-  /** The whole dictionary, or the reader's favorites. */
+  private dictionary: Edition;
+  private thesaurus: Edition;
+  /** One of the two books, or the reader's favorites from it. */
   private edition: Edition;
-  private loading = new Map<number, Promise<void>>();
   /** Where each known page starts and the last one ends, from page number `lowest` on. */
   private starts: Cursor[] = [];
   private lowest = 0;
@@ -151,11 +148,12 @@ export class Pages {
 
   constructor(
     private scroller: HTMLElement,
-    index: ReadonlyArray<ChunkSummary>,
+    index: ReadonlyArray<DictionaryChunk>,
     /** Hears the word of the page in view, or one from about there until its text is known. */
-    private onMove: (word: string, isFavorites: boolean) => void
+    private onMove: (word: string, isFavorites: boolean, isThesaurus: boolean) => void
   ) {
-    this.whole = this.edition = editionOf(index);
+    this.edition = this.dictionary = editionOf(index);
+    this.thesaurus = editionOf(index.map((chunk) => ({ ...chunk, ...chunk.thesaurus })));
     const { fontFamily } = getComputedStyle(scroller);
     this.typesetter = new Typesetter(
       fontFamily,
@@ -197,13 +195,22 @@ export class Pages {
     this.track.remove();
   }
 
+  /** The book in view, or the one that the favorites in view were taken from. */
+  private get whole(): Edition {
+    return this.edition.whole ?? this.edition;
+  }
+
+  private report(word: string): void {
+    this.onMove(word, this.edition !== this.whole, this.whole === this.thesaurus);
+  }
+
   // ─── Text ──────────────────────────────────────────────
 
-  private load(chunk: number, { index, chunks }: Edition): Promise<void> {
+  private load(chunk: number, { index, chunks, loading }: Edition): Promise<void> {
     if (chunks[chunk]) return Promise.resolve();
-    const known = this.loading.get(chunk);
+    const known = loading.get(chunk);
     if (known) return known;
-    const loading = fetch(`/text/${index[chunk].file}`, { signal: this.stopped.signal })
+    const text = fetch(`/text/${index[chunk].file}`, { signal: this.stopped.signal })
       .then((response) => {
         // The files of an older version are gone once a newer one is published.
         if (response.status === 404) location.reload();
@@ -213,16 +220,16 @@ export class Pages {
       .then((text) => {
         chunks[chunk] = this.typesetter.read(text);
       })
-      .finally(() => this.loading.delete(chunk));
-    this.loading.set(chunk, loading);
-    return loading;
+      .finally(() => loading.delete(chunk));
+    loading.set(chunk, text);
+    return text;
   }
 
   /** Whether a chunk has loaded. If not, it is loaded next and the pages are drawn again. */
   private has(chunk: number): boolean {
-    const { index, chunks } = this.edition;
+    const { index, chunks, loading } = this.edition;
     if (chunks[chunk] || chunk < 0 || chunk === index.length) return true;
-    if (!this.loading.size) void this.load(chunk, this.edition).then(() => this.schedule());
+    if (!loading.size) void this.load(chunk, this.edition).then(() => this.schedule());
     return false;
   }
 
@@ -470,7 +477,7 @@ export class Pages {
   private draw(): void {
     if (!this.starts.length) return;
     if (this.drawn.get(this.current)?.complete && !this.scrolling) this.updateAddress();
-    else this.onMove(this.wordNear(this.current), this.edition !== this.whole);
+    else this.report(this.wordNear(this.current));
     const { current, drawn } = this;
     const isLost = this.isFar(current) && !this.land(current);
     const numbers = DRAWN.map((step) => current + step).filter((number) => this.exists(number));
@@ -551,7 +558,7 @@ export class Pages {
     if (decodeURIComponent(location.hash.slice(1)) !== slug)
       history.replaceState(history.state, '', slug ? `#${encodeURIComponent(slug)}` : '/');
     this.visited.set(this.entry, { edition: this.edition, start, place: this.place, opened });
-    this.onMove(slug, this.edition !== this.whole);
+    this.report(slug);
   }
 
   private entriesBetween(start: Cursor, end: Cursor): Cursor[] {
@@ -596,7 +603,7 @@ export class Pages {
     const { index, chunks } = edition;
     const spot = line && spotOf(line);
     const key = filingKey(slug);
-    const chunk = chunkFor(key, edition);
+    const chunk = chunkFor(key, index);
     await Promise.all([this.load(chunk, edition), spot && chunk && this.load(chunk - 1, edition)]);
     const text = chunks[chunk];
     if (!text) throw new Error(`Text ${chunk} did not load`);
@@ -648,6 +655,18 @@ export class Pages {
     if (entry === this.entry) this.show(page);
   }
 
+  /** Shows the thesaurus or the dictionary, open at the same word. */
+  showThesaurus(isShown: boolean): void {
+    this.opening = this.opening.then(async () => {
+      const { entry } = this;
+      const slug = this.wordAt(this.place);
+      this.leave();
+      const book = isShown ? this.thesaurus : this.dictionary;
+      const page = await this.find(slug, book).catch(() => undefined);
+      if (entry === this.entry) this.show(page);
+    });
+  }
+
   // ─── Favorites ─────────────────────────────────────────
 
   /** Makes the next word open among all entries, where a letter would open among the favorites. */
@@ -667,16 +686,17 @@ export class Pages {
     });
   }
 
-  /** Makes an edition of the favorites that the dictionary still has, with a chunk for each entry. */
+  /** Makes an edition of the favorites that the book in view has, with a chunk for each entry. */
   private async collectFavorites(): Promise<Page | undefined> {
+    const { whole } = this;
     const keys = new Set(readFavorites().split(' '));
     const numbers = new Set(
-      Array.from(keys, (key) => chunkFor(filingKey(key.split('/')[0]), this.whole))
+      Array.from(keys, (key) => chunkFor(filingKey(key.split('/')[0]), whole.index))
     );
-    await Promise.all(Array.from(numbers, (chunk) => this.load(chunk, this.whole)));
+    await Promise.all(Array.from(numbers, (chunk) => this.load(chunk, whole)));
     const entries = Array.from(numbers)
       .sort((a, b) => a - b)
-      .flatMap((chunk) => Array.from(this.whole.chunks[chunk]?.text.matchAll(ENTRY_TEXT) ?? []))
+      .flatMap((chunk) => Array.from(whole.chunks[chunk]?.text.matchAll(ENTRY_TEXT) ?? []))
       .map(([, slug, text]) => ({
         slug,
         // An empty line keeps the place of a headword that is not a favorite.
@@ -696,6 +716,6 @@ export class Pages {
       })),
       entries.map(({ text }) => this.typesetter.read(text))
     );
-    return { edition, start: FIRST, place: FIRST };
+    return { edition: { ...edition, whole }, start: FIRST, place: FIRST };
   }
 }
