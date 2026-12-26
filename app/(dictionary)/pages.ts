@@ -1,5 +1,12 @@
-import { favoriteKey, HEADWORD, readFavorites } from './favorites';
-import { chunkFor, ENTRY, filingKey, type ChunkSummary, type DictionaryChunk } from './format';
+import { HEADWORD, readBookmarks } from './bookmarks';
+import {
+  chunkFor,
+  ENTRY,
+  filingKey,
+  headwordId,
+  type ChunkSummary,
+  type DictionaryChunk,
+} from './format';
 import { keyLine, SHOWS_KEY } from './key-line';
 import {
   CAPTION_SIZE,
@@ -44,7 +51,7 @@ interface Edition {
   /** Characters before each chunk, and in all of them. */
   charactersBefore: number[];
   loading: Map<number, Promise<void>>;
-  /** The book that the reader's favorites were taken from. */
+  /** The book that the reader's bookmarks were taken from. */
   whole?: Edition;
 }
 
@@ -98,7 +105,7 @@ export class Pages {
   private grid: Grid = { columns: 0, columnWidth: 0, columnHeight: 0 };
   private dictionary: Edition;
   private thesaurus: Edition;
-  /** One of the two books, or the reader's favorites from it. */
+  /** One of the two books, or the reader's bookmarks from it. */
   private edition: Edition;
   /** Where each known page starts and the last one ends, from page number `lowest` on. */
   private starts: Cursor[] = [];
@@ -126,7 +133,7 @@ export class Pages {
   private opened?: Cursor;
   /** The page in view for each entry of the browser's history. */
   private visited = new Map<string, Page>();
-  /** The page that the favorites took the place of. */
+  /** The page that the bookmarks took the place of. */
   private covered?: Page;
   private entry = '';
   private visits = 0;
@@ -150,7 +157,7 @@ export class Pages {
     private scroller: HTMLElement,
     index: ReadonlyArray<DictionaryChunk>,
     /** Hears the word of the page in view, or one from about there until its text is known. */
-    private onMove: (word: string, isFavorites: boolean, isThesaurus: boolean) => void
+    private onMove: (word: string, isBookmarks: boolean, isThesaurus: boolean) => void
   ) {
     this.edition = this.dictionary = editionOf(index);
     this.thesaurus = editionOf(index.map((chunk) => ({ ...chunk, ...chunk.thesaurus })));
@@ -171,7 +178,7 @@ export class Pages {
     scroller.addEventListener('scrollend', () => this.scroll(false), { signal });
     scroller.addEventListener('pointermove', (event) => this.hover(event), { signal });
     addEventListener('click', ({ target }) => (this.clicked = lineOf(target)), { signal });
-    addEventListener('storage', () => this.markFavorites(), { signal });
+    addEventListener('storage', () => this.markBookmarks(), { signal });
     addEventListener('popstate', () => void (this.opening = this.open()), { signal });
     this.resizing = new ResizeObserver(() => {
       if (this.measure()) this.show();
@@ -195,7 +202,7 @@ export class Pages {
     this.track.remove();
   }
 
-  /** The book in view, or the one that the favorites in view were taken from. */
+  /** The book in view, or the one that the bookmarks in view were taken from. */
   private get whole(): Edition {
     return this.edition.whole ?? this.edition;
   }
@@ -509,7 +516,7 @@ export class Pages {
     if (page) {
       page.element.innerHTML = html;
       page.complete = true;
-      this.markFavorites();
+      this.markBookmarks();
       if (this.opened)
         page.element
           .querySelector(`[data-start="${this.opened.chunk}-${this.opened.word}"]${HEADWORD}`)
@@ -525,10 +532,10 @@ export class Pages {
     return index[lastAtOrBefore(charactersBefore, this.guess(number))].headword;
   }
 
-  private markFavorites(): void {
-    const keys = new Set(readFavorites().split(' '));
-    for (const button of this.track.querySelectorAll<HTMLButtonElement>('.favorite'))
-      button.setAttribute('aria-pressed', `${keys.has(button.value)}`);
+  private markBookmarks(): void {
+    const ids = new Set(readBookmarks().split(' '));
+    for (const button of this.track.querySelectorAll<HTMLButtonElement>('.bookmark'))
+      button.setAttribute('aria-pressed', `${ids.has(button.value)}`);
   }
 
   /** Draws a page whose text is not known yet, with a word from about that place. */
@@ -667,31 +674,31 @@ export class Pages {
     });
   }
 
-  // ─── Favorites ─────────────────────────────────────────
+  // ─── Bookmarks ─────────────────────────────────────────
 
-  /** Makes the next word open among all entries, where a letter would open among the favorites. */
+  /** Makes the next word open among all entries, where a letter would open among the bookmarks. */
   search(): void {
     this.searched = true;
   }
 
-  /** Shows only the reader's favorites, or the page that they took the place of. */
-  showFavorites(isShown: boolean): void {
+  /** Shows only the reader's bookmarks, or the page that they took the place of. */
+  showBookmarks(isShown: boolean): void {
     this.opening = this.opening.then(async () => {
       const { entry } = this;
       this.leave();
-      const page = isShown ? await this.collectFavorites().catch(() => undefined) : this.covered;
+      const page = isShown ? await this.collectBookmarks().catch(() => undefined) : this.covered;
       if (entry !== this.entry) return;
       if (isShown) this.covered = this.visited.get(entry);
       this.show(page);
     });
   }
 
-  /** Makes an edition of the favorites that the book in view has, with a chunk for each entry. */
-  private async collectFavorites(): Promise<Page | undefined> {
+  /** Makes an edition of the bookmarks that the book in view has, with a chunk for each entry. */
+  private async collectBookmarks(): Promise<Page | undefined> {
     const { whole } = this;
-    const keys = new Set(readFavorites().split(' '));
+    const ids = new Set(readBookmarks().split(' '));
     const numbers = new Set(
-      Array.from(keys, (key) => chunkFor(filingKey(key.split('/')[0]), whole.index))
+      Array.from(ids, (id) => chunkFor(filingKey(id.split('/')[0]), whole.index))
     );
     await Promise.all(Array.from(numbers, (chunk) => this.load(chunk, whole)));
     const entries = Array.from(numbers)
@@ -699,10 +706,10 @@ export class Pages {
       .flatMap((chunk) => Array.from(whole.chunks[chunk]?.text.matchAll(ENTRY_TEXT) ?? []))
       .map(([, slug, text]) => ({
         slug,
-        // An empty line keeps the place of a headword that is not a favorite.
+        // An empty line keeps the place of a headword that is not a bookmark.
         lines: text
           .split('\n')
-          .map((line, place) => (keys.has(favoriteKey(slug, place)) ? line : '')),
+          .map((line, place) => (ids.has(headwordId(slug, place)) ? line : '')),
       }))
       .filter(({ lines }) => lines.some(Boolean))
       .map(({ slug, lines }) => ({ slug, text: ENTRY + slug + ENTRY + lines.join('\n') }));

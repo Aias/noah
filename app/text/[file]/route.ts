@@ -3,7 +3,7 @@ import { getText, getTextFiles } from '~/lib/db.server';
 export const dynamic = 'force-static';
 
 export function generateStaticParams(): Array<{ file: string }> {
-  return getTextFiles().map((file) => ({ file }));
+  return getTextFiles();
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ file: string }> }) {

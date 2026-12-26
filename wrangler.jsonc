@@ -1,11 +1,25 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "noah",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-25",
+  "compatibility_flags": ["global_fetch_strictly_public"],
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/mcp", "/.well-known/*"],
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "noah",
+      "database_id": "be639171-9e8f-498d-a78d-96eb24c243b3",
+    },
+  ],
+  "vars": { "ORIGIN": "https://noah.barnsworthburning.net" },
+  "secrets": { "required": ["BETTER_AUTH_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"] },
   "routes": [{ "pattern": "noah.barnsworthburning.net", "custom_domain": true }],
   "preview_urls": true,
-  "previews": {},
+  "previews": { "vars": { "ORIGIN": "https://noah.barnsworthburning.net" } },
 }

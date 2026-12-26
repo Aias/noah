@@ -22,7 +22,8 @@
       font-weight: bold;
     }
 
-    &[aria-pressed='true']:not(.thesaurus-switch) path {
+    &[aria-pressed='true']:not(.thesaurus-switch) path,
+    &[data-signed-in] :is(circle, path) {
       fill: currentColor;
     }
 

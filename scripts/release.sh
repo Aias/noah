@@ -11,6 +11,7 @@ if gh release view "$version" > /dev/null 2>&1; then
   echo "Release $version already exists. Delete it to build it again." >&2
   exit 1
 fi
+bun run build:db
 bun run lint:check
 bun run type-check
 bun run format:check

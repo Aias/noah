@@ -1,9 +1,10 @@
 import './dictionary.css';
 import './rail.css';
 import './title-page.css';
-import { getPairs, getTextChunks } from '~/lib/db.server';
+import chunks from '~/data/chunks.json';
+import { getPairs } from '~/lib/db.server';
 import { Dictionary } from './dictionary';
 
 export default function DictionaryPage() {
-  return <Dictionary chunks={getTextChunks()} pairs={getPairs()} />;
+  return <Dictionary chunks={chunks} pairs={getPairs()} />;
 }

@@ -1,4 +1,5 @@
 import { porterStem } from './stemmer';
+import type { SearchResult } from './types';
 
 export function normalizeLookup(value: string): string {
   return value
@@ -54,8 +55,11 @@ export function rankHeadwords(
     .map(({ headword }) => headword);
 }
 
+/** The most entries that a search finds. */
+const LONGEST_LIST = 20;
+
 /** Names that a word in the text may stand under: itself, then its stem, so that plurals and tenses find their headword. */
-export function closestNames(word: string): string[] {
+function closestNames(word: string): string[] {
   const name = normalizeLookup(word);
   const stem = porterStem(name);
   const stems = [
@@ -70,4 +74,34 @@ export function closestNames(word: string): string[] {
       .replace(/\u0308/g, '')
       .normalize('NFC'),
   ]);
+}
+
+/** Finds entries by the names in the list that `scripts/word-list.ts` writes. */
+export class WordList {
+  private headwords: string[] = [];
+  /** The entry for each name. */
+  readonly entries = new Map<string, SearchResult>();
+
+  constructor(list: string) {
+    for (const line of list.split('\n')) {
+      const [key, slug, partsOfSpeech, ...names] = line.split('\t');
+      const entry = { key, slug, partsOfSpeech: partsOfSpeech.split('|') };
+      const headword = normalizeLookup(key);
+      this.headwords.push(headword);
+      for (const name of [headword, ...names]) this.entries.set(name, entry);
+    }
+  }
+
+  /** Ranks the entries that a reader may be typing. */
+  search(text: string): SearchResult[] {
+    return rankHeadwords(normalizeLookup(text), this.headwords, LONGEST_LIST).flatMap(
+      (name) => this.entries.get(name) ?? []
+    );
+  }
+
+  /** Finds the one entry for a word in the text. */
+  lookUp(text: string): SearchResult | undefined {
+    const name = closestNames(text).find((name) => this.entries.has(name));
+    return name === undefined ? undefined : this.entries.get(name);
+  }
 }

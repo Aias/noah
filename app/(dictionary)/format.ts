@@ -77,6 +77,11 @@ export interface DictionaryChunk extends ChunkSummary {
   thesaurus: Pick<ChunkSummary, 'characters' | 'file'>;
 }
 
+/** Identifies a headword by its place in the entry: `dissemble`, then `dissemble/2`. */
+export function headwordId(slug: string, place: number): string {
+  return place ? `${slug}/${place + 1}` : slug;
+}
+
 /** Alphabetical order as printed: letters only, so "-able" stands beside "Able". */
 export function filingKey(word: string): string {
   return word

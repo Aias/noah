@@ -1,5 +1,5 @@
 import type { SearchResult } from '~/lib/types';
-import { HEADWORD } from './favorites';
+import { HEADWORD } from './bookmarks';
 import type { Question } from './words.worker';
 
 // ─── Search and lookup ───────────────────────────────────

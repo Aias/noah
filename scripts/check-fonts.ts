@@ -14,7 +14,7 @@ const read = (text: string) =>
 read(readFileSync(GUIDE_FILE, 'utf8'));
 for (const { text } of db
   .query<{ text: string }, []>(
-    'SELECT data AS text FROM entries UNION ALL SELECT synonyms FROM text_chunks'
+    'SELECT data AS text FROM entries UNION ALL SELECT text FROM text_files WHERE file IN (SELECT synonyms FROM text_chunks)'
   )
   .iterate())
   read(text);

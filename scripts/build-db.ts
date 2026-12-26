@@ -32,11 +32,12 @@ import { entryQuotations } from './quotation-authors';
 import { slugify } from './slug';
 import { getHtml, getOuterHtml, getText, hasClass, isBr, isElement, isTag } from './source-dom';
 import { loadPreprocessedDocument } from './source-preprocessing';
-import { writeTextChunks } from './text-chunks';
+import { chunkList, writeTextChunks } from './text-chunks';
 import { wordList } from './word-list';
 
 const UNFINISHED_FILE = `${DATABASE_FILE}.unfinished`;
-const WORD_LIST_FILE = join(import.meta.dir, '..', 'app', 'data', 'words.txt');
+/** What the website and its API read beside the text. */
+const LISTS = join(import.meta.dir, '..', 'app', 'data');
 const PROGRESS_EVERY = 10000;
 /** The rows of the table in § 277 of the guide to pronunciation, by the entries that they are for. */
 const SYNOPSIS_ROWS = new Map(
@@ -814,8 +815,9 @@ async function main(options: BuildOptions): Promise<void> {
     writeDatabase(data, keys, fingerprint);
   }
   const db = new Database(DATABASE_FILE, { readonly: true });
-  mkdirSync(dirname(WORD_LIST_FILE), { recursive: true });
-  writeFileSync(WORD_LIST_FILE, wordList(db));
+  mkdirSync(LISTS, { recursive: true });
+  writeFileSync(join(LISTS, 'words.txt'), wordList(db));
+  writeFileSync(join(LISTS, 'chunks.json'), JSON.stringify(chunkList(db)));
   db.close();
 }
 

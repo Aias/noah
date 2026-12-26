@@ -340,3 +340,5 @@ for style in ('Regular', 'Italic', 'BoldItalic'):
 save_complete(besley, 'Besley-ExtraBold')
 semibold = instantiateVariableFont(TTFont(io.BytesIO(variable)), {'wght': 600})
 save(semibold, 'Besley-SemiBold-Capitals', range(ord('A'), ord('Z') + 1))
+franklin = TTFont(io.BytesIO(fetch(GOOGLE_FONTS + 'librefranklin/LibreFranklin%5Bwght%5D.ttf')))
+save(instantiateVariableFont(franklin, {'wght': (400, 600)}), 'LibreFranklin', INTERFACE)

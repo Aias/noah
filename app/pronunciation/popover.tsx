@@ -11,7 +11,7 @@ function readPart({ hash }: HTMLAnchorElement): Promise<string> {
   const id = hash.slice(1);
   const known = parts.get(id);
   if (known) return known;
-  const part = fetch(`/api/pronunciation/${id}`).then((response) => {
+  const part = fetch(`/pronunciation/${id}`).then((response) => {
     if (!response.ok) throw new Error(`Section ${id} did not load`);
     return response.text();
   });
@@ -41,7 +41,7 @@ export function GuidePopover() {
       ref={popover}
       popover="auto"
       aria-label="Guide to Pronunciation"
-      className="hover-popover guide"
+      className="hover-popover guide panel"
     />
   );
 }
