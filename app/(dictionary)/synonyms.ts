@@ -12,7 +12,9 @@ const KINDS = ['sense', 'label', 'source'];
 
 function groupOf({ sources, sense = '', label }: Synonym): Omit<Group, 'words'> {
   if (sources.some((source) => ['list', 'definition', 'entry'].includes(source)))
-    return label ? { name: label, kind: 'label' } : { name: sense && `${sense}.`, kind: 'sense' };
+    return label
+      ? { name: label, kind: 'label' }
+      : { name: sense.replace(/\d$/, '$&.'), kind: 'sense' };
   if (sources.includes('soule')) return { name: 'Soule', kind: 'source' };
   if (sources.includes('ordway')) return { name: 'Ordway', kind: 'source' };
   return { name: 'Nearest', kind: 'source' };
@@ -31,7 +33,7 @@ export function groupSynonyms({ synonyms, related, opposites }: Synonyms): Group
     ...Array.from(groups.values()).sort(
       (a, b) =>
         KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) ||
-        (a.kind === 'sense' ? (parseInt(a.name) || 0) - (parseInt(b.name) || 0) : 0)
+        (a.kind === 'sense' ? a.name.localeCompare(b.name, 'en', { numeric: true }) : 0)
     ),
     { name: 'Cf.', kind: 'source', words: related } satisfies Group,
     { name: 'Ant.', kind: 'opposites', words: opposites } satisfies Group,
@@ -54,6 +56,9 @@ export function wordsHtml(words: ReadonlyArray<Synonym>): string {
 
 export function synonymsHtml(synonyms: Synonyms): string {
   return groupSynonyms(synonyms)
-    .map(({ name, kind, words }) => `<p class="${kind}"><b>${name}</b>${wordsHtml(words)}</p>`)
+    .map(({ name, kind, words }, i) => {
+      const start = !i && (kind === 'sense' || kind === 'label') ? '<abbr>Syn.</abbr>' : '';
+      return `<p class="${kind}">${start}${name && `<b>${name}</b>`}${wordsHtml(words)}</p>`;
+    })
     .join('');
 }

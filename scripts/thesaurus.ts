@@ -158,7 +158,11 @@ function* statements(
       yield* statements(block.content, isWord, sense ?? block.number.replace(/\.$/, ''));
     else if (block.kind === 'section') yield* statements(block.content, isWord, sense);
     else if (block.kind === 'synonyms')
-      yield { items: listItems(block.html), source: 'list', sense: block.ownerSense ?? sense };
+      yield {
+        items: listItems(block.html),
+        source: 'list',
+        sense: block.ownerSense?.replace(/\.$/, '') ?? sense,
+      };
     else if (block.kind === 'usage') yield { items: comparedItems(block.html), source: 'list' };
     else if (block.kind === 'definition') {
       const label = blocks
