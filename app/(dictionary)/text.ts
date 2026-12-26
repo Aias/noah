@@ -43,12 +43,14 @@ export const PICTURE_SCALE = 0.75 / 16;
 export const SMALL_SCALE = 0.6875 / 0.8125;
 /** Ems that a corner mark takes, with the space around it. */
 const CORNER_WIDTH = 0.34;
-/** Stands before a foreign word. */
+/** Stands before a foreign word in the book and in the text, and is drawn small and raised after it. */
 const FOREIGN = '‖';
-/** Ems between that mark and the word. */
-const FOREIGN_GAP = 0.08;
-/** Rems that a corner before a headword stands outside the column. */
-const CORNER_HANG = 0.3125;
+const FOREIGN_SCALE = 0.72;
+/** Ems between the word and that mark. */
+const FOREIGN_GAP = 0.09;
+/** Ems between them where the word ends in a stress mark, which looks like the mark. */
+const FOREIGN_GAP_AFTER_STRESS = 0.22;
+const ENDS_IN_STRESS = /[′ˊ]$/;
 /** The least ems between a text and its author. */
 const AUTHOR_GAP = 0.75;
 /** The most ems between two columns of a table. */
@@ -352,28 +354,17 @@ export class Typesetter {
     };
   }
 
-  /** The mark of a foreign word, which hangs outside the text with the space after it. */
-  private foreignMark(style: number): Word {
-    const width = this.measure(FOREIGN, style) + FOREIGN_GAP * this.size;
+  /** The mark of a foreign word, with the space between them. */
+  private foreignMark({ text, style }: Word): Word {
+    const gap = this.size * (ENDS_IN_STRESS.test(text) ? FOREIGN_GAP_AFTER_STRESS : FOREIGN_GAP);
     return {
       text: FOREIGN,
       style,
-      width,
-      hangingAtStart: width,
+      width: gap + this.measure(FOREIGN, style) * FOREIGN_SCALE,
+      hangingAtStart: 0,
       hangingAtEnd: 0,
       divisions: [],
-      html: `<span class="foreign"><span${attributes[style]}>${FOREIGN}</span></span>`,
-    };
-  }
-
-  /** A mark before a headword, which takes no room, so that all headwords start at the indent. */
-  private leadingMark(mark: Word): Word {
-    const reach = mark.text === FOREIGN ? mark.width : this.indent + CORNER_HANG;
-    return {
-      ...mark,
-      width: 0,
-      hangingAtStart: 0,
-      html: `<span class="inline-block" style="width:${reach}rem;margin-left:-${reach}rem">${mark.html}</span>`,
+      html: `<span class="foreign" style="margin-left:${gap}rem;font-size:${FOREIGN_SCALE}em"><span${attributes[style]}>${FOREIGN}</span></span>`,
     };
   }
 
@@ -413,6 +404,8 @@ export class Typesetter {
     let author = -1;
     let inAuthor = false;
     let inCompounds = false;
+    /** Whether the name being read is foreign. A change of style or another mark ends it. */
+    let isForeign = false;
     const start = (next: Kind) => {
       closeAuthor();
       before = 'paragraph';
@@ -423,12 +416,7 @@ export class Typesetter {
         paragraphStart = words.length;
         paragraphs.set(paragraphStart, paragraph.kind);
       }
-      const isLeading =
-        [ADDED, FOREIGN].includes(word.text) &&
-        paragraph.kind === 'entry' &&
-        this.indent > 0 &&
-        words.slice(paragraphStart).every(({ html }) => html);
-      words.push(isLeading ? this.leadingMark(word) : word);
+      words.push(word);
       befores.push(before);
     };
     /** Leaves the author at the edge only if nothing follows, and keeps the name on one line. */
@@ -452,6 +440,11 @@ export class Typesetter {
       /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE1FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|\uF00E|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF00E]+/gu
     )) {
       const first = part[0];
+      if (isForeign && /[\n\uE000-\uF00E]/.test(first)) {
+        before = 'nothing';
+        put(this.foreignMark(words[words.length - 1]));
+        isForeign = false;
+      }
       if (first === TIE) before = 'tie';
       else if (first === ' ')
         before = before === 'tie' || before === 'paragraph' ? before : 'space';
@@ -516,12 +509,16 @@ export class Typesetter {
           before = 'nothing';
           continue;
         }
-        const set = style | (inAuthor ? SMALL | ITALIC : small);
-        if (first === SIGN || part === FOREIGN) {
-          put(first === SIGN ? this.sign(part.slice(1, -1)) : this.foreignMark(set));
+        if (part === FOREIGN) {
+          isForeign = true;
+          continue;
+        }
+        if (first === SIGN) {
+          put(this.sign(part.slice(1, -1)));
           before = 'nothing';
           continue;
         }
+        const set = style | (inAuthor ? SMALL | ITALIC : small);
         for (const segment of part.split(AFTER_HYPHEN)) {
           if (slug) links.set(words.length, slug);
           put(this.word(segment, set));

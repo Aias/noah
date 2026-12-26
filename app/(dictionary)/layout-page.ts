@@ -17,7 +17,7 @@ import {
 export const FONT_SIZE = 0.8125;
 export const CAPTION_SIZE = 0.6875;
 /** Space before each headword, as in the printed book. */
-export const INDENT = 0.9375;
+export const INDENT = 0.6875;
 /** Space above each headword. */
 const ENTRY_GAP = 0.25;
 const LINE_HEIGHT = 1;
@@ -81,7 +81,7 @@ function favoriteButton({ slugs, entries }: Chunk, word: number): string {
   const slug = slugs[lastAtOrBefore(entries, word)];
   return (
     `<button type="button" class="favorite" value="${slug}" aria-label="Favorite ${slug.replace(/_/g, ' ')}">` +
-    `<svg viewBox="3.625 0 8.75 16"><path d="${FAVORITE_PATH}"/></svg></button>`
+    `<svg viewBox="3.625 1.875 8.75 12.9"><path d="${FAVORITE_PATH}"/></svg></button>`
   );
 }
 

@@ -87,6 +87,11 @@
   }
 
   & [data-start] {
+    /* Outside the column, so that the bookmark has the indent to itself. */
+    & > .favorite + .added {
+      left: calc(0.34em - var(--indent) - 0.3125rem);
+    }
+
     & > :nth-child(1 of .font-bold) {
       cursor: pointer;
     }
@@ -100,17 +105,23 @@
   & .favorite {
     position: absolute;
     left: 0;
-    display: grid;
-    place-items: center start;
-    width: 0.9375rem;
+    width: var(--indent);
     height: 1lh;
+    text-align: start;
     color: var(--color-muted-foreground);
     opacity: 0;
     cursor: pointer;
     transition: opacity 0.15s ease-out;
 
+    /* As tall as the capitals of the headword, and on the same baseline. Browsers move text to
+       whole pixels, and a whole height moves the bookmark with it. */
     & svg {
-      height: 0.6875rem;
+      display: inline;
+      overflow: visible;
+      height: round(1cap, 1px);
+      vertical-align: baseline;
+      font-weight: 700;
+      font-size: 0.88em;
       fill: none;
       stroke: currentColor;
       stroke-width: 1.25;
@@ -135,7 +146,8 @@
   }
 
   & .foreign {
-    margin-right: 0.08em;
+    position: relative;
+    top: -0.32em;
   }
 
   & :is(.added, .added-end) {

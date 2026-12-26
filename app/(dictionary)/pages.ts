@@ -528,7 +528,7 @@ export class Pages {
   private drawBlank(number: number): void {
     const { columns, columnWidth } = this.grid;
     const element = document.createElement('section');
-    element.style.cssText = `top:${number * this.height}px;--columns:${columns};--column-width:${columnWidth}rem`;
+    element.style.cssText = `top:${number * this.height}px;--columns:${columns};--column-width:${columnWidth}rem;--indent:${INDENT}rem`;
     element.innerHTML = this.head([this.wordNear(number)]);
     this.track.append(element);
     this.drawn.set(number, { element, complete: false });
