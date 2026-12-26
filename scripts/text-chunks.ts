@@ -28,6 +28,7 @@ import {
   SYLLABLE,
   SYNONYMS,
   TIE,
+  tieDots,
   VERSE,
 } from '../app/(dictionary)/format';
 import { escapeHtml } from '../app/(dictionary)/text';
@@ -343,9 +344,8 @@ export function entryText(entry: DictionaryEntry): string {
     ENTRY +
     entry.slug +
     ENTRY +
-    text.text
+    tieDots(text.text)
       .replace(/☞ /g, `☞${TIE}`)
-      .replace(/\. (?=\.)/g, `.${TIE}`)
       .replace(/ (?=[\uE000-\uF000]* )/g, '')
       .replace(/ (?=[\uE000-\uE1FF\uF00B\uF00C]*[,;][\uE000-\uE1FF]* )/g, '')
   );
