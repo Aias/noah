@@ -1,4 +1,5 @@
 import type { SearchResult } from '~/lib/types';
+import { HEADWORD } from './favorites';
 import type { Question } from './words.worker';
 
 // ─── Search and lookup ───────────────────────────────────
@@ -51,8 +52,8 @@ function getNearestWord(x: number, y: number): WordAtPoint | null {
   const textNode = pos.offsetNode;
   const offset = pos.offset;
 
-  // Skip text inside existing links
-  if (textNode.parentElement?.closest('a')) return null;
+  // Skip text inside existing links, and headwords, which a click marks instead
+  if (textNode.parentElement?.closest(`a, ${HEADWORD}`)) return null;
 
   const text = textNode.textContent ?? '';
 

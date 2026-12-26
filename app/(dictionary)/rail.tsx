@@ -1,4 +1,12 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type PointerEvent,
+  type ReactNode,
+} from 'react';
+import { FAVORITE_PATH, followFavorites, readFavorites } from './favorites';
 
 interface IconProps {
   label: string;
@@ -38,6 +46,28 @@ function SearchButton({ onSearch }: { onSearch: () => void }) {
       <Icon label="Look up a word">
         <circle cx="7" cy="7" r="4.25" />
         <path d="m10.25 10.25 3.25 3.25" />
+      </Icon>
+    </button>
+  );
+}
+
+interface FavoritesProps {
+  /** Whether only the favorites are shown. */
+  isFavorites: boolean;
+  onSwitchFavorites: () => void;
+}
+
+function FavoritesSwitch({ isFavorites, onSwitchFavorites }: FavoritesProps) {
+  const favorites = useSyncExternalStore(followFavorites, readFavorites, () => '');
+  return (
+    <button
+      type="button"
+      aria-pressed={isFavorites}
+      disabled={!favorites && !isFavorites}
+      onClick={onSwitchFavorites}
+    >
+      <Icon label="Favorites">
+        <path d={FAVORITE_PATH} />
       </Icon>
     </button>
   );
@@ -97,7 +127,8 @@ export function Rail({
   pair,
   pairs,
   onSearch,
-}: {
+  ...favorites
+}: FavoritesProps & {
   pair: string;
   pairs: ReadonlyArray<string>;
   onSearch: () => void;
@@ -140,6 +171,7 @@ export function Rail({
           ))}
         </ol>
       </Letters>
+      <FavoritesSwitch {...favorites} />
       <ThemeSwitch />
     </nav>
   );
@@ -182,11 +214,12 @@ export function Edge({ pair }: { pair: string }) {
   );
 }
 
-export function Bar({ onSearch }: { onSearch: () => void }) {
+export function Bar({ onSearch, ...favorites }: FavoritesProps & { onSearch: () => void }) {
   return (
     <nav aria-label="Dictionary" className="bar">
       <HomeLink />
       <SearchButton onSearch={onSearch} />
+      <FavoritesSwitch {...favorites} />
       <ThemeSwitch />
     </nav>
   );

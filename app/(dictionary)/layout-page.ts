@@ -1,3 +1,4 @@
+import { FAVORITE_PATH } from './favorites';
 import { SHOWS_KEY } from './key-line';
 import {
   escapeHtml,
@@ -16,7 +17,7 @@ import {
 export const FONT_SIZE = 0.8125;
 export const CAPTION_SIZE = 0.6875;
 /** Space before each headword, as in the printed book. */
-export const INDENT = 0.8125;
+export const INDENT = 0.9375;
 /** Space above each headword. */
 const ENTRY_GAP = 0.25;
 const LINE_HEIGHT = 1;
@@ -68,6 +69,20 @@ interface PlacedPicture {
   html: string;
   width: number;
   rows: number;
+}
+
+export function lastAtOrBefore(sorted: ReadonlyArray<number>, value: number): number {
+  const after = sorted.findIndex((item) => item > value);
+  return (after < 0 ? sorted.length : after) - 1;
+}
+
+/** The bookmark of a favorite, which stands in the indent before the headword. */
+function favoriteButton({ slugs, entries }: Chunk, word: number): string {
+  const slug = slugs[lastAtOrBefore(entries, word)];
+  return (
+    `<button type="button" class="favorite" value="${slug}" aria-label="Favorite ${slug.replace(/_/g, ' ')}">` +
+    `<svg viewBox="3.625 0 8.75 16"><path d="${FAVORITE_PATH}"/></svg></button>`
+  );
 }
 
 /** Divides a window into as many columns as fit. */
@@ -216,7 +231,7 @@ export function layOutPage(
       const [line, ...rest] = lines;
       lines = rest;
       const tall = height > lineHeight ? `line-height:calc(${height}rem + var(--leading));` : '';
-      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${small ? ' class="small"' : ''} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${typesetter.html(text, line)}</div>`;
+      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${small ? ' class="small"' : ''} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${starts ? favoriteButton(text, word) : ''}${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);
       ({ offset } = line.end);
       if (word === text.words.length) {

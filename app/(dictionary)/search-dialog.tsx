@@ -10,7 +10,7 @@ import type { SearchResult } from '~/lib/types';
 import { searchWords } from './words';
 
 /** A search field over the page. */
-export function SearchDialog({ onClose }: { onClose: () => void }) {
+export function SearchDialog({ onOpen, onClose }: { onOpen: () => void; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLUListElement>(null);
   /** The results for what was typed last, so that a quick Enter opens the right entry. */
@@ -22,6 +22,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
 
   function open(slug: string) {
     dialog.current?.close();
+    onOpen();
     location.assign(`#${encodeURIComponent(slug)}`);
   }
 
