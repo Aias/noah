@@ -345,6 +345,7 @@ th {
 .added::before,
 .added-end::after {
   display: inline-block;
+  box-sizing: border-box;
   width: 0.2em;
   height: 0.28em;
   border: 0 solid color-mix(in srgb, CanvasText 40%, transparent);
@@ -352,19 +353,25 @@ th {
 }
 
 .added::before {
-  margin: -0.5em 0.1em 0 0.04em;
+  margin: -0.5em 0.02em 0 -0.22em;
   border-width: 1px 0 0 1px;
   vertical-align: 0.5em;
 }
 
+.added.over::before {
+  margin-inline: 0.02em -0.22em;
+}
+
 .added-end::after {
-  margin: 0 0.04em 0 0.1em;
+  margin: 0 -0.2em 0 0;
   border-width: 0 1px 1px 0;
   vertical-align: -0.2em;
 }
 
-:is(.headword, .number) .added {
-  margin-left: -0.34em;
+.added-end.under::after {
+  height: 0.2em;
+  margin-inline: -0.2em 0;
+  vertical-align: -0.27em;
 }
 
 :is(.pronunciation, .guide) a {

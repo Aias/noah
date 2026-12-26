@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import type { AnyNode, Text } from 'domhandler';
-import { LONGEST_AUTHOR, tieDots } from '../app/(dictionary)/format';
+import { LONGEST_AUTHOR, tieDots, TOUCHES_PUNCTUATION } from '../app/(dictionary)/format';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
 import { guideHtml, partHtml, readGuide } from '../app/lib/pronunciation-guide';
@@ -77,10 +77,16 @@ function markAdditions($: cheerio.CheerioAPI, texts: ReadonlyArray<Text>): void 
     const words = node.data.split(/(\s+)/);
     const first = words[0] ? 0 : 2;
     const last = words.length - (words.at(-1) ? 1 : 3);
+    const rest = words.slice(last + 1).join('') + (texts[index + 1]?.data ?? '');
     $(node).replaceWith(
       words
         .map((word, at) => {
-          const corners = [starts && at === first && 'added', ends && at === last && 'added-end'];
+          const corners = [
+            starts && at === first && (TOUCHES_PUNCTUATION.test(word) ? 'added over' : 'added'),
+            ends &&
+              at === last &&
+              (TOUCHES_PUNCTUATION.test(rest) ? 'added-end under' : 'added-end'),
+          ];
           const names = corners.filter(Boolean).join(' ');
           return names ? `<span class="${names}">${escapeHtml(word)}</span>` : escapeHtml(word);
         })
