@@ -375,7 +375,7 @@ function thesaurusText(
       for (const [i, { name, kind, words }] of groupSynonyms(synonyms).entries()) {
         if (kind === 'source' || kind === 'opposites') {
           if (i) text.mark(SYNONYMS);
-          text.add(name, BOLD);
+          text.add(name, SMALL_CAPS | MUTED);
           text.add(' — ', 0);
         } else if (name) {
           text.add(name, SMALL | (kind === 'label' ? ITALIC : BOLD));
