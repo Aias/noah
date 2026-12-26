@@ -1,4 +1,5 @@
 import { Database } from 'bun:sqlite';
+import { favoriteKey } from '../app/(dictionary)/favorites';
 import {
   ADDED,
   ADDED_END,
@@ -31,12 +32,14 @@ import {
   tieDots,
   VERSE,
 } from '../app/(dictionary)/format';
+import { groupSynonyms, wordsHtml } from '../app/(dictionary)/synonyms';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
-import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
+import type { DictionaryEntry, HeaderPart, LexicalBlock, Synonyms } from '../app/lib/types';
 import { DATABASE_FILE } from './dictionary-source';
 import { abbreviateSpeech, italicizeLetters, markLanguages } from './notation';
 import { Syllables } from './syllables';
+import { buildThesaurus } from './thesaurus';
 
 const CHUNK_CHARACTERS = 64_000;
 /** Marks text added after 1913, beside the bits of its style. */
@@ -175,7 +178,7 @@ class EntryText {
           isSpeech: isSpeech || classes.includes('pos'),
           spanned: Number(attributes.match(/colspan="(\d+)"/)?.[1] ?? 1) - 1,
         });
-        const href = attributes.match(/href="(?:\/entry\/([^"#]*)|(\/pronunciation#[^"]*))/);
+        const href = attributes.match(/href="(?:(?:\/entry\/|#)([^"#]*)|(\/pronunciation#[^"]*))/);
         if (href) this.text += LINK + decodeURIComponent(href[1] ?? href[2]) + LINK;
       }
     }
@@ -351,6 +354,38 @@ export function entryText(entry: DictionaryEntry): string {
   );
 }
 
+/** The synonyms of an entry, one line for each homograph, or nothing if none has any. */
+function thesaurusText(
+  { slug, later, homographs }: DictionaryEntry,
+  thesaurus: ReadonlyMap<string, Synonyms>
+): string {
+  if (!homographs.some((_, place) => thesaurus.has(favoriteKey(slug, place)))) return '';
+  const text = new EntryText(later ? LATER : 0);
+  for (const [place, { header }] of homographs.entries()) {
+    const synonyms = thesaurus.get(favoriteKey(slug, place));
+    if (synonyms) {
+      const kinds = ['headword', 'partOfSpeech'];
+      addHeader(
+        text,
+        kinds.flatMap((kind) => header.find((part) => part.kind === kind) ?? [])
+      );
+      for (const [i, { name, kind, words }] of groupSynonyms(synonyms).entries()) {
+        if (kind === 'source' || kind === 'opposites') {
+          if (i) text.mark(SYNONYMS);
+          text.add(name, BOLD);
+          text.add(' — ', 0);
+        } else if (name) {
+          text.add(name, SMALL | (kind === 'label' ? ITALIC : BOLD));
+          text.add(TIE, 0);
+        }
+        text.addHtml(`${wordsHtml(words)}. `, 0);
+      }
+    }
+    text.endParagraph();
+  }
+  return ENTRY + slug + ENTRY + text.text;
+}
+
 function markSyllables(text: string, syllables: Syllables): string {
   const seen = new Set<string>();
   return text.replace(
@@ -374,12 +409,15 @@ function resolveLinks(text: string, db: Database): string {
   });
 }
 
+const countCharacters = (text: string) => text.replace(/[\uE000-\uF8FF]/g, '').length;
+
 export function writeTextChunks(db: Database): number {
   db.run('DROP TABLE IF EXISTS text_chunks');
   db.run(
-    'CREATE TABLE text_chunks (id INTEGER PRIMARY KEY, first TEXT NOT NULL, headword TEXT NOT NULL, characters INTEGER NOT NULL, text TEXT NOT NULL)'
+    'CREATE TABLE text_chunks (id INTEGER PRIMARY KEY, first TEXT NOT NULL, headword TEXT NOT NULL, characters INTEGER NOT NULL, text TEXT NOT NULL, thesaurus_characters INTEGER NOT NULL, thesaurus TEXT NOT NULL, synonyms TEXT NOT NULL)'
   );
-  const insert = db.prepare('INSERT INTO text_chunks VALUES (?, ?, ?, ?, ?)');
+  const insert = db.prepare('INSERT INTO text_chunks VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+  const thesaurus = buildThesaurus(db);
   const order = db
     .query<{ key: string; slug: string }, []>('SELECT key, slug FROM entries')
     .all()
@@ -398,10 +436,22 @@ export function writeTextChunks(db: Database): number {
   let previous = first;
   let text = '';
   let characters = 0;
+  let thesaurusPart = '';
+  let synonyms: Record<string, Synonyms> = {};
   const finish = () => {
-    insert.run(id++, first.filing, first.key, characters, markSyllables(text, syllables));
-    text = '';
+    insert.run(
+      id++,
+      first.filing,
+      first.key,
+      characters,
+      markSyllables(text, syllables),
+      countCharacters(thesaurusPart),
+      markSyllables(thesaurusPart, syllables),
+      JSON.stringify(synonyms)
+    );
+    text = thesaurusPart = '';
     characters = 0;
+    synonyms = {};
   };
   db.transaction(() => {
     for (const entry of order) {
@@ -414,7 +464,13 @@ export function writeTextChunks(db: Database): number {
       const data: DictionaryEntry = JSON.parse(row.data);
       const added = resolveLinks(entryText(data), db);
       text += added;
-      characters += added.replace(/[\uE000-\uF8FF]/g, '').length;
+      characters += countCharacters(added);
+      thesaurusPart += thesaurusText(data, thesaurus);
+      for (const place of data.homographs.keys()) {
+        const key = favoriteKey(data.slug, place);
+        const found = thesaurus.get(key);
+        if (found) synonyms[key] = found;
+      }
       previous = entry;
     }
     finish();

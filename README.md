@@ -68,6 +68,16 @@ Pictures are cut from the 1898 scan, or from the 1907 or 1895 scan where the 189
 
 GCIDE added definitions, notes, and examples after 1913. We keep them in place. The website and the macOS dictionary put them between small corner marks. [`dictionary-later-additions.jsonl`](reports/dictionary-later-additions.jsonl) lists each addition with its origin, so the printed text can be separated from the rest. The same list covers the 1913 Supplement.
 
+### Synonyms
+
+The thesaurus gathers synonyms and opposites for each headword. `bun run build:db` puts them together from these sources, in this order:
+
+1. **The dictionary.** We take the words in its lists of synonyms, such as "Syn. — Lucky; fortunate", and the words that a definition gives as its meaning, such as "bold; courageous; daring". Each link also works in the other direction, so _halcyon_ is listed under _Happy_ because one of the meanings of _Halcyon_ is "happy". About 61,000 headwords have synonyms from the dictionary.
+2. **Two books of the same period.** [`src/soule.jsonl`](src/soule.jsonl) is Richard Soule's [_Dictionary of English Synonymes_](https://www.gutenberg.org/ebooks/38390) of 1871, and [`src/ordway.jsonl`](src/ordway.jsonl) is Edith B. Ordway's [_Synonyms and Antonyms_](https://www.gutenberg.org/ebooks/73237) of 1913, which gives most of the opposites. Both are in the public domain. The words that only they give follow the author's name.
+3. **The nearest words in meaning.** When a headword has fewer than three synonyms from the books, we add other headwords under "Nearest". When it still has none, we list related words under "Cf.", such as other fishes under _Hapuku_.
+
+A model chose the words in the last group, and they are all headwords of the dictionary. We compared the definitions with an embedding model (`bge-base-en-v1.5`), and a second model (Jev) judged whether each of the closest twelve could replace the headword or was only related to it. It also found words that a definition mentions without meaning the same, which we leave out. [`src/judged.jsonl`](src/judged.jsonl) has its answers, so building the thesaurus doesn't run a model.
+
 ### Missing text
 
 A few places cannot be read in any page we have. We mark them with `data-missing` in the entry instead of guessing.

@@ -12,8 +12,12 @@ const used = new Set<string>();
 const read = (text: string) =>
   text.match(/[^\0-\x7F]/gu)?.forEach((character) => used.add(character));
 read(readFileSync(GUIDE_FILE, 'utf8'));
-for (const { data } of db.query<{ data: string }, []>('SELECT data FROM entries').iterate())
-  read(data);
+for (const { text } of db
+  .query<{ text: string }, []>(
+    'SELECT data AS text FROM entries UNION ALL SELECT synonyms FROM text_chunks'
+  )
+  .iterate())
+  read(text);
 const missing = [...used].filter((character) => !included.has(character));
 if (missing.length)
   throw new Error(

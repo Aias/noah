@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { HEADWORD, toggleFavorite } from './favorites';
-import { filingKey, type ChunkSummary } from './format';
+import { filingKey, type DictionaryChunk } from './format';
 import { Pages } from './pages';
 import { Bar, Edge, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
+import { SynonymsPopover } from './synonyms-popover';
 import { getWordAtPoint, linkWords, loadWords, lookupWord } from './words';
 
 /** The button that a click presses, either itself or by the headword beside it. */
@@ -27,12 +28,13 @@ export function Dictionary({
   chunks,
   pairs,
 }: {
-  chunks: ReadonlyArray<ChunkSummary>;
+  chunks: ReadonlyArray<DictionaryChunk>;
   pairs: ReadonlyArray<string>;
 }) {
   /** The first two letters of the word in view. */
   const [pair, setPair] = useState('');
   const [isFavorites, setIsFavorites] = useState(false);
+  const [isThesaurus, setIsThesaurus] = useState(false);
   const pages = useRef<Pages>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const [isSearching, setIsSearching] = useState(false);
@@ -44,9 +46,10 @@ export function Dictionary({
     let left = false;
     void Promise.allSettled(Array.from(document.fonts, (font) => font.load())).then(() => {
       if (left) return;
-      pages.current = new Pages(current, chunks, (word, isFavorites) => {
+      pages.current = new Pages(current, chunks, (word, isFavorites, isThesaurus) => {
         setPair(filingKey(word).slice(0, 2));
         setIsFavorites(isFavorites);
+        setIsThesaurus(isThesaurus);
       });
       loadWords();
       current.focus();
@@ -77,20 +80,22 @@ export function Dictionary({
     return () => removeEventListener('keydown', searchOnShortcut);
   }, []);
 
-  function switchFavorites() {
-    setIsFavorites(!isFavorites);
-    pages.current?.showFavorites(!isFavorites);
-  }
+  const switches = {
+    isFavorites,
+    isThesaurus,
+    onSwitchFavorites() {
+      setIsFavorites(!isFavorites);
+      pages.current?.showFavorites(!isFavorites);
+    },
+    onSwitchThesaurus() {
+      setIsThesaurus(!isThesaurus);
+      pages.current?.showThesaurus(!isThesaurus);
+    },
+  };
 
   return (
     <div className="fixed inset-0 grid grid-cols-[auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
-      <Rail
-        pair={pair}
-        pairs={pairs}
-        isFavorites={isFavorites}
-        onSearch={() => setIsSearching(true)}
-        onSwitchFavorites={switchFavorites}
-      />
+      <Rail pair={pair} pairs={pairs} onSearch={() => setIsSearching(true)} {...switches} />
       <div
         ref={scroller}
         tabIndex={0}
@@ -105,11 +110,8 @@ export function Dictionary({
         }}
       />
       <Edge pair={pair} />
-      <Bar
-        isFavorites={isFavorites}
-        onSearch={() => setIsSearching(true)}
-        onSwitchFavorites={switchFavorites}
-      />
+      <Bar onSearch={() => setIsSearching(true)} {...switches} />
+      {!isThesaurus && <SynonymsPopover chunks={chunks} />}
       {isSearching && (
         <SearchDialog
           onOpen={() => pages.current?.search()}

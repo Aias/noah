@@ -1,0 +1,59 @@
+import type { Synonym, Synonyms } from '~/lib/types';
+import { escapeHtml } from './text';
+
+/** Synonyms that stand together: those of one sense, with one label, or from one source. */
+interface Group {
+  name: string;
+  kind: 'sense' | 'label' | 'source' | 'opposites';
+  words: Synonym[];
+}
+
+const KINDS = ['sense', 'label', 'source'];
+
+function groupOf({ sources, sense = '', label }: Synonym): Omit<Group, 'words'> {
+  if (sources.some((source) => ['list', 'definition', 'entry'].includes(source)))
+    return label ? { name: label, kind: 'label' } : { name: sense && `${sense}.`, kind: 'sense' };
+  if (sources.includes('soule')) return { name: 'Soule', kind: 'source' };
+  if (sources.includes('ordway')) return { name: 'Ordway', kind: 'source' };
+  return { name: 'Nearest', kind: 'source' };
+}
+
+/** The words of an entry in the order of its senses, then those of the other sources. */
+export function groupSynonyms({ synonyms, related, opposites }: Synonyms): Group[] {
+  const groups = new Map<string, Group>();
+  for (const synonym of synonyms) {
+    const { name, kind } = groupOf(synonym);
+    const group = groups.get(name) ?? { name, kind, words: [] };
+    group.words.push(synonym);
+    groups.set(name, group);
+  }
+  return [
+    ...Array.from(groups.values()).sort(
+      (a, b) =>
+        KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) ||
+        (a.kind === 'sense' ? (parseInt(a.name) || 0) - (parseInt(b.name) || 0) : 0)
+    ),
+    { name: 'Cf.', kind: 'source', words: related } satisfies Group,
+    { name: 'Ant.', kind: 'opposites', words: opposites } satisfies Group,
+  ].filter(({ words }) => words.length);
+}
+
+/** Links to the words. Corners surround those that were added after 1913. */
+export function wordsHtml(words: ReadonlyArray<Synonym>): string {
+  return words
+    .map(({ word, slug, later }, i) => {
+      const text = escapeHtml(word);
+      const link = slug ? `<a href="#${encodeURIComponent(slug)}">${text}</a>` : text;
+      const start =
+        later && !words[i - 1]?.later ? '<span class="later"><i class="added"></i>' : '';
+      const end = later && !words[i + 1]?.later ? '<i class="added-end"></i></span>' : '';
+      return start + link + end;
+    })
+    .join('; ');
+}
+
+export function synonymsHtml(synonyms: Synonyms): string {
+  return groupSynonyms(synonyms)
+    .map(({ name, kind, words }) => `<p class="${kind}"><b>${name}</b>${wordsHtml(words)}</p>`)
+    .join('');
+}

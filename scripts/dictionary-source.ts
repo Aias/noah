@@ -48,9 +48,14 @@ export function writeDictionarySource(source: ReadonlyMap<string, string>): void
   writeFileSync(SOURCE_FILE, serializeDictionarySource(source));
 }
 
+/** The two dictionaries of synonyms, and what a model made of the likeness between words. */
+export const THESAURUS_FILES = ['soule', 'ordway', 'judged'].map((name) =>
+  join(import.meta.dir, '..', 'src', `${name}.jsonl`)
+);
+
 /** Changes with the dictionary, and with the code that turns it into the database. */
 export async function sourceFingerprint(
-  files: ReadonlyArray<string> = [SOURCE_FILE, LATER_ADDITIONS_FILE, GUIDE_FILE]
+  files: ReadonlyArray<string> = [SOURCE_FILE, LATER_ADDITIONS_FILE, GUIDE_FILE, ...THESAURUS_FILES]
 ): Promise<string> {
   const hash = createHash('sha256');
   const { outputs } = await Bun.build({
