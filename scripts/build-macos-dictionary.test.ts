@@ -147,7 +147,7 @@ describe('macOS dictionary source', () => {
       '<span class="partOfSpeech"><span class="later"><span class="added added-end">prop.</span> </span>n.</span>'
     );
     expect(xml).toContain(
-      '<blockquote class="q"><div class="attributed">A quiet caf&#xe9;. <span class="at-edge"><span class="rj author">Pope. Shak.<span class="later"> <span class="added added-end">(Lear)</span></span>.</span></span></div></blockquote>'
+      '<blockquote class="q"><div class="attributed">A quiet caf&#xe9;. <span class="at-edge"><span class="rj author">Pope. Shak.<span class="later"> <span class="added added-end under">(Lear)</span></span>.</span></span></div></blockquote>'
     );
     expect(xml).toContain('<div class="number">(<em>a</em>)</div>');
     expect(xml).toContain('As in <span class="au">Dante</span>.');

@@ -87,11 +87,6 @@
   }
 
   & [data-start] {
-    /* Outside the column, so that the bookmark has the indent to itself. */
-    & > .favorite + .added {
-      left: calc(0.34em - var(--indent) - 0.3125rem);
-    }
-
     & > :nth-child(1 of .font-bold) {
       cursor: pointer;
     }
@@ -153,7 +148,6 @@
   & :is(.added, .added-end) {
     display: inline-block;
     position: relative;
-    width: 0.34em;
 
     &::before {
       position: absolute;
@@ -165,15 +159,27 @@
   }
 
   & .added::before {
-    left: 0.04em;
+    right: 0.02em;
     bottom: 0.5em;
     border-width: 0.0625rem 0 0 0.0625rem;
   }
 
+  & .added.over::before {
+    right: auto;
+    left: 0.02em;
+  }
+
   & .added-end::before {
-    right: 0.04em;
+    left: 0;
     bottom: -0.2em;
     border-width: 0 0.0625rem 0.0625rem 0;
+  }
+
+  & .added-end.under::before {
+    right: 0;
+    bottom: -0.27em;
+    left: auto;
+    height: 0.2em;
   }
 
   & footer {

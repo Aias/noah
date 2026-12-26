@@ -27,6 +27,7 @@ import {
   SYLLABLE,
   SYNONYMS,
   TIE,
+  TOUCHES_PUNCTUATION,
   VERSE,
 } from './format';
 
@@ -41,8 +42,6 @@ const BOLD_SCALE = 0.88;
 export const PICTURE_SCALE = 0.75 / 16;
 /** The size of quotations, notes and authors beside that of the text. */
 export const SMALL_SCALE = 0.6875 / 0.8125;
-/** Ems that a corner mark takes, with the space around it. */
-const CORNER_WIDTH = 0.34;
 /** Stands before a foreign word in the book and in the text, and is drawn small and raised after it. */
 const FOREIGN = '‖';
 const FOREIGN_SCALE = 0.72;
@@ -341,18 +340,21 @@ export class Typesetter {
     return word;
   }
 
-  /** A mark at a corner of words added after 1913, which hangs outside the column. */
-  private corner(mark: string, style: number, previous?: Word): Word {
-    const width = CORNER_WIDTH * this.size * scales[style];
+  /**
+   * A mark at a corner of words added after 1913. It takes no room: it is drawn in the space beside
+   * the words, or above or below the line where punctuation touches it.
+   */
+  private corner(mark: string, style: number, touches: boolean, previous?: Word): Word {
     const isEnd = mark === ADDED_END;
+    const [name, touching] = isEnd ? ['added-end', 'under'] : ['added', 'over'];
     return {
       text: mark,
       style,
-      width,
-      hangingAtStart: isEnd ? 0 : width,
-      hangingAtEnd: isEnd ? width + (previous?.hangingAtEnd ?? 0) : 0,
+      width: 0,
+      hangingAtStart: 0,
+      hangingAtEnd: isEnd ? (previous?.hangingAtEnd ?? 0) : 0,
       divisions: [],
-      html: `<i class="${isEnd ? 'added-end' : 'added'}"></i>`,
+      html: `<i class="${touches ? `${name} ${touching}` : name}"></i>`,
     };
   }
 
@@ -439,7 +441,7 @@ export class Typesetter {
       }
       author = -1;
     };
-    for (const [part] of text.matchAll(
+    for (const { 0: part, index } of text.matchAll(
       /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE1FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|\uF00E|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF00E]+/gu
     )) {
       const first = part[0];
@@ -510,7 +512,8 @@ export class Typesetter {
         const small = isInset(paragraph.kind) ? SMALL : 0;
         if (first === ADDED || first === ADDED_END) {
           if (first === ADDED_END) before = 'nothing';
-          put(this.corner(first, small, words[words.length - 1]));
+          const touches = TOUCHES_PUNCTUATION.test(text.slice(index + 1));
+          put(this.corner(first, small, touches, words[words.length - 1]));
           before = 'nothing';
           continue;
         }
