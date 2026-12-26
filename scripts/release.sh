@@ -20,5 +20,5 @@ bun test
 mkdir build/release
 ditto -c -k --norsrc --noextattr --keepParent build/macos/objects/Webster1913.dictionary build/release/Webster1913.dictionary.zip
 gzip -9c src/dict.jsonl > build/release/dict.jsonl.gz
-gzip -9c app/data/dictionary.db > build/release/dictionary.db.gz
+gzip -9c .next/cache/dictionary.db > build/release/dictionary.db.gz
 gh release create "$version" build/release/* --draft --target "$(git rev-parse HEAD)" --title "$version" --notes-file scripts/release-notes.md

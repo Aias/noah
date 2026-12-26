@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import BetterSqlite3 from 'better-sqlite3';
 import { filingKey, type ChunkSummary } from '~/(dictionary)/format';
 
-const db = new BetterSqlite3(join(process.cwd(), 'app', 'data', 'dictionary.db'), {
+const db = new BetterSqlite3(join(process.cwd(), '.next', 'cache', 'dictionary.db'), {
   readonly: true,
 });
 

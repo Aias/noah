@@ -1,5 +1,4 @@
 import { Database } from 'bun:sqlite';
-import { join } from 'node:path';
 import {
   ADDED,
   ADDED_END,
@@ -34,6 +33,7 @@ import {
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
 import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
+import { DATABASE_FILE } from './dictionary-source';
 import { abbreviateSpeech, italicizeLetters, markLanguages } from './notation';
 import { Syllables } from './syllables';
 
@@ -423,7 +423,7 @@ export function writeTextChunks(db: Database): number {
 }
 
 if (import.meta.main) {
-  const db = new Database(join(import.meta.dir, '..', 'app', 'data', 'dictionary.db'));
+  const db = new Database(DATABASE_FILE);
   console.log(`${writeTextChunks(db)} text chunks written`);
   db.close();
 }

@@ -318,7 +318,7 @@ def save_complete(font, name):
     save(font, name, dictionary | INTERFACE | {codepoint for codepoint in font.getBestCmap() if parts(codepoint) <= dictionary})
 
 
-with sqlite3.connect(APP / 'data' / 'dictionary.db') as db:
+with sqlite3.connect(APP.parent / '.next' / 'cache' / 'dictionary.db') as db:
     dictionary = {ord(c) for (entry,) in db.execute('SELECT data FROM entries') for c in entry}
 dictionary |= {ord(c) for line in (APP.parent / 'src' / 'pronunciation-guide.jsonl').open() for c in line.rstrip()}
 (OUT / 'characters.txt').write_text('\n'.join(map(chr, sorted(dictionary))) + '\n')

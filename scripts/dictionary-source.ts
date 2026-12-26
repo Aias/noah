@@ -1,10 +1,12 @@
+import { Database } from 'bun:sqlite';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { GUIDE_FILE } from '../app/lib/pronunciation-guide';
 
 export const SOURCE_FILE = join(import.meta.dir, '..', 'src', 'dict.jsonl');
-const AUTHOR_NAMES_FILE = join(import.meta.dir, 'author-names.json');
+/** In the folder that Cloudflare saves from one build to the next. */
+export const DATABASE_FILE = join(import.meta.dir, '..', '.next', 'cache', 'dictionary.db');
 export const LATER_ADDITIONS_FILE = join(
   import.meta.dir,
   '..',
@@ -46,10 +48,25 @@ export function writeDictionarySource(source: ReadonlyMap<string, string>): void
   writeFileSync(SOURCE_FILE, serializeDictionarySource(source));
 }
 
-export function sourceFingerprint(
-  files: ReadonlyArray<string> = [SOURCE_FILE, AUTHOR_NAMES_FILE, LATER_ADDITIONS_FILE, GUIDE_FILE]
-): string {
+/** Changes with the dictionary, and with the code that turns it into the database. */
+export async function sourceFingerprint(
+  files: ReadonlyArray<string> = [SOURCE_FILE, LATER_ADDITIONS_FILE, GUIDE_FILE]
+): Promise<string> {
   const hash = createHash('sha256');
+  const { outputs } = await Bun.build({
+    entrypoints: [join(import.meta.dir, 'build-db.ts')],
+    target: 'bun',
+  });
+  for (const code of outputs) hash.update(await code.text());
   for (const file of files) hash.update(readFileSync(file));
   return hash.digest('hex');
+}
+
+/** The fingerprint of the sources that the database was built from. */
+export function databaseFingerprint(): string | undefined {
+  if (!existsSync(DATABASE_FILE)) return undefined;
+  const db = new Database(DATABASE_FILE, { readonly: true });
+  const source = db.query<{ fingerprint: string }, []>('SELECT fingerprint FROM source').get();
+  db.close();
+  return source?.fingerprint;
 }
