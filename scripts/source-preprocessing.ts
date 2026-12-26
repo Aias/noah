@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 import type { AnyNode } from 'domhandler';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { entryReferenceSlug, type EntryResolver } from './entry-references';
-import { getOuterHtml, getText, hasClass, isElement } from './source-dom';
+import { getOuterHtml, getText, hasClass, isElement, textNodes } from './source-dom';
 import { normalizeSourceTypography } from './source-typography';
 
 function senseReference(text: string, following: string, qualified: boolean) {
@@ -49,19 +49,15 @@ const ELSEWHERE = new RegExp(String.raw`(?<=§\s*)${SECTIONS}`, 'g');
 
 /** Links the numbers of sections to the guide to pronunciation. */
 function linkSections($: cheerio.CheerioAPI): void {
-  $.root()
-    .find('*')
-    .addBack()
-    .contents()
-    .each((_, node) => {
-      if (node.type !== 'text' || !/\d/.test(node.data)) return;
-      const text = escapeHtml(node.data);
-      const linked = text.replace(
-        $(node).closest('.pr').length ? IN_PRONUNCIATION : ELSEWHERE,
-        (list) => list.replace(/(\d+)(?:[-–]\d+)?/g, '<a href="/pronunciation#$1">$&</a>')
-      );
-      if (linked !== text) $(node).replaceWith(linked);
-    });
+  for (const node of textNodes($.root().toArray())) {
+    if (!/\d/.test(node.data)) continue;
+    const text = escapeHtml(node.data);
+    const linked = text.replace(
+      $(node).closest('.pr').length ? IN_PRONUNCIATION : ELSEWHERE,
+      (list) => list.replace(/(\d+)(?:[-–]\d+)?/g, '<a href="/pronunciation#$1">$&</a>')
+    );
+    if (linked !== text) $(node).replaceWith(linked);
+  }
 }
 
 export function loadPreprocessedDocument(
@@ -280,18 +276,13 @@ export function loadPreprocessedDocument(
     }
   }
 
-  $.root()
-    .find('*')
-    .addBack()
-    .contents()
-    .each((_, node) => {
-      if (node.type === 'text' && $(node).parents('pre,table').length === 0) {
-        const previous = node.prev;
-        if (previous && isElement(previous) && /\p{L}$/u.test($(previous).text()))
-          node.data = node.data.replace(/^\{\d+\}/, '');
-        node.data = node.data.replace(/(?<=\p{L})\{\d+\}/gu, '');
-      }
-    });
+  for (const node of textNodes($.root().toArray())) {
+    if (!node.data.includes('{') || $(node).parents('pre,table').length) continue;
+    const previous = node.prev;
+    if (previous && isElement(previous) && /\p{L}$/u.test($(previous).text()))
+      node.data = node.data.replace(/^\{\d+\}/, '');
+    node.data = node.data.replace(/(?<=\p{L})\{\d+\}/gu, '');
+  }
   linkSections($);
   $('.pr[data-full]').each((_, node) => {
     const full = loadPreprocessedDocument($(node).attr('data-full') ?? '').html();

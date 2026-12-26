@@ -787,7 +787,7 @@ function writeDatabase(sourceData: Map<string, string>, keys: ReadonlyArray<stri
         const rawHtml = sourceData.get(key);
         if (rawHtml === undefined) continue;
 
-        const entry = parseEntry(key, rawHtml, references.resolve);
+        const entry = references.unlinked.get(key) ?? parseEntry(key, rawHtml, references.resolve);
         for (const { owner, text } of markLaterAdditions(entry, laterAdditions.get(key) ?? []))
           console.warn(`Later text in "${key}" at ${owner} marks nothing: ${text}`);
         insert.run({

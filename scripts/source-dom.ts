@@ -1,5 +1,5 @@
 import type * as cheerio from 'cheerio';
-import type { AnyNode, Element } from 'domhandler';
+import { type AnyNode, type Element, hasChildren, type Text } from 'domhandler';
 
 export function isElement(node: AnyNode): node is Element {
   return node.type === 'tag';
@@ -19,6 +19,12 @@ export function isTag(node: AnyNode, tag: string): boolean {
 
 export function isBr(node: AnyNode): boolean {
   return isTag(node, 'br');
+}
+
+export function textNodes(nodes: ReadonlyArray<AnyNode>): Text[] {
+  return nodes.flatMap((node) =>
+    node.type === 'text' ? node : hasChildren(node) ? textNodes(node.children) : []
+  );
 }
 
 export function getText($: cheerio.CheerioAPI, node: AnyNode): string {

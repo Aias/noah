@@ -2,7 +2,7 @@ import { Database } from 'bun:sqlite';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
-import { type AnyNode, hasChildren, isText, type Text } from 'domhandler';
+import type { AnyNode, Text } from 'domhandler';
 import { LONGEST_AUTHOR } from '../app/(dictionary)/format';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
@@ -18,6 +18,7 @@ import { readDictionarySource, sourceFingerprint } from './dictionary-source';
 import { entryAliases } from './entry-aliases';
 import { decodeEntryKey } from './entry-references';
 import { abbreviateSpeech, italicizeLetters, markLanguages } from './notation';
+import { textNodes } from './source-dom';
 import { INSIDE_SENTENCE } from './text-chunks';
 
 const ROOT = join(import.meta.dir, '..');
@@ -28,23 +29,15 @@ const BUNDLE_ID = 'org.websters1913.dictionary';
 const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
 const META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
 
-function textNodes(nodes: ReadonlyArray<AnyNode>): Text[] {
-  return nodes.flatMap((node) =>
-    isText(node)
-      ? node.data.trim()
-        ? node
-        : []
-      : hasChildren(node)
-        ? textNodes(node.children)
-        : []
-  );
+function printedText(nodes: ReadonlyArray<AnyNode>): Text[] {
+  return textNodes(nodes).filter(({ data }) => data.trim());
 }
 
 /** Marks the writers' names, and the paragraphs that end in one. */
 function markAuthors($: cheerio.CheerioAPI, texts: ReadonlyArray<Text>): void {
   $('.rj, .au, .qau').each((_, element) => {
     const name = $(element);
-    const [first] = textNodes([element]);
+    const [first] = printedText([element]);
     if (!first || name.closest('.author').length > 0) return;
     const start = texts.indexOf(first);
     const before = texts[start - 1];
@@ -56,7 +49,7 @@ function markAuthors($: cheerio.CheerioAPI, texts: ReadonlyArray<Text>): void {
     )
       return;
     name.addClass('author');
-    const next = texts[start + textNodes([element]).length];
+    const next = texts[start + printedText([element]).length];
     const paragraph = name.closest(PARAGRAPH);
     if (name.text().length > LONGEST_AUTHOR || (next && $(next).closest(PARAGRAPH).is(paragraph)))
       return;
@@ -195,14 +188,14 @@ export function renderDictionaryEntry(
   });
   $('[id]').attr('id', (_, id) => `${entryId}-${Buffer.from(id).toString('hex')}`);
   $(':is(div, em, span, strong):empty').remove();
-  for (const node of textNodes($('.pos, .partOfSpeech').toArray()))
+  for (const node of printedText($('.pos, .partOfSpeech').toArray()))
     node.data = abbreviateSpeech(node.data);
   $('span:has(div, table, pre, blockquote)').each((_, element) => {
     element.tagName = 'div';
   });
   placeInBundle($);
   $('.homograph').each((_, homograph) => {
-    const texts = textNodes([homograph]);
+    const texts = printedText([homograph]);
     markAuthors($, texts);
     markAdditions($, texts);
   });
