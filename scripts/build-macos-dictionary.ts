@@ -1,5 +1,5 @@
 import { Database } from 'bun:sqlite';
-import { existsSync, mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import type { AnyNode, Text } from 'domhandler';
@@ -14,7 +14,12 @@ import {
   LATER_TITLE,
   type LexicalBlock,
 } from '../app/lib/types';
-import { readDictionarySource, sourceFingerprint } from './dictionary-source';
+import {
+  DATABASE_FILE,
+  databaseFingerprint,
+  readDictionarySource,
+  sourceFingerprint,
+} from './dictionary-source';
 import { entryAliases } from './entry-aliases';
 import { decodeEntryKey } from './entry-references';
 import { abbreviateSpeech, italicizeLetters, markLanguages } from './notation';
@@ -26,8 +31,6 @@ const ROOT = join(import.meta.dir, '..');
 const PARAGRAPH = 'div:not(.compound > .etymology, .compound > .forms), blockquote, figure, table';
 const OUTPUT = join(ROOT, 'build', 'macos');
 const BUNDLE_ID = 'org.websters1913.dictionary';
-const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
-const META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
 
 function printedText(nodes: ReadonlyArray<AnyNode>): Text[] {
   return textNodes(nodes).filter(({ data }) => data.trim());
@@ -202,22 +205,10 @@ export function renderDictionaryEntry(
   return `<d:entry id="${entryId}" d:title="${escapeHtml(entry.key)}">${indexes}${$.xml()}</d:entry>`;
 }
 
-function main(): void {
-  if (!existsSync(DB_FILE) || !existsSync(META_FILE))
+async function main(): Promise<void> {
+  if (databaseFingerprint() !== (await sourceFingerprint()))
     throw new Error('Build the database before exporting the macOS dictionary.');
-  const metadata: unknown = JSON.parse(readFileSync(META_FILE, 'utf8'));
-  if (
-    metadata === null ||
-    typeof metadata !== 'object' ||
-    !('errorCount' in metadata) ||
-    metadata.errorCount !== 0 ||
-    !('sourceHash' in metadata) ||
-    metadata.sourceHash !== sourceFingerprint()
-  )
-    throw new Error(
-      'Database is incomplete or stale; rebuild it before exporting the macOS dictionary.'
-    );
-  const db = new Database(DB_FILE, { readonly: true });
+  const db = new Database(DATABASE_FILE, { readonly: true });
   const entries = db.query('SELECT key, slug, data FROM entries ORDER BY key').all();
   const aliases = db
     .query(
@@ -299,4 +290,4 @@ function main(): void {
   console.log(`Wrote ${parsedEntries.length} entries to ${OUTPUT}`);
 }
 
-if (import.meta.main) main();
+if (import.meta.main) await main();

@@ -1,5 +1,5 @@
 import { Database } from 'bun:sqlite';
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import * as cheerio from 'cheerio';
 import type { AnyNode, Element } from 'domhandler';
@@ -15,7 +15,12 @@ import type {
   Quotation,
   Sense,
 } from '../app/lib/types.ts';
-import { readDictionarySource, sourceFingerprint } from './dictionary-source';
+import {
+  DATABASE_FILE,
+  databaseFingerprint,
+  readDictionarySource,
+  sourceFingerprint,
+} from './dictionary-source';
 import {
   createEntryReferences,
   decodeEntryKey,
@@ -30,29 +35,13 @@ import { loadPreprocessedDocument } from './source-preprocessing';
 import { writeTextChunks } from './text-chunks';
 import { wordList } from './word-list';
 
-const ROOT = join(import.meta.dir, '..');
-const DB_FILE = join(ROOT, 'app', 'data', 'dictionary.db');
-const WORD_LIST_FILE = join(ROOT, 'app', 'data', 'words.txt');
-const BUILD_META_FILE = join(ROOT, 'app', 'data', 'dictionary.build-meta.json');
+const UNFINISHED_FILE = `${DATABASE_FILE}.unfinished`;
+const WORD_LIST_FILE = join(import.meta.dir, '..', 'app', 'data', 'words.txt');
 const PROGRESS_EVERY = 10000;
-// Bump when parser/build output semantics change to force a rebuild.
-const PARSER_VERSION = 56;
 /** The rows of the table in § 277 of the guide to pronunciation, by the entries that they are for. */
 const SYNOPSIS_ROWS = new Map(
   readGuide().flatMap(({ id, slugs = [] }) => slugs.map((slug) => [slug, id] as const))
 );
-
-interface BuildMetadata {
-  parserVersion: number;
-  sourceHash: string;
-  entryCount: number;
-  errorCount: number;
-}
-
-interface BuildResult {
-  parsedCount: number;
-  errorCount: number;
-}
 
 interface BuildOptions {
   force: boolean;
@@ -62,61 +51,6 @@ interface BuildOptions {
 
 function unwrapParenthesized(value: string): string {
   return value.trim().replace(/^\(/, '').replace(/\)$/, '');
-}
-
-function isBuildMetadata(value: unknown): value is BuildMetadata {
-  if (value === null || typeof value !== 'object') return false;
-
-  const parserVersion = Reflect.get(value, 'parserVersion');
-  const sourceHash = Reflect.get(value, 'sourceHash');
-  const entryCount = Reflect.get(value, 'entryCount');
-  const errorCount = Reflect.get(value, 'errorCount');
-
-  return (
-    typeof parserVersion === 'number' &&
-    Number.isFinite(parserVersion) &&
-    typeof sourceHash === 'string' &&
-    typeof entryCount === 'number' &&
-    Number.isFinite(entryCount) &&
-    typeof errorCount === 'number' &&
-    Number.isFinite(errorCount)
-  );
-}
-
-function readBuildMetadata(): BuildMetadata | null {
-  if (!existsSync(BUILD_META_FILE)) return null;
-
-  try {
-    const raw = readFileSync(BUILD_META_FILE, 'utf8');
-    const parsed: unknown = JSON.parse(raw);
-    if (!isBuildMetadata(parsed)) return null;
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-function shouldSkipBuild(sourceHash: string, parserVersion: number): boolean {
-  if (!existsSync(DB_FILE) || !existsSync(WORD_LIST_FILE)) return false;
-  const metadata = readBuildMetadata();
-  if (!metadata) return false;
-
-  return (
-    metadata.parserVersion === parserVersion &&
-    metadata.sourceHash === sourceHash &&
-    metadata.errorCount === 0
-  );
-}
-
-function writeBuildMetadata(sourceHash: string, result: BuildResult, parserVersion: number): void {
-  const metadata: BuildMetadata = {
-    parserVersion,
-    sourceHash,
-    entryCount: result.parsedCount,
-    errorCount: result.errorCount,
-  };
-
-  writeFileSync(BUILD_META_FILE, `${JSON.stringify(metadata, null, 2)}\n`);
 }
 
 // ─── Preprocessing ───────────────────────────────────────
@@ -742,17 +676,19 @@ export function parseEntry(key: string, rawHtml: string, resolve?: EntryResolver
 
 // ─── Database writer ─────────────────────────────────────
 
-function writeDatabase(sourceData: Map<string, string>, keys: ReadonlyArray<string>): BuildResult {
-  const dataDir = dirname(DB_FILE);
-  if (!existsSync(dataDir)) mkdirSync(dataDir, { recursive: true });
-  if (existsSync(DB_FILE)) unlinkSync(DB_FILE);
+function writeDatabase(
+  sourceData: Map<string, string>,
+  keys: ReadonlyArray<string>,
+  fingerprint: string
+): void {
+  mkdirSync(dirname(DATABASE_FILE), { recursive: true });
+  rmSync(UNFINISHED_FILE, { force: true });
 
-  const db = new Database(DB_FILE);
+  const db = new Database(UNFINISHED_FILE);
 
   db.run('PRAGMA journal_mode = MEMORY');
   db.run('PRAGMA synchronous = OFF');
   db.run('PRAGMA temp_store = MEMORY');
-  db.run('PRAGMA locking_mode = EXCLUSIVE');
 
   db.run(`
     CREATE TABLE entries (
@@ -839,10 +775,14 @@ function writeDatabase(sourceData: Map<string, string>, keys: ReadonlyArray<stri
     FROM quotations GROUP BY author_slug
   `);
   writeTextChunks(db);
-  writeFileSync(WORD_LIST_FILE, wordList(db));
+  db.run('CREATE TABLE source (fingerprint TEXT NOT NULL)');
+  db.run('INSERT INTO source VALUES (?)', [fingerprint]);
   db.close();
 
-  return { parsedCount, errorCount };
+  console.log(`Parsed ${parsedCount} entries (${errorCount} errors)`);
+  if (errorCount > 0) throw new Error('The database is missing entries that failed to parse.');
+  renameSync(UNFINISHED_FILE, DATABASE_FILE);
+  console.log(`Database written to ${DATABASE_FILE}`);
 }
 
 // ─── Main ────────────────────────────────────────────────
@@ -864,33 +804,26 @@ function parseBuildOptions(args: ReadonlyArray<string>): BuildOptions {
   return { force };
 }
 
-function main(options: BuildOptions): void {
-  const fingerprint = sourceFingerprint();
-  if (!options.force && shouldSkipBuild(fingerprint, PARSER_VERSION)) {
-    console.log('Source dictionary unchanged. Skipping database rebuild.');
-    return;
+async function main(options: BuildOptions): Promise<void> {
+  const fingerprint = await sourceFingerprint();
+  if (!options.force && databaseFingerprint() === fingerprint) {
+    console.log('The dictionary and its parser are unchanged. Skipping database rebuild.');
+  } else {
+    console.log('Reading source dictionary...');
+    const data = readDictionarySource();
+    const keys = [...data.keys()];
+    console.log(`Found ${keys.length} entries`);
+
+    console.log('Parsing entries and writing database...');
+    writeDatabase(data, keys, fingerprint);
   }
-
-  if (options.force) {
-    console.log('Force rebuild requested; rebuilding dictionary database.');
-  }
-
-  console.log('Reading source dictionary...');
-  const data = readDictionarySource();
-  const keys = [...data.keys()];
-  console.log(`Found ${keys.length} entries`);
-
-  console.log('Parsing entries and writing database...');
-  const result = writeDatabase(data, keys);
-
-  console.log(`Parsed ${result.parsedCount} entries (${result.errorCount} errors)`);
-  writeBuildMetadata(fingerprint, result, PARSER_VERSION);
-  if (result.errorCount > 0)
-    throw new Error('The database is missing entries that failed to parse.');
-  console.log(`Database written to ${DB_FILE}`);
+  const db = new Database(DATABASE_FILE, { readonly: true });
+  mkdirSync(dirname(WORD_LIST_FILE), { recursive: true });
+  writeFileSync(WORD_LIST_FILE, wordList(db));
+  db.close();
 }
 
 if (import.meta.main) {
   const options = parseBuildOptions(Bun.argv.slice(2));
-  main(options);
+  await main(options);
 }

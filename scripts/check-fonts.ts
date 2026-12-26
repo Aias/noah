@@ -2,11 +2,12 @@ import { Database } from 'bun:sqlite';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { GUIDE_FILE } from '../app/lib/pronunciation-guide';
+import { DATABASE_FILE } from './dictionary-source';
 
 const APP = join(import.meta.dir, '..', 'app');
 
 const included = new Set(readFileSync(join(APP, 'fonts', 'characters.txt'), 'utf8'));
-const db = new Database(join(APP, 'data', 'dictionary.db'), { readonly: true });
+const db = new Database(DATABASE_FILE, { readonly: true });
 const used = new Set<string>();
 const read = (text: string) =>
   text.match(/[^\0-\x7F]/gu)?.forEach((character) => used.add(character));

@@ -129,7 +129,7 @@ bun run build
 bun run build:db:force
 ```
 
-Use `build:db:force` to rebuild regardless of source fingerprint checks.
+Use `build:db:force` to rebuild the database when neither the dictionary nor its parser has changed.
 
 ## macOS Dictionary
 
@@ -139,7 +139,7 @@ The macOS build uses the same parsed entries and resolved lookup aliases as the 
 bun run build:macos:source
 ```
 
-This checks a content hash, rebuilds the database when its source has changed, and writes XML, CSS, and a property list to `build/macos/`. It runs on Linux or macOS. The [Apple Dictionary Development Kit](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/DictionaryServicesProgGuide/prepare/prepare.html) is needed to compile the XML into a `.dictionary` bundle, which requires macOS. Set `DICTIONARY_DEVELOPMENT_KIT` to the kit's directory and run:
+This rebuilds the database when the dictionary or its parser has changed, and writes XML, CSS, and a property list to `build/macos/`. It runs on Linux or macOS. The [Apple Dictionary Development Kit](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/DictionaryServicesProgGuide/prepare/prepare.html) is needed to compile the XML into a `.dictionary` bundle, which requires macOS. Set `DICTIONARY_DEVELOPMENT_KIT` to the kit's directory and run:
 
 ```sh
 DICTIONARY_DEVELOPMENT_KIT="/path/to/Dictionary Development Kit" bun run build:macos
@@ -186,4 +186,4 @@ bunx wrangler deploy
 - `next build` reads the database with `better-sqlite3`.
 - The browser loads the text in pieces as the reader moves through the book. It searches a list of all the words (`scripts/word-list.ts`) in a worker.
 - Database generation (`build:db`) uses Bun's built-in SQLite API.
-- Build metadata stores both source fingerprint and parser version for skip decisions.
+- The database is in `.next/cache/`, which Cloudflare's build cache saves between builds. It contains a fingerprint of the dictionary and of the code that parses it, and `build:db` skips the rebuild while both are the same.
