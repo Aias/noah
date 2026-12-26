@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: 'Sign in – Webster’s 1913', robot
 
 export default function ConnectPage() {
   return (
-    <main className="mx-auto mt-[20vh] w-[min(24rem,100vw-2rem)] text-center text-balance">
+    <main className="mx-auto mt-[20vh] w-[min(24rem,100vw-2rem)] text-center font-sans text-balance">
       <Connect />
     </main>
   );

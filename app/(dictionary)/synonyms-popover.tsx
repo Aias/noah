@@ -39,6 +39,11 @@ export function SynonymsPopover({ chunks }: { chunks: ReadonlyArray<DictionaryCh
     return popover.current ? followPointer(popover.current, { sourceAt: lineAt, read }) : undefined;
   }, [chunks]);
   return (
-    <div ref={popover} popover="auto" aria-label="Synonyms" className="hover-popover synonyms" />
+    <div
+      ref={popover}
+      popover="auto"
+      aria-label="Synonyms"
+      className="hover-popover synonyms panel"
+    />
   );
 }

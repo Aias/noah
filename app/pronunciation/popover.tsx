@@ -41,7 +41,7 @@ export function GuidePopover() {
       ref={popover}
       popover="auto"
       aria-label="Guide to Pronunciation"
-      className="hover-popover guide"
+      className="hover-popover guide panel"
     />
   );
 }

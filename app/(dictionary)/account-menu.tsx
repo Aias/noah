@@ -84,7 +84,7 @@ export function AccountMenu() {
         ref={menu}
         id={ACCOUNT_MENU}
         popover="auto"
-        className="inset-auto m-1 min-w-44 rounded-xs border border-border bg-background py-1 text-sm text-foreground [position-area:right_span-top] max-sm:[position-area:top_span-left]"
+        className="inset-auto m-1 min-w-44 panel py-1 font-sans text-[0.8125rem] [position-area:right_span-top] max-sm:[position-area:top_span-left]"
         onClick={() => menu.current?.hidePopover()}
       >
         <div role="group" aria-label="Theme" className="flex gap-1 px-3 pb-1">

@@ -35,7 +35,11 @@ export const auth = betterAuth({
   disabledPaths: ['/token'],
   plugins: [
     jwt({ disableSettingJwtHeader: true }),
-    apiKey({ defaultPrefix: 'noah_', rateLimit: { enabled: false } }),
+    apiKey({
+      defaultPrefix: 'noah_',
+      rateLimit: { enabled: false },
+      startingCharactersConfig: { charactersLength: 10 },
+    }),
     mcp({
       resource: MCP_ADDRESS,
       scopes: ['bookmarks', 'offline_access'],
