@@ -175,6 +175,8 @@ export interface Chunk {
   slugs: string[];
   /** First word of each entry. */
   entries: number[];
+  /** First word of each headword of each entry. One without text has the same as the next. */
+  headwords: number[][];
   /** Kinds of the paragraphs, by their first words. */
   paragraphs: Map<number, Kind>;
   /** Slug of the entry that a word links to, or the address of a section of the guide. */
@@ -390,6 +392,7 @@ export class Typesetter {
     const befores: Before[] = [];
     const slugs: string[] = [];
     const entries: number[] = [];
+    const headwords: number[][] = [];
     const links = new Map<number, string>();
     const pictures = new Map<number, Picture[]>();
     const paragraphs = new Map<number, Kind>();
@@ -451,6 +454,7 @@ export class Typesetter {
       else if (first === '\n') {
         style = 0;
         inCompounds = false;
+        headwords[headwords.length - 1]?.push(words.length);
         start('entry');
       } else if (first === AUTHOR) {
         inAuthor = !inAuthor;
@@ -484,6 +488,7 @@ export class Typesetter {
       else if (first === ENTRY) {
         slugs.push(part.slice(1, -1));
         entries.push(words.length);
+        headwords.push([words.length]);
       } else if (first === PICTURE) {
         const [, image, caption] = part.split(PICTURE);
         const [file, width, height, description] = image.split('|');
@@ -534,6 +539,7 @@ export class Typesetter {
       before: befores,
       slugs,
       entries,
+      headwords,
       paragraphs,
       links,
       pictures,

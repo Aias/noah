@@ -1,4 +1,4 @@
-import { HEADWORD, readFavorites } from './favorites';
+import { favoriteKey, HEADWORD, readFavorites } from './favorites';
 import { ENTRY, filingKey, type ChunkSummary } from './format';
 import { keyLine, SHOWS_KEY } from './key-line';
 import {
@@ -35,7 +35,7 @@ const FIRST: Cursor = { ...TITLE, chunk: 0 };
 /** Milliseconds that the pointer stays on a word before its page is laid out. */
 const REST = 50;
 
-const ENTRY_TEXT = new RegExp(`${ENTRY}([^${ENTRY}]*)${ENTRY}[^${ENTRY}]*`, 'g');
+const ENTRY_TEXT = new RegExp(`${ENTRY}([^${ENTRY}]*)${ENTRY}([^${ENTRY}]*)`, 'g');
 
 /** Entries in alphabetical order, in chunks that load as the reader comes to them. */
 interface Edition {
@@ -519,9 +519,9 @@ export class Pages {
   }
 
   private markFavorites(): void {
-    const slugs = new Set(readFavorites().split(' '));
+    const keys = new Set(readFavorites().split(' '));
     for (const button of this.track.querySelectorAll<HTMLButtonElement>('.favorite'))
-      button.setAttribute('aria-pressed', `${slugs.has(button.value)}`);
+      button.setAttribute('aria-pressed', `${keys.has(button.value)}`);
   }
 
   /** Draws a page whose text is not known yet, with a word from about that place. */
@@ -667,24 +667,34 @@ export class Pages {
     });
   }
 
-  /** Makes an edition of the favorites that the dictionary still has, each in its own chunk. */
+  /** Makes an edition of the favorites that the dictionary still has, with a chunk for each entry. */
   private async collectFavorites(): Promise<Page | undefined> {
-    const slugs = new Set(readFavorites().split(' '));
-    const numbers = new Set(Array.from(slugs, (slug) => chunkFor(filingKey(slug), this.whole)));
+    const keys = new Set(readFavorites().split(' '));
+    const numbers = new Set(
+      Array.from(keys, (key) => chunkFor(filingKey(key.split('/')[0]), this.whole))
+    );
     await Promise.all(Array.from(numbers, (chunk) => this.load(chunk, this.whole)));
     const entries = Array.from(numbers)
       .sort((a, b) => a - b)
       .flatMap((chunk) => Array.from(this.whole.chunks[chunk]?.text.matchAll(ENTRY_TEXT) ?? []))
-      .filter(([, slug]) => slugs.has(slug));
+      .map(([, slug, text]) => ({
+        slug,
+        // An empty line keeps the place of a headword that is not a favorite.
+        lines: text
+          .split('\n')
+          .map((line, place) => (keys.has(favoriteKey(slug, place)) ? line : '')),
+      }))
+      .filter(({ lines }) => lines.some(Boolean))
+      .map(({ slug, lines }) => ({ slug, text: ENTRY + slug + ENTRY + lines.join('\n') }));
     if (!entries.length) return undefined;
     const edition = editionOf(
-      entries.map(([text, slug]) => ({
+      entries.map(({ slug, text }) => ({
         first: filingKey(slug),
         headword: slug.replace(/_/g, ' '),
         characters: text.length,
         file: '',
       })),
-      entries.map(([text]) => this.typesetter.read(text))
+      entries.map(({ text }) => this.typesetter.read(text))
     );
     return { edition, start: FIRST, place: FIRST };
   }
