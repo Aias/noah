@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import * as cheerio from 'cheerio';
 import type { CheerioOptions } from 'cheerio';
-import type { AnyNode, Text } from 'domhandler';
 import { type DictionaryEntry, LATER_TITLE, type LexicalBlock } from '../app/lib/types';
 import { LATER_ADDITIONS_FILE } from './dictionary-source';
+import { textNodes } from './source-dom';
 
 const MARKED_CATEGORIES = new Set(['wordnet', 'gcide-editor', 'later-unattributed']);
 const LOAD_OPTIONS: CheerioOptions = {
@@ -110,14 +110,7 @@ function* entryFields(entry: DictionaryEntry): Generator<Field> {
 
 function load(html: string) {
   const $ = cheerio.load(html, LOAD_OPTIONS, false);
-  const nodes: Text[] = [];
-  const visit = (node: AnyNode) => {
-    if (node.type === 'text') nodes.push(node);
-    else if ('children' in node) node.children.forEach(visit);
-  };
-  $.root()
-    .contents()
-    .each((_, node) => visit(node));
+  const nodes = textNodes($.root().toArray());
   return { $, nodes, text: nodes.map(({ data }) => data).join('') };
 }
 

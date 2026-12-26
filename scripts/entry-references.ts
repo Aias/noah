@@ -118,11 +118,15 @@ export function createEntryReferences(
   };
   const qualified = new Map<string, Set<string>>();
   const targetsByEntry = new Map<string, EntryTargets>();
+  /** The entries without references, which parse the same with the resolver as without it. */
+  const unlinked = new Map<string, DictionaryEntry>();
   for (const [rawKey, html] of source) {
     const key = decodeEntryKey(rawKey);
     const targets: EntryTargets = { ids: new Set(), compounds: new Map(), homographs: [] };
     targetsByEntry.set(key, targets);
-    for (const homograph of parse(key, html).homographs) {
+    const entry = parse(key, html);
+    if (!/\ber\b/.test(html)) unlinked.set(rawKey, entry);
+    for (const homograph of entry.homographs) {
       const senses = new Map<string, string>();
       if (homograph.id) targets.ids.add(homograph.id);
       collectTargets(homograph.content, targets, targets.homographs.length + 1, senses);
@@ -210,7 +214,7 @@ export function createEntryReferences(
     }
     return (ordinal ?? labeled[0])?.id;
   };
-  return { aliases, resolve };
+  return { aliases, resolve, unlinked };
 }
 
 export function entryReferenceSlug(

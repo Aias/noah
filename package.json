@@ -5,7 +5,7 @@
   "type": "module",
   "sideEffects": false,
   "scripts": {
-    "build": "bun run build:db && bun run check:fonts && bun run scripts/build-macos-dictionary.ts && next build",
+    "build": "bun run build:db && bun run check:fonts && next build",
     "build:db": "bun run scripts/build-db.ts",
     "build:db:force": "bun run scripts/build-db.ts --force",
     "build:macos": "bun run build:macos:source && sh scripts/compile-macos-dictionary.sh",

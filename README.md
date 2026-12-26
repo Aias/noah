@@ -123,7 +123,7 @@ bun run dev
 bun run build
 ```
 
-`build` refreshes the SQLite dictionary and portable macOS Dictionary source, then runs `next build`, which writes the website to `out/`.
+`build` refreshes the SQLite dictionary, checks that the fonts have every character in it, then runs `next build`, which writes the website to `out/`.
 
 ```sh
 bun run build:db:force

@@ -787,7 +787,7 @@ function writeDatabase(sourceData: Map<string, string>, keys: ReadonlyArray<stri
         const rawHtml = sourceData.get(key);
         if (rawHtml === undefined) continue;
 
-        const entry = parseEntry(key, rawHtml, references.resolve);
+        const entry = references.unlinked.get(key) ?? parseEntry(key, rawHtml, references.resolve);
         for (const { owner, text } of markLaterAdditions(entry, laterAdditions.get(key) ?? []))
           console.warn(`Later text in "${key}" at ${owner} marks nothing: ${text}`);
         insert.run({
@@ -885,6 +885,8 @@ function main(options: BuildOptions): void {
 
   console.log(`Parsed ${result.parsedCount} entries (${result.errorCount} errors)`);
   writeBuildMetadata(fingerprint, result, PARSER_VERSION);
+  if (result.errorCount > 0)
+    throw new Error('The database is missing entries that failed to parse.');
   console.log(`Database written to ${DB_FILE}`);
 }
 
