@@ -1,6 +1,6 @@
 ---
 name: dictionary-audit
-description: Audit and repair Webster dictionary entries against source witnesses, verify parsing and rendered presentation, and produce the established before/after comparison. Use for exhaustive entry batches, targeted dictionary-content defects, or a text-only quick-wins sweep over an unaudited range, not unrelated application work.
+description: Audit and repair Webster dictionary entries against source witnesses, and verify parsing and rendered presentation. Use for exhaustive entry batches, targeted dictionary-content defects, or a text-only quick-wins sweep over an unaudited range, not unrelated application work.
 ---
 
 # Dictionary audit
@@ -16,7 +16,6 @@ When the user accepts missed defects to reduce usage, use a conservative candida
 - For batch setup, delegation, integration, and completion, read [Batch review](references/batch-review.md).
 - For executable packet checks, semantic comparisons, acceptance records, and resumable progress, read [Process checks](references/process-checks.md).
 - For source recovery or shared parser, lookup, and typography changes, read [Sources and lexical behavior](references/sources-and-lexical-behavior.md).
-- For browser evidence or the comparison viewer, read [Rendered comparison](references/rendered-comparison.md).
 - For a text-only sweep of an unaudited range that applies only certain corrections, read [Quick-wins pass](references/quick-wins.md).
 
 Read the repository's [parsing guide](../../../scripts/PARSING.md), current implementation, and relevant tests before changing lexical behavior. Confirm boundary conditions in code and tests when the guide summarizes a rule. Paths in the references are relative to the repository root unless identified otherwise. Existing `.context/dictionary-audit/` reports and helpers can accelerate a continuation, but they are gitignored and may be absent. The references here describe the process without depending on those files.
@@ -25,7 +24,7 @@ Read the repository's [parsing guide](../../../scripts/PARSING.md), current impl
 
 Confirm the current branch, working tree, requested direction and count, and the latest completed range. Recover progress from the prior report and actual keys, not a remembered numeric offset. Restored or renamed entries can change the sorted positions. Record the exact selected keys, their order, source revision, and the next entry before editing.
 
-Freeze the original raw values, parsed entries, rendered HTML, and relevant code and styles. Preserve this baseline through the batch. A later fetch, rebase, or another agent's edits must not silently redefine Before.
+Freeze the original raw values, parsed entries, rendered HTML, and relevant code and styles. Preserve this baseline through the batch. A later fetch, rebase, or another agent's edits must not silently change it.
 
 For substantial batches, delegate disjoint entry ranges and keep one integrator for shared code and the tracked dictionary file. Reviewers return evidence and per-key patches from frozen inputs. They use separate browser sessions and scratch directories. Check claimed ranges against any concurrent audit from the other end of the dictionary.
 
@@ -62,10 +61,8 @@ Check raw-to-preprocessed text separately from parsed ownership. Classify intend
 
 Use the canonical database build and repository checks. Restart the task-owned app after a database replacement, then verify the selected routes and cross-references against that runtime. Keep the source baseline separate from the code-only regression comparison.
 
-## Deliver the established comparison
+## Report the batch
 
-For batch delivery, reuse the approved viewer when available. Otherwise follow the [comparison specification](references/rendered-comparison.md). Rendered is first and default, unchanged content uses `filter: opacity(0.5)`, and an identical After pane contains only "No changes". Use `@pierre/diffs` character-level primitives for rendered highlights as well as text differences. Preserve the application's typography and keep typography-only and image changes visible.
+The batch report includes the exact reviewed range, source corrections and restored or renamed entries, remaining uncertainty, checks actually completed, working screenshot links, and the next verified headword. Distinguish manually reviewed entries from corpus-wide automated checks. Keep batch counts, ports, branch names, commit IDs, and current progress in that report rather than this skill. For a targeted defect, report the correction, evidence, uncertainty, and proportionate verification without requiring a continuation cursor.
 
-The batch report includes the exact reviewed range, source corrections and restored or renamed entries, remaining uncertainty, checks actually completed, working comparison and screenshot links, and the next verified headword. Distinguish manually reviewed entries from corpus-wide automated checks. Keep batch counts, ports, branch names, commit IDs, and current progress in that report rather than this skill. For a targeted defect, report the correction, evidence, uncertainty, and proportionate verification without requiring a batch viewer or continuation cursor.
-
-Make source and shared-code commits coherent and independently reviewable when committing is part of delivery. Use `/pr-guidelines` and `/write` for an authorized PR. A previous merged PR does not authorize creating another. Close owned browser sessions and preserve preview services needed to use the delivered comparison.
+Make source and shared-code commits coherent and independently reviewable when committing is part of delivery. Use `/pr-guidelines` and `/write` for an authorized PR. A previous merged PR does not authorize creating another. Close owned browser sessions.
