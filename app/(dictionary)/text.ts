@@ -47,6 +47,8 @@ const CORNER_WIDTH = 0.34;
 const FOREIGN = '‖';
 /** Ems between that mark and the word. */
 const FOREIGN_GAP = 0.08;
+/** Rems that a corner before a headword stands outside the column. */
+const CORNER_HANG = 0.3125;
 /** The least ems between a text and its author. */
 const AUTHOR_GAP = 0.75;
 /** The most ems between two columns of a table. */
@@ -364,6 +366,17 @@ export class Typesetter {
     };
   }
 
+  /** A mark before a headword, which takes no room, so that all headwords start at the indent. */
+  private leadingMark(mark: Word): Word {
+    const reach = mark.text === FOREIGN ? mark.width : this.indent + CORNER_HANG;
+    return {
+      ...mark,
+      width: 0,
+      hangingAtStart: 0,
+      html: `<span class="inline-block" style="width:${reach}rem;margin-left:-${reach}rem">${mark.html}</span>`,
+    };
+  }
+
   /** A picture in a line, which takes no height from it and shrinks to fit a narrow column. */
   private sign(picture: string): Word {
     const [file, pixelsWide, pixelsHigh, description] = picture.split('|');
@@ -410,7 +423,12 @@ export class Typesetter {
         paragraphStart = words.length;
         paragraphs.set(paragraphStart, paragraph.kind);
       }
-      words.push(word);
+      const isLeading =
+        [ADDED, FOREIGN].includes(word.text) &&
+        paragraph.kind === 'entry' &&
+        this.indent > 0 &&
+        words.slice(paragraphStart).every(({ html }) => html);
+      words.push(isLeading ? this.leadingMark(word) : word);
       befores.push(before);
     };
     /** Leaves the author at the edge only if nothing follows, and keeps the name on one line. */

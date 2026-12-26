@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'favorites';
 
-/** Draws the mark of a favorite in a box of 16 by 16. */
+/** Draws a bookmark in a box of 16 by 16. */
 export const FAVORITE_PATH = 'M4.25 2.5h7.5v11L8 10.6l-3.75 2.9z';
 
 /** Finds the headwords, which a click marks as favorites. */
