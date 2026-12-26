@@ -140,11 +140,7 @@ function parseContent($: cheerio.CheerioAPI, nodes: ReadonlyArray<AnyNode>): Lex
       return;
     }
     if (previous?.kind === kind && (kind === 'text' || kind === 'forms' || kind === 'definition')) {
-      const space = kind !== 'text' && !/\s$/.test(previous.html) && !/^[\s,.;:!?)\]}]/.test(html);
-      blocks[blocks.length - 1] = {
-        ...previous,
-        html: previous.html + (space ? ' ' : '') + html,
-      };
+      blocks[blocks.length - 1] = { ...previous, html: previous.html + html };
     } else {
       blocks.push({ kind, html });
     }
