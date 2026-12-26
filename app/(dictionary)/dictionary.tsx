@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { HEADWORD, toggleFavorite } from './favorites';
+import { AccountMenu } from './account-menu';
+import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
 import { filingKey, type DictionaryChunk } from './format';
 import { Pages } from './pages';
 import { Bar, Edge, Rail } from './rail';
@@ -33,7 +34,7 @@ export function Dictionary({
 }) {
   /** The first two letters of the word in view. */
   const [pair, setPair] = useState('');
-  const [isFavorites, setIsFavorites] = useState(false);
+  const [isBookmarks, setIsBookmarks] = useState(false);
   const [isThesaurus, setIsThesaurus] = useState(false);
   const pages = useRef<Pages>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -46,9 +47,9 @@ export function Dictionary({
     let left = false;
     void Promise.allSettled(Array.from(document.fonts, (font) => font.load())).then(() => {
       if (left) return;
-      pages.current = new Pages(current, chunks, (word, isFavorites, isThesaurus) => {
+      pages.current = new Pages(current, chunks, (word, isBookmarks, isThesaurus) => {
         setPair(filingKey(word).slice(0, 2));
-        setIsFavorites(isFavorites);
+        setIsBookmarks(isBookmarks);
         setIsThesaurus(isThesaurus);
       });
       loadWords();
@@ -80,12 +81,21 @@ export function Dictionary({
     return () => removeEventListener('keydown', searchOnShortcut);
   }, []);
 
+  useEffect(() => {
+    const sync = () => {
+      if (document.visibilityState === 'visible') void syncBookmarks();
+    };
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
+
   const switches = {
-    isFavorites,
+    isBookmarks,
     isThesaurus,
-    onSwitchFavorites() {
-      setIsFavorites(!isFavorites);
-      pages.current?.showFavorites(!isFavorites);
+    onSwitchBookmarks() {
+      setIsBookmarks(!isBookmarks);
+      pages.current?.showBookmarks(!isBookmarks);
     },
     onSwitchThesaurus() {
       setIsThesaurus(!isThesaurus);
@@ -105,13 +115,14 @@ export function Dictionary({
         onClick={(event) => {
           const button = buttonAt(event.target);
           if (!button) void openWord(event);
-          else if (button.value) toggleFavorite(button.value);
+          else if (button.value) toggleBookmark(button.value);
           else setIsSearching(true);
         }}
       />
       <Edge pair={pair} />
       <Bar onSearch={() => setIsSearching(true)} {...switches} />
       {!isThesaurus && <SynonymsPopover chunks={chunks} />}
+      <AccountMenu />
       {isSearching && (
         <SearchDialog
           onOpen={() => pages.current?.search()}

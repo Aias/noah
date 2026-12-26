@@ -94,6 +94,49 @@ The [roadmap](ROADMAP.md) lists what we plan to do next.
 - **1913 Supplement:** present as typed text. Checking it waits for a readable scan.
 - **Front and back matter:** the guide to pronunciation is in [`src/pronunciation-guide.jsonl`](src/pronunciation-guide.jsonl), and the numbers inside pronunciations link to its sections. The rest is not started.
 
+## API
+
+You can bookmark words on the website without an account, and the bookmarks stay in your browser. If you sign in with Google, from the menu at the bottom of the sidebar, we save them in your account so that you see the same ones in every browser. You can then use them from your own programs and from AI apps too.
+
+To call the API, create a key under "API and apps..." in the same menu and send it with each request:
+
+```sh
+curl https://noah.barnsworthburning.net/api/bookmarks -H "Authorization: Bearer $NOAH_KEY"
+```
+
+| Request                   | Answer                                                                                    |
+| ------------------------- | ----------------------------------------------------------------------------------------- |
+| `GET /api/bookmarks`      | Your bookmarks. With `Accept: text/plain` you get just the words, with one on each line   |
+| `PATCH /api/bookmarks`    | How many bookmarks were added and removed, and the words that the dictionary doesn't have |
+| `GET /api/entries/{word}` | The headwords of an entry, such as the noun and the verb, with their text and pictures    |
+| `GET /api/search?q=`      | The words that start with the text, or are spelled nearly like it                         |
+
+You can add and remove any number of words in one request. A plural or a tense finds its entry, so "flies" bookmarks _Fly_:
+
+```sh
+curl -X PATCH https://noah.barnsworthburning.net/api/bookmarks \
+  -H "Authorization: Bearer $NOAH_KEY" -H "Content-Type: application/json" \
+  -d '{ "add": ["flies", "azure"], "remove": ["fool"] }'
+```
+
+```json
+{ "added": 2, "removed": 1, "unknown": [] }
+```
+
+Some entries have several headwords, and each has its own bookmark. A word alone means the first one, so "dissemble" bookmarks the transitive verb at _Dissemble_ and "dissemble/2" bookmarks the intransitive verb. The `id` in the answers has this form.
+
+When a request fails, the answer is `{ "error": "..." }` with the reason.
+
+### MCP
+
+AI apps can look up words and use your bookmarks through the MCP server at `https://noah.barnsworthburning.net/mcp`. You don't need a key for it. The app opens a page of ours where you sign in and allow it. This works in apps that identify themselves with a [client ID metadata document](https://modelcontextprotocol.io/specification/draft/basic/authorization), such as Claude Code:
+
+```sh
+claude mcp add --transport http websters https://noah.barnsworthburning.net/mcp
+```
+
+You can disconnect an app under "API and apps...", and it loses access right away.
+
 ## License
 
 Anyone may use, change, and share this work.
@@ -109,7 +152,8 @@ Anyone may use, change, and share this work.
 - React 19
 - Tailwind CSS v4
 - Node.js 26 runs the Next.js build (`bun run` honors the `next` binary's `node` shebang)
-- Cloudflare Workers hosts the finished files
+- Cloudflare Workers hosts the finished files and runs the API ([`worker/`](worker)), which uses Hono
+- Better Auth signs readers in, and Cloudflare D1 stores their accounts and bookmarks
 - Bun for package management, `build:db`, and tests
 - TypeScript 7 + `oxlint` + `oxfmt`
 
@@ -121,11 +165,24 @@ Requires Node.js 26 (`.node-version`) and Bun.
 bun install
 ```
 
+The API reads its secrets from a file called `.dev.vars`, which Git ignores:
+
+```sh
+ORIGIN=http://localhost:3000
+BETTER_AUTH_SECRET=   # openssl rand -base64 32
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+```
+
+The last two come from an [OAuth client](https://console.cloud.google.com/auth/clients) of the type "Web application". Give it the redirect address `http://localhost:3000/api/auth/callback/google`, and the same path on the website for production. You only need them to test signing in, so any text will do otherwise.
+
 ## Development
 
 ```sh
 bun run dev
 ```
+
+`dev` creates or updates a local copy of the readers' database, then runs the website on port 3000 and the API on port 8787. The website passes requests for the API on to it.
 
 ## Build
 
@@ -183,13 +240,15 @@ bun run format:check
 
 ## Production
 
-The website is a folder of files, so it doesn't need a server of its own. After a build, this command publishes it to [noah.barnsworthburning.net](https://noah.barnsworthburning.net):
+The pages are finished files, and one Worker answers the requests for the API. After a build, this command updates the readers' database and publishes both to [noah.barnsworthburning.net](https://noah.barnsworthburning.net):
 
 ```sh
-bunx wrangler deploy
+bun run deploy
 ```
 
-`bunx wrangler dev` serves the same files on your computer.
+`bunx wrangler dev` serves the built pages on your computer. Previews of a branch have the pages without the readers' database, so you can't sign in there.
+
+The database needs a new file in [`migrations/`](migrations) for each change. Set the secrets once with `bunx wrangler secret put`, under the same names as in `.dev.vars`.
 
 ## Data Notes
 

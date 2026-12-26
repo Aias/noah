@@ -2,7 +2,7 @@ import './synonyms.css';
 import { useEffect, useRef } from 'react';
 import { followPointer } from '~/lib/hover-popover';
 import type { Synonyms } from '~/lib/types';
-import { HEADWORD } from './favorites';
+import { HEADWORD } from './bookmarks';
 import { chunkFor, filingKey, type DictionaryChunk } from './format';
 import { synonymsHtml } from './synonyms';
 
@@ -23,7 +23,7 @@ function readFile(file: string): Promise<Record<string, Synonyms>> {
 /** The first line of the headword under the pointer. A finger's tap has another use there. */
 function lineAt(target: EventTarget | null, isTouched: boolean): HTMLElement | null {
   if (isTouched || !(target instanceof Element)) return null;
-  return target.closest(`${HEADWORD}, .favorite`)?.parentElement ?? null;
+  return target.closest(`${HEADWORD}, .bookmark`)?.parentElement ?? null;
 }
 
 /** Shows the synonyms of a headword beside it. */
@@ -31,7 +31,7 @@ export function SynonymsPopover({ chunks }: { chunks: ReadonlyArray<DictionaryCh
   const popover = useRef<HTMLDivElement>(null);
   useEffect(() => {
     async function read(line: HTMLElement): Promise<string | undefined> {
-      const key = line.querySelector<HTMLButtonElement>('.favorite')?.value ?? '';
+      const key = line.querySelector<HTMLButtonElement>('.bookmark')?.value ?? '';
       const chunk = chunks[chunkFor(filingKey(key.split('/')[0]), chunks)];
       const synonyms = (await readFile(chunk.synonyms))[key];
       return synonyms && synonymsHtml(synonyms);

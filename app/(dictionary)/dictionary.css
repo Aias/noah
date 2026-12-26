@@ -91,13 +91,13 @@
       cursor: pointer;
     }
 
-    &:has(> :nth-child(1 of .font-bold):hover) > .favorite,
-    & > .favorite:is(:hover, :focus-visible, [aria-pressed='true']) {
+    &:has(> :nth-child(1 of .font-bold):hover) > .bookmark,
+    & > .bookmark:is(:hover, :focus-visible, [aria-pressed='true']) {
       opacity: 1;
     }
   }
 
-  & .favorite {
+  & .bookmark {
     position: absolute;
     left: 0;
     width: var(--indent);

@@ -1,5 +1,5 @@
 import { Database } from 'bun:sqlite';
-import { favoriteKey } from '../app/(dictionary)/favorites';
+import { createHash } from 'node:crypto';
 import {
   ADDED,
   ADDED_END,
@@ -10,6 +10,7 @@ import {
   END,
   ENTRY,
   filingKey,
+  headwordId,
   ITALIC,
   LANGUAGE,
   LINK,
@@ -31,6 +32,8 @@ import {
   TIE,
   tieDots,
   VERSE,
+  type ChunkSummary,
+  type DictionaryChunk,
 } from '../app/(dictionary)/format';
 import { groupSynonyms, wordsHtml } from '../app/(dictionary)/synonyms';
 import { escapeHtml } from '../app/(dictionary)/text';
@@ -359,10 +362,10 @@ function thesaurusText(
   { slug, later, homographs }: DictionaryEntry,
   thesaurus: ReadonlyMap<string, Synonyms>
 ): string {
-  if (!homographs.some((_, place) => thesaurus.has(favoriteKey(slug, place)))) return '';
+  if (!homographs.some((_, place) => thesaurus.has(headwordId(slug, place)))) return '';
   const text = new EntryText(later ? LATER : 0);
   for (const [place, { header }] of homographs.entries()) {
-    const synonyms = thesaurus.get(favoriteKey(slug, place));
+    const synonyms = thesaurus.get(headwordId(slug, place));
     if (synonyms) {
       const kinds = ['headword', 'partOfSpeech'];
       addHeader(
@@ -411,12 +414,40 @@ function resolveLinks(text: string, db: Database): string {
 
 const countCharacters = (text: string) => text.replace(/[\uE000-\uF8FF]/g, '').length;
 
+interface ChunkRow extends ChunkSummary {
+  synonyms: string;
+  thesaurusCharacters: number;
+  thesaurus: string;
+}
+
+/** The pieces of the dictionary's text, in alphabetical order. */
+export function chunkList(db: Database): DictionaryChunk[] {
+  return db
+    .query<ChunkRow, []>(
+      'SELECT first, headword, characters, file, synonyms, thesaurus_characters AS thesaurusCharacters, thesaurus FROM text_chunks ORDER BY id'
+    )
+    .all()
+    .map(({ thesaurusCharacters, thesaurus, ...chunk }) => ({
+      ...chunk,
+      thesaurus: { characters: thesaurusCharacters, file: thesaurus },
+    }));
+}
+
 export function writeTextChunks(db: Database): number {
   db.run('DROP TABLE IF EXISTS text_chunks');
   db.run(
-    'CREATE TABLE text_chunks (id INTEGER PRIMARY KEY, first TEXT NOT NULL, headword TEXT NOT NULL, characters INTEGER NOT NULL, text TEXT NOT NULL, thesaurus_characters INTEGER NOT NULL, thesaurus TEXT NOT NULL, synonyms TEXT NOT NULL)'
+    'CREATE TABLE text_chunks (id INTEGER PRIMARY KEY, first TEXT NOT NULL, headword TEXT NOT NULL, characters INTEGER NOT NULL, file TEXT NOT NULL, synonyms TEXT NOT NULL, thesaurus_characters INTEGER NOT NULL, thesaurus TEXT NOT NULL)'
   );
+  db.run('DROP TABLE IF EXISTS text_files');
+  db.run('CREATE TABLE text_files (file TEXT PRIMARY KEY, text TEXT NOT NULL)');
   const insert = db.prepare('INSERT INTO text_chunks VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+  const insertFile = db.prepare('INSERT OR IGNORE INTO text_files VALUES (?, ?)');
+  /** The name changes with the text, so that a browser never has to ask whether its copy is current. */
+  function addFile(text: string): string {
+    const file = `${createHash('sha256').update(text).digest('hex').slice(0, 12)}.txt`;
+    insertFile.run(file, text);
+    return file;
+  }
   const thesaurus = buildThesaurus(db);
   const order = db
     .query<{ key: string; slug: string }, []>('SELECT key, slug FROM entries')
@@ -444,10 +475,10 @@ export function writeTextChunks(db: Database): number {
       first.filing,
       first.key,
       characters,
-      markSyllables(text, syllables),
+      addFile(markSyllables(text, syllables)),
+      addFile(JSON.stringify(synonyms)),
       countCharacters(thesaurusPart),
-      markSyllables(thesaurusPart, syllables),
-      JSON.stringify(synonyms)
+      addFile(markSyllables(thesaurusPart, syllables))
     );
     text = thesaurusPart = '';
     characters = 0;
@@ -467,7 +498,7 @@ export function writeTextChunks(db: Database): number {
       characters += countCharacters(added);
       thesaurusPart += thesaurusText(data, thesaurus);
       for (const place of data.homographs.keys()) {
-        const key = favoriteKey(data.slug, place);
+        const key = headwordId(data.slug, place);
         const found = thesaurus.get(key);
         if (found) synonyms[key] = found;
       }

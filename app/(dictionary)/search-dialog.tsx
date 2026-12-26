@@ -84,7 +84,7 @@ export function SearchDialog({ onOpen, onClose }: { onOpen: () => void; onClose:
             {!results.length && (
               <li className="px-4 py-1.5 text-muted-foreground">No entries found</li>
             )}
-            {results.map(({ key, slug, partOfSpeech }, i) => (
+            {results.map(({ key, slug, partsOfSpeech: [partOfSpeech] }, i) => (
               <li
                 key={key}
                 id={`search-result-${i}`}

@@ -6,29 +6,9 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
-import { FAVORITE_PATH, followFavorites, readFavorites } from './favorites';
-
-interface IconProps {
-  label: string;
-  className?: string;
-  children: ReactNode;
-}
-
-function Icon({ label, className, children }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.25"
-      role="img"
-      aria-label={label}
-      className={className}
-    >
-      {children}
-    </svg>
-  );
-}
+import { ACCOUNT_MENU } from './account-menu';
+import { BOOKMARK_PATH, followStorage, readAccount, readBookmarks } from './bookmarks';
+import { Icon } from './svg-icon';
 
 function HomeLink() {
   return (
@@ -52,11 +32,11 @@ function SearchButton({ onSearch }: { onSearch: () => void }) {
 }
 
 interface Switches {
-  /** Whether only the favorites are shown. */
-  isFavorites: boolean;
+  /** Whether only the bookmarks are shown. */
+  isBookmarks: boolean;
   /** Whether the thesaurus is shown instead of the dictionary. */
   isThesaurus: boolean;
-  onSwitchFavorites: () => void;
+  onSwitchBookmarks: () => void;
   onSwitchThesaurus: () => void;
 }
 
@@ -75,45 +55,34 @@ function ThesaurusSwitch({ isThesaurus, onSwitchThesaurus }: Switches) {
   );
 }
 
-function FavoritesSwitch({ isFavorites, onSwitchFavorites }: Switches) {
-  const favorites = useSyncExternalStore(followFavorites, readFavorites, () => '');
+function BookmarksSwitch({ isBookmarks, onSwitchBookmarks }: Switches) {
+  const bookmarks = useSyncExternalStore(followStorage, readBookmarks, () => '');
   return (
     <button
       type="button"
-      aria-pressed={isFavorites}
-      disabled={!favorites && !isFavorites}
-      onClick={onSwitchFavorites}
+      aria-pressed={isBookmarks}
+      disabled={!bookmarks && !isBookmarks}
+      onClick={onSwitchBookmarks}
     >
-      <Icon label="Favorites">
-        <path d={FAVORITE_PATH} />
+      <Icon label="Bookmarks">
+        <path d={BOOKMARK_PATH} />
       </Icon>
     </button>
   );
 }
 
-const THEMES = ['auto', 'dark', 'light'];
-
-function switchTheme(): void {
-  const { dataset } = document.documentElement;
-  const theme = THEMES[(THEMES.indexOf(dataset.theme ?? '') + 1) % THEMES.length];
-  dataset.theme = theme;
-  localStorage.setItem('theme', theme);
-}
-
-/** Shows the theme in use. */
-function ThemeSwitch() {
+function AccountButton() {
+  const account = useSyncExternalStore(followStorage, readAccount, () => '');
   return (
-    <button type="button" onClick={switchTheme}>
-      <Icon label="System theme" className="hidden in-data-[theme=auto]:block">
-        <circle cx="8" cy="8" r="5.25" />
-        <path d="M8 2.75a5.25 5.25 0 0 1 0 10.5z" fill="currentColor" />
-      </Icon>
-      <Icon label="Dark theme" className="hidden in-data-[theme=dark]:block">
-        <path d="M13.25 9.5A5.5 5.5 0 1 1 6.5 2.75a4.4 4.4 0 0 0 6.75 6.75z" />
-      </Icon>
-      <Icon label="Light theme" className="hidden in-data-[theme=light]:block">
-        <circle cx="8" cy="8" r="2.75" />
-        <path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06" />
+    <button
+      type="button"
+      popoverTarget={ACCOUNT_MENU}
+      popoverTargetAction="show"
+      data-signed-in={account ? '' : undefined}
+    >
+      <Icon label="Account and theme">
+        <circle cx="8" cy="5.25" r="2.75" />
+        <path d="M2.75 13.5a5.25 4.5 0 0 1 10.5 0z" />
       </Icon>
     </button>
   );
@@ -190,8 +159,8 @@ export function Rail({
         </ol>
       </Letters>
       <ThesaurusSwitch {...switches} />
-      <FavoritesSwitch {...switches} />
-      <ThemeSwitch />
+      <BookmarksSwitch {...switches} />
+      <AccountButton />
     </nav>
   );
 }
@@ -239,8 +208,8 @@ export function Bar({ onSearch, ...switches }: Switches & { onSearch: () => void
       <HomeLink />
       <SearchButton onSearch={onSearch} />
       <ThesaurusSwitch {...switches} />
-      <FavoritesSwitch {...switches} />
-      <ThemeSwitch />
+      <BookmarksSwitch {...switches} />
+      <AccountButton />
     </nav>
   );
 }

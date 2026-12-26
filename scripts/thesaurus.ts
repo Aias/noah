@@ -2,7 +2,7 @@ import type { Database } from 'bun:sqlite';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
-import { favoriteKey } from '../app/(dictionary)/favorites';
+import { headwordId } from '../app/(dictionary)/format';
 import { normalizeLookup } from '../app/lib/lookup';
 import type {
   DictionaryEntry,
@@ -226,7 +226,7 @@ function lemmaItems(text = ''): string[] {
 
 // ─── The thesaurus ───────────────────────────────────────
 
-/** The synonyms of each headword that has any, by what it is saved as among the favorites. */
+/** The synonyms of each headword that has any, by the id of the headword. */
 export function buildThesaurus(db: Database): Map<string, Synonyms> {
   const names = new Map(
     db
@@ -253,7 +253,7 @@ export function buildThesaurus(db: Database): Map<string, Synonyms> {
     headwords.set(
       entry.slug,
       entry.homographs.map(({ partOfSpeech, content }, place) => ({
-        key: favoriteKey(entry.slug, place),
+        key: headwordId(entry.slug, place),
         slug: entry.slug,
         word: entry.key,
         speeches: speechesOf(partOfSpeech ?? ''),

@@ -70,7 +70,8 @@ export interface DictionaryEntry {
 export interface SearchResult {
   key: string;
   slug: string;
-  partOfSpeech: string | null;
+  /** The part of speech of each headword, or an empty string. */
+  partsOfSpeech: string[];
 }
 
 /**
