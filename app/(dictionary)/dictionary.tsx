@@ -33,7 +33,7 @@ export function Dictionary({
     const unlinkWords = linkWords(current);
     let pages: Pages | null = null;
     let left = false;
-    void Promise.all(Array.from(document.fonts, (font) => font.load())).then(() => {
+    void Promise.allSettled(Array.from(document.fonts, (font) => font.load())).then(() => {
       if (left) return;
       pages = new Pages(current, chunks, (word) => setPair(filingKey(word).slice(0, 2)));
       loadWords();
