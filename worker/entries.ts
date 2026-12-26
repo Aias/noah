@@ -24,7 +24,7 @@ import {
 import chunks from '../app/data/chunks.json';
 import list from '../app/data/words.txt';
 import { WordList } from '../app/lib/lookup';
-import { LATER_TITLE, type SearchResult } from '../app/lib/types';
+import { LATER_TITLE, type SearchResult, type Synonym, type Synonyms } from '../app/lib/types';
 
 export const words = new WordList(list);
 export const entries = new Map(words.entries.values().map((entry) => [entry.slug, entry]));
@@ -73,24 +73,41 @@ function plainText(text: string): string {
     .trim();
 }
 
-/** Reads an entry from the piece of the dictionary's text that contains it. */
+function readFile(file: string): Promise<Response> {
+  return env.ASSETS.fetch(new URL(`/text/${file}`, env.ORIGIN));
+}
+
+const NO_SYNONYMS: Synonyms = { synonyms: [], opposites: [], related: [] };
+
+const withIds = (words: Synonym[]) => words.map(({ slug, ...word }) => ({ id: slug, ...word }));
+
+/** Reads an entry and its synonyms from the pieces of the two books that contain them. */
 export async function readEntry(word: string) {
   const entry = words.lookUp(word);
   if (!entry) return undefined;
   const chunk = chunks[chunkFor(filingKey(entry.slug), chunks)];
-  const response = await env.ASSETS.fetch(new URL(`/text/${chunk.file}`, env.ORIGIN));
-  const text = (await response.text()).split(ENTRY);
+  const [text, thesaurus] = await Promise.all([
+    readFile(chunk.file).then(async (response) => (await response.text()).split(ENTRY)),
+    readFile(chunk.synonyms).then((response) => response.json<Record<string, Synonyms>>()),
+  ]);
   const headwords = text[text.indexOf(entry.slug) + 1].split('\n');
-  return entry.partsOfSpeech.map((_, place) => ({
-    ...describe(entry, place),
-    text: plainText(headwords[place].replace(PICTURES, ' ')),
-    pictures: Array.from(headwords[place].matchAll(PICTURES), ([, picture, caption]) => {
-      const [file, , , description] = picture.split('|');
-      return {
-        url: `${env.ORIGIN}${file}`,
-        description: plainText(description),
-        caption: plainText(caption),
-      };
-    }),
-  }));
+  return entry.partsOfSpeech.map((_, place) => {
+    const headword = describe(entry, place);
+    const { synonyms, opposites, related } = thesaurus[headword.id] ?? NO_SYNONYMS;
+    return {
+      ...headword,
+      text: plainText(headwords[place].replace(PICTURES, ' ')),
+      pictures: Array.from(headwords[place].matchAll(PICTURES), ([, picture, caption]) => {
+        const [file, , , description] = picture.split('|');
+        return {
+          url: `${env.ORIGIN}${file}`,
+          description: plainText(description),
+          caption: plainText(caption),
+        };
+      }),
+      synonyms: withIds(synonyms),
+      opposites: withIds(opposites),
+      related: withIds(related),
+    };
+  });
 }

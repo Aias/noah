@@ -17,7 +17,7 @@ function serverFor(reader: string): McpServer {
     'look_up_word',
     {
       description:
-        'Reads the entry for a word in Webster’s Revised Unabridged Dictionary of 1913. A plural or a tense finds its entry. The answer has a part for each headword of the entry, such as the noun and the verb.',
+        'Reads the entry for a word in Webster’s Revised Unabridged Dictionary of 1913. A plural or a tense finds its entry. The answer has a part for each headword of the entry, such as the noun and the verb, with its synonyms and opposites. A headword that has no synonyms may have related words instead.',
       inputSchema: z.object({ word: z.string() }),
       ...readOnly,
     },

@@ -104,12 +104,12 @@ To call the API, create a key under "API and apps..." in the same menu and send 
 curl https://noah.barnsworthburning.net/api/bookmarks -H "Authorization: Bearer $NOAH_KEY"
 ```
 
-| Request                   | Answer                                                                                    |
-| ------------------------- | ----------------------------------------------------------------------------------------- |
-| `GET /api/bookmarks`      | Your bookmarks. With `Accept: text/plain` you get just the words, with one on each line   |
-| `PATCH /api/bookmarks`    | How many bookmarks were added and removed, and the words that the dictionary doesn't have |
-| `GET /api/entries/{word}` | The headwords of an entry, such as the noun and the verb, with their text and pictures    |
-| `GET /api/search?q=`      | The words that start with the text, or are spelled nearly like it                         |
+| Request                   | Answer                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `GET /api/bookmarks`      | Your bookmarks. With `Accept: text/plain` you get just the words, with one on each line          |
+| `PATCH /api/bookmarks`    | How many bookmarks were added and removed, and the words that the dictionary doesn't have        |
+| `GET /api/entries/{word}` | The headwords of an entry, such as the noun and the verb, with their text, pictures and synonyms |
+| `GET /api/search?q=`      | The words that start with the text, or are spelled nearly like it                                |
 
 You can add and remove any number of words in one request. A plural or a tense finds its entry, so "flies" bookmarks _Fly_:
 
@@ -125,11 +125,24 @@ curl -X PATCH https://noah.barnsworthburning.net/api/bookmarks \
 
 Some entries have several headwords, and each has its own bookmark. A word alone means the first one, so "dissemble" bookmarks the transitive verb at _Dissemble_ and "dissemble/2" bookmarks the intransitive verb. The `id` in the answers has this form.
 
+Each headword of an entry comes with its `synonyms`, its `opposites`, and `related` words for a headword that has no synonyms. This is one of the synonyms of the noun _Fool_:
+
+```json
+{
+  "id": "simpleton",
+  "word": "simpleton",
+  "sources": ["definition", "soule", "ordway"],
+  "sense": "2"
+}
+```
+
+The `sense` is the number of the meaning that the word stands for, and a `label` such as "Obs." limits its use. The `sources` are the dictionary's own `list`, the `definition` of the headword, the `entry` of the synonym, the books of `soule` and `ordway`, and `nearest` for a word that [a model chose](#synonyms). A word that was added after 1913 has `"later": true`, and a word without an entry has no `id`.
+
 When a request fails, the answer is `{ "error": "..." }` with the reason.
 
 ### MCP
 
-AI apps can look up words and use your bookmarks through the MCP server at `https://noah.barnsworthburning.net/mcp`. You don't need a key for it. The app opens a page of ours where you sign in and allow it. This works in apps that identify themselves with a [client ID metadata document](https://modelcontextprotocol.io/specification/draft/basic/authorization), such as Claude Code:
+AI apps can look up words and their synonyms, and use your bookmarks, through the MCP server at `https://noah.barnsworthburning.net/mcp`. You don't need a key for it. The app opens a page of ours where you sign in and allow it. This works in apps that identify themselves with a [client ID metadata document](https://modelcontextprotocol.io/specification/draft/basic/authorization), such as Claude Code:
 
 ```sh
 claude mcp add --transport http websters https://noah.barnsworthburning.net/mcp
