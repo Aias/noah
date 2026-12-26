@@ -76,12 +76,15 @@ export function lastAtOrBefore(sorted: ReadonlyArray<number>, value: number): nu
   return (after < 0 ? sorted.length : after) - 1;
 }
 
-/** The bookmark of a favorite, which stands in the indent before the headword. */
+/**
+ * The bookmark of a favorite, which stands in the indent before the headword. It is drawn slightly
+ * low in its box, because the notch at the bottom makes it look higher than it is.
+ */
 function favoriteButton({ slugs, entries }: Chunk, word: number): string {
   const slug = slugs[lastAtOrBefore(entries, word)];
   return (
     `<button type="button" class="favorite" value="${slug}" aria-label="Favorite ${slug.replace(/_/g, ' ')}">` +
-    `<svg viewBox="3.625 1.875 8.75 12.9"><path d="${FAVORITE_PATH}"/></svg></button>`
+    `<svg viewBox="3.625 1.16 8.75 12.9"><path d="${FAVORITE_PATH}"/></svg></button>`
   );
 }
 

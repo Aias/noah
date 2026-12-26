@@ -113,8 +113,8 @@
     cursor: pointer;
     transition: opacity 0.15s ease-out;
 
-    /* As tall as the capitals of the headword, and on the same baseline. Browsers move text to
-       whole pixels, and a whole height moves the bookmark with it. */
+    /* As tall as the capitals of the headword. Browsers move text to whole pixels, and a whole
+       height moves the bookmark with it. */
     & svg {
       display: inline;
       overflow: visible;
