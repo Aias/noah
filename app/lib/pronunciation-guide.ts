@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tieDots } from '../(dictionary)/format';
 
 export const GUIDE_FILE = join(process.cwd(), 'src', 'pronunciation-guide.jsonl');
 
@@ -29,7 +30,7 @@ export function readGuide(): GuidePart[] {
     .map((line) => {
       const part: unknown = JSON.parse(line);
       if (!isGuidePart(part)) throw new Error(`Invalid line in the guide: ${line.slice(0, 80)}`);
-      const html = part.html
+      const html = tieDots(part.html)
         .replace('<img ', '<img class="dark:opacity-85 dark:invert" ')
         // A word joiner stops a line from ending after the hyphen of a suffix.
         .replace(/(?<=[\s(>])-(?=\p{L})/gu, '-\u2060');

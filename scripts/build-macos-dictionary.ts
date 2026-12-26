@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import type { AnyNode, Text } from 'domhandler';
-import { LONGEST_AUTHOR } from '../app/(dictionary)/format';
+import { LONGEST_AUTHOR, tieDots } from '../app/(dictionary)/format';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
 import { guideHtml, partHtml, readGuide } from '../app/lib/pronunciation-guide';
@@ -177,7 +177,7 @@ export function renderDictionaryEntry(
         `<div class="homograph"${id ? ` id="${escapeHtml(id)}"` : ''}><div class="header">${renderHeader(header)}</div> ${renderContent(content)}</div>`
     )
     .join('');
-  const $ = cheerio.load(italicizeLetters(html), {}, false);
+  const $ = cheerio.load(italicizeLetters(tieDots(html)), {}, false);
   if (entry.later) $('.homograph').addClass('later').attr('title', LATER_TITLE);
   $('.pr-full').each((_, element) => {
     $(element).parent().attr('title', $(element).text());

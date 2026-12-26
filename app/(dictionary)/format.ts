@@ -53,6 +53,11 @@ export const SYLLABLE = '\u00AD';
 /** A space where a line may not break. */
 export const TIE = '\u00A0';
 
+/** Ties the dots of an ellipsis to each other. */
+export function tieDots(text: string): string {
+  return text.replace(/\. (?=\.)/g, `.${TIE}`);
+}
+
 export interface ChunkSummary {
   /** Filing key of the first entry. */
   first: string;
