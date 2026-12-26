@@ -885,6 +885,8 @@ function main(options: BuildOptions): void {
 
   console.log(`Parsed ${result.parsedCount} entries (${result.errorCount} errors)`);
   writeBuildMetadata(fingerprint, result, PARSER_VERSION);
+  if (result.errorCount > 0)
+    throw new Error('The database is missing entries that failed to parse.');
   console.log(`Database written to ${DB_FILE}`);
 }
 
