@@ -444,7 +444,7 @@ Before marking an entry's text as copied from the entry its printed pointer name
 
 A script that a landing runs more than once may recompute a count in a report, but it does not edit the report's sentences. A find-and-replace whose new text contains the text it searches for adds the sentence again on every run: one such edit repeated a sentence 525 times in `reports/dictionary-later-additions.md`. Make a one-time change to a sentence by hand, outside the landing script.
 
-Reuse validated comparison exports and viewers while their input digests match. Preserve source manifests, witness locators, native evidence for unresolved readings, decision records, and regeneration inputs. After checking active service ownership, remove only inactive reproducible databases or captures and record actual deletion receipts. Shared native scans and active packets remain read-only. Final runtime and affected-entry verification remain required.
+Reuse validated exports while their input digests match. Preserve source manifests, witness locators, native evidence for unresolved readings, decision records, and regeneration inputs. After checking active service ownership, remove only inactive reproducible databases or captures and record actual deletion receipts. Shared native scans and active packets remain read-only. Final runtime and affected-entry verification remain required.
 
 ## Printed pictures
 

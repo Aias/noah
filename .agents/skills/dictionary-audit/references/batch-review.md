@@ -6,7 +6,7 @@ Read current repository instructions and git state. In Conductor, use `/conducto
 
 `src/dict.jsonl` stores one `{key, html}` record per line. Use `readDictionarySource`, `serializeDictionarySource`, and `writeDictionarySource` from `scripts/dictionary-source.ts` so reads reject duplicate keys and writes preserve canonical key order and the final newline. Read selected values or bounded diffs instead of printing the corpus. For a code-only diff, exclude the actual source path and inspect source changes by key separately. When reading a historical baseline, use that revision's source format and loader.
 
-When continuing an audit, use the preceding report's next key and frozen sequence. The established ascending review order uses `[...source.keys()].sort((a, b) => a.localeCompare(b))`, which differs from the source file's canonical key order. Retain the existing review sequence for a continuation and record the ordering for a new one. Select by key before assigning display indices. Recovered entries belong in the evidence and viewer even when they were absent from the original count. Do not use file line numbers as review positions or skip records because an insertion shifted indices. An audit from the end of the alphabet selects the last N keys of the same ascending sort, and its next batch is the N keys that end just before the current first key.
+When continuing an audit, use the preceding report's next key and frozen sequence. The established ascending review order uses `[...source.keys()].sort((a, b) => a.localeCompare(b))`, which differs from the source file's canonical key order. Retain the existing review sequence for a continuation and record the ordering for a new one. Select by key before assigning display indices. Recovered entries belong in the evidence even when they were absent from the original count. Do not use file line numbers as review positions or skip records because an insertion shifted indices. An audit from the end of the alphabet selects the last N keys of the same ascending sort, and its next batch is the N keys that end just before the current first key.
 
 Before edits, save:
 
@@ -24,7 +24,7 @@ Place batch evidence beneath `.context/dictionary-audit/exhaustive/<batch>/` and
 
 ## Prepare the browser before bulk capture
 
-Export through the real `parseEntry` and `renderDictionaryEntry` to a static page for each entry. Use the macOS dictionary's CSS and font faces. Verify the first capture and a long or notation-heavy entry before capturing the batch. See [Rendered comparison](rendered-comparison.md) for the browser checks.
+Export through the real `parseEntry` and `renderDictionaryEntry` to a static page that shows the whole entry, because a screenshot of a scrolling container can leave out the part below the visible area. Style the page with `scripts/macos-dictionary.css` from the same revision as the code that renders it, since a stylesheet from another revision shows false regressions. Wait for `document.fonts.ready` and check that each font face loaded, because a family name in the CSS does not prove it. When a character appears as an empty box, look for it in the font file's character map. Verify the first capture and a long or notation-heavy entry before capturing the batch.
 
 Use named isolated browser sessions. Run task-owned servers under workspace-scoped PM2 names, following the repository's process rules. Keep one service owner so reviewers cannot restart a server during another reviewer's capture. Give reviewers the observed URLs and process boundaries, not guessed ports.
 
@@ -147,7 +147,7 @@ When several agents land on one shared branch, a rebase conflicts in the shared 
 
 ## Verify integration and shared behavior
 
-Re-export After from the final source and final implementation, then visually recheck every affected entry. Include parser-only and typography-only changes, not just the source-edit list. Count affected entries from parsed JSON, rendered text, and the viewer's typography comparison. A renderer class change alters every entry's markup, so comparing HTML strings overcounts. Fresh verifiers can split the list. Fix each failure at its cause and recheck it. Give a fresh reviewer substantive source restorations or shared changes when independent judgment can catch an error.
+Export the entries again from the final source and final implementation, then visually recheck every affected entry. Include parser-only and typography-only changes, not just the source-edit list. Count affected entries from parsed JSON, rendered text, and computed typography. A renderer class change alters every entry's markup, so comparing HTML strings overcounts. Fresh verifiers can split the list. Fix each failure at its cause and recheck it. Give a fresh reviewer substantive source restorations or shared changes when independent judgment can catch an error.
 
 For shared behavior, run the old and new implementations on the same frozen input. To attribute every corpus change to a rule, also run copies of the new parser with one rule disabled at a time. Investigate any change that no single rule explains. Compare the relevant whole-corpus population:
 
@@ -175,8 +175,8 @@ After replacing the database, restart the task-owned app so its cached SQLite co
 
 ## Complete the batch
 
-Verify the comparison across all selected entries, then inspect representative desktop and narrow-screen cases. See [Rendered comparison](rendered-comparison.md) for the checks.
+Verify every selected entry, then inspect representative desktop and narrow-screen cases.
 
-Write a report with coverage, correction counts, additions and renames, evidence, unresolved readings, relevant regression results, verified runtime behavior, comparison URL, screenshots, and the next headword. Do not describe a corpus-wide automated scan as a corpus-wide manual review. State any verification limits directly.
+Write a report with coverage, correction counts, additions and renames, evidence, unresolved readings, relevant regression results, verified runtime behavior, screenshots, and the next headword. Do not describe a corpus-wide automated scan as a corpus-wide manual review. State any verification limits directly.
 
-Re-read git state before staging or committing. Run `bun check` before each commit as required by the repository. Keep source corrections and shared behavior in coherent commits. Publish only within the user's authorization, using the current target branch and the full PR diff. Close only owned browser sessions and processes. Leave preview services running when the delivered links depend on them.
+Re-read git state before staging or committing. Run `bun check` before each commit as required by the repository. Keep source corrections and shared behavior in coherent commits. Publish only within the user's authorization, using the current target branch and the full PR diff. Close only owned browser sessions and processes.
