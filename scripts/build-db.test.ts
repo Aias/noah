@@ -262,7 +262,7 @@ describe('ordered lexical content', () => {
       'usage',
     ]);
     expect(text(blocks)).toBe(
-      'First origin.Second origin.First meaning. Second meaning.First note.Second note.First synonyms.Second synonyms.First usage.Second usage.'
+      'First origin.Second origin.First meaning.Second meaning.First note.Second note.First synonyms.Second synonyms.First usage.Second usage.'
     );
   });
 
