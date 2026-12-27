@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite';
 import { expect, test } from 'bun:test';
-import type { Homograph } from '../app/lib/types';
+import type { Homograph, LexicalBlock } from '../app/lib/types';
 import { buildThesaurus } from './thesaurus';
 
 const noun = (html: string): Homograph => ({
@@ -11,7 +11,7 @@ const noun = (html: string): Homograph => ({
   content: [{ kind: 'definition', html }],
 });
 
-function synonymsIn(entries: Record<string, Homograph[]>, aliases: Record<string, string> = {}) {
+function thesaurusOf(entries: Record<string, Homograph[]>, aliases: Record<string, string> = {}) {
   const db = new Database();
   db.run('CREATE TABLE entries (key TEXT, slug TEXT, data TEXT)');
   db.run('CREATE TABLE aliases (normalized_key TEXT, key TEXT)');
@@ -22,7 +22,11 @@ function synonymsIn(entries: Record<string, Homograph[]>, aliases: Record<string
   }
   for (const [alias, key] of Object.entries(aliases))
     db.run('INSERT INTO aliases VALUES (?, ?)', [alias, key]);
-  const thesaurus = buildThesaurus(db);
+  return buildThesaurus(db);
+}
+
+function synonymsIn(...book: Parameters<typeof thesaurusOf>) {
+  const thesaurus = thesaurusOf(...book);
   return (key: string) => thesaurus.get(key)?.synonyms.map(({ word }) => word) ?? [];
 }
 
@@ -43,6 +47,24 @@ test('does not give an entry the synonyms of a phrase inside it', () => {
   );
   expect(synonyms('zib')).toEqual(['zub wort']);
   expect(synonyms('zub')).toEqual([]);
+});
+
+test('says which meaning of another entry a synonym comes from', () => {
+  const sense = (number: string, field: string, html: string): LexicalBlock => ({
+    kind: 'sense',
+    number,
+    content: [
+      { kind: 'label', html: `<span class="fld">(${field})</span>` },
+      { kind: 'definition', html },
+    ],
+  });
+  const zib = {
+    ...noun(''),
+    content: [sense('1.', 'Law', 'A zub.'), sense('2.', 'Naut.', 'A zob.')],
+  };
+  const thesaurus = thesaurusOf({ zib: [zib], zub: [noun('A pile.')], zob: [noun('A heap.')] });
+  expect(thesaurus.get('zub')?.synonyms).toMatchObject([{ subject: 'Law', meaning: undefined }]);
+  expect(thesaurus.get('zob')?.synonyms).toMatchObject([{ subject: 'Naut.', meaning: 'zib/1/2' }]);
 });
 
 test('leaves out words that only describe another or point to an opposite', () => {

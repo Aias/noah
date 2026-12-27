@@ -19,9 +19,11 @@ import {
   FONT_SIZE,
   headwordAt,
   INDENT,
+  isBefore,
   lastAtOrBefore,
   layOutPage,
   layOutWhole,
+  meaningAt,
   pageGrid,
   startOfPageAround,
   startOfPageBefore,
@@ -88,7 +90,7 @@ interface Page {
   start: Cursor;
   /** The headword that starts the page after a resize. */
   place: Cursor;
-  /** The headword that is marked. */
+  /** The headword or the meaning that is marked. */
   opened?: Cursor;
 }
 
@@ -151,7 +153,7 @@ export class Pages {
   private settling?: Promise<unknown>;
   /** The word that starts the page after a resize. */
   private place = TITLE;
-  /** The headword that is marked. */
+  /** The headword or the meaning that is marked. */
   private opened?: Cursor;
   /** The page in view for each entry of the browser's history. */
   private visited = new Map<string, Page>();
@@ -603,10 +605,12 @@ export class Pages {
       page.element.innerHTML = html;
       page.complete = true;
       this.markBookmarks();
-      const at = `[data-start="${this.opened?.chunk}-${this.opened?.word}"]`;
+      const place = `"${this.opened?.chunk}-${this.opened?.word}"`;
+      const at = `[data-start=${place}]`;
+      const meaning = `[data-paragraph=${place}] > :nth-child(1 of .font-bold, .italic)`;
       if (this.opened)
         page.element
-          .querySelector(`${at}${HEADWORD}, .plates a${at}`)
+          .querySelector(`${at}${HEADWORD}, .plates a${at}, ${meaning}`)
           ?.setAttribute('aria-current', 'location');
       if (number === current) this.arrive(page.element);
     }
@@ -645,9 +649,9 @@ export class Pages {
     const headwords = this.headwordsBetween(start, end);
     const { opened } = this;
     this.place =
-      headwords.find(({ chunk, word }) => chunk === opened?.chunk && word === opened.word) ??
-      headwords[0] ??
-      start;
+      opened && !isBefore(opened, start) && isBefore(opened, end)
+        ? (headwords.findLast((headword) => !isBefore(opened, headword)) ?? opened)
+        : (headwords[0] ?? start);
     const id = this.headwordAt(this.place);
     const { author } = this.edition;
     const address = author ? AUTHORS + author.slug : id;
@@ -713,7 +717,7 @@ export class Pages {
     }
     const { index, chunks } = edition;
     const spot = line && !isInGallery(id) ? spotOf(line) : undefined;
-    const [slug, number = '1'] = isSection(id) ? [id] : id.split('/');
+    const [slug, number = '1', meaning = ''] = isSection(id) ? [id] : id.split('/');
     const chunk = chunkFor(slug, index);
     await Promise.all([this.load(chunk, edition), spot && chunk && this.load(chunk - 1, edition)]);
     const text = chunks[chunk];
@@ -726,9 +730,10 @@ export class Pages {
     const isBetween = found < 0 && chunk + 1 < index.length;
     if (found < 0) found = text.slugs.length - 1;
     const [first, next] = text.headwords[found].slice(Number(number) - 1);
-    const place = isBetween
+    let place = isBetween
       ? { ...FIRST, chunk: chunk + 1 }
       : { chunk, word: first < next ? first : text.entries[found], offset: 0, waiting: [] };
+    const opened = { ...place, word: meaningAt(text, meaning, first, next) ?? place.word };
     for (;;) {
       const { grid, typesetter } = this;
       const start = isPlate(id)
@@ -737,9 +742,9 @@ export class Pages {
           ? startOfPageAround(chunks, place, spot, grid, typesetter)
           : place;
       const { next } = layOutPage(chunks, start, grid, typesetter);
-      if (chunks[next.chunk] || next.chunk === index.length)
-        return { edition, start, place, opened: place };
-      await this.load(next.chunk, edition);
+      if (!chunks[next.chunk] && next.chunk < index.length) await this.load(next.chunk, edition);
+      else if (place === opened || isBefore(opened, next)) return { edition, start, place, opened };
+      else place = opened;
     }
   }
 
