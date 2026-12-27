@@ -4,7 +4,7 @@ import { pictureRows } from './picture-rows';
 
 const PUBLIC = join(import.meta.dir, '..', 'public');
 /** The soft edge of the ink around a note, in pixels. */
-const EDGE = 2;
+const EDGE = 3;
 const ADDRESS = '/illustrations/';
 
 /** The layers of a picture's background that color the notes of its scale, each with a comma after it. */

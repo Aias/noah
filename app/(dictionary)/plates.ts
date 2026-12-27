@@ -5,6 +5,7 @@ import {
   PICTURE_SCALE,
   startsParagraph,
   type Chunk,
+  type Line,
   type Picture,
   type Position,
   type Typesetter,
@@ -81,6 +82,26 @@ function longestWord({ words, before }: Chunk): number {
   return longest;
 }
 
+/** The lines of a caption, made as even as they can be without adding one, like `text-wrap: balance`. */
+function balancedLines(captions: Typesetter, caption: Chunk, widest: number): Line[] {
+  const linesIn = (width: number) => captions.lines(caption, { word: 0, offset: 0 }, width);
+  let lines = linesIn(widest);
+  let low = lines.length > 1 ? longestWord(caption) : widest;
+  let high = widest;
+  while (high - low > 0.0625) {
+    const middle = (low + high) / 2;
+    const narrower = linesIn(middle);
+    if (
+      narrower.length === lines.length &&
+      narrower.every(({ spacing, end }) => spacing >= 0 && !end.offset)
+    ) {
+      lines = narrower;
+      high = middle;
+    } else low = middle;
+  }
+  return lines;
+}
+
 /** Sizes a picture and its caption for a page. */
 function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): Plate {
   const word = text.entries[entry];
@@ -99,7 +120,7 @@ function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): 
     isNarrow ? NARROWEST_CAPTION_ON_NARROW_PAGE : NARROWEST_CAPTION,
     longestWord(picture.caption)
   );
-  const lines = captions.lines(picture.caption, { word: 0, offset: 0 }, width);
+  const lines = balancedLines(captions, picture.caption, width);
   return {
     word,
     offset: 0,

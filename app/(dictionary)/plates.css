@@ -141,6 +141,7 @@
     & figcaption {
       margin-top: 0.25rem;
       font-size: 0.6875rem;
+      text-wrap: balance;
     }
   }
 }

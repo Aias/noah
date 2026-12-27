@@ -26,9 +26,15 @@
 
 /* A picture in black ink. On a screen, the dark theme fills what it shows with color, behind the ink. `data-pictures` on the root element shows only the lines in color, or the negative. */
 @utility engraving {
+  /* Hides the notes of the scale. */
+  :where(.plates, .picture-results) & {
+    --color-scale: var(--color-background);
+    mask: var(--scale) linear-gradient(black 0 0);
+    mask-composite: exclude;
+  }
+
   @variant dark {
     @media screen {
-      --color-scale: color-mix(in oklab, var(--color-foreground) 65%, var(--color-background));
       background: var(--scale) var(--color-engraving);
       object-position: -100vmax;
       mask:
@@ -74,5 +80,6 @@
   --color-accent: light-dark(oklch(47% 0.15 31), oklch(64% 0.15 33));
   --color-border: light-dark(oklch(90.5% 0.012 80), oklch(27.58% 0.0097 53.5));
   --color-engraving: oklch(78% 0.085 72);
+  --color-scale: color-mix(in oklab, var(--color-foreground) 65%, var(--color-background));
   --color-ring: light-dark(oklch(26% 0.014 60), oklch(82% 0.014 75));
 }

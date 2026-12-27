@@ -18,7 +18,7 @@ export function PictureSearch({
       label="Search the pictures"
       none="No pictures found"
       search={async (text) => (await searchPictures(text, chunks)).slice(0, MOST_PICTURES)}
-      listClassName="grid max-h-[60vh] grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1 p-2"
+      listClassName="picture-results grid max-h-[60vh] grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1 p-2"
       onOpen={onOpen}
     >
       {({ file, width, height, scale, label }) => (
@@ -32,7 +32,7 @@ export function PictureSearch({
               ),
             }}
           />
-          <figcaption className="mt-1.5 line-clamp-2">{label}</figcaption>
+          <figcaption className="mt-1.5 line-clamp-2 text-balance">{label}</figcaption>
         </figure>
       )}
     </SearchField>
