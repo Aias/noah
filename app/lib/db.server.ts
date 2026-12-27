@@ -1,21 +1,23 @@
 import 'server-only';
 import { join } from 'node:path';
-import BetterSqlite3 from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { filingKey } from '~/(dictionary)/format';
 
-const db = new BetterSqlite3(join(process.cwd(), '.next', 'cache', 'dictionary.db'), {
-  readonly: true,
+const db = new DatabaseSync(join(process.cwd(), '.next', 'cache', 'dictionary.db'), {
+  readOnly: true,
 });
 
 /** The names of the files that the browser loads. */
 export function getTextFiles(): Array<{ file: string }> {
-  return db.prepare<[], { file: string }>('SELECT file FROM text_files').all();
+  return db
+    .prepare('SELECT file FROM text_files')
+    .all()
+    .map(({ file }) => ({ file: String(file) }));
 }
 
 export function getText(file: string): string | undefined {
-  return db
-    .prepare<[string], { text: string }>('SELECT text FROM text_files WHERE file = ?')
-    .get(file)?.text;
+  const found = db.prepare('SELECT text FROM text_files WHERE file = ?').get(file);
+  return found && String(found.text);
 }
 
 /** Pairs of letters that fewer words start with are left out. */
@@ -24,8 +26,8 @@ const FEWEST_WORDS = 10;
 /** The pairs of letters that many words start with, in alphabetical order. */
 export function getPairs(): string[] {
   const words = new Map<string, number>();
-  for (const { slug } of db.prepare<[], { slug: string }>('SELECT slug FROM entries').all()) {
-    const pair = filingKey(slug).slice(0, 2);
+  for (const { slug } of db.prepare('SELECT slug FROM entries').all()) {
+    const pair = filingKey(String(slug)).slice(0, 2);
     words.set(pair, (words.get(pair) ?? 0) + 1);
   }
   return Array.from(words.keys())
