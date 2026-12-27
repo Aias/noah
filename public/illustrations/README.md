@@ -1,6 +1,8 @@
 # Dictionary illustrations
 
-[`dictionary-pictures.jsonl`](../../reports/dictionary-pictures.jsonl) lists every picture with its entry, its printing and printed page (`readIn`), and its bounds in the page scan (`rect`: left, top, right, bottom, in pixels). Many pictures contain a printed note of their scale, such as 1/20 beside an animal drawn at a twentieth of its size, or ×5 beside an enlarged insect. `scale` lists these notes with their bounds in the picture, so that a page can hide them, color them, or show them as text. The notes below say how each group was cut.
+[`dictionary-pictures.jsonl`](../../reports/dictionary-pictures.jsonl) lists every picture with its entry, its printing and printed page (`readIn`), and its bounds in the page scan (`rect`: left, top, right, bottom, in pixels). Many pictures contain a printed note of their scale, such as 1/20 beside an animal drawn at a twentieth of its size, or ×5 beside an enlarged insect. `scale` lists these notes with their bounds in the picture, so that a page can hide them, color them, or show them as text. `onFigure` marks the few that are printed on what the picture shows. The notes below say how each group was cut.
+
+[`public/outlines`](../outlines) contains the outline of what each picture shows, at half its size, which the dark theme fills with color. It leaves out the ground, the letters that name the parts, the scale notes, and the gaps where the page shows through, such as the space between the legs of an animal. `uv run scripts/build-outlines.py beaver.png` draws one from the ink of the picture and an image model that marks its subject. The model often leaves out pale parts of a subject, so look at the result and add them with `--fill`, or correct it in an image editor. The outlines of diagrams and lettering are empty.
 
 ## Ampersand
 

@@ -465,7 +465,7 @@
 {"image": "calicoback.png", "owner": "Calicoback, noun, entry (b)", "readIn": {"1907": [204]}, "rect": [1917, 407, 2277, 538]}
 {"image": "california-quail.png", "owner": "Quail, noun, sense 2", "readIn": {"1898": [1172]}, "rect": [2389, 2815, 2761, 3331], "scale": [{"value": "1/6", "rect": [306, 313, 335, 357]}]}
 {"image": "california-rockfish.png", "owner": "Rockfish, noun, entry (a)", "readIn": {"1898": [1247]}, "rect": [1827, 2052, 2485, 2390], "scale": [{"value": "1/10", "rect": [508, 206, 543, 251]}]}
-{"image": "california-sea-lion.png", "owner": "Sea lion, entry", "readIn": {"1898": [1297]}, "rect": [2076, 1195, 2548, 1598], "scale": [{"value": "1/70", "rect": [356, 254, 391, 292]}]}
+{"image": "california-sea-lion.png", "owner": "Sea lion, entry", "readIn": {"1898": [1297]}, "rect": [2076, 1195, 2548, 1598], "scale": [{"value": "1/70", "rect": [356, 254, 391, 292], "onFigure": true}]}
 {"image": "california-vulture.png", "owner": "Vulture, noun, entry", "readIn": {"1898": [1620]}, "rect": [2418, 2045, 2814, 2626], "scale": [{"value": "1/20", "rect": [216, 377, 264, 421]}]}
 {"image": "calipers.png", "owner": "Calipers, plural noun, entry", "readIn": {"1898": [204]}, "rect": [2616, 1914, 2788, 2174]}
 {"image": "calking-irons.png", "owner": "Calking, noun, compound Calking iron", "readIn": {"1898": [205]}, "rect": [493, 749, 882, 1010]}
@@ -1983,7 +1983,7 @@
 {"image": "mountain-quail.png", "owner": "Mountain, adjective, compound Mountain quail", "readIn": {"1898": [949]}, "rect": [523, 2102, 926, 2600], "scale": [{"value": "1/6", "rect": [57, 311, 99, 365]}]}
 {"image": "mountain-zebra.png", "owner": "Zebra, noun, entry", "readIn": {"1898": [1678]}, "rect": [1165, 357, 1741, 829], "scale": [{"value": "1/50", "rect": [26, 413, 59, 459]}]}
 {"image": "mourning-or-carolina-dove.png", "owner": "Dove, noun, sense 1", "readIn": {"1898": [448]}, "rect": [1457, 1184, 1976, 1547], "scale": [{"value": "1/7", "rect": [280, 302, 308, 344]}]}
-{"image": "mouth-of-lamprey.png", "owner": "Cyclostomi, plural noun, entry", "readIn": {"1898": [362]}, "rect": [1704, 1171, 1936, 1548], "scale": [{"value": "1/2", "rect": [85, 325, 111, 365]}]}
+{"image": "mouth-of-lamprey.png", "owner": "Cyclostomi, plural noun, entry", "readIn": {"1898": [362]}, "rect": [1704, 1171, 1936, 1548], "scale": [{"value": "1/2", "rect": [85, 325, 111, 365], "onFigure": true}]}
 {"image": "mouth-parts-of-a-horsefly.png", "owner": "Diptera, plural noun, entry", "readIn": {"1898": [416]}, "rect": [891, 3138, 1137, 3442]}
 {"image": "mucronate-leaflets.png", "owner": "Mucronated, adjective, entry", "readIn": {"1898": [951]}, "rect": [615, 3084, 932, 3366]}
 {"image": "mud-crab.png", "owner": "Mud, noun, compound Mud crab", "readIn": {"1898": [951]}, "rect": [1335, 864, 1762, 1303]}
@@ -2677,7 +2677,7 @@
 {"image": "sanguinaria.png", "owner": "Sanguinaria, noun, sense 1", "readIn": {"1898": [1274]}, "rect": [2539, 2839, 2805, 3446], "scale": [{"value": "1/4", "rect": [158, 376, 178, 419]}]}
 {"image": "sappho.png", "owner": "Sappho, noun, entry", "readIn": {"1898": [1276]}, "rect": [652, 3178, 1107, 3545], "scale": [{"value": "1/5", "rect": [289, 166, 317, 206]}]}
 {"image": "sarcoptid.png", "owner": "Sarcoptid, noun, entry", "readIn": {"1898": [1276]}, "rect": [2579, 2744, 2777, 2999]}
-{"image": "sarigue.png", "owner": "Sarigue, noun, entry", "readIn": {"1898": [1277]}, "rect": [542, 2383, 895, 2912], "scale": [{"value": "1/10", "rect": [205, 432, 238, 470]}]}
+{"image": "sarigue.png", "owner": "Sarigue, noun, entry", "readIn": {"1898": [1277]}, "rect": [542, 2383, 895, 2912], "scale": [{"value": "1/10", "rect": [205, 432, 238, 470], "onFigure": true}]}
 {"image": "sarmentose-stem.png", "owner": "Sarmentose, adjective, entry (a)", "readIn": {"1898": [1277]}, "rect": [561, 3441, 891, 3614]}
 {"image": "sasin.png", "owner": "Sasin, noun, entry", "readIn": {"1898": [1277]}, "rect": [1319, 3069, 1707, 3469], "scale": [{"value": "1/35", "rect": [344, 279, 372, 322]}]}
 {"image": "satin-bower-bird.png", "owner": "Bower bird, entry", "readIn": {"1898": [172]}, "rect": [497, 1141, 1090, 1639], "scale": [{"value": "1/7", "rect": [512, 389, 535, 433]}]}
@@ -3149,7 +3149,7 @@
 {"image": "tephrosia.png", "owner": "Tephrosia, noun, entry", "readIn": {"1898": [1486]}, "rect": [2433, 789, 2764, 1287]}
 {"image": "terebra.png", "owner": "Terebra, noun, sense 1", "readIn": {"1898": [1487]}, "rect": [783, 1015, 887, 1610], "scale": [{"value": "1/2", "rect": [55, 97, 80, 138]}]}
 {"image": "terebratula.png", "owner": "Terebratula, noun, entry", "readIn": {"1898": [1487]}, "rect": [452, 1859, 876, 2188]}
-{"image": "teredo.png", "owner": "Teredo, noun, entry", "readIn": {"1898": [1487]}, "rect": [519, 2506, 861, 3069], "scale": [{"value": "2/5", "rect": [31, 64, 73, 138]}]}
+{"image": "teredo.png", "owner": "Teredo, noun, entry", "readIn": {"1898": [1487]}, "rect": [519, 2506, 861, 3069], "scale": [{"value": "2/5", "rect": [31, 64, 73, 138], "onFigure": true}]}
 {"image": "terminal-bud.png", "owner": "Terminal, adjective 1, sense 2", "readIn": {"1898": [1487]}, "rect": [2455, 2773, 2551, 3017]}
 {"image": "tern.png", "owner": "Tern, noun 1, entry", "readIn": {"1898": [1488]}, "rect": [483, 3103, 1082, 3380], "scale": [{"value": "1/8", "rect": [436, 152, 472, 206]}]}
 {"image": "ternate-leaf.png", "owner": "Ternate, adjective, entry", "readIn": {"1898": [1488]}, "rect": [1585, 1370, 1924, 1620]}
