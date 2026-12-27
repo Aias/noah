@@ -176,9 +176,8 @@ class EntryText {
         if (open.pop()?.isAuthor) this.mark(AUTHOR);
       } else {
         if (/^h[1-3]$/.test(tag) || attributes.includes('class="byline"')) this.mark(HEADING);
-        else if (/^(?:pre|table|dd)$/.test(tag) || attributes.includes('class="verse"'))
+        else if (/^(?:pre|table)$/.test(tag) || attributes.includes('class="verse"'))
           this.mark(QUOTATION);
-        else if (tag === 'dt') this.mark(END);
         else if (tag === 'p' && !this.text.endsWith(ENTRY)) this.mark(SENSE);
         if (/^t[dh]$/.test(tag)) this.mark(CELL);
         const classes = attributes.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
@@ -500,7 +499,8 @@ export function writeTextChunks(db: Database): number {
     syllables.add(entry);
   }
   let id = 0;
-  for (const { id: name, title, blocks } of readFrontMatter()) {
+  const [, ...sections] = readFrontMatter();
+  for (const { id: name, title, blocks } of sections) {
     const text = sectionText(blocks);
     const characters = countCharacters(text);
     const file = addFile(markSyllables(text, syllables));

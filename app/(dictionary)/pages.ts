@@ -1,4 +1,5 @@
 import { HEADWORD, readBookmarks } from './bookmarks';
+import { CONTENTS, contentsPages } from './contents';
 import {
   chunkFor,
   ENTRY,
@@ -39,7 +40,7 @@ const AREA_PER_CHARACTER = 0.43;
 const TALLEST_TRACK = 4_000_000;
 /** Pages to scroll through on each side where the track is too short for all of them. */
 const ROOM = 100;
-/** Where the title page stands, before the first word. */
+/** Where the title page stands, before the first word. The contents follow it, a word for each page. */
 const TITLE: Cursor = { chunk: -1, word: 0, offset: 0, waiting: [] };
 const FIRST: Cursor = { ...TITLE, chunk: 0 };
 /** Milliseconds that the pointer stays on a word before its page is laid out. */
@@ -108,6 +109,7 @@ export class Pages {
   private grid: Grid = { columns: 0, columnWidth: 0, columnHeight: 0 };
   private dictionary: Edition;
   private thesaurus: Edition;
+  private contents: string[] = [];
   /** One of the two books, or the reader's bookmarks from it. */
   private edition: Edition;
   /** Where each known page starts and the last one ends, from page number `lowest` on. */
@@ -158,6 +160,7 @@ export class Pages {
 
   constructor(
     private scroller: HTMLElement,
+    private contentsHtml: string,
     index: ReadonlyArray<DictionaryChunk>,
     /** Hears the slug of the page in view, or one from about there until its text is known. */
     private onMove: (slug: string, isBookmarks: boolean, isThesaurus: boolean) => void
@@ -171,11 +174,11 @@ export class Pages {
       INDENT,
       new Typesetter(fontFamily, CAPTION_SIZE)
     );
-    this.measure();
     this.track.className = 'relative';
     this.stops.className = 'stops';
     this.track.append(this.stops);
     scroller.append(this.track);
+    this.measure();
     const { signal } = this.stopped;
     scroller.addEventListener('scroll', () => this.scroll(true), { signal, passive: true });
     scroller.addEventListener('scrollend', () => this.scroll(false), { signal });
@@ -208,6 +211,16 @@ export class Pages {
   /** The book in view, or the one that the bookmarks in view were taken from. */
   private get whole(): Edition {
     return this.edition.whole ?? this.edition;
+  }
+
+  /** The pages before the text. The bookmarks come without the contents. */
+  private get front(): string[] {
+    return [TITLE_PAGE, ...(this.edition === this.whole ? this.contents : [])];
+  }
+
+  private get startsAtTitle(): boolean {
+    const [{ chunk, word }] = this.starts;
+    return chunk < 0 && !word;
   }
 
   private report(slug: string): void {
@@ -248,6 +261,7 @@ export class Pages {
 
   /** The slug of the entry or section that a place in the text belongs to. */
   private slugAt({ chunk, word }: Cursor, offset = 0): string {
+    if (chunk < 0) return word ? CONTENTS : '';
     const before = word + offset < 0;
     const text = this.edition.chunks[before ? chunk - 1 : chunk];
     if (!text) return '';
@@ -292,14 +306,20 @@ export class Pages {
     this.track.style.setProperty('--page-height', `${this.height}px`);
     this.grid = pageGrid(this.scroller.clientWidth / rem, this.height / rem);
     const changed = height !== this.height || grid.columnWidth !== this.grid.columnWidth;
-    if (changed) this.prepared = undefined;
+    if (changed) {
+      this.prepared = undefined;
+      const heading = this.head(['Contents']);
+      this.contents = contentsPages(this.contentsHtml, this.track).map((page) => heading + page);
+    }
     return changed;
   }
 
   /** Shows a page, or the current place at the start of one, and forgets the others. */
   private show(page?: Page): void {
     if (page) ({ edition: this.edition, place: this.place, opened: this.opened } = page);
-    this.starts = [page?.start ?? this.place];
+    const start = page?.start ?? this.place;
+    const lastBefore = this.front.length - 1;
+    this.starts = [start.chunk < 0 ? { ...start, word: Math.min(start.word, lastBefore) } : start];
     this.lowest = this.anchor = this.current;
     this.total = 0;
     this.clear();
@@ -364,7 +384,9 @@ export class Pages {
    */
   private number(): void {
     const { current, lowest, starts } = this;
-    const before = starts[0].chunk < 0 ? 0 : 1 + this.pagesFor(this.characterAt(starts[0]));
+    const [{ chunk, word }] = starts;
+    const before =
+      chunk < 0 ? word : this.front.length + this.pagesFor(this.characterAt(starts[0]));
     const after = this.pagesFor(this.characters - this.characterAt(starts[starts.length - 1]));
     const shift = before - lowest;
     const total = before + starts.length - 1 + after;
@@ -389,18 +411,20 @@ export class Pages {
   private layOut(number: number): string | undefined {
     if (number < this.lowest) {
       const [first] = this.starts;
-      const isFirst = !first.chunk && !first.word;
-      const start = isFirst
-        ? TITLE
-        : startOfPageBefore(this.edition.chunks, first, this.grid, this.typesetter);
+      const wordAfter = first.chunk < 0 ? first.word : this.front.length;
+      const start =
+        first.chunk < 0 || (!first.chunk && !first.word)
+          ? { ...TITLE, word: wordAfter - 1 }
+          : startOfPageBefore(this.edition.chunks, first, this.grid, this.typesetter);
       if (!this.has(start.chunk)) return undefined;
       this.starts.unshift(start);
       this.lowest--;
     }
     const [start, after] = this.starts.slice(number - this.lowest);
-    if (start === TITLE) {
-      if (!after) this.starts.push(FIRST);
-      return TITLE_PAGE;
+    if (start.chunk < 0) {
+      const word = start.word + 1;
+      if (!after) this.starts.push(word < this.front.length ? { ...TITLE, word } : FIRST);
+      return this.front[start.word];
     }
     const end = number < this.anchor ? after : undefined;
     const { columns, next } = layOutPage(
@@ -427,9 +451,11 @@ export class Pages {
   }
 
   private exists(number: number): boolean {
-    const isFirst = this.starts[0] === TITLE;
     const isLast = this.starts[this.starts.length - 1].chunk === this.edition.index.length;
-    return number >= (isFirst ? this.lowest : 0) && number < (isLast ? this.highest : this.total);
+    return (
+      number >= (this.startsAtTitle ? this.lowest : 0) &&
+      number < (isLast ? this.highest : this.total)
+    );
   }
 
   /** The character that a page would start with if the rest of the track were filled evenly. */
@@ -448,7 +474,7 @@ export class Pages {
       number > this.highest + LONGEST_WALK ||
       number < this.lowest - LONGEST_WALK ||
       (this.guessed &&
-        ((number < LONGEST_WALK && this.starts[0] !== TITLE) ||
+        ((number < LONGEST_WALK && !this.startsAtTitle) ||
           (number >= this.total - LONGEST_WALK && last < this.edition.index.length)))
     );
   }
@@ -618,7 +644,10 @@ export class Pages {
 
   /** Loads the page for an entry, which stands near a line of the page in view if one is given. */
   private async find(slug: string, edition: Edition, line?: Element): Promise<Page> {
-    if (!slug) return { edition, start: TITLE, place: TITLE };
+    if (!slug || slug === CONTENTS) {
+      const start = { ...TITLE, word: slug ? 1 : 0 };
+      return { edition, start, place: start };
+    }
     const { index, chunks } = edition;
     const spot = line && spotOf(line);
     const chunk = chunkFor(slug, index);

@@ -76,7 +76,7 @@ function renderPages(entryIds: ReadonlyMap<string, string>): string[] {
         page(
           id,
           title,
-          `<main class="guide">${heading.html}<section>${places.join('')}</section></main>`
+          `<main class="guide${id === 'contents' ? ' contents' : ''}">${heading.html}<section>${places.join('')}</section></main>`
         ),
         ...Array.from(numberedParts(blocks), ([part, html]) =>
           page(part.replace('/', '-'), title, `<div class="guide">${html}</div>`, id)
@@ -163,6 +163,7 @@ async function main(): Promise<void> {
     'app/type-samples.css',
     'scripts/macos-dictionary.css',
     'app/pronunciation/guide.css',
+    'app/(dictionary)/contents.css',
   ];
   writeFileSync(
     join(OUTPUT, 'Webster1913.css'),

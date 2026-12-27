@@ -29,9 +29,11 @@ async function openWord({ target, clientX, clientY }: MouseEvent): Promise<void>
 }
 
 export function Dictionary({
+  contents,
   chunks,
   pairs,
 }: {
+  contents: string;
   chunks: ReadonlyArray<DictionaryChunk>;
   pairs: ReadonlyArray<string>;
 }) {
@@ -54,7 +56,7 @@ export function Dictionary({
     );
     void Promise.allSettled(fonts.map((font) => font.load())).then(() => {
       if (left) return;
-      pages.current = new Pages(current, chunks, (slug, isBookmarks, isThesaurus) => {
+      pages.current = new Pages(current, contents, chunks, (slug, isBookmarks, isThesaurus) => {
         setPair(isSection(slug) ? '' : filingKey(slug).slice(0, 2));
         setIsBookmarks(isBookmarks);
         setIsThesaurus(isThesaurus);
@@ -68,7 +70,7 @@ export function Dictionary({
       pages.current?.destroy();
       pages.current = null;
     };
-  }, [chunks]);
+  }, [contents, chunks]);
 
   useEffect(() => {
     function searchOnShortcut(event: KeyboardEvent) {
