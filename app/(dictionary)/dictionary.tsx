@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { isMac } from '~/lib/platform';
 import { AccountMenu } from './account-menu';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
-import { filingKey, type DictionaryChunk } from './format';
+import { filingKey, hrefOf, isSection, type DictionaryChunk } from './format';
 import { Pages } from './pages';
 import { Bar, Edge, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
@@ -24,7 +24,7 @@ async function openWord({ target, clientX, clientY }: MouseEvent): Promise<void>
   if (!getSelection()?.isCollapsed) return;
   const hit = getWordAtPoint(clientX, clientY);
   const slug = hit && (await lookupWord(hit.word));
-  if (slug) location.assign(`#${encodeURIComponent(slug)}`);
+  if (slug) location.assign(hrefOf(slug));
 }
 
 export function Dictionary({
@@ -34,8 +34,8 @@ export function Dictionary({
   chunks: ReadonlyArray<DictionaryChunk>;
   pairs: ReadonlyArray<string>;
 }) {
-  /** The first two letters of the word in view. */
-  const [pair, setPair] = useState('');
+  /** The first two letters of the word in view, or an empty text before the first word. */
+  const [pair, setPair] = useState<string>();
   const [isBookmarks, setIsBookmarks] = useState(false);
   const [isThesaurus, setIsThesaurus] = useState(false);
   const pages = useRef<Pages>(null);
@@ -53,8 +53,8 @@ export function Dictionary({
     );
     void Promise.allSettled(fonts.map((font) => font.load())).then(() => {
       if (left) return;
-      pages.current = new Pages(current, chunks, (word, isBookmarks, isThesaurus) => {
-        setPair(filingKey(word).slice(0, 2));
+      pages.current = new Pages(current, chunks, (slug, isBookmarks, isThesaurus) => {
+        setPair(isSection(slug) ? '' : filingKey(slug).slice(0, 2));
         setIsBookmarks(isBookmarks);
         setIsThesaurus(isThesaurus);
       });
@@ -125,7 +125,7 @@ export function Dictionary({
 
   return (
     <div className="fixed inset-0 grid grid-cols-[auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
-      <Rail pair={pair} pairs={pairs} onSearch={() => setIsSearching(true)} {...switches} />
+      <Rail pair={pair ?? ''} pairs={pairs} onSearch={() => setIsSearching(true)} {...switches} />
       <div
         ref={scroller}
         tabIndex={0}
@@ -143,7 +143,17 @@ export function Dictionary({
           <section dangerouslySetInnerHTML={{ __html: TITLE_PAGE }} />
         </noscript>
       </div>
-      <Edge pair={pair} />
+      {pair === '' && (
+        <a
+          href="#a"
+          className="to-entries panel"
+          // Leaves the focus on the page, so that keys still scroll it.
+          onMouseDown={(event) => event.preventDefault()}
+        >
+          Skip to A
+        </a>
+      )}
+      <Edge pair={pair ?? ''} />
       <Bar onSearch={() => setIsSearching(true)} {...switches} />
       {!isThesaurus && <SynonymsPopover chunks={chunks} />}
       <AccountMenu />

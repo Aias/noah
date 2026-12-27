@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
+import { FrontMatterPopover } from './front-matter-popover';
 import { SITE } from './lib/site';
-import { GuidePopover } from './pronunciation/popover';
 
 const webster = localFont({
   src: [
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       </head>
       <body className="bg-background font-serif text-foreground antialiased">
         {children}
-        <GuidePopover />
+        <FrontMatterPopover />
       </body>
     </html>
   );

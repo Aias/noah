@@ -1,5 +1,6 @@
 import type { SearchResult } from '~/lib/types';
 import { HEADWORD } from './bookmarks';
+import { hrefOf } from './format';
 import type { Question } from './words.worker';
 
 // ─── Search and lookup ───────────────────────────────────
@@ -91,7 +92,7 @@ function getNearestWord(x: number, y: number): WordAtPoint | null {
 
 function wrapInLink(range: Range, slug: string): HTMLAnchorElement {
   const link = document.createElement('a');
-  link.href = `#${encodeURIComponent(slug)}`;
+  link.href = hrefOf(slug);
   link.dataset.hoverLink = '';
   range.surroundContents(link);
   return link;

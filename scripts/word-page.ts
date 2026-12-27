@@ -25,6 +25,7 @@ export function wordPage(
     .map((_, element) => $(element).text())
     .get()
     .join(' ');
+  $('a[href^="#/"]').attr('href', (_, href) => `/${href}`);
   $('img')
     .addClass('engraving')
     .attr('style', (index) => {

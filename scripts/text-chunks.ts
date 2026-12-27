@@ -10,7 +10,9 @@ import {
   END,
   ENTRY,
   filingKey,
+  HEADING,
   headwordId,
+  isSection,
   ITALIC,
   LANGUAGE,
   LINK,
@@ -39,6 +41,7 @@ import {
 import { groupSynonyms, wordsHtml } from '../app/(dictionary)/synonyms';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
+import { readFrontMatter, type Block } from '../app/lib/printed-blocks';
 import type {
   DictionaryEntry,
   HeaderPart,
@@ -173,6 +176,8 @@ class EntryText {
         if (open.pop()?.isAuthor) this.mark(AUTHOR);
       } else {
         if (tag === 'pre' || tag === 'table') this.mark(QUOTATION);
+        if (/^h[1-3]$/.test(tag) || attributes.includes('class="byline"')) this.mark(HEADING);
+        else if (tag === 'p' && !this.text.endsWith(ENTRY)) this.mark(SENSE);
         if (/^t[dh]$/.test(tag)) this.mark(CELL);
         const classes = attributes.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
         const isAuthor =
@@ -190,7 +195,7 @@ class EntryText {
           isSpeech: isSpeech || classes.includes('pos'),
           spanned: Number(attributes.match(/colspan="(\d+)"/)?.[1] ?? 1) - 1,
         });
-        const href = attributes.match(/href="(?:(?:\/entry\/|#)([^"#]*)|(\/pronunciation#[^"]*))/);
+        const href = attributes.match(/href="(?:(?:\/entry\/|#)([^"#]*)|(\/pronunciation[^"]*))/);
         if (href) this.text += LINK + decodeURIComponent(href[1] ?? href[2]) + LINK;
       }
     }
@@ -240,8 +245,9 @@ function tagStyle(tag: string, classes: string[], outer: number): number {
   if (classes.some((name) => SMALL_CLASSES.has(name))) style |= SMALL;
   if (classes.some((name) => SMALL_CAPS_CLASSES.has(name))) style |= SMALL_CAPS;
   if (classes.includes('language')) style |= LANGUAGE;
-  if (tag === 'em' || classes.some((name) => ITALIC_CLASSES.has(name))) style |= ITALIC;
-  if (tag === 'strong' || classes.some((name) => BOLD_CLASSES.has(name))) style |= BOLD;
+  if (/^(?:em|i)$/.test(tag) || classes.some((name) => ITALIC_CLASSES.has(name))) style |= ITALIC;
+  if (/^(?:strong|b|h1)$/.test(tag) || classes.some((name) => BOLD_CLASSES.has(name)))
+    style |= BOLD;
   if (tag === 'sup') style |= SUPERSCRIPT;
   if (tag === 'sub') style |= SUBSCRIPT;
   if (classes.includes('vinc')) style |= OVERLINE;
@@ -341,6 +347,13 @@ function addContent(
   }
 }
 
+function tidy(text: string): string {
+  return tieDots(text)
+    .replace(/☞ /g, `☞${TIE}`)
+    .replace(/ (?=[\uE000-\uF000]* )/g, '')
+    .replace(/ (?=[\uE000-\uE1FF\uF00B\uF00C]*[,;][\uE000-\uE1FF]* )/g, '');
+}
+
 export function entryText(entry: DictionaryEntry): string {
   const text = new EntryText(entry.later ? LATER : 0);
   for (const homograph of entry.homographs) {
@@ -355,15 +368,19 @@ export function entryText(entry: DictionaryEntry): string {
     addContent(text, homograph.content);
     text.endParagraph();
   }
-  return (
-    ENTRY +
-    entry.slug +
-    ENTRY +
-    tieDots(text.text)
-      .replace(/☞ /g, `☞${TIE}`)
-      .replace(/ (?=[\uE000-\uF000]* )/g, '')
-      .replace(/ (?=[\uE000-\uE1FF\uF00B\uF00C]*[,;][\uE000-\uE1FF]* )/g, '')
-  );
+  return ENTRY + entry.slug + ENTRY + tidy(text.text);
+}
+
+/** The text of a section outside the entries, with a slug for each place that has an address. */
+function sectionText(blocks: ReadonlyArray<Block>): string {
+  const text = new EntryText();
+  for (const { id, html } of blocks) {
+    if (id && text.text) text.endParagraph();
+    if (id) text.mark(`${ENTRY}/${id}${ENTRY}`);
+    text.addHtml(html, 0);
+  }
+  text.endParagraph();
+  return tidy(text.text);
 }
 
 /** The synonyms of an entry, one line for each homograph, or nothing if none has any. */
@@ -401,7 +418,7 @@ function thesaurusText(
 function markSyllables(text: string, syllables: Syllables): string {
   const seen = new Set<string>();
   return text.replace(
-    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|\uF00D[^\uF00D]*\uF00D|[^ \n\u00A0\uE000-\uF00E]+/g,
+    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|\uF00D[^\uF00D]*\uF00D|[^ \n\u00A0\uE000-\uF00F]+/g,
     (part) => {
       if (/^[\uF000-\uF002\uF00D]/.test(part) || seen.has(part)) return part;
       seen.add(part);
@@ -421,7 +438,7 @@ function findSlug(slug: string, db: Database): string | undefined {
 
 function resolveLinks(text: string, db: Database): string {
   return text.replace(/\uF000([^\uF000]*)\uF000/g, (link, slug: string) => {
-    const found = slug && findSlug(slug, db);
+    const found = slug && !isSection(slug) && findSlug(slug, db);
     return found ? LINK + found + LINK : link;
   });
 }
@@ -434,7 +451,7 @@ interface ChunkRow extends ChunkSummary {
   thesaurus: string;
 }
 
-/** The pieces of the dictionary's text, in alphabetical order. */
+/** The pieces of the book's text, in order. */
 export function chunkList(db: Database): DictionaryChunk[] {
   return db
     .query<ChunkRow, []>(
@@ -481,6 +498,12 @@ export function writeTextChunks(db: Database): number {
     syllables.add(entry);
   }
   let id = 0;
+  for (const { id: name, title, blocks } of readFrontMatter()) {
+    const text = sectionText(blocks);
+    const characters = countCharacters(text);
+    const file = addFile(markSyllables(text, syllables));
+    insert.run(id++, `/${name}`, title, characters, file, addFile('{}'), characters, file);
+  }
   let first = order[0];
   let previous = first;
   let text = '';

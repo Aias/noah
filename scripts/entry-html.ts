@@ -13,7 +13,7 @@ import { italicizeLetters, markLanguages } from './notation';
 import { textNodes } from './source-dom';
 
 /** What stands before a name that belongs to a sentence, as in "mentioned in Rev. xiii. 18". */
-export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00E]*$/;
+export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00F]*$/;
 /** The elements that start on a new line, as entry.css shows them. */
 const PARAGRAPH = 'div:not(.compound > .etymology, .compound > .forms), blockquote, figure, table';
 

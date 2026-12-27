@@ -8,7 +8,6 @@ import {
   COMPOUND,
   END,
   ENTRY,
-  filingKey,
   headwordId,
   LINK,
   NOTE,
@@ -91,7 +90,7 @@ function readFile(file: string): Promise<Response> {
   return env.ASSETS.fetch(new URL(`/text/${file}`, env.ORIGIN));
 }
 
-const chunkOf = (slug: string) => chunks[chunkFor(filingKey(slug), chunks)];
+const chunkOf = (slug: string) => chunks[chunkFor(slug, chunks)];
 
 export async function readWordPage(slug: string): Promise<WordPage> {
   const file = await readFile(wordPagesFile(chunkOf(slug)));

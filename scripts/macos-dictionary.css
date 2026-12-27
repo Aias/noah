@@ -60,6 +60,11 @@ a {
     font-weight: 400;
   }
 
+  & .byline {
+    text-align: center;
+    text-indent: 0;
+  }
+
   & table {
     border-spacing: 0;
     font-size: 1em;

@@ -35,15 +35,22 @@
     }
 
     & span:only-child {
+      flex: 0 1 auto;
+      min-width: 0;
       margin: auto;
 
       @media (width < 40rem) {
-        margin: 0;
+        /* Leaves room for the link to the entries. */
+        margin: 0 6rem 0 0;
       }
     }
 
     & button {
       min-width: 2.75rem;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       text-transform: inherit;
       cursor: pointer;
 
@@ -72,6 +79,12 @@
     grid-template-columns: repeat(var(--columns), var(--column-width));
     column-gap: 2.25rem;
     white-space: nowrap;
+
+    & > :only-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: var(--column-width);
+    }
   }
 
   & header + div > div {
@@ -86,7 +99,7 @@
     content: '';
   }
 
-  & [data-start] {
+  & [data-start]:has(> .bookmark) {
     & > :nth-child(1 of .font-bold) {
       cursor: pointer;
     }
@@ -134,6 +147,10 @@
   & .small {
     font-size: 0.6875rem;
     line-height: calc(0.875rem + var(--leading));
+  }
+
+  & .heading {
+    text-align: center;
   }
 
   & .foreign {
@@ -202,6 +219,28 @@
     @starting-style {
       text-decoration-color: transparent;
     }
+  }
+}
+
+/* Leads from the pages before the entries to the first one. */
+.to-entries {
+  position: absolute;
+  top: 0.3125rem;
+  right: 1rem;
+  grid-area: 1 / 2;
+  padding: 0 0.5rem;
+  font-size: 0.625rem;
+  line-height: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+
+  &:hover {
+    color: var(--color-foreground);
+  }
+
+  @media (width < 40rem) {
+    grid-area: 1 / 1;
   }
 }
 

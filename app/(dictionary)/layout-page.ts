@@ -1,8 +1,9 @@
 import { BOOKMARK_PATH } from './bookmarks';
-import { headwordId, pictureMasks } from './format';
+import { headwordId, isSection, pictureMasks } from './format';
 import { SHOWS_KEY } from './key-line';
 import {
   escapeHtml,
+  isHeading,
   isSmall,
   PICTURE_SCALE,
   startsEntry,
@@ -21,6 +22,7 @@ export const CAPTION_SIZE = 0.6875;
 export const INDENT = 0.6875;
 /** Space above each headword. */
 const ENTRY_GAP = 0.25;
+const HEADING_GAP = 0.75;
 const LINE_HEIGHT = 1;
 const SMALL_LINE_HEIGHT = 0.875;
 /** Space between text and the smaller type of a quotation or a note. */
@@ -35,6 +37,8 @@ const FOOT = 1.75;
 const PICTURE_GAP = 0.75;
 const NARROWEST_CAPTION = 6;
 const NARROWEST_TEXT = 8.5;
+/** Lines that a heading needs below it in its column. */
+const HEADING_FOLLOWERS = 3;
 /** What each line of a column may gain in height to end at its foot. */
 const MOST_LEADING = 0.15;
 
@@ -77,12 +81,18 @@ export function lastAtOrBefore(sorted: ReadonlyArray<number>, value: number): nu
   return (after < 0 ? sorted.length : after) - 1;
 }
 
+/** Whether a chunk starts at the top of a page: a section, or the text after one. */
+function startsPage(chunks: ReadonlyArray<Chunk | undefined>, chunk: number): boolean {
+  return [chunk - 1, chunk].some((at) => isSection(chunks[at]?.slugs[0] ?? ''));
+}
+
 /**
  * A bookmark, which stands in the indent before the headword. It is drawn slightly
  * low in its box, because the notch at the bottom makes it look higher than it is.
  */
 function bookmarkButton({ slugs, entries, headwords }: Chunk, word: number): string {
   const entry = lastAtOrBefore(entries, word);
+  if (isSection(slugs[entry])) return '';
   const id = headwordId(slugs[entry], headwords[entry].lastIndexOf(word));
   return (
     `<button type="button" class="bookmark" value="${id}" aria-label="Bookmark ${id.replace(/[_/]/g, ' ')}">` +
@@ -158,8 +168,8 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
  * Fills a page with the text from a cursor. A picture stands to the right of the text after it, or
  * across the column when little room is left. One that would not fit above the foot of its column
  * moves to the top of the next, as in the printed book. The lines of a full column spread to end at
- * its foot. When the page has to stop at `end`, the pictures that wait there are left for the page
- * after it.
+ * its foot. A heading moves to the next column with the text below it. When the page has to stop at
+ * `end`, the pictures that wait there are left for the page after it.
  */
 export function layOutPage(
   chunks: ReadonlyArray<Chunk | undefined>,
@@ -187,11 +197,15 @@ export function layOutPage(
     let besideUntil = 0;
     let leading = 0;
     let wasSmall = false;
+    let wasHeading = false;
     const started: Array<Place & { y: number; rows: number }> = [];
     for (;;) {
       const text = chunks[chunk];
       const start = { word, offset };
-      const ended = !text || (end && isSamePlace({ chunk, ...start }, end));
+      const ended =
+        !text ||
+        (end && isSamePlace({ chunk, ...start }, end)) ||
+        (chunk > cursor.chunk && !word && !offset && startsPage(chunks, chunk));
       if (ended) y = Math.max(y, besideUntil);
       const [picture] = waiting;
       if (picture && y >= besideUntil && y + picture.rows * LINE_HEIGHT <= grid.columnHeight) {
@@ -210,9 +224,12 @@ export function layOutPage(
         lines = [];
       }
       const small = !ended && isSmall(text, start);
+      const heading = !ended && isHeading(text, start);
       const lineHeight = small ? SMALL_LINE_HEIGHT : LINE_HEIGHT;
-      const gap =
-        ended || !y ? 0 : startsEntry(text, start) ? ENTRY_GAP : small === wasSmall ? 0 : SMALL_GAP;
+      let gap = small === wasSmall ? 0 : SMALL_GAP;
+      if (ended || !y) gap = 0;
+      else if (heading) gap = startsParagraph(text, start) ? HEADING_GAP : 0;
+      else if (wasHeading || startsEntry(text, start)) gap = ENTRY_GAP;
       if (!ended && !lines.length)
         lines = typesetter.lines(
           text,
@@ -223,20 +240,24 @@ export function layOutPage(
           end?.chunk === chunk ? end : undefined
         );
       const height = Math.max(lineHeight, ended ? 0 : lines[0].height);
-      if (ended || y + gap + height > grid.columnHeight) {
+      const below = heading && y ? HEADING_FOLLOWERS * LINE_HEIGHT : 0;
+      if (ended || y + gap + height + below > grid.columnHeight) {
         const share = (grid.columnHeight - Math.max(y, besideUntil)) / rows;
         if (share < MOST_LEADING) leading = share;
         if (y < besideUntil) lines = [];
         break;
       }
       wasSmall = small;
+      wasHeading = heading;
       y += gap;
       const starts = startsEntry(text, start);
       if (starts) started.push({ chunk, ...start, y, rows });
       const [line, ...rest] = lines;
       lines = rest;
       const tall = height > lineHeight ? `line-height:calc(${height}rem + var(--leading));` : '';
-      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${small ? ' class="small"' : ''} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${line.spacing}rem">${starts ? bookmarkButton(text, word) : ''}${typesetter.html(text, line)}</div>`;
+      const name = small ? 'small' : heading ? 'heading' : '';
+      const spacing = heading ? Math.min(0, line.spacing) : line.spacing;
+      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${name && ` class="${name}"`} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${spacing}rem">${starts ? bookmarkButton(text, word) : ''}${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);
       ({ offset } = line.end);
       if (word === text.words.length) {
@@ -246,6 +267,7 @@ export function layOutPage(
       rows++;
       y += height;
     }
+    if (!html && column) break;
     columns.push(
       `<div style="--leading:${leading}rem;line-height:${LINE_HEIGHT + leading}rem">${html}</div>`
     );
@@ -266,7 +288,10 @@ function linesBefore(
   let starts: Cursor[] = [];
   let { chunk, word, offset } = end;
   while (starts.length < mostLines && (chunk || word || offset)) {
-    if (!word && !offset) word = chunks[--chunk]?.words.length ?? 0;
+    if (!word && !offset) {
+      if (starts.length && startsPage(chunks, chunk)) break;
+      word = chunks[--chunk]?.words.length ?? 0;
+    }
     const text = chunks[chunk];
     if (!text) return [{ chunk, word: 0, offset: 0, waiting: [] }];
     let first = offset ? word : word - 1;

@@ -7,6 +7,7 @@ import {
   type SubmitEvent,
 } from 'react';
 import type { SearchResult } from '~/lib/types';
+import { hrefOf } from './format';
 import { searchWords } from './words';
 
 /** A search field over the page. */
@@ -29,7 +30,7 @@ export function SearchDialog({
   function open(slug: string, isThesaurus = false) {
     dialog.current?.close();
     onOpen(isThesaurus);
-    location.assign(`#${encodeURIComponent(slug)}`);
+    location.assign(hrefOf(slug));
   }
 
   function search({ target: { value } }: ChangeEvent<HTMLInputElement>) {

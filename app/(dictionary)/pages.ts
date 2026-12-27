@@ -4,6 +4,8 @@ import {
   ENTRY,
   filingKey,
   headwordId,
+  hrefOf,
+  isSection,
   SIGN,
   type ChunkSummary,
   type DictionaryChunk,
@@ -45,7 +47,7 @@ const REST = 50;
 
 const ENTRY_TEXT = new RegExp(`${ENTRY}([^${ENTRY}]*)${ENTRY}([^${ENTRY}]*)`, 'g');
 
-/** Entries in alphabetical order, in chunks that load as the reader comes to them. */
+/** The sections and entries of the book, in chunks that load as the reader comes to them. */
 interface Edition {
   index: ReadonlyArray<ChunkSummary>;
   chunks: Array<Chunk | undefined>;
@@ -157,8 +159,8 @@ export class Pages {
   constructor(
     private scroller: HTMLElement,
     index: ReadonlyArray<DictionaryChunk>,
-    /** Hears the word of the page in view, or one from about there until its text is known. */
-    private onMove: (word: string, isBookmarks: boolean, isThesaurus: boolean) => void
+    /** Hears the slug of the page in view, or one from about there until its text is known. */
+    private onMove: (slug: string, isBookmarks: boolean, isThesaurus: boolean) => void
   ) {
     this.edition = this.dictionary = editionOf(index);
     this.thesaurus = editionOf(index.map((chunk) => ({ ...chunk, ...chunk.thesaurus })));
@@ -208,8 +210,8 @@ export class Pages {
     return this.edition.whole ?? this.edition;
   }
 
-  private report(word: string): void {
-    this.onMove(word, this.edition !== this.whole, this.whole === this.thesaurus);
+  private report(slug: string): void {
+    this.onMove(slug, this.edition !== this.whole, this.whole === this.thesaurus);
   }
 
   // ─── Text ──────────────────────────────────────────────
@@ -244,13 +246,20 @@ export class Pages {
     return false;
   }
 
-  /** The entry that a place in the text belongs to. */
-  private wordAt({ chunk, word }: Cursor, offset = 0): string {
+  /** The slug of the entry or section that a place in the text belongs to. */
+  private slugAt({ chunk, word }: Cursor, offset = 0): string {
     const before = word + offset < 0;
     const text = this.edition.chunks[before ? chunk - 1 : chunk];
     if (!text) return '';
     const entry = before ? text.slugs.length - 1 : lastAtOrBefore(text.entries, word + offset);
     return text.slugs[entry];
+  }
+
+  /** What stands over a page for a place on it. */
+  private titleAt(place: Cursor, offset = 0): string {
+    const slug = this.slugAt(place, offset);
+    const { index } = this.edition;
+    return isSection(slug) ? index[chunkFor(slug, index)].headword : slug.replace(/_/g, ' ');
   }
 
   private characterAt({ chunk, word }: Cursor): number {
@@ -403,7 +412,7 @@ export class Pages {
     );
     if (!this.has(next.chunk)) return undefined;
     if (number === this.highest) this.starts.push(next);
-    const words = new Set([this.wordAt(start), this.wordAt(next, -1)]);
+    const words = new Set([this.titleAt(start), this.titleAt(next, -1)]);
     const divs = columns.map((column) => `<div>${column}</div>`);
     const foot = SHOWS_KEY ? keyLine(number, this.scroller.clientWidth / pixelsPerRem()) : '';
     return `${this.head(words)}<div>${divs.join('')}</div>${foot}`;
@@ -412,8 +421,7 @@ export class Pages {
   private head(words: Iterable<string>): string {
     const spans = Array.from(
       words,
-      (word) =>
-        `<span><button type="button" aria-haspopup="dialog">${word.replace(/_/g, ' ')}</button></span>`
+      (word) => `<span><button type="button" aria-haspopup="dialog">${word}</button></span>`
     );
     return `<header>${spans.join('')}</header>`;
   }
@@ -488,7 +496,7 @@ export class Pages {
   private draw(): void {
     if (!this.starts.length) return;
     if (this.drawn.get(this.current)?.complete && !this.scrolling) this.updateAddress();
-    else this.report(this.wordNear(this.current));
+    else this.report(this.chunkNear(this.current)?.first ?? '');
     const { current, drawn } = this;
     const isLost = this.isFar(current) && !this.land(current);
     const numbers = DRAWN.map((step) => current + step).filter((number) => this.exists(number));
@@ -530,10 +538,10 @@ export class Pages {
     this.schedule();
   }
 
-  private wordNear(number: number): string {
-    if (!number) return '';
+  private chunkNear(number: number): ChunkSummary | undefined {
+    if (!number) return undefined;
     const { index, charactersBefore } = this.edition;
-    return index[lastAtOrBefore(charactersBefore, this.guess(number))].headword;
+    return index[lastAtOrBefore(charactersBefore, this.guess(number))];
   }
 
   private markBookmarks(): void {
@@ -547,7 +555,7 @@ export class Pages {
     const { columns, columnWidth } = this.grid;
     const element = document.createElement('section');
     element.style.cssText = `top:${number * this.height}px;--columns:${columns};--column-width:${columnWidth}rem;--indent:${INDENT}rem`;
-    element.innerHTML = this.head([this.wordNear(number)]);
+    element.innerHTML = this.head([this.chunkNear(number)?.headword ?? '']);
     this.track.append(element);
     this.drawn.set(number, { element, complete: false });
   }
@@ -565,9 +573,9 @@ export class Pages {
       entries.find(({ chunk, word }) => chunk === opened?.chunk && word === opened.word) ??
       entries[0] ??
       start;
-    const slug = this.wordAt(this.place);
+    const slug = this.slugAt(this.place);
     if (decodeURIComponent(location.hash.slice(1)) !== slug)
-      history.replaceState(history.state, '', slug ? `#${encodeURIComponent(slug)}` : '/');
+      history.replaceState(history.state, '', slug ? hrefOf(slug) : '/');
     this.visited.set(this.entry, { edition: this.edition, start, place: this.place, opened });
     this.report(slug);
   }
@@ -613,13 +621,15 @@ export class Pages {
     if (!slug) return { edition, start: TITLE, place: TITLE };
     const { index, chunks } = edition;
     const spot = line && spotOf(line);
-    const key = filingKey(slug);
-    const chunk = chunkFor(key, index);
+    const chunk = chunkFor(slug, index);
     await Promise.all([this.load(chunk, edition), spot && chunk && this.load(chunk - 1, edition)]);
     const text = chunks[chunk];
     if (!text) throw new Error(`Text ${chunk} did not load`);
     let found = text.slugs.indexOf(slug);
-    if (found < 0) found = text.slugs.findIndex((other) => filingKey(other) >= key);
+    if (found < 0)
+      found = isSection(slug)
+        ? 0
+        : text.slugs.findIndex((other) => filingKey(other) >= filingKey(slug));
     const isBetween = found < 0 && chunk + 1 < index.length;
     if (found < 0) found = text.slugs.length - 1;
     const place = isBetween
@@ -669,7 +679,7 @@ export class Pages {
   showThesaurus(isShown: boolean): void {
     this.opening = this.opening.then(async () => {
       const { entry } = this;
-      const slug = this.wordAt(this.place);
+      const slug = this.slugAt(this.place);
       this.leave();
       const book = isShown ? this.thesaurus : this.dictionary;
       const page = await this.find(slug, book).catch(() => undefined);
@@ -700,9 +710,7 @@ export class Pages {
   private async collectBookmarks(): Promise<Page | undefined> {
     const { whole } = this;
     const ids = new Set(readBookmarks().split(' '));
-    const numbers = new Set(
-      Array.from(ids, (id) => chunkFor(filingKey(id.split('/')[0]), whole.index))
-    );
+    const numbers = new Set(Array.from(ids, (id) => chunkFor(id.split('/')[0], whole.index)));
     await Promise.all(Array.from(numbers, (chunk) => this.load(chunk, whole)));
     const entries = Array.from(numbers)
       .sort((a, b) => a - b)
