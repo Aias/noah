@@ -129,7 +129,7 @@ function renderContent(content: ReadonlyArray<LexicalBlock>): string {
 function renderCompound({ id, headwordHtml, content }: CompoundForm): string {
   const start = content.findIndex((block) => block.kind !== 'figure' || block.wide);
   const text = content.slice(start);
-  return `<div class="compound"${id ? ` id="${escapeHtml(id)}"` : ''}>${renderContent(content.slice(0, start))}<strong>${headwordHtml}</strong>${needsLeadingSpace(text[0]) ? ' ' : ''}${renderContent(text)}</div>`;
+  return `<div class="compound"${id ? ` id="${escapeHtml(id)}"` : ''}>${renderContent(content.slice(0, start))}${headwordHtml}${needsLeadingSpace(text[0]) ? ' ' : ''}${renderContent(text)}</div>`;
 }
 
 /** An entry as HTML for `app/entry/entry.css`. A link without an address becomes plain text. */
