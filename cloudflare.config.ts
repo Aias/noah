@@ -18,6 +18,8 @@ export default defineConfig(({ isPreview }) => ({
       BETTER_AUTH_SECRET: !isPreview && bindings.secret(),
       GOOGLE_CLIENT_ID: !isPreview && bindings.secret(),
       GOOGLE_CLIENT_SECRET: !isPreview && bindings.secret(),
+      GITHUB_CLIENT_ID: !isPreview && bindings.secret(),
+      GITHUB_CLIENT_SECRET: !isPreview && bindings.secret(),
       DB: !isPreview && bindings.d1({ name: 'noah', id: 'be639171-9e8f-498d-a78d-96eb24c243b3' }),
     },
   },

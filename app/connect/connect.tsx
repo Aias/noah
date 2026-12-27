@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { joinAccount, readAccount, syncBookmarks } from '~/(dictionary)/bookmarks';
+import { ProviderButtons, SIGN_IN } from '~/(dictionary)/sign-in-dialog';
 import { authClient, signIn } from '~/lib/auth-client';
 
 interface App {
@@ -48,9 +49,10 @@ export function Connect() {
 
   if (isSignedOut)
     return (
-      <button type="button" className={BUTTON} onClick={() => void signIn()}>
-        Sign in with Google
-      </button>
+      <>
+        <h1 className="text-xl">{SIGN_IN}</h1>
+        <ProviderButtons onChoose={(provider) => void signIn(provider)} />
+      </>
     );
   if (!app) return null;
   const answer = (accept: boolean) => void authClient.oauth2.consent({ accept });
