@@ -68,6 +68,11 @@ export function pictureMasks(file: string, scale = ''): string {
   return `--ink:url(${file});--outline:url(${file.replace('illustrations', 'outlines')});--scale:${scale}`;
 }
 
+/** Puts a word joiner after the hyphen of a suffix, where a browser would end a line. */
+export function tieSuffixes(html: string): string {
+  return html.replace(/(?<=[\s(“]|<\w[^>]*>)-(?=\p{L})/gu, '-\u2060');
+}
+
 export interface ChunkSummary {
   /** Filing key of the first entry, or the slug of a section. */
   first: string;

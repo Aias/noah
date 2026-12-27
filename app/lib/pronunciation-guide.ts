@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { pictureMasks, tieDots } from '../(dictionary)/format';
+import { pictureMasks, tieDots, tieSuffixes } from '../(dictionary)/format';
 import { readBlocks, type Block } from './printed-blocks';
 
 export const GUIDE_FILE = join(process.cwd(), 'src', 'pronunciation-guide.jsonl');
@@ -17,13 +17,10 @@ function isGuidePart(block: Block): block is GuidePart {
 export function readGuide(): GuidePart[] {
   return readBlocks(GUIDE_FILE).map((part) => {
     if (!isGuidePart(part)) throw new Error(`Invalid words in the guide: ${part.id}`);
-    const html = tieDots(part.html)
-      .replace(
-        /<img src="([^"]+)"/,
-        (image, file) => `${image} class="engraving" style="${pictureMasks(file)}"`
-      )
-      // A word joiner stops a line from ending after the hyphen of a suffix.
-      .replace(/(?<=[\s(>])-(?=\p{L})/gu, '-\u2060');
+    const html = tieSuffixes(tieDots(part.html)).replace(
+      /<img src="([^"]+)"/,
+      (image, file) => `${image} class="engraving" style="${pictureMasks(file)}"`
+    );
     return { ...part, html };
   });
 }

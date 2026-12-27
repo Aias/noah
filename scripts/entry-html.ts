@@ -1,6 +1,11 @@
 import * as cheerio from 'cheerio';
 import type { AnyNode, Text } from 'domhandler';
-import { LONGEST_AUTHOR, tieDots, TOUCHES_PUNCTUATION } from '../app/(dictionary)/format';
+import {
+  LONGEST_AUTHOR,
+  tieDots,
+  tieSuffixes,
+  TOUCHES_PUNCTUATION,
+} from '../app/(dictionary)/format';
 import { escapeHtml } from '../app/(dictionary)/text';
 import {
   type CompoundForm,
@@ -139,7 +144,7 @@ export function renderEntry(
         `<div class="homograph"${id ? ` id="${escapeHtml(id)}"` : ''}><div class="header">${renderHeader(header)}</div> ${renderContent(content)}</div>`
     )
     .join('');
-  const $ = cheerio.load(italicizeLetters(tieDots(html)), {}, false);
+  const $ = cheerio.load(tieSuffixes(italicizeLetters(tieDots(html))), {}, false);
   if (later) $('.homograph').addClass('later').attr('title', LATER_TITLE);
   $('.pr-full').each((_, element) => {
     $(element).parent().attr('title', $(element).text());

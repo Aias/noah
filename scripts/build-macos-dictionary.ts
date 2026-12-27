@@ -2,6 +2,7 @@ import { Database } from 'bun:sqlite';
 import { mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
+import { tieSuffixes } from '../app/(dictionary)/format';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
 import { readFrontMatter, readRoots } from '../app/lib/printed-blocks';
@@ -42,7 +43,7 @@ function placeInBundle($: cheerio.CheerioAPI): void {
  */
 function renderPages(entryIds: ReadonlyMap<string, string>): string[] {
   const page = (id: string, title: string, html: string, whole = id) => {
-    const $ = cheerio.load(html, {}, false);
+    const $ = cheerio.load(tieSuffixes(html), {}, false);
     placeInBundle($);
     $('a[href^="/entry/"]').attr('href', (_, href) =>
       wordAddress(href.slice('/entry/'.length), entryIds)
