@@ -92211,8 +92211,10 @@
 {"key":"Unballasted","text":["1913 text"],"readIn":{"1895":[1565]}}
 {"key":"Unbanded","text":["1913 text"],"readIn":{"1895":[1565]},"pronunciations":[{"readIn":{"1895":[1565],"1898":[1565]},"rows":["pronunciation-18/Unbanded#1"]}]}
 {"key":"Unbank","text":["1913 text"],"readIn":{"1895":[1565]},"pronunciations":[{"readIn":{"1895":[1565],"1898":[1565]},"rows":["pronunciation-18/Unbank#1"]}]}
+{"key":"Unbaptized","text":["GCIDE"]}
 {"key":"Unbar","text":["1913 text"],"readIn":{"1895":[1565]},"pronunciations":[{"readIn":{"1895":[1565],"1898":[1565]},"rows":["pronunciation-18/Unbar#1"]}]}
 {"key":"Unbarbed","text":["1913 text"],"readIn":{"1895":[1565]},"pronunciations":[{"readIn":{"1895":[1565],"1898":[1565]},"rows":["pronunciation-18/Unbarbed#1"]}]}
+{"key":"Unbarbered","text":["GCIDE"]}
 {"key":"Unbark","text":["1913 text"],"readIn":{"1895":[1565]},"pronunciations":[{"readIn":{"1895":[1565],"1898":[1565]},"rows":["pronunciation-18/Unbark#1"]}]}
 {"key":"Unbarrel","text":["1913 text"],"readIn":{"1895":[1565]},"pronunciations":[{"readIn":{"1895":[1565],"1898":[1565]},"rows":["pronunciation-18/Unbarrel#1"]}]}
 {"key":"Unbarricade","text":["1913 text"],"readIn":{"1895":[1565]},"pronunciations":[{"readIn":{"1895":[1565],"1898":[1565]},"rows":["pronunciation-18/Unbarricade#1"]}]}
@@ -100960,6 +100962,4 @@
 {"key":"Zythem","text":["1913 text"],"readIn":{"1895":[1681]},"pronunciations":[{"readIn":{"1895":[1681],"1898":[1681]},"rows":["pronunciation-existing-2/Zythem#1"]}]}
 {"key":"Zythepsary","text":["1913 text"],"readIn":{"1895":[1681]},"pronunciations":[{"readIn":{"1895":[1681],"1898":[1681]},"rows":["pronunciation-existing-2/Zythepsary#1"]}]}
 {"key":"Zythum","text":["1913 text"],"readIn":{"1895":[1681]},"pronunciations":[{"readIn":{"1895":[1681],"1898":[1681]},"rows":["pronunciation-existing-2/Zythum#1"]}]}
-{"key":"unbaptized","text":["GCIDE"]}
-{"key":"unbarbered","text":["GCIDE"]}
 {"key":"Émail ombrant","text":["1913 text"],"readIn":{"1907":[481]},"pronunciations":[{"readIn":{"1898":[481],"1907":[481]},"rows":["pronunciation-line-ends/Émail ombrant#1"]}]}
