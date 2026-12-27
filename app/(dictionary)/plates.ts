@@ -280,7 +280,11 @@ export function layOutPlates(
     const shown = plates.slice(0, count);
     const isDone = first + count === entries.length;
     const height = isDone ? shortest(shown, platesWidth, room) : room;
-    for (const plate of spread(pack(shown, platesWidth, height) ?? shown.map((only) => ({ ...only, x: 0, y: 0 })), platesWidth, height))
+    for (const plate of spread(
+      pack(shown, platesWidth, height) ?? shown.map((only) => ({ ...only, x: 0, y: 0 })),
+      platesWidth,
+      height
+    ))
       html +=
         `<a href="${plate.href}" data-start="${chunk}-${plate.word}" style="left:${plate.x}rem;top:${y + plate.y}rem;width:${plate.width}rem">` +
         `<figure>${imageHtml(plate.picture, plate.imageWidth)}<figcaption>${plate.caption}</figcaption></figure></a>`;
@@ -300,10 +304,7 @@ export function layOutPlates(
 }
 
 /** The pictures and headings before a place, more than a page of them, or the chunk to load for them. */
-export function platesBefore(
-  chunks: ReadonlyArray<Chunk | undefined>,
-  end: Cursor
-): Cursor[] {
+export function platesBefore(chunks: ReadonlyArray<Chunk | undefined>, end: Cursor): Cursor[] {
   let starts: Cursor[] = [];
   let { chunk, word } = end;
   while (starts.length < MOST_PICTURES) {
@@ -316,7 +317,10 @@ export function platesBefore(
     if (!text) return [{ chunk, word: 0, offset: 0, waiting: [] }];
     const before = text.entries.filter((entry) => entry < word);
     const at = chunk;
-    starts = [...before.map((entry) => ({ chunk: at, word: entry, offset: 0, waiting: [] })), ...starts];
+    starts = [
+      ...before.map((entry) => ({ chunk: at, word: entry, offset: 0, waiting: [] })),
+      ...starts,
+    ];
     word = 0;
   }
   return starts;
@@ -363,7 +367,7 @@ export function plateHtml(typesetter: Typesetter, text: Chunk, slug: string): st
     : run(captions, picture.caption, 0, picture.caption.words.length);
   return (
     `<a href="${hrefOf(slug)}"><figure>` +
-    `${imageHtml(picture, picture.width * PICTURE_SCALE)}` +
+    imageHtml(picture, picture.width * PICTURE_SCALE) +
     `<figcaption>${words}</figcaption></figure></a>`
   );
 }

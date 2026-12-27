@@ -219,7 +219,7 @@ export function loadPreprocessedDocument(
       if (normalizedName === 'scope' && el.tagName === 'th' && /^(?:col|row)$/.test(attributeValue))
         continue;
       if (normalizedName === 'href' && typeof attributeValue === 'string') {
-        if (attributeValue.startsWith('/entry/')) continue;
+        if (/^(?:\/entry|#\/pictures)\//.test(attributeValue)) continue;
       }
       delete el.attribs[attributeName];
     }

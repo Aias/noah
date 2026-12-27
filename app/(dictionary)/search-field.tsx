@@ -80,9 +80,7 @@ export function SearchField<Result extends { slug: string }>({
         className="w-full px-4 py-2 font-sans outline-none"
       />
       {results && !results.length && (
-        <p className="border-t border-border px-4 py-2.5 font-sans text-muted-foreground">
-          {none}
-        </p>
+        <p className="border-t border-border px-4 py-2.5 font-sans text-muted-foreground">{none}</p>
       )}
       {!!results?.length && (
         <ul

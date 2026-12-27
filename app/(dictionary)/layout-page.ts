@@ -170,9 +170,7 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
   const size = `width:${width}rem;height:${height}rem`;
   return {
     html:
-      (picture.file
-        ? engraving(picture, size)
-        : letters(picture, size)) +
+      (picture.file ? engraving(picture, size) : letters(picture, size)) +
       (captions && caption.length
         ? `<figcaption>${caption
             .map(

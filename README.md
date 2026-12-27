@@ -92,9 +92,9 @@ The [roadmap](ROADMAP.md) lists what we plan to do next.
 
 - **Main vocabulary:** every printed page, 1 to 1681, has been read and compared.
 - **Pronunciations:** the printed pronunciations have been added and checked, apart from the open questions.
-- **Pictures:** the engravings and diagrams of the main vocabulary are in their entries, about 3,600 of them.
+- **Pictures:** the engravings and diagrams of the main vocabulary are in their entries, about 3,600 of them. After Z you can browse them by subject, together with the 239 that only the picture pages at the back of the book print.
 - **1913 Supplement:** present as typed text. Checking it waits for a readable scan.
-- **Front and back matter:** everything that the book prints before A is in [`src/front-matter.jsonl`](src/front-matter.jsonl), from the prefaces and the list of authors to the history of English, the roots and the rules of spelling, and you read it before A. The guide to pronunciation is in [`src/pronunciation-guide.jsonl`](src/pronunciation-guide.jsonl) and has a page of its own. The numbers inside pronunciations link to the guide, and a number such as √36 in an etymology links to that root. The appendix is not started.
+- **Front and back matter:** everything that the book prints before A is in [`src/front-matter.jsonl`](src/front-matter.jsonl), from the prefaces and the list of authors to the history of English, the roots and the rules of spelling, and you read it before A. The guide to pronunciation is in [`src/pronunciation-guide.jsonl`](src/pronunciation-guide.jsonl) and has a page of its own. The numbers inside pronunciations link to the guide, and a number such as √36 in an etymology links to that root. Of the appendix, the pages of pictures are done. The lists, the gazetteer and the biographical dictionary are not started.
 
 ## API
 

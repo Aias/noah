@@ -24,7 +24,9 @@ export function fadeOut(page: Element): Animation[] {
  */
 export function fadeIn(page: Element, old: Element[], elapsed: number): Animation[] {
   const delay = Math.max(0, OUT - elapsed);
-  const changesLines = [page, ...old].some((either) => either.querySelector('.title, .contents, .plates'));
+  const changesLines = [page, ...old].some((either) =>
+    either.querySelector('.title, .contents, .plates')
+  );
   return [
     ...fade(changesLines ? old : [], [{ opacity: 0 }], { duration: delay, fill: 'forwards' }),
     ...fade(changesLines ? [page] : page.querySelectorAll(PARTS), [{ opacity: 0 }, {}], {

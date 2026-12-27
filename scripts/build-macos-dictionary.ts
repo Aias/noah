@@ -30,9 +30,11 @@ function wordAddress(slug: string, entryIds: ReadonlyMap<string, string>): strin
 
 /**
  * Points links to the pages outside the words, and pictures, to their places in the bundle, where
- * the parts of a page without a number have no place of their own.
+ * the parts of a page without a number have no place of their own. The pictures by subject are not in
+ * the bundle, so the words that lead to them are plain there.
  */
 function placeInBundle($: cheerio.CheerioAPI): void {
+  $('a[href^="#/pictures"]').each((_, link) => void $(link).replaceWith($(link).contents()));
   $('a[href^="/pronunciation"], a[href^="#/"]').attr('href', (_, href) => {
     const page = href
       .replace('/pronunciation', 'guide')

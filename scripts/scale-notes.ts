@@ -9,7 +9,8 @@ const ADDRESS = '/illustrations/';
 
 /** The layers of a picture's background that color the notes of its scale, each with a comma after it. */
 export function scaleNotes(file: string): string {
-  const notes = pictureRows.get(file.slice(ADDRESS.length))?.scale?.filter(({ onFigure }) => !onFigure) ?? [];
+  const notes =
+    pictureRows.get(file.slice(ADDRESS.length))?.scale?.filter(({ onFigure }) => !onFigure) ?? [];
   if (notes.length === 0) return '';
   const png = readFileSync(join(PUBLIC, file));
   const across = placement(png.readUInt32BE(16));
