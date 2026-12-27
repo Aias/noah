@@ -55,6 +55,7 @@ A homograph has an ordered `content` array. Nested senses, compound forms, and s
 | `plw`, body `pr`                                         | `forms`                     | Unwrapped form or pronunciation retained in place                                             |
 | `note`, `syn`, `usage`                                   | `note`, `synonyms`, `usage` | Repeated blocks retained in order                                                             |
 | `figure`                                                 | `figure`                    | First in the sense, compound, or homograph it follows, `wide` when it is over half the column |
+| `legend`                                                 | `legend`                    | List of the parts of the picture before it. Both are retained in place                        |
 | Body `pos`, `fld`, `mark`                                | `label`                     | Label HTML retained at its source position                                                    |
 | `q`                                                      | `quotation`                 | Quotation HTML and a separate ordered author list                                             |
 | `sn`, `sd`                                               | `sense`                     | Nested content under the source marker                                                        |

@@ -51,6 +51,8 @@ export const SIGN = '\uF00D';
 export const CELL = '\uF00E';
 /** Starts a heading. The first in a section is its title. */
 export const HEADING = '\uF00F';
+/** Starts a list of the parts that letters or numbers mark in the picture before it. */
+export const LEGEND = '\uF010';
 
 /** Where a word may be divided. Written only where the word first appears in a chunk. */
 export const SYLLABLE = '\u00AD';

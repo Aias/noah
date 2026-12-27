@@ -131,11 +131,11 @@ describe('preprocess', () => {
     expect(result).not.toMatch(/onerror|https:|\.\./);
   });
 
-  test('sets a figure first in the sense or compound it follows and leaves its caption out of the text', () => {
+  test('sets a figure first in the sense or compound it follows, unless a legend comes next, and leaves its caption out of the text', () => {
     const figure = (width: number) =>
       `<figure><img src="/illustrations/example.png" width="${width}" height="90" alt="An owl"/><figcaption>Owl.</figcaption></figure>`;
     const blocks = content(
-      `<div class="sn">1. </div><div class="def">A bird.</div>${figure(120)}<br/><div class="cs"><div class="col"><b>Hawk owl</b></div>, <div class="cd">an owl.</div>${figure(400)}${figure(120)}</div>`
+      `<div class="sn">1. </div><div class="def">A bird.</div>${figure(120)}<br/><div class="cs"><div class="col"><b>Hawk owl</b></div>, <div class="cd">an owl.</div>${figure(400)}${figure(120)}</div><div class="sn">2. </div><div class="def">A plan.</div>${figure(120)}<div class="legend"><i>a </i>Beak.</div>`
     );
     expect(
       blocks.map((block) =>
@@ -146,6 +146,7 @@ describe('preprocess', () => {
     ).toEqual([
       [false, 'definition'],
       ['text', 'definition', true, true],
+      ['definition', false, 'legend'],
     ]);
   });
 

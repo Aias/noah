@@ -310,7 +310,8 @@ function parseContent($: cheerio.CheerioAPI, nodes: ReadonlyArray<AnyNode>): Lex
       const wide =
         Number($(node).children('img').attr('width')) > 320 ||
         (previous?.kind === 'figure' && previous.wide);
-      const first = wide ? -1 : blocks.findIndex((block) => block.kind !== 'figure');
+      const isInPlace = wide || $(node).next().hasClass('legend');
+      const first = isInPlace ? -1 : blocks.findIndex((block) => block.kind !== 'figure');
       blocks.splice(first < 0 ? blocks.length : first, 0, {
         kind: 'figure',
         html: getHtml($, node),
@@ -424,6 +425,10 @@ function parseContent($: cheerio.CheerioAPI, nodes: ReadonlyArray<AnyNode>): Lex
     }
     if (hasClass(node, 'usage')) {
       addHtml('usage', getHtml($, node));
+      return;
+    }
+    if (hasClass(node, 'legend')) {
+      addHtml('legend', getHtml($, node));
       return;
     }
     if (['pos', 'fld', 'mark'].some((cls) => hasClass(node, cls))) {
