@@ -65,6 +65,12 @@ const CELL_GAP = 1;
 const SHORT_ROWS = 0.75;
 const FIGURES = /^[−-]?[\d.,]*\d[\d.,]*$|^—$/;
 
+/** The sizes of headings beside that of the text, and the ems of space after each of their letters. */
+const HEADINGS = {
+  title: { scale: 1.25 / 0.8125, spacing: 0.12 },
+  heading: { scale: 0.9375 / 0.8125, spacing: 0.08 },
+};
+
 /** What a space may give up, and what it may gain before the line looks loose, in ems. */
 const SHRINK = 0.055;
 const STRETCH = 0.155;
@@ -142,7 +148,7 @@ export interface Picture {
 type Before = 'space' | 'break' | 'tie' | 'nothing' | 'paragraph' | 'author';
 
 /** The rest of a paragraph stands after a quotation, without an indent. */
-type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note' | 'heading';
+type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note' | keyof typeof HEADINGS;
 
 /** The paragraphs that marks in the text start. */
 const STARTED_BY: Readonly<Record<string, Kind>> = {
@@ -179,6 +185,8 @@ interface Word {
   html?: string;
   /** Rems from the edge of a table to the cell that starts here, where its rows run on. */
   cellStart?: number;
+  /** Rems of the space before it, in a heading. */
+  space?: number;
 }
 
 export interface Chunk {
@@ -268,8 +276,14 @@ export function isSmall(chunk: Chunk, { word }: Position): boolean {
   return isInset(kindOf(chunk, word));
 }
 
-export function isHeading(chunk: Chunk, { word }: Position): boolean {
-  return kindOf(chunk, word) === 'heading';
+function isHeading(kind?: Kind): kind is keyof typeof HEADINGS {
+  return kind === 'title' || kind === 'heading';
+}
+
+/** Which kind of heading a place stands in, if any. */
+export function headingAt(chunk: Chunk, { word }: Position): keyof typeof HEADINGS | undefined {
+  const kind = kindOf(chunk, word);
+  return isHeading(kind) ? kind : undefined;
 }
 
 export function escapeHtml(text: string): string {
@@ -356,6 +370,22 @@ export class Typesetter {
       });
     }
     return word;
+  }
+
+  /** A word in small capitals with space after each letter. It is never divided. */
+  private headingWord(marked: string, kind: keyof typeof HEADINGS): Word {
+    const word = this.word(marked, LANGUAGE);
+    const { scale, spacing } = HEADINGS[kind];
+    const spaced = (width: number, letters: number) =>
+      scale * (width + letters * spacing * this.size);
+    return {
+      ...word,
+      width: spaced(word.width, word.text.length),
+      space: spaced(this.spaces[LANGUAGE], 1),
+      hangingAtStart: 0,
+      hangingAtEnd: 0,
+      divisions: [],
+    };
   }
 
   /**
@@ -527,7 +557,7 @@ export class Typesetter {
         before = 'nothing';
       } else if (first in STARTED_BY) {
         isTable = false;
-        start(STARTED_BY[first]);
+        start(first === HEADING && !words.length ? 'title' : STARTED_BY[first]);
         if (first !== QUOTATION && first !== END) inCompounds = false;
       } else if (first === LINK) slug = part.slice(1, -1);
       else if (first === ENTRY) {
@@ -572,10 +602,11 @@ export class Typesetter {
           continue;
         }
         if (before === 'break' && CLOSES.test(part)) before = 'nothing';
+        const { kind } = paragraph;
         const set = style | (inAuthor ? SMALL | ITALIC : small);
         for (const segment of part.split(AFTER_HYPHEN)) {
           if (slug) links.set(words.length, slug);
-          put(this.word(segment, set));
+          put(isHeading(kind) ? this.headingWord(segment, kind) : this.word(segment, set));
           before = 'break';
         }
         if (!ENDS_IN_HYPHEN.test(part)) before = 'nothing';
@@ -599,7 +630,9 @@ export class Typesetter {
   }
 
   private spaceBefore(word: Word, previous: Word, isSmall: boolean): number {
-    return this.spaces[word.style === previous.style ? word.style : isSmall ? SMALL : 0];
+    return (
+      word.space ?? this.spaces[word.style === previous.style ? word.style : isSmall ? SMALL : 0]
+    );
   }
 
   /** Rems from the edge of the column to a line of the paragraph that a word belongs to. */
@@ -612,7 +645,7 @@ export class Typesetter {
       return this.indent * 2 + (chunk.words[cell].cellStart ?? 0);
     }
     if (isInset(kind)) return this.indent;
-    return isFirstLine && kind !== 'rest' && kind !== 'heading' ? this.indent : 0;
+    return isFirstLine && kind !== 'rest' && !isHeading(kind) ? this.indent : 0;
   }
 
   /** Sets the cells of a table below each other, or apart where its rows are wider than the column. */
@@ -791,7 +824,7 @@ export class Typesetter {
   ): Line[] {
     const [first, ...breaks] = this.breaks(chunk, from);
     const size = this.size * (isSmall(chunk, from) ? SMALL_SCALE : 1);
-    const heading = isHeading(chunk, from);
+    const heading = headingAt(chunk, from);
     const isVerse = kindOf(chunk, from.word) === 'verse';
     const cut = breaks.findIndex(
       ({ word, offset }) => word === until?.word && offset === until.offset

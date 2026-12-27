@@ -49,7 +49,7 @@ export const TOUCHES_PUNCTUATION =
 export const SIGN = '\uF00D';
 /** Starts a cell in a row of a table. */
 export const CELL = '\uF00E';
-/** Starts a heading, whose lines are centered. */
+/** Starts a heading. The first in a section is its title. */
 export const HEADING = '\uF00F';
 
 /** Where a word may be divided. Written only where the word first appears in a chunk. */

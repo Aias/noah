@@ -3,11 +3,13 @@
   line-height: 1.5;
   text-wrap: pretty;
 
-  & :is(h1, h2, h3) {
-    letter-spacing: 0.18em;
+  & :is(h1, h2, h3),
+  & .byline {
+    font-variant-caps: all-small-caps;
+    font-variant-numeric: oldstyle-nums;
+    letter-spacing: 0.08em;
     text-align: center;
     text-wrap: balance;
-    text-transform: uppercase;
   }
 
   /* The upright bold is another typeface, whose small letters are taller than those of the text. */
@@ -287,6 +289,7 @@ main.guide {
   & > h1 {
     margin-top: 2.5em;
     font-size: 1.5em;
+    letter-spacing: 0.12em;
   }
 
   & > h1 + p {
@@ -296,13 +299,12 @@ main.guide {
   }
 
   & h2 {
-    margin-block: 3.75em 1.25em;
-    font-size: 0.8125em;
+    margin-block: 2.75em 0.875em;
+    font-size: 1.125em;
   }
 
   & h3 {
-    margin-block: 2em 1em;
-    font-size: 0.75em;
+    margin-block: 1.5em 0.75em;
   }
 
   & section {

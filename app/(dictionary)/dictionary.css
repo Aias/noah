@@ -145,7 +145,19 @@
   }
 
   & .heading {
+    font-size: 0.9375rem;
+    font-variant-numeric: oldstyle-nums;
+    letter-spacing: 0.08em;
+    /* Balances the space after the last letter. */
+    text-indent: 0.08em;
     text-align: center;
+  }
+
+  & .title-heading {
+    font-size: 1.25rem;
+    line-height: calc(1.75rem + var(--leading));
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
   }
 
   & .foreign {
