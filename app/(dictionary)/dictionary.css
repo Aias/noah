@@ -144,6 +144,10 @@
     line-height: calc(0.875rem + var(--leading));
   }
 
+  & .section-small {
+    line-height: calc(0.9375rem + var(--leading));
+  }
+
   & .heading {
     font-size: 0.9375rem;
     font-variant-numeric: oldstyle-nums;
