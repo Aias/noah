@@ -51,6 +51,8 @@ const NARROWEST_TEXT = 8.5;
 const HEADING_FOLLOWERS = 3;
 /** What each line of a column may gain in height to end at its foot. */
 const MOST_LEADING = 0.15;
+/** How much of the height of a page a short text fills before it takes another column. */
+const TALLEST_SHARE = 0.6;
 
 /** Pictures shrink to this scale at most to leave room for text beside them. */
 const SMALLEST_PICTURE_SCALE = 0.5 / 16;
@@ -309,6 +311,33 @@ export function layOutPage(
     paragraphs,
     next: { chunk, word, offset, waiting: pictures },
   };
+}
+
+/**
+ * Lays out a whole text that is shorter than a page, in columns of about one height. They are as
+ * few as leave room above and below them.
+ */
+export function layOutWhole(
+  chunks: ReadonlyArray<Chunk | undefined>,
+  grid: Grid,
+  typesetter: Typesetter
+): string {
+  const start = { chunk: 0, word: 0, offset: 0, waiting: [] };
+  const layOut = (columns: number, columnHeight: number) =>
+    layOutPage(chunks, start, { ...grid, columns, columnHeight }, typesetter);
+  const fits = (columns: number, columnHeight: number) =>
+    layOut(columns, columnHeight).next.chunk === chunks.length;
+  let columns = 1;
+  while (columns < grid.columns && !fits(columns, grid.columnHeight * TALLEST_SHARE)) columns++;
+  let low = LINE_HEIGHT;
+  let high = grid.columnHeight;
+  while (high - low > LINE_HEIGHT / 8) {
+    const middle = (low + high) / 2;
+    if (fits(columns, middle)) high = middle;
+    else low = middle;
+  }
+  const { html } = layOut(columns, high);
+  return html.replace('<div>', `<div class="whole" style="--columns:${columns}">`);
 }
 
 /** The starts of the lines before a place, up to a page of them, or of the chunk to load for them. */

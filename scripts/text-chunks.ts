@@ -4,6 +4,7 @@ import {
   ADDED,
   ADDED_END,
   AUTHOR,
+  AUTHORS,
   BOLD,
   CELL,
   COMPOUND,
@@ -12,6 +13,7 @@ import {
   filingKey,
   HEADING,
   headwordId,
+  hrefOf,
   isSection,
   ITALIC,
   LANGUAGE,
@@ -46,7 +48,9 @@ import { readFrontMatter, type Block, type Section } from '../app/lib/printed-bl
 import type {
   DictionaryEntry,
   HeaderPart,
+  Homograph,
   LexicalBlock,
+  Quotation,
   Synonyms,
   WordPage,
 } from '../app/lib/types';
@@ -54,6 +58,8 @@ import { DATABASE_FILE } from './dictionary-source';
 import { INSIDE_SENTENCE } from './entry-html';
 import { Gallery } from './gallery';
 import { italicizeLetters, markLanguages } from './notation';
+import { entryQuotations, quotationAuthor } from './quotation-authors';
+import { leadingTo, linkAuthors, quotedAuthors } from './quoted-authors';
 import { scaleNotes } from './scale-notes';
 import { Syllables } from './syllables';
 import { buildThesaurus } from './thesaurus';
@@ -175,7 +181,7 @@ class EntryText {
         else this.addPicture(token);
       } else if (close) {
         for (let { spanned } = open[open.length - 1]; spanned > 0; spanned--) this.mark(CELL);
-        if (tag === 'a') this.text += LINK + LINK;
+        if (tag === 'a' || tag === 'tr') this.text += LINK + LINK;
         if (/^(?:t[dh]|div|blockquote)$/.test(tag)) this.add(' ', style);
         if (/^(?:tr|caption|pre)$/.test(tag)) this.mark(VERSE);
         if (tag === 'pre' || tag === 'table') this.mark(this.inNote ? NOTE : END);
@@ -204,6 +210,8 @@ class EntryText {
         });
         const href = attributes.match(/href="(?:(?:\/entry\/|#)([^"#]*)|(\/pronunciation[^"]*))/);
         if (href) this.text += LINK + decodeURIComponent(href[1] ?? href[2]) + LINK;
+        const author = attributes.match(/data-author="([^"]*)"/)?.[1];
+        if (author) this.text += LINK + AUTHORS + author + LINK;
       }
     }
   }
@@ -389,37 +397,71 @@ function sectionText(blocks: ReadonlyArray<Block>): string {
   return tidy(text.text);
 }
 
-/** The synonyms of an entry, one line for each homograph, or nothing if none has any. */
-function thesaurusText(
+/** What `find` returns for the headwords of an entry, one line for each, or nothing if none has any. */
+function headwordsText<T>(
   { slug, later, homographs }: DictionaryEntry,
-  thesaurus: ReadonlyMap<string, Synonyms>
+  find: (homograph: Homograph, id: string) => T | undefined,
+  add: (text: EntryText, found: T) => void
 ): string {
-  if (!homographs.some((_, place) => thesaurus.has(headwordId(slug, place)))) return '';
-  const lines = homographs.map(({ header }, place) => {
-    const synonyms = thesaurus.get(headwordId(slug, place));
-    // An empty line keeps the place of a headword that has no synonyms.
-    if (!synonyms) return '\n';
+  const lines = homographs.map((homograph, place) => {
+    const id = headwordId(slug, place);
+    const found = find(homograph, id);
+    // An empty line keeps the place of a headword without it.
+    if (!found) return '\n';
     const text = new EntryText(later ? LATER : 0);
     const kinds = ['headword', 'partOfSpeech'];
     addHeader(
       text,
-      kinds.flatMap((kind) => header.find((part) => part.kind === kind) ?? [])
+      kinds.flatMap((kind) => homograph.header.find((part) => part.kind === kind) ?? [])
     );
-    for (const [i, { name, kind, words }] of groupSynonyms(synonyms).entries()) {
-      if (kind === 'source' || kind === 'opposites') {
-        if (i) text.mark(SYNONYMS);
-        text.add(name, SMALL_CAPS | MUTED);
-        text.add(' — ', 0);
-      } else if (name) {
-        text.add(name, SMALL | (kind === 'label' ? ITALIC : BOLD));
-        text.add(TIE, 0);
-      }
-      text.addHtml(`${wordsHtml(words)}. `, 0);
-    }
+    add(text, found);
     text.endParagraph();
     return text.text;
   });
-  return ENTRY + slug + ENTRY + lines.join('');
+  return lines.some((line) => line !== '\n') ? ENTRY + slug + ENTRY + lines.join('') : '';
+}
+
+/** The synonyms of an entry. */
+function thesaurusText(entry: DictionaryEntry, thesaurus: ReadonlyMap<string, Synonyms>): string {
+  return headwordsText(
+    entry,
+    (_, id) => thesaurus.get(id),
+    (text, synonyms) => {
+      for (const [i, { name, kind, words }] of groupSynonyms(synonyms).entries()) {
+        if (kind === 'source' || kind === 'opposites') {
+          if (i) text.mark(SYNONYMS);
+          text.add(name, SMALL_CAPS | MUTED);
+          text.add(' — ', 0);
+        } else if (name) {
+          text.add(name, SMALL | (kind === 'label' ? ITALIC : BOLD));
+          text.add(TIE, 0);
+        }
+        text.addHtml(`${wordsHtml(words)}. `, 0);
+      }
+    }
+  );
+}
+
+/** The definitions of an entry that quote an author, without the quotations from others. */
+function quotationsText(entry: DictionaryEntry, author: string): string {
+  const homographs = entry.homographs.map((homograph, place) => ({
+    ...homograph,
+    header: homograph.header.map((part) =>
+      part.kind === 'headword'
+        ? {
+            ...part,
+            html: `<a href="${hrefOf(headwordId(entry.slug, place))}">${part.html ?? escapeHtml(part.text)}</a>`,
+          }
+        : part
+    ),
+  }));
+  const isTheirs = ({ authors }: Quotation) =>
+    authors.some((name) => quotationAuthor(name, entry.key).slug === author);
+  const find = ({ content }: Homograph) => {
+    const found = leadingTo(content, isTheirs);
+    return found.length ? found : undefined;
+  };
+  return tidy(headwordsText({ ...entry, homographs }, find, addContent));
 }
 
 function markSyllables(text: string, syllables: Syllables): string {
@@ -450,7 +492,9 @@ function resolveLinks(text: string, db: Database): string {
   });
 }
 
-const countCharacters = (text: string) => text.replace(/[\uE000-\uF8FF]/g, '').length;
+/** Leaves out the addresses of authors, which take no room on a page. */
+const countCharacters = (text: string) =>
+  text.replace(/\uF000\/authors\/[^\uF000]*|[\uE000-\uF8FF]/g, '').length;
 
 interface ChunkRow extends ChunkSummary {
   synonyms: string;
@@ -476,9 +520,16 @@ export function writeTextChunks(db: Database): number {
   db.run(
     'CREATE TABLE text_chunks (id INTEGER PRIMARY KEY, first TEXT NOT NULL, headword TEXT NOT NULL, characters INTEGER NOT NULL, file TEXT NOT NULL, synonyms TEXT NOT NULL, thesaurus_characters INTEGER NOT NULL, thesaurus TEXT NOT NULL)'
   );
+  db.run('DROP TABLE IF EXISTS author_chunks');
+  db.run(
+    'CREATE TABLE author_chunks (id INTEGER PRIMARY KEY, author TEXT NOT NULL, first TEXT NOT NULL, headword TEXT NOT NULL, characters INTEGER NOT NULL, file TEXT NOT NULL)'
+  );
   db.run('DROP TABLE IF EXISTS text_files');
   db.run('CREATE TABLE text_files (file TEXT PRIMARY KEY, text TEXT NOT NULL)');
   const insert = db.prepare('INSERT INTO text_chunks VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+  const insertQuoted = db.prepare(
+    'INSERT INTO author_chunks (author, first, headword, characters, file) VALUES (?, ?, ?, ?, ?)'
+  );
   const insertFile = db.prepare('INSERT OR IGNORE INTO text_files VALUES (?, ?)');
   /** The name changes with the text, so that a browser never has to ask whether its copy is current. */
   function addFile(text: string): string {
@@ -504,8 +555,17 @@ export function writeTextChunks(db: Database): number {
     const entry: DictionaryEntry = JSON.parse(data);
     syllables.add(entry);
   }
+  const quoted = new Map(
+    quotedAuthors(db).map(({ slug }) => [
+      slug,
+      new Array<Omit<ChunkSummary, 'file'> & { text: string }>(),
+    ])
+  );
   let id = 0;
   const addSection = ({ id: name, title, blocks }: Section) => {
+    const html = blocks.map((block) => block.html).join('');
+    for (const [, author] of html.matchAll(/data-author="([^"]*)"/g))
+      if (!quoted.has(author)) throw new Error(`No entry quotes "${author}", as a row says.`);
     const text = resolveLinks(sectionText(blocks), db);
     const characters = countCharacters(text);
     const file = addFile(markSyllables(text, syllables));
@@ -548,17 +608,36 @@ export function writeTextChunks(db: Database): number {
       if (!row) continue;
       const data: DictionaryEntry = JSON.parse(row.data);
       gallery.add(data);
-      const added = resolveLinks(entryText(data), db);
+      const linked = {
+        ...data,
+        homographs: data.homographs.map((homograph) => ({
+          ...homograph,
+          content: linkAuthors(homograph.content, data.key, (author) => quoted.has(author)),
+        })),
+      };
+      const added = resolveLinks(entryText(linked), db);
       text += added;
       characters += countCharacters(added);
       thesaurusPart += thesaurusText(data, thesaurus);
+      for (const author of new Set(entryQuotations(data).map(({ slug }) => slug))) {
+        const parts = quoted.get(author);
+        if (!parts) continue;
+        let part = parts.at(-1);
+        if (!part || part.characters >= CHUNK_CHARACTERS) {
+          part = { first: entry.filing, headword: entry.key, characters: 0, text: '' };
+          parts.push(part);
+        }
+        const text = resolveLinks(quotationsText(data, author), db);
+        part.text += text;
+        part.characters += countCharacters(text);
+      }
       for (const place of data.homographs.keys()) {
         const key = headwordId(data.slug, place);
         const found = thesaurus.get(key);
         if (found) synonyms[key] = found;
       }
       pages[entry.slug] = {
-        ...wordPage(data, thesaurus, (slug) => findSlug(slug, db)),
+        ...wordPage(linked, thesaurus, (slug) => findSlug(slug, db)),
         previous: linkTo(index - 1),
         next: linkTo(index + 1),
       };
@@ -566,6 +645,15 @@ export function writeTextChunks(db: Database): number {
     }
     finish();
     gallery.sections().forEach(addSection);
+    for (const [author, parts] of quoted)
+      for (const { first, headword, characters, text } of parts)
+        insertQuoted.run(
+          author,
+          first,
+          headword,
+          characters,
+          addFile(markSyllables(text, syllables))
+        );
   })();
   return id;
 }

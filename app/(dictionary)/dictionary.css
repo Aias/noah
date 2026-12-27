@@ -82,6 +82,13 @@
     }
   }
 
+  /* A whole text that is shorter than a page stands in the middle of it. */
+  & .whole {
+    align-content: safe center;
+    justify-content: center;
+    height: calc(100% - 3rem);
+  }
+
   & header + div > div {
     position: relative;
   }

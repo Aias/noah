@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { isMac } from '~/lib/platform';
 import { AccountMenu } from './account-menu';
@@ -19,9 +20,11 @@ import { TITLE_PAGE } from './title-page';
 import { WordSearch } from './word-search';
 import { linkWords, loadWords, openWord } from './words';
 
+const AuthorList = dynamic(() => import('./author-list').then(({ AuthorList }) => AuthorList));
+
 /** The button that a click presses, either itself or by the headword beside it. */
 function buttonAt(target: EventTarget): HTMLButtonElement | null | undefined {
-  if (!(target instanceof Element)) return null;
+  if (!(target instanceof Element) || target.closest('a')) return null;
   const headword = getSelection()?.isCollapsed ? target.closest(HEADWORD) : null;
   return target.closest('button') ?? headword?.parentElement?.querySelector('button');
 }
@@ -37,9 +40,11 @@ export function Dictionary({
 }) {
   /** The id of the headword in view, or the slug of the section. */
   const [headword, setHeadword] = useState('');
+  /** The author whose quotations are in view. */
+  const [author, setAuthor] = useState<string>();
   const [isBookmarks, setIsBookmarks] = useState(false);
-  /** Whether a phone shows the subjects of the gallery. */
-  const [isSubjects, setIsSubjects] = useState(false);
+  /** Whether a phone shows the subjects of the gallery, or the authors. */
+  const [isListed, setIsListed] = useState(false);
   const [isThesaurus, setIsThesaurus] = useState(false);
   const pages = useRef<Pages>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -56,9 +61,10 @@ export function Dictionary({
     );
     void Promise.allSettled(fonts.map((font) => font.load())).then(() => {
       if (left) return;
-      pages.current = new Pages(current, contents, chunks, (id, isThesaurus) => {
+      pages.current = new Pages(current, contents, chunks, (id, isThesaurus, author) => {
         setHeadword(id);
         setIsThesaurus(isThesaurus);
+        setAuthor(author);
       });
       loadWords();
       current.focus();
@@ -116,7 +122,7 @@ export function Dictionary({
 
   /** Shows the page on a phone, where the lists cover it. */
   function uncover() {
-    setIsSubjects(false);
+    setIsListed(false);
     if (isPhone()) setIsBookmarks(false);
   }
 
@@ -146,7 +152,8 @@ export function Dictionary({
     <div className="fixed inset-0 grid grid-cols-[auto_auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
       <Rail pair={pair} pairs={pairs} {...controls} />
       {isBookmarks && <BookmarkList current={headword} onOpen={uncover} />}
-      {isGallery && <SubjectList current={headword} isOpen={isSubjects} onOpen={uncover} />}
+      {isGallery && <SubjectList current={headword} isOpen={isListed} onOpen={uncover} />}
+      {author && <AuthorList current={author} isOpen={isListed} onOpen={uncover} />}
       <div
         ref={scroller}
         tabIndex={0}
@@ -157,7 +164,7 @@ export function Dictionary({
           const button = buttonAt(event.target);
           if (!button) void openWord(event);
           else if (button.value) toggleBookmark(button.value);
-          else if (isGallery && isPhone()) setIsSubjects(true);
+          else if ((isGallery || author) && isPhone()) setIsListed(true);
           else setIsSearching(true);
         }}
       >

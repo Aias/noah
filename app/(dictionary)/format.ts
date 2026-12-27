@@ -118,6 +118,9 @@ export function isInGallery(slug: string): boolean {
   return slug === GALLERY || isPlate(slug);
 }
 
+/** Starts the slug of an author whose quotations have pages, as in "/authors/john_dryden". */
+export const AUTHORS = '/authors/';
+
 /** The address of an entry or a section. */
 export function hrefOf(slug: string): string {
   return `#${encodeURIComponent(slug).replace(/%2F/g, '/')}`;

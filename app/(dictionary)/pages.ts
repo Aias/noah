@@ -1,6 +1,7 @@
 import { HEADWORD, readBookmarks } from './bookmarks';
 import { CONTENTS, contentsPages } from './contents';
 import {
+  AUTHORS,
   chunkFor,
   filingKey,
   GALLERY,
@@ -20,6 +21,7 @@ import {
   INDENT,
   lastAtOrBefore,
   layOutPage,
+  layOutWhole,
   pageGrid,
   startOfPageAround,
   startOfPageBefore,
@@ -46,8 +48,8 @@ const ROOM = 100;
 /** Where the title page stands, before the first word. The contents follow it, a word for each page. */
 const TITLE: Cursor = { chunk: -1, word: 0, offset: 0, waiting: [] };
 const FIRST: Cursor = { ...TITLE, chunk: 0 };
-/** Rems that the list of subjects takes beside the pages of the gallery. */
-const SUBJECTS_WIDTH = 15;
+/** Rems that a list takes beside the pages of the gallery or of an author. */
+const LIST_WIDTH = 15;
 /** Milliseconds that the pointer stays on a word before its page is laid out. */
 const REST = 50;
 
@@ -58,6 +60,13 @@ interface Edition {
   /** Characters before each chunk, and in all of them. */
   charactersBefore: number[];
   loading: Map<number, Promise<void>>;
+  /** The author, if it contains only the definitions that quote one. */
+  author?: Author;
+}
+
+interface Author {
+  slug: string;
+  name: string;
 }
 
 function editionOf(index: ReadonlyArray<ChunkSummary>): Edition {
@@ -65,6 +74,13 @@ function editionOf(index: ReadonlyArray<ChunkSummary>): Edition {
   for (const [i, { characters }] of index.entries())
     charactersBefore.push(charactersBefore[i] + characters);
   return { index, chunks: [], charactersBefore, loading: new Map() };
+}
+
+/** The definitions that quote an author, or nothing if the list of authors has no such slug. */
+async function quotationsFrom(slug: string): Promise<Edition | undefined> {
+  const { default: authors } = await import('~/data/authors.json');
+  const author = authors.find((other) => other.slug === slug);
+  return author && { ...editionOf(author.chunks), author };
 }
 
 interface Page {
@@ -162,7 +178,7 @@ export class Pages {
     private contentsHtml: string,
     index: ReadonlyArray<DictionaryChunk>,
     /** Hears the id of the headword or section in view, or one from about there until its text is known. */
-    private onMove: (id: string, isThesaurus: boolean) => void
+    private onMove: (id: string, isThesaurus: boolean, author?: string) => void
   ) {
     this.edition = this.dictionary = editionOf(index);
     this.thesaurus = editionOf(index.map((chunk) => ({ ...chunk, ...chunk.thesaurus })));
@@ -209,16 +225,25 @@ export class Pages {
 
   /** The pages before the text. */
   private get front(): string[] {
-    return [TITLE_PAGE, ...this.contents];
+    return this.edition.author ? [] : [TITLE_PAGE, ...this.contents];
   }
 
-  private get startsAtTitle(): boolean {
+  private get first(): Cursor {
+    return this.edition.author ? FIRST : TITLE;
+  }
+
+  private get startsAtFirst(): boolean {
     const [{ chunk, word }] = this.starts;
-    return chunk < 0 && !word;
+    return chunk === this.first.chunk && !word;
+  }
+
+  /** The whole book that the next word opens in. */
+  private get book(): Edition {
+    return this.edition === this.thesaurus ? this.thesaurus : this.dictionary;
   }
 
   private report(id: string): void {
-    this.onMove(id, this.edition === this.thesaurus);
+    this.onMove(id, this.edition === this.thesaurus, this.edition.author?.slug);
   }
 
   // ─── Text ──────────────────────────────────────────────
@@ -298,14 +323,24 @@ export class Pages {
     return this.lowest + this.starts.length - 1;
   }
 
+  /** Rems that a list takes beside the pages, which a phone shows over them. */
+  private get listWidth(): number {
+    return matchMedia('(width < 40rem)').matches ? 0 : LIST_WIDTH;
+  }
+
+  /** Rems from the edge of the window to the pages. */
+  private get inset(): number {
+    return this.edition.author ? this.listWidth : 0;
+  }
+
   /** Divides the window into columns, and returns whether they changed. */
   private measure(): boolean {
     const { height, grid } = this;
     const rem = pixelsPerRem();
     this.height = this.scroller.clientHeight;
     this.track.style.setProperty('--page-height', `${this.height}px`);
-    const subjectsWidth = matchMedia('(width < 40rem)').matches ? 0 : SUBJECTS_WIDTH;
-    this.grid = pageGrid(this.scroller.clientWidth / rem, this.height / rem, subjectsWidth);
+    const width = this.scroller.clientWidth / rem - this.inset;
+    this.grid = pageGrid(width, this.height / rem, this.listWidth);
     const changed = height !== this.height || grid.columnWidth !== this.grid.columnWidth;
     if (changed) {
       this.prepared = undefined;
@@ -317,7 +352,10 @@ export class Pages {
 
   /** Shows a page, or the current place at the start of one, and forgets the others. */
   private show(page?: Page): void {
-    if (page) ({ edition: this.edition, place: this.place, opened: this.opened } = page);
+    if (page) {
+      ({ edition: this.edition, place: this.place, opened: this.opened } = page);
+      this.measure();
+    }
     const start = page?.start ?? this.place;
     const lastBefore = this.front.length - 1;
     this.starts = [start.chunk < 0 ? { ...start, word: Math.min(start.word, lastBefore) } : start];
@@ -428,13 +466,20 @@ export class Pages {
       return this.front[start.word];
     }
     const end = number < this.anchor ? after : undefined;
-    const { html, next } = layOutPage(this.edition.chunks, start, this.grid, this.typesetter, end);
+    const { author, index, chunks } = this.edition;
+    const page = layOutPage(chunks, start, this.grid, this.typesetter, end);
+    const { html, next } = page;
     if (!this.has(next.chunk)) return undefined;
     if (number === this.highest) this.starts.push(next);
     const [first, last] = [this.titleAt(start), this.titleAt(next, -1)];
     if (isInGallery(this.slugAt(start))) return this.galleryHead(first, last) + html;
     const foot = SHOWS_KEY ? keyLine(number, this.scroller.clientWidth / pixelsPerRem()) : '';
-    return this.head(new Set([first, last])) + html + foot;
+    if (!author) return this.head(new Set([first, last])) + html + foot;
+    const isWhole = !start.chunk && !start.word && next.chunk === index.length;
+    if (isWhole)
+      return this.head([author.name]) + layOutWhole(chunks, this.grid, this.typesetter) + foot;
+    const isWide = page.paragraphs.some(({ column }) => column);
+    return this.head(isWide ? [first, author.name, last] : [author.name]) + html + foot;
   }
 
   /** The subjects at the edges and the title of the gallery between them, which its first page shows below. */
@@ -456,7 +501,7 @@ export class Pages {
   private exists(number: number): boolean {
     const isLast = this.starts[this.starts.length - 1].chunk === this.edition.index.length;
     return (
-      number >= (this.startsAtTitle ? this.lowest : 0) &&
+      number >= (this.startsAtFirst ? this.lowest : 0) &&
       number < (isLast ? this.highest : this.total)
     );
   }
@@ -477,7 +522,7 @@ export class Pages {
       number > this.highest + LONGEST_WALK ||
       number < this.lowest - LONGEST_WALK ||
       (this.guessed &&
-        ((number < LONGEST_WALK && !this.startsAtTitle) ||
+        ((number < LONGEST_WALK && !this.startsAtFirst) ||
           (number >= this.total - LONGEST_WALK && last < this.edition.index.length)))
     );
   }
@@ -490,7 +535,7 @@ export class Pages {
     const { index, chunks, charactersBefore } = this.edition;
     const isLast = number >= this.total - LONGEST_WALK;
     if (isLast || number < LONGEST_WALK) {
-      this.starts = [isLast ? { ...FIRST, chunk: index.length } : TITLE];
+      this.starts = [isLast ? { ...FIRST, chunk: index.length } : this.first];
       this.lowest = this.anchor = isLast ? this.total : 0;
       this.clear();
       return true;
@@ -584,7 +629,7 @@ export class Pages {
   private drawBlank(number: number): void {
     const { columns, columnWidth } = this.grid;
     const element = document.createElement('section');
-    element.style.cssText = `top:${number * this.height}px;--columns:${columns};--column-width:${columnWidth}rem;--indent:${INDENT}rem`;
+    element.style.cssText = `top:${number * this.height}px;left:${this.inset}rem;--columns:${columns};--column-width:${columnWidth}rem;--indent:${INDENT}rem`;
     element.innerHTML = this.head([this.chunkNear(number)?.headword ?? '']);
     this.track.append(element);
     this.drawn.set(number, { element, complete: false });
@@ -604,8 +649,10 @@ export class Pages {
       headwords[0] ??
       start;
     const id = this.headwordAt(this.place);
-    if (decodeURIComponent(location.hash.slice(1)) !== id)
-      history.replaceState(history.state, '', id ? hrefOf(id) : '/');
+    const { author } = this.edition;
+    const address = author ? AUTHORS + author.slug : id;
+    if (decodeURIComponent(location.hash.slice(1)) !== address)
+      history.replaceState(history.state, '', address ? hrefOf(address) : '/');
     this.visited.set(this.entry, { edition: this.edition, start, place: this.place, opened });
     this.report(id);
   }
@@ -646,7 +693,7 @@ export class Pages {
     const slug = word.startsWith('#') ? decodeURIComponent(word.slice(1)) : await lookupWord(word);
     if (!slug || this.hovered !== hovered || this.scrolling || !this.starts.length) return;
     if (this.prepared?.slug === slug && this.prepared.line === line) return;
-    const page = this.find(slug, this.edition, line);
+    const page = this.find(slug, this.book, line);
     this.prepared = { slug, line, page };
     await page.catch(() => (this.prepared = undefined));
   }
@@ -656,6 +703,13 @@ export class Pages {
     if (!id || id === CONTENTS) {
       const start = { ...TITLE, word: id ? 1 : 0 };
       return { edition, start, place: start };
+    }
+    if (id.startsWith(AUTHORS)) {
+      const quotations = await quotationsFrom(id.slice(AUTHORS.length));
+      if (quotations) {
+        await this.load(0, quotations);
+        return { edition: quotations, start: FIRST, place: FIRST };
+      }
     }
     const { index, chunks } = edition;
     const spot = line && !isInGallery(id) ? spotOf(line) : undefined;
@@ -703,7 +757,7 @@ export class Pages {
     const visited = isReplaced ? undefined : this.visited.get(entry);
     this.entry = entry;
     const { clicked, prepared } = this;
-    const edition = this.searched ?? this.edition;
+    const book = this.searched ?? this.book;
     this.clicked = this.prepared = this.searched = undefined;
     this.leave();
     if (visited) {
@@ -713,7 +767,7 @@ export class Pages {
     const slug = decodeURIComponent(location.hash.slice(1));
     const isPrepared = prepared?.slug === slug && prepared.line === clicked;
     if (!isPrepared) await Promise.all(this.hiding.map(({ ready }) => ready));
-    const page = await (isPrepared ? prepared.page : this.find(slug, edition, clicked)).catch(
+    const page = await (isPrepared ? prepared.page : this.find(slug, book, clicked)).catch(
       () => undefined
     );
     if (entry === this.entry) this.show(page);
@@ -721,6 +775,12 @@ export class Pages {
 
   /** Shows the thesaurus or the dictionary, open at the same word. */
   showThesaurus(isShown: boolean): void {
+    if (this.edition.author) {
+      // Back returns to the author.
+      this.searchThesaurus();
+      location.assign(hrefOf(this.headwordAt(this.place)));
+      return;
+    }
     this.opening = this.opening.then(async () => {
       const { entry } = this;
       const id = this.headwordAt(this.place);
