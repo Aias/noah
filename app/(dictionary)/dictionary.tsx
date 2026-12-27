@@ -82,6 +82,17 @@ export function Dictionary({
   }, []);
 
   useEffect(() => {
+    function pressButton({ key, altKey, metaKey, ctrlKey, repeat }: KeyboardEvent) {
+      if (altKey || metaKey || ctrlKey || repeat || document.querySelector('dialog[open]')) return;
+      Array.from(document.querySelectorAll('button'))
+        .find(({ ariaKeyShortcuts }) => ariaKeyShortcuts === key.toUpperCase())
+        ?.click();
+    }
+    addEventListener('keydown', pressButton);
+    return () => removeEventListener('keydown', pressButton);
+  }, []);
+
+  useEffect(() => {
     const sync = () => {
       if (document.visibilityState === 'visible') void syncBookmarks();
     };
@@ -125,7 +136,7 @@ export function Dictionary({
       <AccountMenu />
       {isSearching && (
         <SearchDialog
-          onOpen={() => pages.current?.search()}
+          onOpen={(isThesaurus) => pages.current?.search(isThesaurus)}
           onClose={() => setIsSearching(false)}
         />
       )}

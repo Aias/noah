@@ -140,8 +140,8 @@ export class Pages {
   private opening: Promise<void>;
   /** The line that the reader clicked. */
   private clicked?: Element;
-  /** Whether the reader searched for the next word, among all entries. */
-  private searched = false;
+  /** The whole book to open the next word in, if the reader searched for it. */
+  private searched?: Edition;
   private hovered?: Hovered;
   private resting = 0;
   /** The page for the word under the pointer. */
@@ -645,9 +645,8 @@ export class Pages {
     const visited = isReplaced ? undefined : this.visited.get(entry);
     this.entry = entry;
     const { clicked, prepared } = this;
-    const edition = clicked || this.searched ? this.whole : this.edition;
-    this.clicked = this.prepared = undefined;
-    this.searched = false;
+    const edition = this.searched ?? (clicked ? this.whole : this.edition);
+    this.clicked = this.prepared = this.searched = undefined;
     this.leave();
     if (visited) {
       this.show(visited);
@@ -677,8 +676,8 @@ export class Pages {
   // ─── Bookmarks ─────────────────────────────────────────
 
   /** Makes the next word open among all entries, where a letter would open among the bookmarks. */
-  search(): void {
-    this.searched = true;
+  search(isThesaurus: boolean): void {
+    this.searched = isThesaurus ? this.thesaurus : this.whole;
   }
 
   /** Shows only the reader's bookmarks, or the page that they took the place of. */

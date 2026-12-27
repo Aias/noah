@@ -12,7 +12,15 @@ import { Icon } from './svg-icon';
 import { HOVER_DELAY } from './words';
 
 /** An icon whose name stands beside it in the rail, under the pointer or the focus. */
-function NamedIcon({ label, children }: { label: string; children: ReactNode }) {
+function NamedIcon({
+  label,
+  shortcut,
+  children,
+}: {
+  label: string;
+  shortcut?: string;
+  children: ReactNode;
+}) {
   return (
     <>
       <Icon label={label}>{children}</Icon>
@@ -22,6 +30,7 @@ function NamedIcon({ label, children }: { label: string; children: ReactNode }) 
         style={{ transitionDelay: `${HOVER_DELAY}ms` }}
       >
         {label}
+        {shortcut && <span className="font-normal text-muted-foreground"> ({shortcut})</span>}
       </span>
     </>
   );
@@ -62,10 +71,11 @@ function ThesaurusSwitch({ isThesaurus, onSwitchThesaurus }: Switches) {
     <button
       type="button"
       aria-pressed={isThesaurus}
+      aria-keyshortcuts="T"
       className="thesaurus-switch"
       onClick={onSwitchThesaurus}
     >
-      <NamedIcon label="Thesaurus">
+      <NamedIcon label="Thesaurus" shortcut="T">
         <path d="M2.5 6.25c1.8-2.2 3.7-2.2 5.5 0s3.7 2.2 5.5 0M2.5 10.75c1.8-2.2 3.7-2.2 5.5 0s3.7 2.2 5.5 0" />
       </NamedIcon>
     </button>
@@ -78,10 +88,11 @@ function BookmarksSwitch({ isBookmarks, onSwitchBookmarks }: Switches) {
     <button
       type="button"
       aria-pressed={isBookmarks}
+      aria-keyshortcuts="B"
       disabled={!bookmarks && !isBookmarks}
       onClick={onSwitchBookmarks}
     >
-      <NamedIcon label="Bookmarks">
+      <NamedIcon label="Bookmarks" shortcut="B">
         <path d={BOOKMARK_PATH} />
       </NamedIcon>
     </button>
