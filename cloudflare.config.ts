@@ -9,7 +9,7 @@ export default defineConfig(({ isPreview }) => ({
     previewUrls: true,
     assets: {
       notFoundHandling: '404-page',
-      runWorkerFirst: ['/api/*', '/mcp', '/.well-known/*'],
+      runWorkerFirst: ['/api/*', '/entry', '/entry/*', '/mcp', '/.well-known/*'],
     },
     domains: ['noah.barnsworthburning.net'],
     env: {

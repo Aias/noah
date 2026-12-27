@@ -9,6 +9,7 @@ import { Pages } from './pages';
 import { Bar, Edge, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
 import { SynonymsPopover } from './synonyms-popover';
+import { TITLE_PAGE } from './title-page';
 import { getWordAtPoint, linkWords, loadWords, lookupWord } from './words';
 
 /** The button that a click presses, either itself or by the headword beside it. */
@@ -133,7 +134,11 @@ export function Dictionary({
           else if (button.value) toggleBookmark(button.value);
           else setIsSearching(true);
         }}
-      />
+      >
+        <noscript>
+          <section dangerouslySetInnerHTML={{ __html: TITLE_PAGE }} />
+        </noscript>
+      </div>
       <Edge pair={pair} />
       <Bar onSearch={() => setIsSearching(true)} {...switches} />
       {!isThesaurus && <SynonymsPopover chunks={chunks} />}

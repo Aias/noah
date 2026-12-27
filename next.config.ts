@@ -12,7 +12,7 @@ export default function nextConfig(phase: string): NextConfig {
     ...config,
     rewrites: () =>
       Promise.resolve(
-        ['/api/:path*', '/mcp', '/.well-known/:path*'].map((source) => ({
+        ['/api/:path*', '/entry/:path*', '/mcp', '/.well-known/:path*'].map((source) => ({
           source,
           destination: API + source,
         }))

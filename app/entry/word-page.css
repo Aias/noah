@@ -1,0 +1,40 @@
+.word-page {
+  width: min(38rem, 100% - 2.5rem);
+  margin-inline: auto;
+  padding-top: clamp(1.5rem, 9vh, 5.5rem);
+  font-size: 1.125rem;
+  line-height: 1.5;
+
+  @media (width < 40rem) {
+    padding-top: 1.5rem;
+  }
+
+  & .headword {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  & h1.headword {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+
+  /* The pronunciation stands below the last of the headwords. */
+  & .headword:not(:has(~ .headword))::after {
+    content: '\A';
+    white-space: pre;
+  }
+
+  /* The upright bold is another typeface, whose small letters are taller than those of the text. */
+  & strong {
+    font-size: 0.88em;
+  }
+
+  & .thesaurus {
+    clear: both;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 1rem;
+  }
+}
