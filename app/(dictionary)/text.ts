@@ -34,9 +34,10 @@ import {
   VERSE,
 } from './format';
 
-/** Where a line may break inside a word: after a hyphen or dash that follows a letter. */
-const AFTER_HYPHEN = /(?<=[\p{L}\p{M}\p{N}′][-–—/])(?=[^-–—/])/u;
+/** Where a line may break inside a word: after a hyphen or dash, but not between two years. */
+const AFTER_HYPHEN = /(?<=[\p{L}\p{M}\p{N}′][-–—/])(?<!\d–(?=\d))(?=[^-–—/])/u;
 const ENDS_IN_HYPHEN = /[\p{L}\p{M}\p{N}′][-–—/]$/u;
+const CLOSES = /^[,.;:!?)\]”’]/;
 
 const SCRIPT_SCALE = 0.7;
 /** The upright bold is another typeface, whose small letters are taller than those of the text. */
@@ -60,6 +61,8 @@ const ENDS_IN_STRESS = /[′ˊ]$/;
 const AUTHOR_GAP = 0.75;
 /** The most ems between two columns of a table. */
 const CELL_GAP = 1;
+/** The least part of the rows of a table that must fit in the column for its cells to line up. */
+const SHORT_ROWS = 0.75;
 const FIGURES = /^[−-]?[\d.,]*\d[\d.,]*$|^—$/;
 
 /** What a space may give up, and what it may gain before the line looks loose, in ems. */
@@ -566,6 +569,7 @@ export class Typesetter {
           before = 'nothing';
           continue;
         }
+        if (before === 'break' && CLOSES.test(part)) before = 'nothing';
         const set = style | (inAuthor ? SMALL | ITALIC : small);
         for (const segment of part.split(AFTER_HYPHEN)) {
           if (slug) links.set(words.length, slug);
@@ -635,14 +639,25 @@ export class Typesetter {
           0,
           length + space - room(column, column + span, space)
         );
-      const gap = Math.min(
-        CELL_GAP * this.size,
-        (width - this.indent - room(0, widths.length, 0)) / Math.max(1, widths.length - 1)
-      );
+      const widestGap = () =>
+        Math.min(
+          CELL_GAP * this.size,
+          (width - this.indent - room(0, widths.length, 0)) / Math.max(1, widths.length - 1)
+        );
+      let gap = widestGap();
+      if (gap < space) {
+        const last = widths.length - 1;
+        const lengths = cells
+          .flatMap(({ column, length }) => (column === last ? [length] : []))
+          .sort((a, b) => a - b);
+        widths[last] = lengths[Math.floor(lengths.length * SHORT_ROWS)];
+        gap = widestGap();
+      }
       let x = 0;
       for (const { index, column, length } of cells) {
         if (!column) x = 0;
-        const at = room(0, column, gap) + (figures[column] >= 0 ? widths[column] - length : 0);
+        const at =
+          room(0, column, gap) + (figures[column] >= 0 ? Math.max(0, widths[column] - length) : 0);
         const next = gap >= space ? at - x : before[index] === 'space' ? CELL_GAP * this.size : 0;
         const wide = Math.max(0, next - (before[index] === 'space' ? space : 0));
         words[index].width = wide;
@@ -731,9 +746,9 @@ export class Typesetter {
 
   /**
    * Breaks the rest of a paragraph where its lines come out most even, by the method of Knuth and
-   * Plass. The lines of a heading come out about as long as each other. The first `narrowLines`
-   * lines are `narrowWidth` wide. A line ends at `until` if that is a place in the paragraph, and
-   * the lines after it are left out.
+   * Plass. The lines of a heading come out about as long as each other, and those of verse and tables
+   * end where their text ends. The first `narrowLines` lines are `narrowWidth` wide. A line ends at
+   * `until` if that is a place in the paragraph, and the lines after it are left out.
    */
   lines(
     chunk: Chunk,
@@ -767,6 +782,7 @@ export class Typesetter {
     const [first, ...breaks] = this.breaks(chunk, from);
     const size = this.size * (isSmall(chunk, from) ? SMALL_SCALE : 1);
     const heading = isHeading(chunk, from);
+    const isVerse = kindOf(chunk, from.word) === 'verse';
     const cut = breaks.findIndex(
       ({ word, offset }) => word === until?.word && offset === until.offset
     );
@@ -804,7 +820,8 @@ export class Typesetter {
             lines: lines + 1,
             fit,
             cost,
-            spacing: spacing > WIDEST_SPACING || (last && spacing > 0) ? 0 : spacing * size,
+            spacing:
+              spacing > WIDEST_SPACING || ((last || isVerse) && spacing > 0) ? 0 : spacing * size,
             authorGap: start.author
               ? Math.max(0, room)
               : at.afterAuthor && !start.afterAuthor
