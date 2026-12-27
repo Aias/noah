@@ -30,6 +30,8 @@ def shrink(area, radius):
 
 def larger(area, least):
     parts, count = ndimage.label(area)
+    if not count:
+        return area
     sizes = ndimage.sum(area, parts, range(1, count + 1))
     return np.isin(parts, 1 + np.flatnonzero(sizes > least(sizes)))
 
