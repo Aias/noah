@@ -322,7 +322,7 @@ export class Pages {
     const { leaving, hiding, left } = this;
     if (!leaving.length) return;
     this.leaving = [];
-    const animations = [...hiding, ...fadeIn(page, performance.now() - left)];
+    const animations = [...hiding, ...fadeIn(page, leaving, performance.now() - left)];
     const settling = Promise.allSettled(animations.map(({ finished }) => finished));
     this.settling = settling;
     void settling.then(() => {

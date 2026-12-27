@@ -259,7 +259,9 @@ The pages are finished files, and one Worker answers the requests for the API. A
 bun run deploy
 ```
 
-`bunx wrangler dev` serves the built pages on your computer. Previews of a branch have the pages without the readers' database, so you can't sign in there.
+Cloudflare runs the same command after each push. On a branch other than `main`, it only publishes a preview, which has the pages without the readers' database, so you can't sign in there.
+
+`bunx wrangler dev` serves the built pages on your computer.
 
 The database needs a new file in [`migrations/`](migrations) for each change. Set the secrets once with `bunx wrangler secret put`, under the same names as in `.dev.vars`.
 
