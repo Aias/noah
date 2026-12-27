@@ -86,8 +86,9 @@
 .corners {
   display: flex;
   flex-direction: column;
+  z-index: 2;
   min-height: 0;
-  width: 1.75rem;
+  width: 2rem;
   font-size: 0.6875rem;
 
   @media (width < 40rem) {
@@ -96,7 +97,7 @@
 
   & > :is(a, button) {
     flex: none;
-    height: 1.75rem;
+    height: 2rem;
 
     &:focus-visible > .popout {
       visibility: visible;
@@ -137,12 +138,9 @@
 }
 
 .corners {
-  z-index: 1;
   grid-area: 1 / 3;
   justify-content: space-between;
   justify-self: end;
-  /* Ends the drawing of each icon level with the text. */
-  margin-right: 0.4375rem;
   /* The page beneath still scrolls, and its text can be selected. */
   pointer-events: none;
 
@@ -162,6 +160,9 @@
 }
 
 .rail {
+  /* The page's own margin is the other half of its width. */
+  margin-right: -1rem;
+
   /* Every row shares the height of the rail, so the letters move closer to make room for pairs. */
   & :is(li, li ol) {
     display: contents;
@@ -213,7 +214,7 @@
   min-width: 0;
   min-height: 0;
   width: 15rem;
-  padding: 0 1rem 0 0.75rem;
+  padding: 0 1rem;
   border-right: 1px solid var(--color-border);
   font-size: 0.8125rem;
   line-height: 1.375rem;
@@ -248,9 +249,9 @@
 
   & h2 {
     flex: none;
-    height: 1.75rem;
+    height: 2rem;
     font-size: 0.625rem;
-    line-height: 1.875rem;
+    line-height: 2rem;
     letter-spacing: 0.18em;
     text-align: center;
     text-transform: uppercase;

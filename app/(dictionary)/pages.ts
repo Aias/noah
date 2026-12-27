@@ -341,7 +341,7 @@ export class Pages {
     const rem = pixelsPerRem();
     this.height = this.scroller.clientHeight;
     this.track.style.setProperty('--page-height', `${this.height}px`);
-    const width = this.scroller.clientWidth / rem - this.inset;
+    const width = this.track.clientWidth / rem - this.inset;
     this.grid = pageGrid(width, this.height / rem, this.listWidth);
     const changed = height !== this.height || grid.columnWidth !== this.grid.columnWidth;
     if (changed) {
@@ -475,7 +475,7 @@ export class Pages {
     if (number === this.highest) this.starts.push(next);
     const [first, last] = [this.titleAt(start), this.titleAt(next, -1)];
     if (isInGallery(this.slugAt(start))) return this.galleryHead(first, last) + html;
-    const foot = SHOWS_KEY ? keyLine(number, this.scroller.clientWidth / pixelsPerRem()) : '';
+    const foot = SHOWS_KEY ? keyLine(number, this.track.clientWidth / pixelsPerRem()) : '';
     if (!author) return this.head(new Set([first, last])) + html + foot;
     const isWhole = !start.chunk && !start.word && next.chunk === index.length;
     if (isWhole)

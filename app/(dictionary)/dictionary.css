@@ -25,6 +25,10 @@
     text-transform: uppercase;
     color: var(--color-muted-foreground);
 
+    @media (width >= 40rem) {
+      line-height: 1rem;
+    }
+
     /* Each word stands over an outer column, or at an edge of an only column. */
     & span {
       flex: 0 1 var(--column-width);

@@ -159,7 +159,7 @@ export function Dictionary({
         tabIndex={0}
         role="document"
         aria-label="Dictionary"
-        className="dictionary relative isolate col-start-3 row-start-1 min-h-0 min-w-0 snap-y snap-mandatory [scrollbar-width:none] overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1 sm:mb-2"
+        className="dictionary relative isolate col-start-3 row-start-1 min-h-0 min-w-0 snap-y snap-mandatory [scrollbar-width:none] overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1 sm:mt-2 sm:mb-4 sm:pr-4"
         onClick={(event) => {
           const button = buttonAt(event.target);
           if (!button) void openWord(event);
