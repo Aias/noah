@@ -30,6 +30,7 @@ import {
 import { subjects } from './gallery';
 import { markLaterAdditions, readLaterAdditions } from './later-additions';
 import { entryQuotations } from './quotation-authors';
+import { authorList } from './quoted-authors';
 import { slugify } from './slug';
 import { getHtml, getOuterHtml, getText, hasClass, isBr, isElement, isTag } from './source-dom';
 import { loadPreprocessedDocument } from './source-preprocessing';
@@ -770,7 +771,7 @@ function writeDatabase(
   db.run(`
     CREATE TABLE authors AS
     SELECT author_slug AS slug, MIN(author) AS name, COUNT(*) AS quotation_count
-    FROM quotations GROUP BY author_slug
+    FROM quotations WHERE author <> cited GROUP BY author_slug
   `);
   writeTextChunks(db);
   db.run('CREATE TABLE source (fingerprint TEXT NOT NULL)');
@@ -820,6 +821,7 @@ async function main(options: BuildOptions): Promise<void> {
   writeFileSync(join(LISTS, 'words.txt'), wordList(db));
   writeFileSync(join(LISTS, 'chunks.json'), JSON.stringify(chunkList(db)));
   writeFileSync(join(LISTS, 'subjects.json'), JSON.stringify(subjects()));
+  writeFileSync(join(LISTS, 'authors.json'), JSON.stringify(authorList(db)));
   db.close();
 }
 

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { parseEntry } from './build-db';
 import { entryQuotations, quotationAuthor } from './quotation-authors';
+import { filedName, leadingTo, linkAuthors } from './quoted-authors';
 
 describe('quotation authors', () => {
   test('names attribution variants by the full name of their author', () => {
@@ -9,6 +10,7 @@ describe('quotation authors', () => {
       name: 'John Milton',
       cited: 'Milton.',
       citation: null,
+      isShared: false,
     });
     expect(quotationAuthor('MIlton', 'Abate').slug).toBe('john_milton');
     expect(quotationAuthor('B. Jonson.', 'Abate').slug).toBe(
@@ -26,6 +28,7 @@ describe('quotation authors', () => {
       name: 'John Milton',
       cited: 'Milton.',
       citation: 'Milton (Comus).',
+      isShared: false,
     });
     expect(quotationAuthor('Wycliff [Matt. xxvii. 51, 52].', 'Abate').cited).toBe('Wycliff.');
     expect(quotationAuthor('Huxley, 1870.', 'Abate').cited).toBe('Huxley.');
@@ -48,6 +51,7 @@ describe('quotation authors', () => {
         name: 'Bible',
         cited: 'Bible.',
         citation: reference,
+        isShared: false,
       });
     }
     expect(quotationAuthor('I. Taylor (The Alphabet).', 'Abate').cited).toBe('I. Taylor.');
@@ -65,13 +69,61 @@ describe('quotation authors', () => {
         '<span class="q">One quote. <span class="qau">Shak.</span></span>' +
         '<span class="sn">2.</span><span class="def">Second.</span>' +
         '<span class="q">Another quote. <span class="qau">Bacon.</span><span class="qau">Dryden.</span></span>' +
-        '<span class="q">Unattributed.</span>'
+        '<span class="q">Unattributed.</span>' +
+        '<span class="sn">3.</span><span class="def">Third.</span> “A short quote.” <span class="au">Pope.</span> [Obs.] <span class="au">Spenser.</span>'
     );
     expect(entryQuotations(entry).map(({ name }) => name)).toEqual([
       'William Shakespeare',
       'Francis Bacon',
       'John Dryden',
+      'Alexander Pope',
     ]);
+  });
+
+  test('links names in running text to the people that they are certain to mean', () => {
+    const html = '“Pale gray.” <span class="au">Gray.</span>';
+    const link = (html: string, key: string) =>
+      JSON.stringify(linkAuthors([{ kind: 'text', html }], key, () => true));
+    expect(link(html, 'Annals')).toContain('#/authors/thomas_gray');
+    expect(link(html.slice(13), 'Annals')).not.toContain('#/authors');
+    expect(link(html.slice(13), 'Adnate')).toContain('#/authors/asa_gray');
+  });
+
+  test('puts the last name of an author first', () => {
+    expect(
+      [
+        'John Quincy Adams',
+        'Thomas De Quincey',
+        'George Colman the Younger',
+        'Anthony Ashley-Cooper, 3rd Earl of Shaftesbury',
+        'George Anson, 1st Baron Anson',
+        'Sir Frederick Pollock, 3rd Baronet and Frederic William Maitland',
+        'The Spectator (1711–1714)',
+        'Robert of Gloucester',
+      ].map(filedName)
+    ).toEqual([
+      'Adams, John Quincy',
+      'De Quincey, Thomas',
+      'Colman, George the Younger',
+      'Shaftesbury, Anthony Ashley-Cooper, 3rd Earl of',
+      'Anson, George, 1st Baron',
+      'Pollock, Sir Frederick, 3rd Baronet, and Frederic William Maitland',
+      'Spectator, The (1711–1714)',
+      'Robert of Gloucester',
+    ]);
+  });
+
+  test('finds the definitions that quote one author', () => {
+    const [{ content }] = parseEntry(
+      'Example',
+      '<h2 class="hw">Example</h2><span class="sn">1.</span><span class="def">First.</span>' +
+        '<span class="q">One quote. <span class="qau">Shak.</span></span>' +
+        '<span class="sn">2.</span><span class="def">Second.</span>' +
+        '<span class="q">Another quote. <span class="qau">Shak.</span></span>' +
+        '<span class="q">A third quote. <span class="qau">Bacon.</span></span>'
+    ).homographs;
+    const found = JSON.stringify(leadingTo(content, ({ authors }) => authors.includes('Bacon.')));
+    expect(found.match(/Bacon|First|Second|Shak|"\d\."/g)).toEqual(['"2."', 'Second', 'Bacon']);
   });
 
   test('records the sense or compound that owns each quotation', () => {
