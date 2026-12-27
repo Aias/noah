@@ -49,6 +49,7 @@ import type {
 import { DATABASE_FILE } from './dictionary-source';
 import { INSIDE_SENTENCE } from './entry-html';
 import { abbreviateSpeech, italicizeLetters, markLanguages } from './notation';
+import { scaleNotes } from './scale-notes';
 import { Syllables } from './syllables';
 import { buildThesaurus } from './thesaurus';
 import { wordPage } from './word-page';
@@ -209,7 +210,7 @@ class EntryText {
   }
 }
 
-/** The file, width, height and description of a picture, or the lines of one made of letters. */
+/** The file, width, height, description and scale notes of a picture, or the lines of one made of letters. */
 function pictureOf(html: string): string[] {
   const lines = html
     .match(/<pre>(.*)<\/pre>/s)?.[1]
@@ -226,7 +227,7 @@ function pictureOf(html: string): string[] {
   if (!image) throw new Error(`A picture without a size or description: ${html}`);
   const description = new EntryText();
   description.addHtml(image[4], 0);
-  return [image[1], image[2], image[3], description.text];
+  return [image[1], image[2], image[3], description.text, scaleNotes(image[1])];
 }
 
 function tagStyle(tag: string, classes: string[], outer: number): number {

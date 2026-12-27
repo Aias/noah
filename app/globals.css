@@ -24,6 +24,34 @@
   }
 }
 
+/* A picture in black ink. On a screen, the dark theme fills what it shows with color, behind the ink. `data-pictures` on the root element shows only the lines in color, or the negative. */
+@utility engraving {
+  @variant dark {
+    @media screen {
+      --color-scale: color-mix(in oklab, var(--color-foreground) 65%, var(--color-background));
+      background: var(--scale) var(--color-engraving);
+      object-position: -100vmax;
+      mask:
+        var(--ink) 0 0 / 100% 100% exclude,
+        var(--outline) 0 0 / 100% 100%;
+      /* A high-contrast theme replaces the colors of a background, which here are the picture. */
+      forced-color-adjust: none;
+
+      :root[data-pictures='lines'] & {
+        mask: var(--ink) 0 0 / 100% 100%;
+      }
+
+      :root[data-pictures='negative'] & {
+        background: none;
+        object-position: 0;
+        opacity: 0.85;
+        filter: invert(1);
+        mask: none;
+      }
+    }
+  }
+}
+
 /* The frame of everything that opens over the page, and of the button that opens the dictionary. */
 @utility panel {
   border: 3px double color-mix(in oklab, var(--color-muted-foreground) 50%, var(--color-background));
@@ -45,5 +73,6 @@
   --color-muted-foreground: light-dark(oklch(44% 0.016 65), oklch(75% 0.016 70));
   --color-accent: light-dark(oklch(47% 0.15 31), oklch(64% 0.15 33));
   --color-border: light-dark(oklch(90.5% 0.012 80), oklch(27.58% 0.0097 53.5));
+  --color-engraving: oklch(78% 0.085 72);
   --color-ring: light-dark(oklch(26% 0.014 60), oklch(82% 0.014 75));
 }

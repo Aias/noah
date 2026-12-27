@@ -15,6 +15,7 @@ import {
   NOTE,
   OVERLINE,
   PICTURE,
+  pictureMasks,
   QUOTATION,
   SENSE,
   SIGN,
@@ -124,6 +125,8 @@ export interface Picture {
   width: number;
   height: number;
   description: string;
+  /** The layers of the background that color the notes of its scale. */
+  scale: string;
   caption: Chunk;
 }
 
@@ -385,7 +388,7 @@ export class Typesetter {
       hangingAtEnd: 0,
       divisions: [],
       height,
-      html: `<img class="inline align-middle dark:opacity-85 dark:invert" src="${file}" alt="${escapeHtml(description)}" style="width:min(${width}rem,var(--column-width) - 2.25rem);margin-block:${-height / 2}rem">`,
+      html: `<img class="inline align-middle engraving [--color-engraving:currentColor]" src="${file}" alt="${escapeHtml(description)}" style="width:min(${width}rem,var(--column-width) - 2.25rem);margin-block:${-height / 2}rem;${pictureMasks(file)}">`,
     };
   }
 
@@ -518,7 +521,7 @@ export class Typesetter {
         headwords.push([words.length]);
       } else if (first === PICTURE) {
         const [, image, caption] = part.split(PICTURE);
-        const [file, width, height, description] = image.split('|');
+        const [file, width, height, description, scale] = image.split('|');
         if (!this.captions) continue;
         const after = Math.max(0, words.length - 1);
         pictures.set(after, [
@@ -528,6 +531,7 @@ export class Typesetter {
             width: Number(width),
             height: Number(height),
             description,
+            scale,
             caption: this.captions.read(caption),
           },
         ]);

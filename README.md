@@ -200,7 +200,7 @@ The Google values come from an [OAuth client](https://console.cloud.google.com/a
 bun run dev
 ```
 
-`dev` creates or updates a local copy of the readers' database, then runs the website on port 3000 and the API on port 8787. The website passes requests for the API and the word pages on to it, and those read the text from the last `bun run build`.
+`dev` creates or updates a local copy of the readers' database, then runs the website on port 3000 and the API on port 8787. The website passes requests for the API and the word pages on to it, and those read the text from the last `bun run build`. The API checks for a new build every five seconds, because watching each of the more than 10,000 files of the website would stop it from starting on a Mac.
 
 ## Build
 
