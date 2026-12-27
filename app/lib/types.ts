@@ -89,6 +89,10 @@ export interface Synonym {
   sense?: string;
   /** Says that the word is used this way only in some times or places, such as "Obs." */
   label?: string;
+  /** The subject in which the entry of the synonym gives this meaning, such as "Naut." */
+  subject?: string;
+  /** The address of the meaning in the entry of the synonym, unless it is the first: "bottom/1/8". */
+  meaning?: string;
   later?: boolean;
 }
 

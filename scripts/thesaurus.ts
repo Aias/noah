@@ -56,6 +56,7 @@ interface Statement {
   source: 'list' | 'definition';
   sense?: string;
   label?: string;
+  subject?: string;
 }
 
 function speechesOf(partOfSpeech: string): Set<Speech> {
@@ -77,6 +78,12 @@ function plain(html: string): string {
   $('.as, .ex, .fld, .mark, .spn').remove();
   $('.later').each((_, element) => void $(element).prepend('\uE0F1').append('\uE0F2'));
   return $.root().text().replace(/\s+/g, ' ').trim();
+}
+
+/** The text of a label that has a class, such as "[Obs.]" or "(Naut.)". */
+function labelText(label: LexicalBlock | undefined, name: string): string | undefined {
+  if (label?.kind !== 'label' || !label.html.includes(`class="${name}"`)) return undefined;
+  return plain(label.html.replaceAll(`class="${name}"`, '')).replace(/[[\]\uE0F1\uE0F2]/g, '');
 }
 
 function split(text: string, separator: RegExp): Item[] {
@@ -151,35 +158,34 @@ function comparedItems(html: string): Item[] {
 function* statements(
   blocks: ReadonlyArray<LexicalBlock>,
   isWord: (text: string) => boolean,
-  sense?: string
+  sense?: string,
+  outerSubject?: string
 ): Generator<Statement> {
+  let subject = outerSubject;
   for (const [index, block] of blocks.entries()) {
+    subject = labelText(block, 'fld')?.replace(/[()]/g, '') ?? subject;
     if (block.kind === 'sense')
-      yield* statements(block.content, isWord, sense ?? block.number.replace(/\.$/, ''));
-    else if (block.kind === 'section') yield* statements(block.content, isWord, sense);
+      yield* statements(block.content, isWord, sense ?? block.number.replace(/\.$/, ''), subject);
+    else if (block.kind === 'section') yield* statements(block.content, isWord, sense, subject);
     else if (block.kind === 'synonyms')
       yield {
         items: listItems(block.html),
         source: 'list',
         sense: block.ownerSense?.replace(/\.$/, '') ?? sense,
+        subject,
       };
-    else if (block.kind === 'usage') yield { items: comparedItems(block.html), source: 'list' };
+    else if (block.kind === 'usage')
+      yield { items: comparedItems(block.html), source: 'list', subject };
     else if (block.kind === 'definition') {
       const label = blocks
         .slice(index + 1)
         .find((next) => next.kind !== 'text' && next.kind !== 'figure');
-      const mark =
-        label?.kind === 'label' && label.html.includes('class="mark"')
-          ? plain(label.html.replaceAll('class="mark"', ''))
-              .replace(/[[\]\uE0F1\uE0F2]/g, '')
-              .split(/[,;(]/)[0]
-              .trim()
-          : undefined;
       yield {
         items: Array.from(definitionItems(block.html, isWord)),
         source: 'definition',
         sense,
-        label: mark,
+        label: labelText(label, 'mark')?.split(/[,;(]/)[0].trim(),
+        subject,
       };
     }
   }
@@ -280,7 +286,7 @@ export function buildThesaurus(db: Database): Map<string, Synonyms> {
     list: 'synonyms' | 'opposites' | 'related',
     text: string,
     source: SynonymSource,
-    about: Pick<Synonym, 'sense' | 'label' | 'later'> = {}
+    about: Pick<Synonym, 'sense' | 'label' | 'subject' | 'meaning' | 'later'> = {}
   ): void {
     const slug = slugOf(text);
     if (slug === own) return;
@@ -296,6 +302,11 @@ export function buildThesaurus(db: Database): Map<string, Synonyms> {
       // A word that one source gives without a label is in use.
       if (source !== 'entry' || !about.label) delete known.label;
       if (!about.later) delete known.later;
+      // The entry of the synonym explains only what no other source gives.
+      if (source !== 'entry') {
+        delete known.subject;
+        delete known.meaning;
+      }
     } else lists[list].set(id, { word, slug, sources: [source], ...about });
   }
   const sharing = (slug: string | undefined, speeches: ReadonlySet<Speech>) =>
@@ -315,7 +326,11 @@ export function buildThesaurus(db: Database): Map<string, Synonyms> {
   for (const headword of Array.from(headwords.values()).flat()) {
     const { speeches, word, isLater } = headword;
     const isWord = (text: string) => text.length > 1 && sharing(slugOf(text), speeches).length > 0;
-    for (const { items, source, sense, label } of statements(headword.content, isWord))
+    const [slug, place = '1'] = headword.key.split('/');
+    let first: string | undefined;
+    for (const { items, source, sense, label, subject } of statements(headword.content, isWord)) {
+      first ??= sense;
+      const meaning = sense && sense !== first ? [slug, place, sense].join('/') : undefined;
       for (const item of items) {
         const isNegated = word.toLowerCase() === `un${item.text.toLowerCase()}`;
         if (isNegated || apart.has(`${headword.key} ${item.text.toLowerCase()}`)) continue;
@@ -323,8 +338,9 @@ export function buildThesaurus(db: Database): Map<string, Synonyms> {
         add(headword, 'synonyms', item.text, source, { sense, label, later });
         const named = sharing(slugs.get(normalizeLookup(item.text)), speeches);
         for (const other of meant(named, [word, ...headword.text]))
-          add(other, 'synonyms', word, 'entry', { label, later });
+          add(other, 'synonyms', word, 'entry', { label, subject, meaning, later });
       }
+    }
     for (const opposite of opposites(headword.content)) {
       add(headword, 'opposites', opposite, 'definition');
       const named = sharing(slugs.get(normalizeLookup(opposite)), speeches);

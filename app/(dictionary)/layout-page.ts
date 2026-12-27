@@ -79,6 +79,10 @@ function isSamePlace(a: Place, b: Place): boolean {
   return a.chunk === b.chunk && a.word === b.word && a.offset === b.offset;
 }
 
+export function isBefore(a: Place, b: Place): boolean {
+  return a.chunk < b.chunk || (a.chunk === b.chunk && a.word < b.word);
+}
+
 /** A column of a page, and rems from the top of it. */
 export interface Spot {
   column: number;
@@ -109,6 +113,23 @@ function startsPage(chunks: ReadonlyArray<Chunk | undefined>, chunk: number): bo
 export function headwordAt({ slugs, entries, headwords }: Chunk, word: number): string {
   const entry = lastAtOrBefore(entries, word);
   return headwordId(slugs[entry], lastAtOrBefore(headwords[entry], word));
+}
+
+/** The first word of a numbered meaning that stands between a headword and the next one. */
+export function meaningAt(
+  { words, before, paragraphs }: Chunk,
+  number: string,
+  headword: number,
+  next: number
+): number | undefined {
+  for (let first = headword + 1; first < next; first++) {
+    if (!paragraphs.has(first)) continue;
+    let text = '';
+    for (let word = first; word === first || before[word] === 'nothing'; word++)
+      if (!words[word].html) text += words[word].text;
+    if (text.replace(/\.$/, '') === number) return first;
+  }
+  return undefined;
 }
 
 /**
@@ -295,7 +316,7 @@ export function layOutPage(
       const smallName = inSection ? 'small section-small' : 'small';
       const name = small ? smallName : isTitle ? 'heading title-heading' : (heading ?? '');
       const spacing = heading ? Math.min(0, line.spacing) : line.spacing;
-      html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${name && ` class="${name}"`} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${spacing}rem">${starts ? bookmarkButton(text, word) : ''}${typesetter.html(text, line)}</div>`;
+      html += `<div${startsParagraph(text, start) ? ` data-${starts ? 'start' : 'paragraph'}="${chunk}-${word}"` : ''}${name && ` class="${name}"`} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${spacing}rem">${starts ? bookmarkButton(text, word) : ''}${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);
       ({ offset } = line.end);
       if (word === text.words.length) {

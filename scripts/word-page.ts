@@ -1,12 +1,12 @@
-import { headwordId, pictureMasks } from '../app/(dictionary)/format';
+import { headwordId, hrefOf, pictureMasks } from '../app/(dictionary)/format';
 import { synonymsHtml } from '../app/(dictionary)/synonyms';
 import { shorten } from '../app/lib/shorten';
 import type { DictionaryEntry, Synonyms, WordPage } from '../app/lib/types';
 import { renderEntry } from './entry-html';
 import { scaleNotes } from './scale-notes';
 
-/** The dictionary, open at a word. */
-const ADDRESS = '/#';
+/** The address of the dictionary. */
+const DICTIONARY = '/';
 /** About as much as a search result shows. */
 const LONGEST_DEFINITION = 200;
 
@@ -17,7 +17,7 @@ export function wordPage(
 ): Omit<WordPage, 'previous' | 'next'> {
   const $ = renderEntry(entry, (name) => {
     const slug = findSlug(name);
-    return slug ? ADDRESS + encodeURIComponent(slug) : null;
+    return slug ? DICTIONARY + hrefOf(slug) : null;
   });
   const first = $('.homograph').first();
   const definitions = first.find('.definition');
@@ -36,7 +36,7 @@ export function wordPage(
   $('.homograph').each((place, homograph) => {
     const synonyms = thesaurus.get(headwordId(entry.slug, place));
     if (synonyms)
-      $(homograph).append(`<div class="thesaurus">${synonymsHtml(synonyms, ADDRESS)}</div>`);
+      $(homograph).append(`<div class="thesaurus">${synonymsHtml(synonyms, DICTIONARY)}</div>`);
   });
   return {
     html: $.html(),

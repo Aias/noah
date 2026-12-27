@@ -74,7 +74,7 @@ GCIDE added definitions, notes, and examples after 1913. We keep them in place. 
 
 The thesaurus gathers synonyms and opposites for each headword. `bun run build:db` puts them together from these sources, in this order:
 
-1. **The dictionary.** We take the words in its lists of synonyms, such as "Syn. — Lucky; fortunate", and the words that a definition gives as its meaning, such as "bold; courageous; daring". Each link also works in the other direction, so _halcyon_ is listed under _Happy_ because one of the meanings of _Halcyon_ is "happy". About 61,000 headwords have synonyms from the dictionary.
+1. **The dictionary.** We take the words in its lists of synonyms, such as "Syn. — Lucky; fortunate", and the words that a definition gives as its meaning, such as "bold; courageous; daring". Each link also works in the other direction, so _halcyon_ is listed under _Happy_ because one of the meanings of _Halcyon_ is "happy". Such a word stands with the subject of that meaning, and with its number unless it is the first: _Ship_ lists "_Naut._ bottom, 8", and the link opens there. About 61,000 headwords have synonyms from the dictionary.
 2. **Two books of the same period.** [`src/soule.jsonl`](src/soule.jsonl) is Richard Soule's [_Dictionary of English Synonymes_](https://www.gutenberg.org/ebooks/38390) of 1871, and [`src/ordway.jsonl`](src/ordway.jsonl) is Edith B. Ordway's [_Synonyms and Antonyms_](https://www.gutenberg.org/ebooks/73237) of 1913, which gives most of the opposites. Both are in the public domain. The words that only they give follow the author's name.
 3. **The nearest words in meaning.** When a headword has fewer than three synonyms from the books, we add other headwords under "Nearest". When it still has none, we list related words under "Cf.", such as other fishes under _Hapuku_.
 
@@ -138,7 +138,7 @@ Each headword of an entry comes with its `synonyms`, its `opposites`, and `relat
 }
 ```
 
-The `sense` is the number of the meaning that the word stands for, and a `label` such as "Obs." limits its use. The `sources` are the dictionary's own `list`, the `definition` of the headword, the `entry` of the synonym, the books of `soule` and `ordway`, and `nearest` for a word that [a model chose](#synonyms). A word that was added after 1913 has `"later": true`, and a word without an entry has no `id`.
+The `sense` is the number of the meaning that the word stands for, and a `label` such as "Obs." limits its use. When only the entry of the synonym connects the two words, `subject` is the subject of the meaning that does, such as "Naut.", and `meaning` is its address unless it is the first: "bottom/1/8" is the eighth meaning of the first headword at _Bottom_. The `sources` are the dictionary's own `list`, the `definition` of the headword, the `entry` of the synonym, the books of `soule` and `ordway`, and `nearest` for a word that [a model chose](#synonyms). A word that was added after 1913 has `"later": true`, and a word without an entry has no `id`.
 
 When a request fails, the answer is `{ "error": "..." }` with the reason.
 
