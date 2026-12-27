@@ -6,6 +6,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
+import { isMac } from '~/lib/platform';
 import { ACCOUNT_MENU } from './account-menu';
 import { BOOKMARK_PATH, followStorage, readAccount, readBookmarks } from './bookmarks';
 import { Icon } from './svg-icon';
@@ -46,10 +47,13 @@ function HomeLink() {
   );
 }
 
+const followNothing = () => () => {};
+
 function SearchButton({ onSearch }: { onSearch: () => void }) {
+  const hasCommandKey = useSyncExternalStore(followNothing, isMac, () => true);
   return (
-    <button type="button" aria-haspopup="dialog" onClick={onSearch}>
-      <NamedIcon label="Look up a word">
+    <button type="button" aria-haspopup="dialog" aria-keyshortcuts="/" onClick={onSearch}>
+      <NamedIcon label="Look up a word" shortcut={hasCommandKey ? '⌘F' : 'Ctrl+F'}>
         <circle cx="7" cy="7" r="4.25" />
         <path d="m10.25 10.25 3.25 3.25" />
       </NamedIcon>
@@ -118,8 +122,14 @@ function AccountButton() {
 
 const ALPHABET = Array.from('abcdefghijklmnopqrstuvwxyz');
 
-/** Links to every letter, with something more after the current one. */
-function Letters({ current, children }: { current: string; children: ReactNode }) {
+/** Links to every letter, each with something more after it. */
+function Letters({
+  current,
+  children,
+}: {
+  current: string;
+  children: (letter: string) => ReactNode;
+}) {
   return (
     <ol>
       {ALPHABET.map((letter) => (
@@ -127,7 +137,7 @@ function Letters({ current, children }: { current: string; children: ReactNode }
           <a href={`#${letter}`} aria-current={letter === current || undefined}>
             {letter.toUpperCase()}
           </a>
-          {letter === current && children}
+          {children(letter)}
         </li>
       ))}
     </ol>
@@ -149,17 +159,21 @@ export function Rail({
   onSearch: () => void;
 }) {
   const letter = pair.slice(0, 1);
-  const own = Array.from(new Set(pairs).add(pair))
-    .filter((other) => other.length === 2 && other.startsWith(letter))
+  const shown = Array.from(new Set(pairs).add(pair))
+    .filter((other) => other.length === 2)
     .sort();
-  const marked = own.includes(pair) ? pair : own[0];
+  const marked = shown.includes(pair) ? pair : shown.find((other) => other.startsWith(letter));
   const current = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const reveal = () => current.current?.scrollIntoView({ block: 'nearest' });
-    reveal();
-    addEventListener('resize', reveal);
-    return () => removeEventListener('resize', reveal);
+    const link = current.current;
+    const list = link?.closest('.rail > ol');
+    if (!link || !list) return;
+    // Follows the link while the pairs open and close around it.
+    const resizing = new ResizeObserver(() => link.scrollIntoView({ block: 'nearest' }));
+    resizing.observe(link);
+    resizing.observe(list);
+    return () => resizing.disconnect();
   }, [marked]);
 
   return (
@@ -172,19 +186,23 @@ export function Rail({
       <HomeLink />
       <SearchButton onSearch={onSearch} />
       <Letters current={letter}>
-        <ol>
-          {own.map((other) => (
-            <li key={other}>
-              <a
-                ref={other === marked ? current : undefined}
-                href={`#${other}`}
-                aria-current={other === marked || undefined}
-              >
-                {letter.toUpperCase() + other[1]}
-              </a>
-            </li>
-          ))}
-        </ol>
+        {(first) => (
+          <ol>
+            {shown
+              .filter((other) => other.startsWith(first))
+              .map((other) => (
+                <li key={other}>
+                  <a
+                    ref={other === marked ? current : undefined}
+                    href={`#${other}`}
+                    aria-current={other === marked || undefined}
+                  >
+                    {first.toUpperCase() + other[1]}
+                  </a>
+                </li>
+              ))}
+          </ol>
+        )}
       </Letters>
       <ThesaurusSwitch {...switches} />
       <BookmarksSwitch {...switches} />
@@ -222,9 +240,11 @@ export function Edge({ pair }: { pair: string }) {
       onClick={(event) => event.detail && event.preventDefault()}
     >
       <Letters current={touched ?? pair.slice(0, 1)}>
-        {touched && (
-          <output className="popout scheme-dark dark:scheme-light">{touched.toUpperCase()}</output>
-        )}
+        {(letter) =>
+          letter === touched && (
+            <output className="popout scheme-dark dark:scheme-light">{letter.toUpperCase()}</output>
+          )
+        }
       </Letters>
     </nav>
   );

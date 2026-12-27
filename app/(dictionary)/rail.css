@@ -138,7 +138,6 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    scroll-padding-block: 5rem;
     mask-image: linear-gradient(
       to bottom,
       transparent,
@@ -171,16 +170,39 @@
   }
 
   & li li > a {
-    flex-grow: 0.8;
-    min-height: 0.92rem;
-    max-height: 1.0625rem;
+    --open: 0;
+    flex-grow: calc(0.8 * var(--open));
+    min-height: calc(0.92rem * var(--open));
+    max-height: calc(1.0625rem * var(--open));
+    scroll-margin-block: calc(5rem * var(--open));
+    overflow: clip;
+    visibility: hidden;
+    /* Hidden until half open, since the text of shorter rows would overlap. */
+    opacity: calc(2 * var(--open) - 1);
     font-size: 0.625rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+      transition-property: --open, visibility;
+    }
+
+    [aria-current] + ol & {
+      --open: 1;
+      visibility: visible;
+    }
 
     &[aria-current] {
       color: var(--color-accent);
       font-weight: bold;
     }
   }
+}
+
+/* How far a pair is open, from 0 to 1. */
+@property --open {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
 }
 
 @property --fade-top {
