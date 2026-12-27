@@ -1,6 +1,7 @@
 node_modules
 
 /.cache
+/.cloudflare
 /.next
 /.wrangler
 /out
@@ -15,4 +16,3 @@ next-env.d.ts
 
 # Generated from the dictionary (rebuild with: bun run build:db)
 /app/data
-/worker-configuration.d.ts

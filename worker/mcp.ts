@@ -1,9 +1,9 @@
 import { requireMcpAuth } from '@better-auth/mcp';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
-import { env } from 'cloudflare:workers';
 import * as z from 'zod';
 import { auth, MCP_ADDRESS } from './auth';
 import { BookmarkChanges, changeBookmarks, listBookmarks } from './bookmarks';
+import { database } from './database';
 import { describe, readEntry, words } from './entries';
 
 const answer = (value: unknown) => ({
@@ -51,9 +51,8 @@ function serverFor(reader: string): McpServer {
 
 /** Whether the reader still allows the app, whose token outlasts a disconnection. */
 async function isConnected(reader: string, app: unknown): Promise<boolean> {
-  const consent = await env.DB.prepare(
-    'SELECT 1 FROM oauthConsent WHERE userId = ? AND clientId = ?'
-  )
+  const consent = await database()
+    .prepare('SELECT 1 FROM oauthConsent WHERE userId = ? AND clientId = ?')
     .bind(reader, app)
     .first();
   return consent !== null;

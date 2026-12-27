@@ -4,6 +4,7 @@ import { mcp } from '@better-auth/mcp';
 import { betterAuth } from 'better-auth';
 import { jwt } from 'better-auth/plugins';
 import { env } from 'cloudflare:workers';
+import { database } from './database';
 
 const DAY = 60 * 60 * 24;
 
@@ -15,18 +16,20 @@ export const auth = betterAuth({
   secret: env.BETTER_AUTH_SECRET,
   database: env.DB,
   socialProviders: {
-    google: {
-      clientId: env.GOOGLE_CLIENT_ID,
-      clientSecret: env.GOOGLE_CLIENT_SECRET,
-      prompt: 'select_account',
-    },
+    google: env.GOOGLE_CLIENT_ID
+      ? {
+          clientId: env.GOOGLE_CLIENT_ID,
+          clientSecret: env.GOOGLE_CLIENT_SECRET,
+          prompt: 'select_account',
+        }
+      : undefined,
   },
   session: { expiresIn: 90 * DAY, freshAge: 0 },
   user: {
     deleteUser: {
       enabled: true,
       afterDelete: async ({ id }) => {
-        await env.DB.prepare('DELETE FROM apikey WHERE referenceId = ?').bind(id).run();
+        await database().prepare('DELETE FROM apikey WHERE referenceId = ?').bind(id).run();
       },
     },
   },
