@@ -48,8 +48,8 @@ function HomeLink() {
 
 function SearchButton({ onSearch }: { onSearch: () => void }) {
   return (
-    <button type="button" aria-haspopup="dialog" onClick={onSearch}>
-      <NamedIcon label="Look up a word">
+    <button type="button" aria-haspopup="dialog" aria-keyshortcuts="/" onClick={onSearch}>
+      <NamedIcon label="Look up a word" shortcut="/">
         <circle cx="7" cy="7" r="4.25" />
         <path d="m10.25 10.25 3.25 3.25" />
       </NamedIcon>

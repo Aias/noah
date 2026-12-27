@@ -68,10 +68,10 @@ export function Dictionary({
     function searchOnShortcut(event: KeyboardEvent) {
       const { key, altKey, metaKey, ctrlKey, target } = event;
       const isCommand = isMac ? metaKey && !ctrlKey : ctrlKey;
-      if (altKey || !(isCommand ? ['f', 'k', '/'] : ['/']).includes(key)) return;
+      if (altKey || !isCommand || !['f', 'k', '/'].includes(key)) return;
       if (target instanceof HTMLInputElement) {
         // A second press closes the search, and leaves the key to the browser's own.
-        if (isCommand) target.closest('dialog')?.close();
+        target.closest('dialog')?.close();
         return;
       }
       event.preventDefault();
@@ -82,11 +82,15 @@ export function Dictionary({
   }, []);
 
   useEffect(() => {
-    function pressButton({ key, altKey, metaKey, ctrlKey, repeat }: KeyboardEvent) {
+    function pressButton(event: KeyboardEvent) {
+      const { key, altKey, metaKey, ctrlKey, repeat } = event;
       if (altKey || metaKey || ctrlKey || repeat || document.querySelector('dialog[open]')) return;
-      Array.from(document.querySelectorAll('button'))
-        .find(({ ariaKeyShortcuts }) => ariaKeyShortcuts === key.toUpperCase())
-        ?.click();
+      const button = Array.from(document.querySelectorAll('button')).find(
+        ({ ariaKeyShortcuts }) => ariaKeyShortcuts === key.toUpperCase()
+      );
+      if (!button) return;
+      event.preventDefault();
+      button.click();
     }
     addEventListener('keydown', pressButton);
     return () => removeEventListener('keydown', pressButton);
