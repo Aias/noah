@@ -291,6 +291,10 @@ th {
   text-align: left;
 }
 
+th[scope='row'] {
+  font-weight: 400;
+}
+
 :is(.added, .added-end) {
   white-space: nowrap;
 }
