@@ -186,7 +186,7 @@
   padding: 0 1rem 0 0.75rem;
   border-right: 1px solid var(--color-border);
   font-size: 0.8125rem;
-  line-height: 1.5rem;
+  line-height: 1.4375rem;
 
   /* Covers the page. */
   @media (width < 40rem) {
@@ -227,7 +227,7 @@
           color-mix(in oklab, var(--color-muted-foreground) 50%, var(--color-background)) 0.4px,
           transparent 0.6px
         )
-        right 0 top calc(0.5lh + 0.1875rem) / 0.3125rem 1px repeat-x;
+        right 0 top calc(round(down, 0.5lh, 1px) + round(0.25em, 1px)) / 0.3125rem 1px repeat-x;
     }
 
     & > a {
