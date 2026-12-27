@@ -16,7 +16,7 @@ import {
   sourceFingerprint,
 } from './dictionary-source';
 import { entryAliases } from './entry-aliases';
-import { renderEntry } from './entry-html';
+import { markAdditions, printedText, renderEntry } from './entry-html';
 import { decodeEntryKey } from './entry-references';
 
 const ROOT = join(import.meta.dir, '..');
@@ -60,6 +60,7 @@ function renderPages(entryIds: ReadonlyMap<string, string>): string[] {
       `x-dictionary:r:${whole}:${BUNDLE_ID}`
     );
     $('[id]').removeAttr('id');
+    markAdditions($, printedText($.root().toArray()));
     return `<d:entry id="${id}" d:title="${escapeHtml(title)}">${$.xml()}</d:entry>`;
   };
   const guide = 'Guide to Pronunciation';
