@@ -1,5 +1,5 @@
-import { env } from 'cloudflare:workers';
 import * as z from 'zod';
+import { database } from './database';
 import { findHeadword } from './entries';
 
 const wordsTo = (change: string) =>
@@ -16,9 +16,8 @@ export const BookmarkChanges = z.object({
 });
 
 export async function listBookmarks(reader: string) {
-  const { results } = await env.DB.prepare(
-    'SELECT headword FROM bookmarks WHERE user_id = ? ORDER BY headword'
-  )
+  const { results } = await database()
+    .prepare('SELECT headword FROM bookmarks WHERE user_id = ? ORDER BY headword')
     .bind(reader)
     .all<{ headword: string }>();
   return results.flatMap(({ headword }) => {
@@ -33,14 +32,15 @@ export async function changeBookmarks(
 ) {
   const ids = (list: string[]) =>
     JSON.stringify(list.flatMap((word) => findHeadword(word)?.id ?? []));
-  const [added, removed] = await env.DB.batch([
-    env.DB.prepare('INSERT OR IGNORE INTO bookmarks SELECT ?, value FROM json_each(?)').bind(
-      reader,
-      ids(add)
-    ),
-    env.DB.prepare(
-      'DELETE FROM bookmarks WHERE user_id = ? AND headword IN (SELECT value FROM json_each(?))'
-    ).bind(reader, ids(remove)),
+  const [added, removed] = await database().batch([
+    database()
+      .prepare('INSERT OR IGNORE INTO bookmarks SELECT ?, value FROM json_each(?)')
+      .bind(reader, ids(add)),
+    database()
+      .prepare(
+        'DELETE FROM bookmarks WHERE user_id = ? AND headword IN (SELECT value FROM json_each(?))'
+      )
+      .bind(reader, ids(remove)),
   ]);
   return {
     added: added.meta.changes,

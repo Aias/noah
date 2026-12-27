@@ -3,7 +3,7 @@
   "compilerOptions": {
     "lib": ["ES2025"],
     "plugins": [],
-    "types": ["./worker-configuration.d.ts"]
+    "types": ["./.cloudflare/types/index.d.ts"]
   },
-  "include": ["worker"]
+  "include": ["worker", "cloudflare.config.ts", "wrangler.config.ts"]
 }
