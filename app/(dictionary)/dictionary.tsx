@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { isMac } from '~/lib/platform';
 import { AccountMenu } from './account-menu';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
+import { CONTENTS } from './contents';
 import { filingKey, hrefOf, isSection, type DictionaryChunk } from './format';
 import { Pages } from './pages';
 import { Bar, Edge, Rail } from './rail';
@@ -39,6 +40,8 @@ export function Dictionary({
 }) {
   /** The first two letters of the word in view, or an empty text before the first word. */
   const [pair, setPair] = useState<string>();
+  /** Whether the page in view is of the text between the contents and the first word. */
+  const [isFrontMatter, setIsFrontMatter] = useState(false);
   const [isBookmarks, setIsBookmarks] = useState(false);
   const [isThesaurus, setIsThesaurus] = useState(false);
   const pages = useRef<Pages>(null);
@@ -58,6 +61,7 @@ export function Dictionary({
       if (left) return;
       pages.current = new Pages(current, contents, chunks, (slug, isBookmarks, isThesaurus) => {
         setPair(isSection(slug) ? '' : filingKey(slug).slice(0, 2));
+        setIsFrontMatter(isSection(slug) && slug !== CONTENTS);
         setIsBookmarks(isBookmarks);
         setIsThesaurus(isThesaurus);
       });
@@ -142,23 +146,23 @@ export function Dictionary({
           else setIsSearching(true);
         }}
       >
+        {isFrontMatter && (
+          <a
+            href="#a"
+            className="to-entries"
+            // Leaves the focus on the page, so that keys still scroll it.
+            onMouseDown={(event) => event.preventDefault()}
+          >
+            Skip to A
+            <Icon>
+              <path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" />
+            </Icon>
+          </a>
+        )}
         <noscript>
           <section dangerouslySetInnerHTML={{ __html: TITLE_PAGE }} />
         </noscript>
       </div>
-      {pair === '' && (
-        <a
-          href="#a"
-          className="to-entries panel"
-          // Leaves the focus on the page, so that keys still scroll it.
-          onMouseDown={(event) => event.preventDefault()}
-        >
-          Skip to A
-          <Icon>
-            <path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" />
-          </Icon>
-        </a>
-      )}
       <Edge pair={pair ?? ''} />
       <Bar onSearch={() => setIsSearching(true)} {...switches} />
       {!isThesaurus && <SynonymsPopover chunks={chunks} />}
