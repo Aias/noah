@@ -67,10 +67,10 @@ const SHORT_ROWS = 0.75;
 const PAIRED = 0.6;
 const FIGURES = /^[−-]?[\d.,]*\d[\d.,]*$|^—$/;
 
-/** The sizes of headings beside that of the text, and the ems of space after each of their letters. */
+/** The capitals and sizes of headings, beside those of the text, and the ems after each letter. */
 const HEADINGS = {
-  title: { scale: 1.25 / 0.8125, spacing: 0.12 },
-  heading: { scale: 0.9375 / 0.8125, spacing: 0.08 },
+  title: { style: SMALL_CAPS, scale: 1.25 / 0.8125, spacing: 0.12 },
+  heading: { style: LANGUAGE, scale: 0.9375 / 0.8125, spacing: 0.08 },
 };
 
 /** What a space may give up, and what it may gain before the line looks loose, in ems. */
@@ -375,14 +375,14 @@ export class Typesetter {
 
   /** A word in small capitals with space after each letter. It is never divided. */
   private headingWord(marked: string, kind: keyof typeof HEADINGS): Word {
-    const word = this.word(marked, LANGUAGE);
-    const { scale, spacing } = HEADINGS[kind];
+    const { style, scale, spacing } = HEADINGS[kind];
+    const word = this.word(marked, style);
     const spaced = (width: number, letters: number) =>
       scale * (width + letters * spacing * this.size);
     return {
       ...word,
       width: spaced(word.width, word.text.length),
-      space: spaced(this.spaces[LANGUAGE], 1),
+      space: spaced(this.spaces[style], 1),
       hangingAtStart: 0,
       hangingAtEnd: 0,
       divisions: [],

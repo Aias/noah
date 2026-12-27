@@ -22,7 +22,7 @@ export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00F]*$/;
 /** The elements that start on a new line, as entry.css shows them. */
 const PARAGRAPH = 'div:not(.compound > .etymology, .compound > .forms), blockquote, figure, table';
 
-function printedText(nodes: ReadonlyArray<AnyNode>): Text[] {
+export function printedText(nodes: ReadonlyArray<AnyNode>): Text[] {
   return textNodes(nodes).filter(({ data }) => data.trim());
 }
 
@@ -58,7 +58,7 @@ function markAuthors($: cheerio.CheerioAPI, texts: ReadonlyArray<Text>): void {
 }
 
 /** Marks the first and last word of each run of text added after 1913. */
-function markAdditions($: cheerio.CheerioAPI, texts: ReadonlyArray<Text>): void {
+export function markAdditions($: cheerio.CheerioAPI, texts: ReadonlyArray<Text>): void {
   const later = texts.map((node) => $(node).closest('.later').length > 0);
   for (const [index, node] of texts.entries()) {
     const starts = later[index] && !later[index - 1];

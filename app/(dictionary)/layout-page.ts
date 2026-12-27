@@ -25,8 +25,10 @@ const ENTRY_GAP = 0.25;
 /** Space above a heading, and around the title of a section. */
 const HEADING_GAP = 0.75;
 const LINE_HEIGHT = 1;
-const TITLE_LINE_HEIGHT = 1.75;
+const TITLE_LINE_HEIGHT = 1.625;
 const SMALL_LINE_HEIGHT = 0.875;
+/** The height of a line of verse, a note or a table in the sections before the entries. */
+const SECTION_SMALL_LINE_HEIGHT = 0.9375;
 /** Space between text and the smaller type of a quotation or a note. */
 const SMALL_GAP = 0.125;
 /** Space between paragraphs of a section, and around its verse, its tables and its numbered parts. */
@@ -240,8 +242,9 @@ export function layOutPage(
       const small = !ended && isSmall(text, start);
       const heading = ended ? undefined : headingAt(text, start);
       const isTitle = heading === 'title';
-      const lineHeight = small ? SMALL_LINE_HEIGHT : isTitle ? TITLE_LINE_HEIGHT : LINE_HEIGHT;
       const inSection = !ended && isSection(text.slugs[0]);
+      const smallHeight = inSection ? SECTION_SMALL_LINE_HEIGHT : SMALL_LINE_HEIGHT;
+      const lineHeight = small ? smallHeight : isTitle ? TITLE_LINE_HEIGHT : LINE_HEIGHT;
       let gap = small === wasSmall ? 0 : inSection ? PART_GAP : SMALL_GAP;
       if (ended || (!y && !isTitle)) gap = 0;
       else if (heading) gap = startsParagraph(text, start) ? HEADING_GAP : 0;
@@ -273,7 +276,8 @@ export function layOutPage(
       const [line, ...rest] = lines;
       lines = rest;
       const tall = height > lineHeight ? `line-height:calc(${height}rem + var(--leading));` : '';
-      const name = small ? 'small' : isTitle ? 'heading title-heading' : (heading ?? '');
+      const smallName = inSection ? 'small section-small' : 'small';
+      const name = small ? smallName : isTitle ? 'heading title-heading' : (heading ?? '');
       const spacing = heading ? Math.min(0, line.spacing) : line.spacing;
       html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${name && ` class="${name}"`} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${spacing}rem">${starts ? bookmarkButton(text, word) : ''}${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);

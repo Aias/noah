@@ -19,8 +19,8 @@
   & h1 {
     margin-bottom: 1rem;
     font-size: 1.375rem;
-    line-height: 1.75rem;
-    font-variant-caps: all-small-caps;
+    line-height: 1.625rem;
+    font-variant-caps: small-caps;
     letter-spacing: 0.12em;
     text-align: center;
   }

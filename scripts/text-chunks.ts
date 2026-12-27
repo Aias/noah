@@ -73,7 +73,7 @@ const ITALIC_CLASSES = new Set(
 );
 const BOLD_CLASSES = new Set(['bold', 'col', 'colf', 'universbold', 'wf']);
 const SMALL_CAPS_CLASSES = new Set(['adjf', 'conjf', 'decf', 'er', 'plw', 'sc', 'singw']);
-const MUTED_CLASSES = new Set(['au', 'mark', 'pos', 'rj']);
+const MUTED_CLASSES = new Set(['au', 'dates', 'mark', 'pos', 'rj']);
 const SMALL_CLASSES = new Set(['fld', 'mark']);
 const DERIVED_WORD = /^\s*<span class="wf"/;
 /** The plural after a noun, which "n. pl." without a semicolon would call a plural noun. */
