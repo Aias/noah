@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
+import { SITE } from './lib/site';
 import { GuidePopover } from './pronunciation/popover';
 
 const webster = localFont({
@@ -19,8 +20,8 @@ const webster = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://noah.barnsworthburning.net'),
-  title: 'Webster’s 1913',
+  metadataBase: new URL(SITE),
+  title: { default: 'Webster’s 1913 Dictionary', template: '%s – Webster’s 1913 Dictionary' },
   description:
     'Webster’s Revised Unabridged Dictionary of 1913, corrected against scans of the printed pages, with its pronunciations and about 3,600 engravings.',
   alternates: { canonical: './' },

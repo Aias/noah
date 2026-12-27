@@ -20,11 +20,18 @@ import {
   SYNONYMS,
   TIE,
   VERSE,
+  wordPagesFile,
 } from '../app/(dictionary)/format';
 import chunks from '../app/data/chunks.json';
 import list from '../app/data/words.txt';
 import { WordList } from '../app/lib/lookup';
-import { LATER_TITLE, type SearchResult, type Synonym, type Synonyms } from '../app/lib/types';
+import {
+  LATER_TITLE,
+  type SearchResult,
+  type Synonym,
+  type Synonyms,
+  type WordPage,
+} from '../app/lib/types';
 
 export const words = new WordList(list);
 export const entries = new Map(words.entries.values().map((entry) => [entry.slug, entry]));
@@ -39,10 +46,15 @@ export function describe({ key, slug, partsOfSpeech }: SearchResult, place = 0) 
   };
 }
 
+/** Finds an entry by its slug, or by a word that leads to it. */
+export function findEntry(name: string): SearchResult | undefined {
+  return entries.get(name) ?? words.lookUp(name.replaceAll('_', ' '));
+}
+
 /** Finds a headword by its id, or the first one of the entry for a word. */
 export function findHeadword(text: string) {
   const [name, number = '1'] = text.split('/');
-  const entry = entries.get(name) ?? words.lookUp(name);
+  const entry = findEntry(name);
   const place = Number(number) - 1;
   return entry && place in entry.partsOfSpeech ? describe(entry, place) : undefined;
 }
@@ -77,6 +89,13 @@ function readFile(file: string): Promise<Response> {
   return env.ASSETS.fetch(new URL(`/text/${file}`, env.ORIGIN));
 }
 
+const chunkOf = (slug: string) => chunks[chunkFor(filingKey(slug), chunks)];
+
+export async function readWordPage(slug: string): Promise<WordPage> {
+  const file = await readFile(wordPagesFile(chunkOf(slug)));
+  return (await file.json<Record<string, WordPage>>())[slug];
+}
+
 const NO_SYNONYMS: Synonyms = { synonyms: [], opposites: [], related: [] };
 
 const withIds = (words: Synonym[]) => words.map(({ slug, ...word }) => ({ id: slug, ...word }));
@@ -85,7 +104,7 @@ const withIds = (words: Synonym[]) => words.map(({ slug, ...word }) => ({ id: sl
 export async function readEntry(word: string) {
   const entry = words.lookUp(word);
   if (!entry) return undefined;
-  const chunk = chunks[chunkFor(filingKey(entry.slug), chunks)];
+  const chunk = chunkOf(entry.slug);
   const [text, thesaurus] = await Promise.all([
     readFile(chunk.file).then(async (response) => (await response.text()).split(ENTRY)),
     readFile(chunk.synonyms).then((response) => response.json<Record<string, Synonyms>>()),

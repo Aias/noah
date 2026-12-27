@@ -98,3 +98,18 @@ export interface Synonyms {
   /** The words nearest in meaning to a word that has no synonym. */
   related: Synonym[];
 }
+
+type WordLink = Pick<SearchResult, 'key' | 'slug'>;
+
+/** What the page of a word shows, and the picture of the word in a shared link. */
+export interface WordPage {
+  html: InlineHTML;
+  /** The first headword as printed. */
+  headword: string;
+  pronunciation: InlineHTML;
+  definition: string;
+  /** The address of its first picture. */
+  picture?: string;
+  previous?: WordLink;
+  next?: WordLink;
+}

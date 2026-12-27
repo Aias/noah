@@ -77,6 +77,11 @@ export interface DictionaryChunk extends ChunkSummary {
   thesaurus: Pick<ChunkSummary, 'characters' | 'file'>;
 }
 
+/** The file in `/text` with the `WordPage` of each entry in a chunk. */
+export function wordPagesFile({ file }: Pick<ChunkSummary, 'file'>): string {
+  return file.replace('.txt', '.json');
+}
+
 /** Identifies a headword by its place in the entry: `dissemble`, then `dissemble/2`. */
 export function headwordId(slug: string, place: number): string {
   return place ? `${slug}/${place + 1}` : slug;

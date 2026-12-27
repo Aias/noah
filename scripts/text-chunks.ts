@@ -32,17 +32,26 @@ import {
   TIE,
   tieDots,
   VERSE,
+  wordPagesFile,
   type ChunkSummary,
   type DictionaryChunk,
 } from '../app/(dictionary)/format';
 import { groupSynonyms, wordsHtml } from '../app/(dictionary)/synonyms';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
-import type { DictionaryEntry, HeaderPart, LexicalBlock, Synonyms } from '../app/lib/types';
+import type {
+  DictionaryEntry,
+  HeaderPart,
+  LexicalBlock,
+  Synonyms,
+  WordPage,
+} from '../app/lib/types';
 import { DATABASE_FILE } from './dictionary-source';
+import { INSIDE_SENTENCE } from './entry-html';
 import { abbreviateSpeech, italicizeLetters, markLanguages } from './notation';
 import { Syllables } from './syllables';
 import { buildThesaurus } from './thesaurus';
+import { wordPage } from './word-page';
 
 const CHUNK_CHARACTERS = 64_000;
 /** Marks text added after 1913, beside the bits of its style. */
@@ -64,8 +73,6 @@ const SMALL_CLASSES = new Set(['fld', 'mark']);
 const DERIVED_WORD = /^\s*<span class="wf"/;
 /** The plural after a noun, which "n. pl." without a semicolon would call a plural noun. */
 const PLURAL = /^(?:<[^>]*>)*pl\./;
-/** What stands before a name that belongs to a sentence, as in "mentioned in Rev. xiii. 18". */
-export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00E]*$/;
 const PART_OF_SPEECH = /class="pos"[^>]*>[^<]*<\/\w+>\s*$/;
 const ENTITIES = new Map([
   ['&amp;', '&'],
@@ -401,14 +408,19 @@ function markSyllables(text: string, syllables: Syllables): string {
   );
 }
 
-/** Makes the links that name another spelling of a word name its entry. */
+/** Finds the entry that a link names, perhaps by another spelling of the word. */
+function findSlug(slug: string, db: Database): string | undefined {
+  return db
+    .query<{ slug: string }, [string, string]>(
+      'SELECT slug FROM entries WHERE slug = ? OR key = (SELECT key FROM aliases WHERE normalized_key = ?) ORDER BY slug = ?1 DESC'
+    )
+    .get(slug, normalizeLookup(slug.replace(/_/g, ' ')))?.slug;
+}
+
 function resolveLinks(text: string, db: Database): string {
-  const find = db.query<{ slug: string }, [string, string]>(
-    'SELECT slug FROM entries WHERE slug = ? OR key = (SELECT key FROM aliases WHERE normalized_key = ?) ORDER BY slug = ?1 DESC'
-  );
   return text.replace(/\uF000([^\uF000]*)\uF000/g, (link, slug: string) => {
-    const entry = slug && find.get(slug, normalizeLookup(slug.replace(/_/g, ' ')));
-    return entry ? LINK + entry.slug + LINK : link;
+    const found = slug && findSlug(slug, db);
+    return found ? LINK + found + LINK : link;
   });
 }
 
@@ -452,10 +464,14 @@ export function writeTextChunks(db: Database): number {
   const order = db
     .query<{ key: string; slug: string }, []>('SELECT key, slug FROM entries')
     .all()
-    .map(({ key, slug }) => ({ key, filing: filingKey(slug) }))
+    .map(({ key, slug }) => ({ key, slug, filing: filingKey(slug) }))
     .sort((a, b) =>
       a.filing < b.filing ? -1 : a.filing > b.filing ? 1 : a.key.length - b.key.length
     );
+  const linkTo = (index: number) => {
+    const entry = order[index];
+    return entry && { key: entry.key, slug: entry.slug };
+  };
   const read = db.query<{ data: string }, [string]>('SELECT data FROM entries WHERE key = ?');
   const syllables = new Syllables();
   for (const { data } of db.query<{ data: string }, []>('SELECT data FROM entries').iterate()) {
@@ -469,13 +485,16 @@ export function writeTextChunks(db: Database): number {
   let characters = 0;
   let thesaurusPart = '';
   let synonyms: Record<string, Synonyms> = {};
+  let pages: Record<string, WordPage> = {};
   const finish = () => {
+    const file = addFile(markSyllables(text, syllables));
+    insertFile.run(wordPagesFile({ file }), JSON.stringify(pages));
     insert.run(
       id++,
       first.filing,
       first.key,
       characters,
-      addFile(markSyllables(text, syllables)),
+      file,
       addFile(JSON.stringify(synonyms)),
       countCharacters(thesaurusPart),
       addFile(markSyllables(thesaurusPart, syllables))
@@ -483,9 +502,10 @@ export function writeTextChunks(db: Database): number {
     text = thesaurusPart = '';
     characters = 0;
     synonyms = {};
+    pages = {};
   };
   db.transaction(() => {
-    for (const entry of order) {
+    for (const [index, entry] of order.entries()) {
       if (characters >= CHUNK_CHARACTERS && entry.filing !== previous.filing) {
         finish();
         first = entry;
@@ -502,6 +522,11 @@ export function writeTextChunks(db: Database): number {
         const found = thesaurus.get(key);
         if (found) synonyms[key] = found;
       }
+      pages[entry.slug] = {
+        ...wordPage(data, thesaurus, (slug) => findSlug(slug, db)),
+        previous: linkTo(index - 1),
+        next: linkTo(index + 1),
+      };
       previous = entry;
     }
     finish();

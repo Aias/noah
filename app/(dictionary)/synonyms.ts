@@ -41,11 +41,11 @@ export function groupSynonyms({ synonyms, related, opposites }: Synonyms): Group
 }
 
 /** Links to the words. Corners surround those that were added after 1913. */
-export function wordsHtml(words: ReadonlyArray<Synonym>): string {
+export function wordsHtml(words: ReadonlyArray<Synonym>, address = '#'): string {
   return words
     .map(({ word, slug, later }, i) => {
       const text = escapeHtml(word);
-      const link = slug ? `<a href="#${encodeURIComponent(slug)}">${text}</a>` : text;
+      const link = slug ? `<a href="${address}${encodeURIComponent(slug)}">${text}</a>` : text;
       const start =
         later && !words[i - 1]?.later ? '<span class="later"><i class="added"></i>' : '';
       const end = later && !words[i + 1]?.later ? '<i class="added-end"></i></span>' : '';
@@ -54,11 +54,12 @@ export function wordsHtml(words: ReadonlyArray<Synonym>): string {
     .join('; ');
 }
 
-export function synonymsHtml(synonyms: Synonyms): string {
+/** Each word links to its slug after `address`. */
+export function synonymsHtml(synonyms: Synonyms, address?: string): string {
   return groupSynonyms(synonyms)
     .map(({ name, kind, words }, i) => {
       const start = !i && (kind === 'sense' || kind === 'label') ? '<abbr>Syn.</abbr>' : '';
-      return `<p class="${kind}">${start}${name && `<b>${name}</b>`}${wordsHtml(words)}</p>`;
+      return `<p data-kind="${kind}">${start}${name && `<b>${name}</b>`}${wordsHtml(words, address)}</p>`;
     })
     .join('');
 }

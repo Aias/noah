@@ -43,7 +43,7 @@ export function SynonymsPopover({ chunks }: { chunks: ReadonlyArray<DictionaryCh
       ref={popover}
       popover="auto"
       aria-label="Synonyms"
-      className="hover-popover synonyms panel"
+      className="hover-popover synonyms-popover thesaurus panel"
     />
   );
 }

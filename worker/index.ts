@@ -8,6 +8,7 @@ import { auth } from './auth';
 import { BookmarkChanges, changeBookmarks, listBookmarks } from './bookmarks';
 import { describe, readEntry, words } from './entries';
 import { handleMcp } from './mcp';
+import { wordPages } from './word-page';
 
 /** The reader whose browser or API key sent the request. */
 async function readerOf(headers: Headers): Promise<string | undefined> {
@@ -40,6 +41,7 @@ const app = new Hono()
   .all('/api/auth/*', ({ req }) => auth.handler(req.raw))
   .get('/.well-known/*', ({ req }) => auth.handler(req.raw))
   .all('/mcp', ({ req }) => handleMcp(req.raw))
+  .route('/entry', wordPages)
   .use('/api/*', signedIn)
   .get('/api/bookmarks', async (context) => {
     const bookmarks = await listBookmarks(context.get('reader'));

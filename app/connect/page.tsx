@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Connect } from './connect';
 
-export const metadata: Metadata = { title: 'Sign in – Webster’s 1913', robots: { index: false } };
+export const metadata: Metadata = { title: 'Sign in', robots: { index: false } };
 
 export default function ConnectPage() {
   return (

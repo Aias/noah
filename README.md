@@ -4,6 +4,8 @@ Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 
 
 Free electronic copies of this dictionary have circulated since the 1990s. Volunteers typed them by hand, and they left out most pronunciations and nearly all of the pictures. They also contain typing errors, damaged characters, and later rewrites mixed in with the printed text. Noah starts from those copies and corrects them against scans of the printed pages.
 
+Every word also has a page of its own, such as [_Isobar_](https://noah.barnsworthburning.net/entry/isobar), which search engines can find and a shared link can show with a picture.
+
 The [releases](https://github.com/Aias/noah/releases) have the macOS dictionary, the entries, and the database as downloads.
 
 ## Sources
@@ -165,7 +167,8 @@ Anyone may use, change, and share this work.
 - React 19
 - Tailwind CSS v4
 - Node.js 26 runs the Next.js build (`bun run` honors the `next` binary's `node` shebang)
-- Cloudflare Workers hosts the finished files and runs the API ([`worker/`](worker)), which uses Hono
+- Cloudflare Workers hosts the finished files and runs the API and the word pages ([`worker/`](worker)) with Hono
+- Takumi draws the picture for a shared link to a word
 - Better Auth signs readers in, and Cloudflare D1 stores their accounts and bookmarks
 - Bun for package management, `build:db`, and tests
 - TypeScript 7 + `oxlint` + `oxfmt`
@@ -197,7 +200,7 @@ The Google values come from an [OAuth client](https://console.cloud.google.com/a
 bun run dev
 ```
 
-`dev` creates or updates a local copy of the readers' database, then runs the website on port 3000 and the API on port 8787. The website passes requests for the API on to it.
+`dev` creates or updates a local copy of the readers' database, then runs the website on port 3000 and the API on port 8787. The website passes requests for the API and the word pages on to it, and those read the text from the last `bun run build`.
 
 ## Build
 
@@ -255,7 +258,7 @@ bun run format:check
 
 ## Production
 
-The pages are finished files, and one Worker answers the requests for the API. After a build, this command updates the readers' database and publishes both to [noah.barnsworthburning.net](https://noah.barnsworthburning.net):
+The dictionary and the guide are finished files, and one Worker answers the requests for the API and fills in the page of each word. The words are too many for files of their own, because Cloudflare publishes at most 100,000 files. After a build, this command updates the readers' database and publishes both to [noah.barnsworthburning.net](https://noah.barnsworthburning.net):
 
 ```sh
 bun run deploy
