@@ -7,7 +7,7 @@ import { pictureRows } from './picture-rows';
 const ID = 'pictures';
 const TITLE = 'A Classified Selection of Pictorial Illustrations';
 /** The subjects in groups, each with the picture that stands over its name. */
-const GROUPS: ReadonlyArray<ReadonlyArray<[name: string, ornament?: string]>> = [
+const GROUPS: ReadonlyArray<ReadonlyArray<[name: string, ornament: string]>> = [
   [
     ['Mammals', 'deer'],
     ['Birds', 'blackbird-of-europe'],
@@ -50,7 +50,7 @@ const GROUPS: ReadonlyArray<ReadonlyArray<[name: string, ornament?: string]>> = 
     ['Archæology', 'bronze-hanging-pot'],
     ['Letters and Signs', 'hieroglyphics'],
   ],
-  [['Races of Men (1890)']],
+  [['Races of Men (1890)', 'zones']],
 ];
 
 /** Pixels of a picture on the page for each pixel of its scan. */
@@ -224,7 +224,8 @@ export class Gallery {
   private show(id: string, figure: InlineHTML, items: ReadonlyArray<Item>, index?: number): void {
     const [, image = '', , caption = ''] =
       figure.match(/src="\/illustrations\/([^"]*)"[^>]*>(<figcaption>(.*)<\/figcaption>)?/s) ?? [];
-    this.images.set(image, figure.replace(/<figcaption>.*/s, ''));
+    const drawing = figure.replace(/<figcaption>.*/s, '');
+    this.images.set(image, drawing);
     const { subject = '', label = caption, owner } = pictureRows.get(image) ?? {};
     const { word, speech, field, html } = definitionOf(items, owner, index) ?? items[0];
     const isLonger = plain(caption).length > plain(label).length + LONGER_CAPTION;
@@ -232,7 +233,7 @@ export class Gallery {
       id: `${idOf(subject)}/${image.replace('.png', '')}`,
       html:
         `<p><b><a href="#${id}">${word}</a></b> ${speech} ${field} ${html}</p>` +
-        `${isLonger ? `<p>${caption}</p>` : ''}<figure>${figure.replace(caption, label)}</figure>`,
+        `${isLonger ? `<p>${caption}</p>` : ''}<figure>${drawing}<figcaption>${label}</figcaption></figure>`,
     });
   }
 
@@ -247,7 +248,7 @@ export class Gallery {
         blocks: [
           {
             id: idOf(name),
-            html: `<p>${name}</p>${ornament ? `<figure>${this.images.get(`${ornament}.png`)}</figure>` : ''}`,
+            html: `<p>${name}</p><figure>${this.images.get(`${ornament}.png`)}</figure>`,
           },
           ...(this.blocks.get(name) ?? []),
         ],

@@ -25,7 +25,6 @@ const ROW_GAP = 1;
 const TITLE_HEIGHTS = [3.625, 5.5];
 const ONE_LINE_TITLE = 47.5;
 const SUBJECT_HEIGHT = 7.125;
-const SUBJECT_HEIGHT_WITHOUT_PICTURE = 3.125;
 const SUBJECT_GAP = 2.5;
 /** The picture over the name of a subject. */
 const ORNAMENT_WIDTH = 7.5;
@@ -71,6 +70,17 @@ function run(typesetter: Typesetter, text: Chunk, from: number, to: number): str
   });
 }
 
+/** The width of the longest word, whose parts can differ in style. */
+function longestWord({ words, before }: Chunk): number {
+  let longest = 0;
+  let width = 0;
+  for (const [i, word] of words.entries()) {
+    width = (before[i] === 'nothing' ? width : 0) + word.width;
+    longest = Math.max(longest, width);
+  }
+  return longest;
+}
+
 /** Sizes a picture and its caption for a page. */
 function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): Plate {
   const word = text.entries[entry];
@@ -86,7 +96,8 @@ function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): 
   const imageWidth = picture.width * scale;
   const width = Math.max(
     imageWidth,
-    isNarrow ? NARROWEST_CAPTION_ON_NARROW_PAGE : NARROWEST_CAPTION
+    isNarrow ? NARROWEST_CAPTION_ON_NARROW_PAGE : NARROWEST_CAPTION,
+    longestWord(picture.caption)
   );
   const lines = captions.lines(picture.caption, { word: 0, offset: 0 }, width);
   return {
@@ -194,7 +205,8 @@ function spread(plates: PlacedPlate[], width: number, height: number): PlacedPla
       const left = across.filter(({ x }) => x < plate.x).map((other) => other.x + other.width);
       const right = across.filter(({ x }) => x > plate.x).map(({ x }) => x);
       const start = Math.max(0, ...left);
-      plate.x = start + (Math.min(width, ...right) - start - plate.width) / 2;
+      const beside = Math.min(width, ...right) - start - plate.width;
+      if (beside >= 0) plate.x = start + beside / 2;
       const along = others.filter(
         ({ x, width: wide }) => x < plate.x + plate.width + NEAR && plate.x < x + wide + NEAR
       );
@@ -202,6 +214,7 @@ function spread(plates: PlacedPlate[], width: number, height: number): PlacedPla
       const below = along.filter(({ y }) => y > plate.y).map(({ y }) => y);
       const top = Math.max(0, ...above);
       const spare = Math.min(height, ...below) - top - plate.height;
+      if (spare < 0) continue;
       if (!above.length) plate.y = Math.min(plate.y, spare);
       else if (below.length) plate.y = top + spare / 2;
       else plate.y = top + Math.min(spare, Math.max(ROW_GAP, Math.min(spare / 2, 1.625)));
@@ -212,12 +225,9 @@ function spread(plates: PlacedPlate[], width: number, height: number): PlacedPla
 function subjectHtml(typesetter: Typesetter, text: Chunk, chunk: number, top: number): string {
   const [picture] = text.pictures.get(text.entries[1] - 1) ?? [];
   const name = run(typesetter, text, 0, text.entries[1]);
-  const scale =
-    picture && Math.min(ORNAMENT_WIDTH / picture.width, ORNAMENT_HEIGHT / picture.height);
-  const ornament =
-    picture &&
-    `<div aria-hidden="true">${imageHtml(picture, picture.width * scale)}</div>`;
-  return `<h2 data-start="${chunk}-0" style="top:${top}rem">${ornament ?? ''}<span>${name}</span></h2>`;
+  const scale = Math.min(ORNAMENT_WIDTH / picture.width, ORNAMENT_HEIGHT / picture.height);
+  const ornament = `<div aria-hidden="true">${imageHtml(picture, picture.width * scale)}</div>`;
+  return `<h2 data-start="${chunk}-0" style="top:${top}rem">${ornament}<span>${name}</span></h2>`;
 }
 
 /**
@@ -255,17 +265,15 @@ export function layOutPlates(
     const plates = entries
       .slice(first, Math.min(last, first + MOST_PICTURES))
       .map((_, index) => measure(text, first + index, page, captions));
-    const hasPicture = text.pictures.has(entries[1] - 1);
-    const heading = hasPicture ? SUBJECT_HEIGHT : SUBJECT_HEIGHT_WITHOUT_PICTURE;
-    const above = isWhole ? (isStarted ? SUBJECT_GAP : 0) + heading : 0;
+    const above = isWhole ? (isStarted ? SUBJECT_GAP : 0) + SUBJECT_HEIGHT : 0;
     const room = columnHeight - y - above;
     let count = countFitting(plates, platesWidth, room);
     if (isStarted) {
-      const wouldFit = () => countFitting(plates, platesWidth, columnHeight - heading);
+      const wouldFit = () => countFitting(plates, platesWidth, columnHeight - SUBJECT_HEIGHT);
       const isShort = room < columnHeight / 2 && count < plates.length;
       if (room < SUBJECT_ROOM || (isShort && wouldFit() === plates.length)) break;
     }
-    if (isWhole) html += subjectHtml(typesetter, text, chunk, y + above - heading);
+    if (isWhole) html += subjectHtml(typesetter, text, chunk, y + above - SUBJECT_HEIGHT);
     y += above;
     if (!isStarted) count = Math.max(count, Math.min(1, plates.length));
     isStarted = true;

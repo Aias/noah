@@ -5,7 +5,7 @@
 {"image": "abruptly-pinnate-leaf.png", "owner": "Abruptly, adverb, compound Abruptly pinnate", "readIn": {"1898": [7]}, "rect": [635, 717, 931, 866], "subject": "Leaves, Flowers and Fruits"}
 {"image": "abscissa.png", "owner": "Abscissa, noun, entry", "readIn": {"1898": [7]}, "rect": [732, 1973, 926, 2125], "subject": "Geometry", "label": "Abscissa."}
 {"image": "acacia.png", "owner": "Acacia, noun 2, sense 1", "readIn": {"1898": [9]}, "rect": [2402, 477, 2599, 927], "subject": "Plants"}
-{"image": "acaleph.png", "owner": "Acalephan, noun, entry", "readIn": {"1898": [9]}, "rect": [2243, 2807, 2607, 3470], "scale": [{"value": "1/5", "rect": [312, 335, 333, 377]}], "subject": "Sea Creatures", "label": "Acaleph (<i>Pelagia cyanella</i>) of the Atlantic, one fifth"}
+{"image": "acaleph.png", "owner": "Acalephan, noun, entry", "readIn": {"1898": [9]}, "rect": [2243, 2807, 2607, 3470], "scale": [{"value": "1/5", "rect": [312, 335, 333, 377]}], "subject": "Sea Creatures", "label": "Acaleph (<i>Pelagia cyanella</i>) of the Atlantic."}
 {"image": "acanthus.png", "owner": "Acanthus, noun, sense 2", "readIn": {"1898": [10]}, "rect": [693, 1578, 1050, 1828], "subject": "Architecture", "label": "Acanthus."}
 {"image": "acarina.png", "owner": "Acarina, proper plural noun, entry", "readIn": {"1898": [10]}, "rect": [683, 2188, 1048, 2621], "subject": "Spiders and Crabs", "label": "One of the Acarina; the mite (<i>Psoroptes equi</i>) which causes the mange of horses."}
 {"image": "accipitres.png", "owner": "Accipitres, plural noun, entry", "readIn": {"1898": [11]}, "rect": [2135, 1820, 2627, 2139], "subject": "Birds"}
@@ -141,13 +141,13 @@
 {"image": "angle-of-incidence.png", "owner": "Incidence, noun, compound Angle of incidence", "readIn": {"1907": [743]}, "rect": [1960, 2091, 2182, 2257], "subject": "Scientific Instruments", "label": "Angle of Incidence."}
 {"image": "angle.png", "owner": "Angle, noun, sense 2 (a)", "readIn": {"1898": [57]}, "rect": [661, 400, 875, 551], "subject": "Geometry"}
 {"image": "angler-of-the-new-england-coast.png", "owner": "Angler, noun, sense 2", "readIn": {"1898": [57]}, "rect": [474, 2546, 872, 3215], "scale": [{"value": "1/20", "rect": [345, 539, 390, 583]}], "subject": "Fishes"}
-{"image": "angoumois-moth.png", "owner": "Angoumois moth, entry", "readIn": {"1898": [57]}, "rect": [2174, 386, 2571, 657], "subject": "Insects", "label": "Angoumois Moth, twice"}
+{"image": "angoumois-moth.png", "owner": "Angoumois moth, entry", "readIn": {"1898": [57]}, "rect": [2174, 386, 2571, 657], "subject": "Insects", "label": "Angoumois Moth."}
 {"image": "angwantibo.png", "owner": "Angwantibo, noun, entry", "readIn": {"1898": [58]}, "rect": [781, 426, 1103, 812], "subject": "Mammals", "label": "Angwantibo."}
 {"image": "anisopoda.png", "owner": "Anisopoda, plural noun, entry", "readIn": {"1898": [59]}, "rect": [287, 1594, 893, 1745], "subject": "Spiders and Crabs", "label": "One of the Anisopoda (<i>Leptochelia algicola</i>) of New England, twelve diameters."}
 {"image": "anlace-of-time-of-edward-iv.png", "owner": "Anlace, noun, entry", "readIn": {"1898": [59]}, "rect": [329, 2879, 904, 3013], "subject": "Arms and Fortification"}
 {"image": "annelida.png", "owner": "Annelida, plural noun, entry", "readIn": {"1907": [59]}, "rect": [1260, 1369, 1477, 1920], "subject": "Sea Creatures", "label": "One of the Annelida."}
 {"image": "anomia.png", "owner": "Anomia, noun, entry", "readIn": {"1898": [60]}, "rect": [2289, 1753, 2739, 1951], "subject": "Shells and Mollusks", "label": "Anomia (<i>A. glabra</i>), Atlantic coast."}
-{"image": "anomura.png", "owner": "Anomoura, plural noun, entry", "readIn": {"1898": [60]}, "rect": [2329, 2164, 2757, 2800], "subject": "Spiders and Crabs", "label": "One of the Anomura (<i>Hippa talpoidea</i>), Atlantic coast. About"}
+{"image": "anomura.png", "owner": "Anomoura, plural noun, entry", "readIn": {"1898": [60]}, "rect": [2329, 2164, 2757, 2800], "subject": "Spiders and Crabs", "label": "One of the Anomura (<i>Hippa talpoidea</i>), Atlantic coast."}
 {"image": "anopla.png", "owner": "Anopla, plural noun, entry", "readIn": {"1898": [61]}, "rect": [741, 623, 871, 1213], "subject": "Sea Creatures", "label": "One of the Anopla (<i>Cerebratulus luridus</i>), ventral side."}
 {"image": "anseres.png", "owner": "Anseres, plural noun, entry", "readIn": {"1898": [61]}, "rect": [470, 3146, 892, 3472], "subject": "Birds", "label": "<i>Anser erythropus</i>."}
 {"image": "ant-bear.png", "owner": "Ant-bear, noun, entry", "readIn": {"1898": [62]}, "rect": [565, 1801, 1092, 2108], "scale": [{"value": "1/25", "rect": [438, 97, 481, 140]}], "subject": "Mammals"}
@@ -220,7 +220,7 @@
 {"image": "ascococcus.png", "owner": "Ascococcus, noun, entry", "readIn": {"1898": [88]}, "rect": [720, 1760, 1118, 2191], "subject": "Plants"}
 {"image": "aspergill.png", "owner": "Aspergillum, noun, sense 1", "readIn": {"1898": [89]}, "rect": [1368, 1998, 1743, 2156], "subject": "Religion and Myth"}
 {"image": "asses-bridge.png", "owner": "Ass, noun, compound Asses’ Bridge", "readIn": {"1898": [90]}, "rect": [896, 2503, 1082, 2803], "subject": "Geometry"}
-{"image": "astarte.png", "owner": "Astarte, noun, entry", "readIn": {"1898": [93]}, "rect": [2289, 346, 2555, 574], "subject": "Shells and Mollusks", "label": "Astarte (<i>A. undata</i>) of New England coast. About"}
+{"image": "astarte.png", "owner": "Astarte, noun, entry", "readIn": {"1898": [93]}, "rect": [2289, 346, 2555, 574], "subject": "Shells and Mollusks", "label": "Astarte (<i>A. undata</i>) of New England coast."}
 {"image": "asterioidea.png", "owner": "Asteridea, plural noun, entry", "readIn": {"1898": [93]}, "rect": [1911, 1738, 2564, 2389], "scale": [{"value": "1/2", "rect": [603, 488, 621, 533]}], "subject": "Sea Creatures", "label": "One of the Asterioidea (<i>Echinaster sentus</i>) of Florida, ventral or actinal side."}
 {"image": "asterophyllite.png", "owner": "Asterophyllite, noun, entry", "readIn": {"1898": [94]}, "rect": [807, 379, 1118, 754], "scale": [{"value": "1/4", "rect": [20, 326, 41, 369]}], "subject": "Fossils"}
 {"image": "astrophyton.png", "owner": "Astrophyton, noun, entry", "readIn": {"1898": [95]}, "rect": [343, 1143, 893, 1658], "subject": "Sea Creatures"}
@@ -488,7 +488,7 @@
 {"image": "bulldog.png", "owner": "Bulldog, noun, sense 1", "readIn": {"1898": [190]}, "rect": [2224, 1038, 2776, 1559], "subject": "Mammals"}
 {"image": "bullfinch.png", "owner": "Bullfinch, noun, entry", "readIn": {"1898": [190]}, "rect": [2543, 3080, 2781, 3327], "scale": [{"value": "1/7", "rect": [121, 177, 153, 215]}], "subject": "Birds"}
 {"image": "bullhead.png", "owner": "Bullhead, noun, sense 1 (b)", "readIn": {"1907": [191]}, "rect": [300, 255, 753, 475], "scale": [{"value": "1/5", "rect": [112, 179, 123, 202]}], "subject": "Fishes"}
-{"image": "bumblebee.png", "owner": "Bumblebee, noun, entry", "readIn": {"1907": [191]}, "rect": [1024, 2203, 1444, 2520], "subject": "Insects", "label": "Bumblebee of Europe, about"}
+{"image": "bumblebee.png", "owner": "Bumblebee, noun, entry", "readIn": {"1907": [191]}, "rect": [1024, 2203, 1444, 2520], "subject": "Insects", "label": "Bumblebee of Europe."}
 {"image": "bunch-grass-ereocoma-cuspidata.png", "owner": "Grass, noun, list Bunch grass", "entry": "grass", "readIn": {"1898": [1940]}, "rect": [2136, 313, 2471, 1067], "subject": "Plants", "label": "Bunch Grass (<i>Ereocoma cuspidata</i>).", "description": "A thick tuft of narrow leaves beside a wide, airy head with a seed at the tip of each forked branch. An enlarged seed husk stands beside it."}
 {"image": "bunch-grass-stipa-viridula.png", "owner": "Grass, noun, list Bunch grass", "entry": "grass", "readIn": {"1898": [1940]}, "rect": [1787, 306, 2092, 1068], "subject": "Plants", "label": "Bunch Grass (<i>Stipa viridula</i>).", "description": "A grass with long folded leaves and a narrow head covered in long fine bristles."}
 {"image": "buprestidan.png", "owner": "Buprestidan, noun, entry", "readIn": {"1898": [192]}, "rect": [2356, 470, 2777, 869], "subject": "Insects", "label": "One of the Buprestidans (<i>Buprestis Virginica</i>)."}
@@ -918,14 +918,14 @@
 {"image": "cryophorus.png", "owner": "Cryophorus, noun, entry", "readIn": {"1898": [352]}, "rect": [1612, 2010, 1971, 2157], "subject": "Scientific Instruments"}
 {"image": "crystallites.png", "owner": "Crystallite, noun, entry", "readIn": {"1898": [352]}, "rect": [2259, 3388, 2807, 3590], "subject": "Crystals and Geology", "label": "Crystallites."}
 {"image": "ctenoid-scale.png", "owner": "Ctenoid, adjective, entry (a)", "readIn": {"1898": [353]}, "rect": [783, 2860, 922, 3059], "subject": "Fishes"}
-{"image": "ctenophora.png", "owner": "Ctenophora, plural noun, entry", "readIn": {"1898": [353]}, "rect": [633, 3231, 922, 3576], "subject": "Sea Creatures", "label": "One of the Ctenophora (<i>Pleurobrachia rhododactyla</i>). Slightly"}
+{"image": "ctenophora.png", "owner": "Ctenophora, plural noun, entry", "readIn": {"1898": [353]}, "rect": [633, 3231, 922, 3576], "subject": "Sea Creatures", "label": "One of the Ctenophora (<i>Pleurobrachia rhododactyla</i>)."}
 {"image": "ctenostomata.png", "owner": "Ctenostomata, plural noun, entry", "readIn": {"1898": [353]}, "rect": [1485, 341, 1762, 761], "subject": "Sea Creatures", "label": "One of the Ctenostomata (<i>Alcyonidium</i>)."}
 {"image": "cube-seen-in-isometrical-perspective.png", "owner": "Perspective, noun, compound Isometrical perspective", "readIn": {"1898": [1071]}, "rect": [595, 299, 890, 587], "subject": "Geometry"}
 {"image": "cube.png", "owner": "Cube, noun, sense 1", "readIn": {"1898": [353]}, "rect": [1559, 1548, 1757, 1734], "subject": "Geometry"}
 {"image": "cubical-parabola.png", "owner": "Cubical, adjective, compound Cubical parabola", "readIn": {"1898": [353]}, "rect": [1493, 2620, 1767, 2797], "subject": "Geometry"}
 {"image": "cuckoo-spit.png", "owner": "Cuckoo, noun, compound Cuckoo spit (b)", "readIn": {"1898": [353]}, "rect": [2143, 3241, 2590, 3523], "subject": "Insects", "label": "Cuckoo Spit (<i>Ptyelus lineatus</i>)."}
 {"image": "cucullate-leaf.png", "owner": "Cucullated, adjective, sense 2", "readIn": {"1898": [354]}, "rect": [908, 795, 1100, 1012], "subject": "Leaves, Flowers and Fruits"}
-{"image": "cucumber-beetle.png", "owner": "Cucumber, noun, compound Cucumber beetle. (b)", "readIn": {"1898": [354]}, "rect": [913, 1492, 1096, 1693], "subject": "Insects", "label": "Cucumber Beetle. About twice"}
+{"image": "cucumber-beetle.png", "owner": "Cucumber, noun, compound Cucumber beetle. (b)", "readIn": {"1898": [354]}, "rect": [913, 1492, 1096, 1693], "subject": "Insects", "label": "Cucumber Beetle."}
 {"image": "cuirass.png", "owner": "Cuirass, noun, sense 1 (a)", "readIn": {"1898": [354]}, "rect": [1716, 3310, 1953, 3634], "subject": "Arms and Fortification"}
 {"image": "cumacea.png", "owner": "Cumacea, plural noun, entry", "readIn": {"1898": [355]}, "rect": [1178, 3328, 1744, 3479], "scale": [{"value": "×4", "rect": [331, 46, 366, 65]}], "subject": "Spiders and Crabs"}
 {"image": "cuneate-leaf.png", "owner": "Cuneated, adjective, entry", "readIn": {"1898": [356]}, "rect": [904, 1442, 1101, 1748], "subject": "Leaves, Flowers and Fruits"}
@@ -999,7 +999,7 @@
 {"image": "dentalium.png", "owner": "Dentalium, noun, entry", "readIn": {"1898": [391]}, "rect": [491, 2786, 925, 2931], "subject": "Shells and Mollusks", "label": "Dentalium (<i>Dentalium dentale</i>)."}
 {"image": "dentate-leaf.png", "owner": "Dentated, adjective, sense 1", "readIn": {"1898": [391]}, "rect": [725, 3104, 925, 3389], "subject": "Leaves, Flowers and Fruits"}
 {"image": "depressed-corm-of-cyclamen.png", "owner": "Corm, noun, sense 1", "readIn": {"1898": [323]}, "rect": [2298, 3317, 2547, 3551], "subject": "Leaves, Flowers and Fruits"}
-{"image": "dermestes.png", "owner": "Dermestes, noun, entry", "readIn": {"1898": [396]}, "rect": [893, 2172, 1126, 2545], "subject": "Insects", "label": "Dermestes (<i>D. lardarius</i>); adult beetle and larva, slightly"}
+{"image": "dermestes.png", "owner": "Dermestes, noun, entry", "readIn": {"1898": [396]}, "rect": [893, 2172, 1126, 2545], "subject": "Insects", "label": "Dermestes (<i>D. lardarius</i>); adult beetle and larva."}
 {"image": "dermis.png", "owner": "Dermis, noun, entry", "entry": "dermis", "readIn": {"1898": [1929]}, "rect": [1450, 2793, 1933, 3270], "subject": "Anatomy", "label": "Dermis.", "caption": "Dermis. Vertical Section of the Skin, showing Dermis. <i>c</i> Epidermis; <i>d</i> Connective Tissue Fibers of Dermis cut longitudinally; <i>e</i> Bundles of similar Fibers cut transversely; <i>h h</i> Shafts of Hairs; <i>i</i> Base of Hair Sac, <i>j</i> Papilla arising from Base of Sac; <i>k</i> Sheath of Hair Sac; <i>l</i> Sebaceous Gland; <i>m m</i> Muscles of Hair Sacs; <i>s</i> Sweat Gland; <i>t</i> Duct of Sweat Gland; <i>t′ t′</i> Openings of Ducts; <i>u u</i> Fat imbedded in lower layer of Dermis.", "description": "A block of skin cut straight down, with two slanting hairs rooted among wavy fibers, coiled glands, and clusters of fat cells at the bottom. Letters mark the parts."}
 {"image": "dermobranchiata.png", "owner": "Dermobranchiata, plural noun, entry", "readIn": {"1898": [396]}, "rect": [715, 2947, 1149, 3081], "subject": "Shells and Mollusks"}
 {"image": "derrick-crane.png", "owner": "Derrick, noun 1, compound Derrick crane", "readIn": {"1898": [396]}, "rect": [1790, 3318, 1982, 3632], "subject": "Machines"}
@@ -1261,7 +1261,7 @@
 {"image": "extrados.png", "owner": "Extrados, entry", "readIn": {"1898": [532]}, "rect": [2610, 340, 2808, 600], "subject": "Architecture", "label": "Arch, showing <i>a</i> Intrados or Soffit."}
 {"image": "eye-splice-and-short-splice.png", "owner": "Splice, noun, entry", "readIn": {"1898": [1389]}, "rect": [2282, 1708, 2564, 2001], "subject": "Ships", "label": "Eye Splice."}
 {"image": "eyeball.png", "owner": "Eye, noun 2, sense 1", "readIn": {"1898": [534]}, "rect": [568, 1542, 1098, 2100], "subject": "Anatomy", "label": "Horizontal section of Right Human Eyeball, seen from above."}
-{"image": "face-mite.png", "owner": "Face, noun, compound Face mite", "readIn": {"1898": [535]}, "rect": [2479, 1300, 2619, 1806], "subject": "Spiders and Crabs", "label": "Face Mite, very"}
+{"image": "face-mite.png", "owner": "Face, noun, compound Face mite", "readIn": {"1898": [535]}, "rect": [2479, 1300, 2619, 1806], "subject": "Spiders and Crabs", "label": "Face Mite."}
 {"image": "facial-angles.png", "owner": "Facial, adjective, compound Facial angle", "readIn": {"1898": [536]}, "rect": [734, 1458, 1082, 2089], "subject": "Anatomy"}
 {"image": "falcate.png", "owner": "Falcated, adjective, entry", "readIn": {"1898": [539]}, "rect": [576, 403, 873, 581], "subject": "Leaves, Flowers and Fruits", "label": "Falcate."}
 {"image": "falcon-on-fist-of-falconer.png", "owner": "Falcon, noun, sense 1 (b)", "readIn": {"1898": [539]}, "rect": [644, 1305, 885, 1949], "scale": [{"value": "1/8", "rect": [63, 534, 96, 585]}], "subject": "Birds", "label": "Falcon on fist of falconer."}
@@ -1387,7 +1387,7 @@
 {"image": "gabion.png", "owner": "Gabion, noun, sense 1", "readIn": {"1898": [606]}, "rect": [1769, 2636, 1943, 2889], "subject": "Arms and Fortification", "label": "Gabion."}
 {"image": "gable-roof.png", "owner": "Gable, noun 2, compound Gable roof", "readIn": {"1898": [606]}, "rect": [2567, 2120, 2787, 2340], "subject": "Architecture"}
 {"image": "gable.png", "owner": "Gable, noun 2, entry (a)", "readIn": {"1898": [606]}, "rect": [1546, 3208, 1944, 3685], "subject": "Architecture"}
-{"image": "gadfly-of-ox.png", "owner": "Gadfly, noun, entry", "readIn": {"1898": [607]}, "rect": [307, 391, 856, 736], "subject": "Insects", "label": "Gadfly of Ox (<i>Hypoderma bovis</i>). Adult Fly and Larva slightly"}
+{"image": "gadfly-of-ox.png", "owner": "Gadfly, noun, entry", "readIn": {"1898": [607]}, "rect": [307, 391, 856, 736], "subject": "Insects", "label": "Gadfly of Ox (<i>Hypoderma bovis</i>). Adult Fly and Larva."}
 {"image": "gadwall.png", "owner": "Gadwall, noun, entry", "readIn": {"1898": [607]}, "rect": [358, 2315, 873, 2636], "scale": [{"value": "1/16", "rect": [452, 78, 477, 108]}], "subject": "Birds"}
 {"image": "gaiter.png", "owner": "Gaiter, noun, sense 1", "readIn": {"1898": [607]}, "rect": [2192, 3366, 2554, 3672], "subject": "Dress and Ornament", "label": "Gaiter."}
 {"image": "galago.png", "owner": "Galago, entry", "readIn": {"1898": [608]}, "rect": [815, 2060, 1117, 2574], "scale": [{"value": "1/8", "rect": [211, 398, 255, 446]}], "subject": "Mammals"}
@@ -1758,7 +1758,7 @@
 {"image": "indusium.png", "owner": "Indusium, noun, entry (b)", "readIn": {"1898": [755]}, "rect": [2227, 3155, 2528, 3512], "subject": "Leaves, Flowers and Fruits"}
 {"image": "inferobranchiata.png", "owner": "Inferobranchiata, plural noun, entry", "readIn": {"1898": [759]}, "rect": [332, 3228, 890, 3383], "scale": [{"value": "4/5", "rect": [16, 19, 58, 76]}], "subject": "Shells and Mollusks"}
 {"image": "infusoria.png", "owner": "Infusoria, plural noun, entry", "readIn": {"1898": [762]}, "rect": [1394, 351, 1961, 766], "scale": [{"value": "×250", "rect": [37, 23, 99, 45]}], "subject": "Sea Creatures", "label": "Infusoria."}
-{"image": "infusorial-earth.png", "owner": "Infusorial, adjective, compound Infusorial earth", "readIn": {"1898": [762]}, "rect": [1506, 1283, 1924, 1612], "subject": "Crystals and Geology", "label": "Infusorial Earth. Very"}
+{"image": "infusorial-earth.png", "owner": "Infusorial, adjective, compound Infusorial earth", "readIn": {"1898": [762]}, "rect": [1506, 1283, 1924, 1612], "subject": "Crystals and Geology", "label": "Infusorial Earth."}
 {"image": "insect.png", "owner": "Insect, noun, sense 1", "readIn": {"1898": [768]}, "rect": [1527, 2826, 1933, 3406], "subject": "Insects", "label": "An insect; one of the Orthoptera."}
 {"image": "insectivora-skull.png", "owner": "Insectivora, plural noun, sense 1", "readIn": {"1898": [768]}, "rect": [2302, 2146, 2761, 2294], "subject": "Mammals", "label": "Skull of one of the Insectivora (a star-nosed Mole)."}
 {"image": "insectivore.png", "owner": "Insectivore, noun, entry", "readIn": {"1898": [768]}, "rect": [2403, 2604, 2763, 2707], "subject": "Mammals", "label": "Insectivore; a Shrew (<i>Sorex Thomsoni</i>)."}
@@ -1859,9 +1859,9 @@
 {"image": "labyrinthodonta.png", "owner": "Labyrinthodonta, proper plural noun, entry", "readIn": {"1898": [822]}, "rect": [1550, 616, 1952, 917], "scale": [{"value": "×8", "rect": [141, 224, 180, 254]}], "subject": "Fossils"}
 {"image": "lacewing.png", "owner": "Lacewing, noun, entry", "readIn": {"1898": [822]}, "rect": [1977, 2052, 2624, 2356], "subject": "Insects", "label": "Lacewing (<i>Chrysopa oculata</i>)."}
 {"image": "lacteals-and-adjacent-parts.png", "owner": "Lacteal, noun, entry", "readIn": {"1898": [823]}, "rect": [1371, 2445, 1764, 2906], "subject": "Anatomy", "label": "Lacteals and Adjacent Parts."}
-{"image": "ladder-beetle.png", "owner": "Ladder, noun, compound Ladder beetle", "readIn": {"1898": [824]}, "rect": [890, 1939, 1078, 2141], "subject": "Insects", "label": "Ladder Beetle, slightly"}
+{"image": "ladder-beetle.png", "owner": "Ladder, noun, compound Ladder beetle", "readIn": {"1898": [824]}, "rect": [890, 1939, 1078, 2141], "subject": "Insects", "label": "Ladder Beetle."}
 {"image": "lady-fern.png", "owner": "Fern, noun, entry", "readIn": {"1898": [553]}, "rect": [667, 2705, 877, 3122], "scale": [{"value": "1/20", "rect": [173, 314, 203, 344]}], "subject": "Plants"}
-{"image": "ladybird.png", "owner": "Ladybird, noun, entry", "readIn": {"1898": [824]}, "rect": [1741, 2388, 1903, 2575], "subject": "Insects", "label": "Ladybird or Ladybug (<i>Hippodamia maculata</i>). Slightly"}
+{"image": "ladybird.png", "owner": "Ladybird, noun, entry", "readIn": {"1898": [824]}, "rect": [1741, 2388, 1903, 2575], "subject": "Insects", "label": "Ladybird or Ladybug (<i>Hippodamia maculata</i>)."}
 {"image": "ladys-slipper.png", "owner": "Lady's slipper, noun, entry", "readIn": {"1898": [824]}, "rect": [2385, 1513, 2751, 2147], "scale": [{"value": "1/4", "rect": [212, 562, 237, 609]}], "subject": "Plants"}
 {"image": "laemodipoda.png", "owner": "Laemodipoda, plural noun, entry", "readIn": {"1898": [824]}, "rect": [2235, 2604, 2745, 2746], "subject": "Spiders and Crabs"}
 {"image": "lag-screw.png", "owner": "Lag, noun 2, compound Lag screw", "readIn": {"1898": [825]}, "rect": [765, 582, 884, 953], "subject": "Tools"}
@@ -1942,7 +1942,7 @@
 {"image": "levers.png", "owner": "Lever, noun, sense 1", "readIn": {"1898": [846]}, "rect": [1462, 3247, 1947, 3660], "subject": "Machines"}
 {"image": "lewis.png", "owner": "Lewisson, noun, sense 1", "readIn": {"1898": [847]}, "rect": [1411, 1355, 1686, 1695], "subject": "Tools", "label": "Lewis, or Lewisson."}
 {"image": "liberty-bell.png", "owner": "Bell, noun, compound The Liberty Bell", "readIn": {"1898": [134]}, "rect": [2503, 326, 2811, 735], "subject": "Musical Instruments"}
-{"image": "lichens.png", "owner": "Lichen, noun, sense 1", "readIn": {"1898": [849]}, "rect": [558, 2186, 883, 3048], "subject": "Plants", "label": "Lichens. 1 <i>Usnea barbata</i>; 2 3 <i>Cladonia pyxidata</i>; 4 <i>Parmelia pallescens</i>. All"}
+{"image": "lichens.png", "owner": "Lichen, noun, sense 1", "readIn": {"1898": [849]}, "rect": [558, 2186, 883, 3048], "subject": "Plants", "label": "Lichens. 1 <i>Usnea barbata</i>; 2 3 <i>Cladonia pyxidata</i>; 4 <i>Parmelia pallescens</i>."}
 {"image": "lighthouse.png", "owner": "Lighthouse, noun, entry", "readIn": {"1898": [852]}, "rect": [1517, 835, 1982, 1337], "subject": "Architecture"}
 {"image": "ligule.png", "owner": "Ligule, noun, sense 1 (b)", "readIn": {"1898": [853]}, "rect": [657, 1015, 877, 1220], "subject": "Leaves, Flowers and Fruits", "label": "Ligule."}
 {"image": "lily-iron.png", "owner": "Lily, noun 1, compound Lily iron", "readIn": {"1898": [853]}, "rect": [1813, 2775, 2509, 2844], "subject": "Arms and Fortification"}
@@ -2445,7 +2445,7 @@
 {"image": "perlitic-structure.png", "owner": "Perlitic, adjective, entry", "readIn": {"1898": [1068]}, "rect": [1685, 2369, 1949, 2680], "subject": "Crystals and Geology"}
 {"image": "permanent-teeth.png", "owner": "Tooth, noun, sense 1", "readIn": {"1898": [1517]}, "rect": [1965, 2666, 2530, 3050], "subject": "Anatomy", "label": "Permanent Teeth of the Right Side of the Upper and Under Jaw of Man."}
 {"image": "perpendicular-line.png", "owner": "Perpendicular, adjective, sense 2", "readIn": {"1898": [1069]}, "rect": [687, 3337, 885, 3517], "subject": "Geometry", "label": "Perpendicular Line."}
-{"image": "persian-trident-bat.png", "owner": "Trident, noun, compound Trident bat", "readIn": {"1898": [1538]}, "rect": [293, 2386, 627, 2707], "subject": "Mammals", "label": "Head of Persian Trident Bat (<i>Triænops Persicus</i>). About"}
+{"image": "persian-trident-bat.png", "owner": "Trident, noun, compound Trident bat", "readIn": {"1898": [1538]}, "rect": [293, 2386, 627, 2707], "subject": "Mammals", "label": "Head of Persian Trident Bat (<i>Triænops Persicus</i>)."}
 {"image": "petals-of-locust-blossom.png", "owner": "Petal, noun, sense 1", "readIn": {"1898": [1072]}, "rect": [2570, 1034, 2809, 1306], "subject": "Leaves, Flowers and Fruits"}
 {"image": "petiole.png", "owner": "Petiole, noun, sense 1", "readIn": {"1898": [1073]}, "rect": [639, 1202, 865, 1519], "subject": "Leaves, Flowers and Fruits", "label": "Petiole. Ivy Leaf, showing."}
 {"image": "pewee.png", "owner": "Pewee, noun, sense 1", "readIn": {"1898": [1074]}, "rect": [708, 2515, 1134, 3075], "subject": "Birds", "label": "Pewee (<i>Sayornis phœbe</i>)."}
@@ -2853,7 +2853,7 @@
 {"image": "sage-sparrow.png", "owner": "Sage, noun 1, compound Sage sparrow", "readIn": {"1898": [1267]}, "rect": [2170, 1166, 2543, 1464], "scale": [{"value": "1/4", "rect": [247, 205, 278, 246]}], "subject": "Birds"}
 {"image": "sagitta.png", "owner": "Sagitta, noun, sense 5", "readIn": {"1898": [1267]}, "rect": [1767, 3383, 2517, 3484], "scale": [{"value": "×2", "rect": [529, 17, 566, 36]}], "subject": "Sea Creatures", "label": "Sagitta (<i>S. elegans</i>)."}
 {"image": "sagittate-leaf.png", "owner": "Sagittate, adjective, entry", "readIn": {"1898": [1268]}, "rect": [765, 938, 1143, 1042], "subject": "Leaves, Flowers and Fruits"}
-{"image": "sago-palm.png", "owner": "Sago, noun, compound Sago palm (a)", "readIn": {"1898": [1268]}, "rect": [706, 1566, 1147, 2177], "subject": "Plants", "label": "Sago Palm (<i>Metroxylon Rumphii</i>). Very"}
+{"image": "sago-palm.png", "owner": "Sago, noun, compound Sago palm (a)", "readIn": {"1898": [1268]}, "rect": [706, 1566, 1147, 2177], "subject": "Plants", "label": "Sago Palm (<i>Metroxylon Rumphii</i>)."}
 {"image": "sailfish.png", "owner": "Sailfish, noun, entry (a)", "readIn": {"1898": [1268]}, "rect": [1347, 3381, 1982, 3610], "scale": [{"value": "1/80", "rect": [474, 173, 509, 212]}], "subject": "Fishes", "label": "Sailfish (<i>Histiophorus Americanus</i>)."}
 {"image": "sailing-frigate.png", "owner": "Frigate, noun, sense 1", "readIn": {"1898": [597]}, "rect": [347, 549, 892, 995], "subject": "Ships"}
 {"image": "sailmakers-marline-spike.png", "owner": "Marline, noun, compound Marline spike", "readIn": {"1898": [896]}, "rect": [1499, 3392, 1970, 3506], "subject": "Ships", "label": "Sailmakers’ Marline Spike, with handle."}
@@ -3100,7 +3100,7 @@
 {"image": "smooth-houndfish.png", "owner": "Houndfish, noun, entry", "readIn": {"1898": [709]}, "rect": [101, 2757, 859, 2977], "scale": [{"value": "1/20", "rect": [237, 162, 274, 206]}], "subject": "Fishes"}
 {"image": "snail.png", "owner": "Snail, noun, sense 1 (a)", "readIn": {"1898": [1360]}, "rect": [2423, 2641, 2767, 2785], "scale": [{"value": "2/3", "rect": [201, 54, 234, 100]}], "subject": "Shells and Mollusks"}
 {"image": "snakefish.png", "owner": "Snakefish, noun, entry (b)", "readIn": {"1898": [1361]}, "rect": [392, 2276, 891, 2513], "scale": [{"value": "1/3", "rect": [397, 146, 435, 194]}], "subject": "Fishes"}
-{"image": "snap-beetle.png", "owner": "Snap, noun 3, compound Snap beetle", "readIn": {"1898": [1361]}, "rect": [1515, 2574, 1711, 2901], "subject": "Insects", "label": "Snap Beetle (<i>Adelocera obtecta</i>). Slightly"}
+{"image": "snap-beetle.png", "owner": "Snap, noun 3, compound Snap beetle", "readIn": {"1898": [1361]}, "rect": [1515, 2574, 1711, 2901], "subject": "Insects", "label": "Snap Beetle (<i>Adelocera obtecta</i>)."}
 {"image": "snapping-turtle.png", "owner": "Snapping, compound Snapping turtle (a)", "readIn": {"1898": [1361]}, "rect": [1962, 676, 2569, 919], "scale": [{"value": "1/25", "rect": [564, 145, 583, 174]}], "subject": "Reptiles and Amphibians"}
 {"image": "snatch-block.png", "owner": "Snatch, noun, compound Snatch block", "readIn": {"1898": [1362]}, "rect": [917, 602, 1099, 812], "subject": "Ships"}
 {"image": "snipefish.png", "owner": "Snipefish, noun, entry (b)", "readIn": {"1898": [1362]}, "rect": [1992, 1753, 2727, 1957], "scale": [{"value": "1/4", "rect": [690, 136, 721, 180]}], "subject": "Fishes"}
@@ -3226,7 +3226,7 @@
 {"image": "standard-of-a-flower.png", "owner": "Standard, noun, sense 6", "readIn": {"1898": [1402]}, "rect": [2505, 2651, 2746, 2929], "subject": "Leaves, Flowers and Fruits", "label": "Standard."}
 {"image": "standing-cup.png", "owner": "Standing, adjective, compound Standing cup", "readIn": {"1898": [1403]}, "rect": [690, 1188, 882, 1644], "subject": "Household"}
 {"image": "stanhope.png", "owner": "Stanhope, noun, entry", "readIn": {"1898": [1403]}, "rect": [515, 3132, 879, 3307], "subject": "Vehicles"}
-{"image": "star-coral.png", "owner": "Star, noun, compound Star coral", "readIn": {"1898": [1404]}, "rect": [676, 616, 1073, 954], "subject": "Sea Creatures", "label": "Star Coral (<i>Orbicella annularis</i>). Three calicles"}
+{"image": "star-coral.png", "owner": "Star, noun, compound Star coral", "readIn": {"1898": [1404]}, "rect": [676, 616, 1073, 954], "subject": "Sea Creatures", "label": "Star Coral (<i>Orbicella annularis</i>)."}
 {"image": "star-forts.png", "owner": "Star, noun, compound Star fort", "readIn": {"1898": [1404]}, "rect": [737, 1049, 1068, 1234], "subject": "Arms and Fortification"}
 {"image": "star-polygons.png", "owner": "Star, noun, compound Star polygon", "readIn": {"1898": [1404]}, "rect": [574, 1564, 1054, 1801], "subject": "Geometry"}
 {"image": "starfish-stapelia.png", "owner": "Stapelia, noun, entry", "readIn": {"1898": [1403]}, "rect": [1246, 2783, 1705, 3454], "subject": "Plants"}
