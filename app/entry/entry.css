@@ -176,6 +176,9 @@ h2.headword {
 .label,
 .etymology,
 .ety,
+.fld,
+.mark,
+.pr,
 .forms,
 .note,
 .usage,
@@ -186,6 +189,9 @@ blockquote.q {
 .label,
 .etymology,
 .ety,
+.fld,
+.mark,
+.pr,
 .forms,
 .note,
 .synonyms,
@@ -264,7 +270,8 @@ blockquote.q {
   font-style: italic;
 }
 
-:is(.etymology, .forms, .note, .synonyms, .usage, blockquote.q) :is(.author, .ety) {
+:is(.label, .etymology, .forms, .note, .synonyms, .usage, blockquote.q)
+  :is(.author, .ety, .fld, .mark, .pr) {
   font-size: 1em;
 }
 
