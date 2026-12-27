@@ -11,6 +11,6 @@ If you know of a readable scan of either of these, please open an issue.
 
 ## Later
 
-- **The back matter.** Each part becomes a section of the scrolling book with a line on its contents page, before A or after Z as in print. The shorter lists of the appendix come first (91 pages), then the gazetteer and the biographical dictionary (156 pages).
+- **The back matter.** Each part becomes a section of the scrolling book with a line on its contents page, before A or after Z as in print. The shorter lists of the appendix come first (91 pages), with the list of heraldic roundels and the essay on the English alphabet from the picture pages, then the gazetteer and the biographical dictionary (156 pages).
 - **Credits for the engravers.** The preface of 1864, which the book reprints, credits the wood engravings to John Andrew of Boston, and the toboggan slide under _Toboggan_ is signed by W. Hopson. We will credit both in the README, look for more signatures along the edges of the pictures, and credit a single picture wherever we find one.
 - **Search by meaning.** The search looks only at headwords for now. We would like a reader to find a word by describing it, such as "fear of heights". [PR #6](https://github.com/Aias/noah/pull/6) has an early version that runs a small model on the server.
