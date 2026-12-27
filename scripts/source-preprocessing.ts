@@ -60,6 +60,22 @@ function linkSections($: cheerio.CheerioAPI): void {
   }
 }
 
+/** Links the numbers after a radical sign in the etymologies to the list of roots. */
+function linkRoots($: cheerio.CheerioAPI): void {
+  const nodes = textNodes($.root().toArray());
+  for (const [index, node] of nodes.entries()) {
+    // A definition can name a square root, as in "√2 is a surd".
+    const isRoot = $(node).closest('.ety, .note').length > 0 || node.data.includes('[√');
+    if (!isRoot || !/√\s*\d/.test(node.data)) continue;
+    const linked = escapeHtml(node.data).replace(/√\s*\d+(?:(?:, | &amp; )\d+)*/g, (list) =>
+      list.replace(/(?:√\s*)?(\d+)/g, '<a href="#/roots/$1">$&</a>')
+    );
+    // The second of two roots with one number has a letter in italics after it, as in "√47 b".
+    const isSecond = /^b\b/.test(nodes[index + 1]?.data ?? '');
+    $(node).replaceWith(isSecond ? linked.replace(/(?=">[^<]*<\/a>\s*$)/, 'b') : linked);
+  }
+}
+
 export function loadPreprocessedDocument(
   html: string,
   resolve?: EntryResolver
@@ -284,6 +300,7 @@ export function loadPreprocessedDocument(
     node.data = node.data.replace(/(?<=\p{L})\{\d+\}/gu, '');
   }
   linkSections($);
+  linkRoots($);
   $('.pr[data-full]').each((_, node) => {
     const full = loadPreprocessedDocument($(node).attr('data-full') ?? '').html();
     $(node)

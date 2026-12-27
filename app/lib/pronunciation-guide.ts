@@ -1,44 +1,28 @@
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { pictureMasks, tieDots } from '../(dictionary)/format';
+import { pictureMasks, tieDots, tieSuffixes } from '../(dictionary)/format';
+import { readBlocks, type Block } from './printed-blocks';
 
 export const GUIDE_FILE = join(process.cwd(), 'src', 'pronunciation-guide.jsonl');
 
 /** A section, heading or drawing of the printed guide, or the rows of a word in the table of § 277. */
-export interface GuidePart {
-  id?: string;
+export interface GuidePart extends Block {
   /** The entries that the rows are for. */
   slugs?: ReadonlyArray<string>;
-  html: string;
 }
 
-function isGuidePart(value: unknown): value is GuidePart {
-  return (
-    value !== null &&
-    typeof value === 'object' &&
-    'html' in value &&
-    typeof value.html === 'string' &&
-    (!('id' in value) || typeof value.id === 'string') &&
-    (!('slugs' in value) || Array.isArray(value.slugs))
-  );
+function isGuidePart(block: Block): block is GuidePart {
+  return !('slugs' in block) || Array.isArray(block.slugs);
 }
 
 export function readGuide(): GuidePart[] {
-  return readFileSync(GUIDE_FILE, 'utf8')
-    .trimEnd()
-    .split('\n')
-    .map((line) => {
-      const part: unknown = JSON.parse(line);
-      if (!isGuidePart(part)) throw new Error(`Invalid line in the guide: ${line.slice(0, 80)}`);
-      const html = tieDots(part.html)
-        .replace(
-          /<img src="([^"]+)"/,
-          (image, file) => `${image} class="engraving" style="${pictureMasks(file)}"`
-        )
-        // A word joiner stops a line from ending after the hyphen of a suffix.
-        .replace(/(?<=[\s(>])-(?=\p{L})/gu, '-\u2060');
-      return { ...part, html };
-    });
+  return readBlocks(GUIDE_FILE).map((part) => {
+    if (!isGuidePart(part)) throw new Error(`Invalid words in the guide: ${part.id}`);
+    const html = tieSuffixes(tieDots(part.html)).replace(
+      /<img src="([^"]+)"/,
+      (image, file) => `${image} class="engraving" style="${pictureMasks(file)}"`
+    );
+    return { ...part, html };
+  });
 }
 
 const AUTHORITIES = [

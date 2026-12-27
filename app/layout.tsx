@@ -1,10 +1,9 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import Script from 'next/script';
 import type { ReactNode } from 'react';
+import { FrontMatterPopover } from './front-matter-popover';
 import { SITE } from './lib/site';
-import { GuidePopover } from './pronunciation/popover';
 
 const webster = localFont({
   src: [
@@ -37,17 +36,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             __html: `try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}`,
           }}
         />
-        {process.env.NODE_ENV === 'development' && (
-          <Script
-            src="//unpkg.com/react-grab/dist/index.global.js"
-            crossOrigin="anonymous"
-            strategy="beforeInteractive"
-          />
-        )}
       </head>
       <body className="bg-background font-serif text-foreground antialiased">
         {children}
-        <GuidePopover />
+        <FrontMatterPopover />
       </body>
     </html>
   );

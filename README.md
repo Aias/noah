@@ -94,7 +94,7 @@ The [roadmap](ROADMAP.md) lists what we plan to do next.
 - **Pronunciations:** the printed pronunciations have been added and checked, apart from the open questions.
 - **Pictures:** the engravings and diagrams of the main vocabulary are in their entries, about 3,600 of them.
 - **1913 Supplement:** present as typed text. Checking it waits for a readable scan.
-- **Front and back matter:** the guide to pronunciation is in [`src/pronunciation-guide.jsonl`](src/pronunciation-guide.jsonl), and the numbers inside pronunciations link to its sections. The rest is not started.
+- **Front and back matter:** the contents page, the list of roots with its sketch of the history of English, the notes on etymology, the abbreviations and the explanatory notes are in [`src/front-matter.jsonl`](src/front-matter.jsonl), and you read them before A. The guide to pronunciation is in [`src/pronunciation-guide.jsonl`](src/pronunciation-guide.jsonl) and has a page of its own. The numbers inside pronunciations link to the guide, and a number such as √36 in an etymology links to that root. The rest is not started.
 
 ## API
 

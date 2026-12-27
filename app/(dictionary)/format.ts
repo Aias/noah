@@ -19,7 +19,7 @@ export const STYLE_COUNT = 512;
  * An empty slug ends the link.
  */
 export const LINK = '\uF000';
-/** Surrounds the slug of an entry, before its first paragraph. */
+/** Surrounds the slug of an entry or a section, before its first paragraph. */
 export const ENTRY = '\uF001';
 
 /** Surrounds the file, size and description of a picture, then its caption. */
@@ -49,6 +49,8 @@ export const TOUCHES_PUNCTUATION =
 export const SIGN = '\uF00D';
 /** Starts a cell in a row of a table. */
 export const CELL = '\uF00E';
+/** Starts a heading, whose lines are centered. */
+export const HEADING = '\uF00F';
 
 /** Where a word may be divided. Written only where the word first appears in a chunk. */
 export const SYLLABLE = '\u00AD';
@@ -66,9 +68,15 @@ export function pictureMasks(file: string, scale = ''): string {
   return `--ink:url(${file});--outline:url(${file.replace('illustrations', 'outlines')});--scale:${scale}`;
 }
 
+/** Puts a word joiner after the hyphen of a suffix, where a browser would end a line. */
+export function tieSuffixes(html: string): string {
+  return html.replace(/(?<=[\s(“]|<\w[^>]*>)-(?=\p{L})/gu, '-\u2060');
+}
+
 export interface ChunkSummary {
-  /** Filing key of the first entry. */
+  /** Filing key of the first entry, or the slug of a section. */
   first: string;
+  /** The first entry, or the title of a section. */
   headword: string;
   characters: number;
   /** The file in `/text` that contains it. */
@@ -92,6 +100,16 @@ export function headwordId(slug: string, place: number): string {
   return place ? `${slug}/${place + 1}` : slug;
 }
 
+/** Whether a slug names a place outside the entries, as "/roots/36" does. */
+export function isSection(slug: string): boolean {
+  return slug.startsWith('/');
+}
+
+/** The address of an entry or a section. */
+export function hrefOf(slug: string): string {
+  return `#${encodeURIComponent(slug).replace(/%2F/g, '/')}`;
+}
+
 /** Alphabetical order as printed: letters only, so "-able" stands beside "Able". */
 export function filingKey(word: string): string {
   return word
@@ -102,8 +120,14 @@ export function filingKey(word: string): string {
     .replace(/[^a-z0-9]/g, '');
 }
 
-/** The chunk that an entry stands in, or would if there were one. */
-export function chunkFor(key: string, index: ReadonlyArray<ChunkSummary>): number {
+/** The chunk that an entry or a section stands in, or would if there were one. */
+export function chunkFor(slug: string, index: ReadonlyArray<ChunkSummary>): number {
+  if (isSection(slug))
+    return Math.max(
+      0,
+      index.findIndex(({ first }) => slug === first || slug.startsWith(`${first}/`))
+    );
+  const key = filingKey(slug);
   const after = index.findIndex(({ first }) => first > key);
   return Math.max(0, (after < 0 ? index.length : after) - 1);
 }

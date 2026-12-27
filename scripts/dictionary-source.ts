@@ -2,6 +2,7 @@ import { Database } from 'bun:sqlite';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { FRONT_MATTER_FILE } from '../app/lib/printed-blocks';
 import { GUIDE_FILE } from '../app/lib/pronunciation-guide';
 
 export const SOURCE_FILE = join(import.meta.dir, '..', 'src', 'dict.jsonl');
@@ -61,6 +62,7 @@ export async function sourceFingerprint(
     LATER_ADDITIONS_FILE,
     PICTURES_FILE,
     GUIDE_FILE,
+    FRONT_MATTER_FILE,
     ...THESAURUS_FILES,
   ]
 ): Promise<string> {

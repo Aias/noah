@@ -335,7 +335,8 @@ def save_complete(font, name):
 with sqlite3.connect(APP.parent / '.next' / 'cache' / 'dictionary.db') as db:
     entries = '\n'.join(entry for (entry,) in db.execute('SELECT data FROM entries'))
 dictionary = {*map(ord, entries)} - {0x0A}
-dictionary |= {ord(c) for line in (APP.parent / 'src' / 'pronunciation-guide.jsonl').open() for c in line.rstrip()}
+for name in ('pronunciation-guide', 'front-matter'):
+    dictionary |= {ord(c) for line in (APP.parent / 'src' / f'{name}.jsonl').open() for c in line.rstrip()}
 (OUT / 'characters.txt').write_text('\n'.join(map(chr, sorted(dictionary))) + '\n')
 
 archive = zipfile.ZipFile(io.BytesIO(fetch(OLD_STANDARD)))

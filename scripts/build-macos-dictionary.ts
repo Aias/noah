@@ -2,8 +2,10 @@ import { Database } from 'bun:sqlite';
 import { mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
+import { tieSuffixes } from '../app/(dictionary)/format';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
+import { readFrontMatter, readRoots } from '../app/lib/printed-blocks';
 import { guideHtml, partHtml, readGuide } from '../app/lib/pronunciation-guide';
 import type { DictionaryEntry } from '../app/lib/types';
 import {
@@ -21,27 +23,56 @@ const ROOT = join(import.meta.dir, '..');
 const OUTPUT = join(ROOT, 'build', 'macos');
 const BUNDLE_ID = 'org.websters1913.dictionary';
 
-/** Points links to the guide, and pictures, to their places in the bundle. */
-function placeInBundle($: cheerio.CheerioAPI, shown?: string): void {
-  $('a[href^="/pronunciation#"]').attr('href', (_, href) => {
-    const part = href.split('#')[1];
-    return `x-dictionary:r:guide${part === shown ? '' : `-${part}`}:${BUNDLE_ID}`;
+function wordAddress(slug: string, entryIds: ReadonlyMap<string, string>): string | null {
+  const target = entryIds.get(slug) ?? entryIds.get(normalizeLookup(slug.replaceAll('_', ' ')));
+  return target ? `x-dictionary:r:${target}:${BUNDLE_ID}` : null;
+}
+
+/** Points links to the pages outside the words, and pictures, to their places in the bundle. */
+function placeInBundle($: cheerio.CheerioAPI): void {
+  $('a[href^="/pronunciation"], a[href^="#/"]').attr('href', (_, href) => {
+    const page = href.replace('/pronunciation', 'guide').replace('#/', '').replace(/[#/]/, '-');
+    return `x-dictionary:r:${page}:${BUNDLE_ID}`;
   });
   $('img[src^="/illustrations/"]').attr('src', (_, src) => src.slice(1));
 }
 
-/** The guide to pronunciation as one entry, and each part that a link can name as another. */
-function renderGuide(): string[] {
-  const entry = (html: string, part?: string) => {
-    const $ = cheerio.load(html, {}, false);
-    placeInBundle($, part);
+/**
+ * The guide to pronunciation, the sections before the entries, and each part of them that a link can
+ * name. A part's link to itself leads to the whole that it belongs to.
+ */
+function renderPages(entryIds: ReadonlyMap<string, string>): string[] {
+  const page = (id: string, title: string, html: string, whole = id) => {
+    const $ = cheerio.load(tieSuffixes(html), {}, false);
+    placeInBundle($);
+    $('a[href^="/entry/"]').attr('href', (_, href) =>
+      wordAddress(href.slice('/entry/'.length), entryIds)
+    );
+    $(`a[href="x-dictionary:r:${id}:${BUNDLE_ID}"]`).attr(
+      'href',
+      `x-dictionary:r:${whole}:${BUNDLE_ID}`
+    );
     $('[id]').removeAttr('id');
-    return `<d:entry id="guide${part ? `-${part}` : ''}" d:title="Guide to Pronunciation">${$.xml()}</d:entry>`;
+    return `<d:entry id="${id}" d:title="${escapeHtml(title)}">${$.xml()}</d:entry>`;
   };
+  const guide = 'Guide to Pronunciation';
   return [
-    entry(`<main class="guide">${guideHtml()}</main>`),
+    page('guide', guide, `<main class="guide">${guideHtml()}</main>`),
     ...readGuide().flatMap((part) =>
-      part.id ? entry(`<div class="guide">${partHtml(part)}</div>`, part.id) : []
+      part.id
+        ? page(`guide-${part.id}`, guide, `<div class="guide">${partHtml(part)}</div>`, 'guide')
+        : []
+    ),
+    ...readFrontMatter().map(({ id, title, blocks: [heading, ...blocks] }) => {
+      const places = blocks.map((block) => (block.id ? '</section><section>' : '') + block.html);
+      return page(
+        id,
+        title,
+        `<main class="guide">${heading.html}<section>${places.join('')}</section></main>`
+      );
+    }),
+    ...Array.from(readRoots(), ([number, html]) =>
+      page(`roots-${number}`, `Root ${number}`, `<div class="guide">${html}</div>`, 'roots')
     ),
   ];
 }
@@ -56,14 +87,7 @@ export function renderDictionaryEntry(
     .sort()
     .map((term) => `<d:index d:value="${escapeHtml(term)}" d:title="${escapeHtml(entry.key)}"/>`)
     .join('');
-  const $ = renderEntry(
-    entry,
-    (slug) => {
-      const target = entryIds.get(slug) ?? entryIds.get(normalizeLookup(slug.replaceAll('_', ' ')));
-      return target ? `x-dictionary:r:${target}:${BUNDLE_ID}` : null;
-    },
-    abbreviateSpeech
-  );
+  const $ = renderEntry(entry, (slug) => wordAddress(slug, entryIds), abbreviateSpeech);
   $('[id]').attr('id', (_, id) => `${entryId}-${Buffer.from(id).toString('hex')}`);
   placeInBundle($);
   return `<d:entry id="${entryId}" d:title="${escapeHtml(entry.key)}">${indexes}${$.xml()}</d:entry>`;
@@ -122,7 +146,7 @@ async function main(): Promise<void> {
     terms.push(...entryAliases(key, html).names.map(normalizeLookup));
     termsByKey.set(key, terms);
   }
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<d:dictionary xmlns="http://www.w3.org/1999/xhtml" xmlns:d="http://www.apple.com/DTDs/DictionaryService-1.0.rng">\n${parsedEntries.map((entry) => renderDictionaryEntry(entry, termsByKey.get(entry.key) ?? [], entryIds.get(entry.slug) ?? '', entryIds)).join('\n')}\n${renderGuide().join('\n')}\n</d:dictionary>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<d:dictionary xmlns="http://www.w3.org/1999/xhtml" xmlns:d="http://www.apple.com/DTDs/DictionaryService-1.0.rng">\n${parsedEntries.map((entry) => renderDictionaryEntry(entry, termsByKey.get(entry.key) ?? [], entryIds.get(entry.slug) ?? '', entryIds)).join('\n')}\n${renderPages(entryIds).join('\n')}\n</d:dictionary>\n`;
   mkdirSync(OUTPUT, { recursive: true });
   writeFileSync(join(OUTPUT, 'Webster1913.xml'), xml);
   const styles = [
@@ -137,7 +161,7 @@ async function main(): Promise<void> {
   );
   writeFileSync(
     join(OUTPUT, 'Webster1913.plist'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>CFBundleDevelopmentRegion</key><string>English</string><key>CFBundleDisplayName</key><string>Webster's 1913 Dictionary</string><key>CFBundleIdentifier</key><string>${BUNDLE_ID}</string><key>CFBundleName</key><string>Webster's 1913 Dictionary</string><key>CFBundleShortVersionString</key><string>1.0</string><key>DCSDictionaryFrontMatterReferenceID</key><string>guide</string><key>DCSDictionaryManufacturerName</key><string>Webster's 1913 Dictionary</string></dict></plist>\n`
+    `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>CFBundleDevelopmentRegion</key><string>English</string><key>CFBundleDisplayName</key><string>Webster's 1913 Dictionary</string><key>CFBundleIdentifier</key><string>${BUNDLE_ID}</string><key>CFBundleName</key><string>Webster's 1913 Dictionary</string><key>CFBundleShortVersionString</key><string>1.0</string><key>DCSDictionaryFrontMatterReferenceID</key><string>contents</string><key>DCSDictionaryManufacturerName</key><string>Webster's 1913 Dictionary</string></dict></plist>\n`
   );
   cpSync(join(ROOT, 'public', 'illustrations'), join(OUTPUT, 'OtherResources', 'illustrations'), {
     recursive: true,

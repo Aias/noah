@@ -5,6 +5,7 @@ const API = 'http://localhost:8787';
 
 export default function nextConfig(phase: string): NextConfig {
   const config: NextConfig = {
+    devIndicators: false,
     experimental: { agentUpgrade: false },
   };
   if (phase !== PHASE_DEVELOPMENT_SERVER) return { ...config, output: 'export' };

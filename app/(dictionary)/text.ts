@@ -7,6 +7,8 @@ import {
   COMPOUND,
   END,
   ENTRY,
+  HEADING,
+  hrefOf,
   ITALIC,
   LANGUAGE,
   LINK,
@@ -43,7 +45,10 @@ const BOLD_SCALE = 0.88;
 export const PICTURE_SCALE = 0.75 / 16;
 /** The size of quotations, notes and authors beside that of the text. */
 export const SMALL_SCALE = 0.6875 / 0.8125;
-/** Stands before a foreign word in the book and in the text, and is drawn small and raised after it. */
+/**
+ * Stands before a foreign word in the book and in the text, and is drawn small and raised after it.
+ * The explanatory notes print the mark itself, with a space after it.
+ */
 const FOREIGN = '‖';
 const FOREIGN_SCALE = 0.72;
 /** Ems between the word and that mark. */
@@ -134,7 +139,7 @@ export interface Picture {
 type Before = 'space' | 'break' | 'tie' | 'nothing' | 'paragraph' | 'author';
 
 /** The rest of a paragraph stands after a quotation, without an indent. */
-type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note';
+type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note' | 'heading';
 
 /** The paragraphs that marks in the text start. */
 const STARTED_BY: Readonly<Record<string, Kind>> = {
@@ -143,6 +148,7 @@ const STARTED_BY: Readonly<Record<string, Kind>> = {
   [NOTE]: 'note',
   [QUOTATION]: 'quotation',
   [END]: 'rest',
+  [HEADING]: 'heading',
 };
 
 /** Whether all lines of a paragraph start at the edge that quotations and notes share. */
@@ -181,7 +187,7 @@ export interface Chunk {
   headwords: number[][];
   /** Kinds of the paragraphs, by their first words. */
   paragraphs: Map<number, Kind>;
-  /** Slug of the entry that a word links to, or the address of a section of the guide. */
+  /** Slug of the entry or section that a word links to, or the address of a section of the guide. */
   links: Map<number, string>;
   /** Pictures after a word. */
   pictures: Map<number, Picture[]>;
@@ -255,6 +261,10 @@ function kindOf({ paragraphs }: Chunk, word: number): Kind | undefined {
 /** Whether the whole paragraph around a place is set small. */
 export function isSmall(chunk: Chunk, { word }: Position): boolean {
   return isInset(kindOf(chunk, word));
+}
+
+export function isHeading(chunk: Chunk, { word }: Position): boolean {
+  return kindOf(chunk, word) === 'heading';
 }
 
 export function escapeHtml(text: string): string {
@@ -470,10 +480,10 @@ export class Typesetter {
       author = -1;
     };
     for (const { 0: part, index } of text.matchAll(
-      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE1FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|\uF00E|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF00E]+/gu
+      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE1FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|\uF00E|\uF00F|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF00F]+/gu
     )) {
       const first = part[0];
-      if (isForeign && /[\n\uE000-\uF00E]/.test(first)) {
+      if (isForeign && /[\n\uE000-\uF00F]/.test(first)) {
         before = 'nothing';
         put(this.foreignMark(words[words.length - 1]));
         isForeign = false;
@@ -546,7 +556,7 @@ export class Typesetter {
           before = 'nothing';
           continue;
         }
-        if (part === FOREIGN) {
+        if (part === FOREIGN && text[index + 1] !== ' ') {
           isForeign = true;
           continue;
         }
@@ -590,7 +600,7 @@ export class Typesetter {
   private indentOf(chunk: Chunk, word: number, isFirstLine: boolean): number {
     const kind = kindOf(chunk, word);
     if (isInset(kind)) return this.indent * (kind === 'verse' && !isFirstLine ? 2 : 1);
-    return isFirstLine && kind !== 'rest' ? this.indent : 0;
+    return isFirstLine && kind !== 'rest' && kind !== 'heading' ? this.indent : 0;
   }
 
   /** Sets the cells of a table below each other, or apart where its rows are wider than the column. */
@@ -721,8 +731,9 @@ export class Typesetter {
 
   /**
    * Breaks the rest of a paragraph where its lines come out most even, by the method of Knuth and
-   * Plass. The first `narrowLines` lines are `narrowWidth` wide. A line ends at `until` if that is a
-   * place in the paragraph, and the lines after it are left out.
+   * Plass. The lines of a heading come out about as long as each other. The first `narrowLines`
+   * lines are `narrowWidth` wide. A line ends at `until` if that is a place in the paragraph, and
+   * the lines after it are left out.
    */
   lines(
     chunk: Chunk,
@@ -755,6 +766,7 @@ export class Typesetter {
   ): Line[] {
     const [first, ...breaks] = this.breaks(chunk, from);
     const size = this.size * (isSmall(chunk, from) ? SMALL_SCALE : 1);
+    const heading = isHeading(chunk, from);
     const cut = breaks.findIndex(
       ({ word, offset }) => word === until?.word && offset === until.offset
     );
@@ -774,7 +786,9 @@ export class Typesetter {
         if (spacing < -SHRINK) continue;
         open.push(before);
         const looseness = Math.min(spacing, WIDEST_SPACING * (1 + (2 * room) / column));
-        const ratio = spacing < 0 ? -spacing / SHRINK : last ? 0 : looseness / STRETCH;
+        let ratio = last ? 0 : looseness / STRETCH;
+        if (spacing < 0) ratio = -spacing / SHRINK;
+        else if (heading) ratio = room / column;
         const fit = spacing < 0 && ratio > 0.5 ? 0 : ratio <= 0.5 ? 1 : ratio <= 1 ? 2 : 3;
         let cost = before.cost + (LINE_COST + 100 * ratio ** 3) ** 2;
         if (Math.abs(fit - before.fit) > 1) cost += UNEVEN_COST;
@@ -840,7 +854,7 @@ export class Typesetter {
       if (!run) return;
       const styled = attributes[runStyle];
       if (runSlug) {
-        const href = runSlug.startsWith('/') ? runSlug : `#${encodeURIComponent(runSlug)}`;
+        const href = runSlug.startsWith('/pronunciation') ? runSlug : hrefOf(runSlug);
         html += `<a href="${href}"${styled}>${run}</a>`;
       } else html += styled ? `<span${styled}>${run}</span>` : run;
       run = '';

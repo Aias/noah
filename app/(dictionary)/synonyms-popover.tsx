@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { followPointer } from '~/lib/hover-popover';
 import type { Synonyms } from '~/lib/types';
 import { HEADWORD } from './bookmarks';
-import { chunkFor, filingKey, type DictionaryChunk } from './format';
+import { chunkFor, type DictionaryChunk } from './format';
 import { synonymsHtml } from './synonyms';
 
 const files = new Map<string, Promise<Record<string, Synonyms>>>();
@@ -31,8 +31,9 @@ export function SynonymsPopover({ chunks }: { chunks: ReadonlyArray<DictionaryCh
   const popover = useRef<HTMLDivElement>(null);
   useEffect(() => {
     async function read(line: HTMLElement): Promise<string | undefined> {
-      const key = line.querySelector<HTMLButtonElement>('.bookmark')?.value ?? '';
-      const chunk = chunks[chunkFor(filingKey(key.split('/')[0]), chunks)];
+      const key = line.querySelector<HTMLButtonElement>('.bookmark')?.value;
+      if (!key) return undefined;
+      const chunk = chunks[chunkFor(key.split('/')[0], chunks)];
       const synonyms = (await readFile(chunk.synonyms))[key];
       return synonyms && synonymsHtml(synonyms);
     }

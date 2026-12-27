@@ -162,7 +162,9 @@ export function Rail({
   const shown = Array.from(new Set(pairs).add(pair))
     .filter((other) => other.length === 2)
     .sort();
-  const marked = shown.includes(pair) ? pair : shown.find((other) => other.startsWith(letter));
+  const marked = shown.includes(pair)
+    ? pair
+    : letter && shown.find((other) => other.startsWith(letter));
   const current = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
