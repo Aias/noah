@@ -58,7 +58,7 @@ The `form-respellings` batch adds two rows to group 12. The type after Termed is
 
 The `synonym-lists` batch closes six rows of group 12 under the ruling of December 22, 2026: a closing synonym list stands below all the numbered senses, as the page sets it, and names one of them only where that is certain. It names the sense of 320 lists, among them Dismantle's, Laconic's and Loquacious's. Heretic's and Meditate's fit more than one sense. Magical's closing note concerns every sense. The [ledger](dictionary-audit-synonym-lists.jsonl) has both readings of each list, including 342 where the first reading named a sense and the second found another that a listed word could fit. Those name no sense.
 
-The `type-specimens` batch closes Type's row in group 12. Its face names, alphabets and point-system diagram stand as unchanged crops of the printed page, under the ruling of 2026-12-22 ([report](dictionary-audit-printed-tables.md#type-specimens)).
+The `type-specimens` batch closes Type's row in group 12. Its face names and alphabets are text in modern typefaces, and its point-system diagram is a crop of the printed page ([report](dictionary-audit-printed-tables.md#type-specimens)).
 
 The `element-table` batch closes Element's row in group 12. The table of the 1907 printing stands there, labelled, under the ruling of 2026-12-22, because the text search of the 1913 printing gives only 39 whole rows of the revised table ([report](dictionary-audit-printed-tables.md#element)).
 

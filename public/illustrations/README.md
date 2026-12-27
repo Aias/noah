@@ -32,26 +32,6 @@ The 255 × 38 pixel crop of the 2399 × 3371 pixel scan is bounded by (194, 2668
 
 The 1112 × 3250 pixel crop is bounded by (744, 488) and (1856, 3738), with the gray of the paper set to white. The note above the chart and the caption are text in the entry.
 
-## Ionic type
-
-`ionic-type-specimen.png` is the heavy-faced type specimen following _Ionic type_ in _Webster’s International Dictionary_ (1907), printed page 787, [Internet Archive scan n892](https://archive.org/download/webstersinternat01webs/page/n892.jpg?scale=1).
-
-The unchanged 341 × 33 pixel crop of the 2399 × 3371 pixel scan is bounded by (854, 2424) and (1195, 2457). It preserves the complete sentence “This is Nonpareil Ionic.” The pointing hand is outside the crop and remains separate in the entry. This is a related-edition facsimile specimen, not a digital typeface or a claim about physical point size.
-
-## Type
-
-`type-faces.png` and `type-sizes.png` are the type specimens under _Type_ in _Webster’s International Dictionary_, Volume II (1895), printed page 1558, [Internet Archive scan n605](https://archive.org/download/webstersinternat02websuoft/page/n605.jpg?scale=1). They show ten typefaces, each name in its own face, then the alphabet in fourteen sizes.
-
-The unchanged crops of the 2320 × 3256 pixel scan are bounded by (862, 1900) and (1545, 2164), and by (862, 2483) and (1545, 3046), respectively. The entry gives each image two thirds of its pixel size, which keeps the page's proportion between a specimen and the text around it.
-
-The audit's page readings used the same scan. The audit's sources list one copy of this volume in the 1907 printing, at HathiTrust, which refuses scripted downloads. The text search of the scanned 1913 printing finds the same blocks: face names and alphabets.
-
-## Lines that name their own type
-
-Each image is a line of _Webster’s International Dictionary_ set in the type that it names, such as “This line is printed in minion type.” Pages 31 to 926 are in Volume I, in the 1907 printing, and pages 981 to 1293 are in Volume II, in the 1895 printing. The audit's page readings used the same scans.
-
-The crops are unchanged. Their bounds are pixels of a scan of 2399 × 3371 pixels in Volume I and 2320 × 3256 pixels in Volume II, or 2346 × 3250 pixels for n28. The rules between the columns are about 700 pixels apart in both volumes, so the entry gives each image two thirds of its pixel size, as under _Type_. The pointing hand before a line is text in the entry. Diamond's line runs over to a second line of the column and takes two crops.
-
 ## Captioned pictures
 
 These pictures are cut from _Webster’s International Dictionary_ (1898), [Internet Archive scan](https://archive.org/details/webstersinternat00port), whose engravings match the 1907 and 1895 volumes and keep more of their fine lines. Neighboring text inside the bounds is erased, the paper is evened to white and made transparent, and the ink is saved as black in 16 levels of opacity at the size of the scan. The entry gives each image its printed size on the same scale as the type specimens, and sets its caption as text. Where the 1898 page is worn or clogged with ink, the picture comes from the [1907](https://archive.org/details/webstersinternat01webs) scan of Volume I or the [1895](https://archive.org/details/webstersinternat02websuoft) scan of Volume II.

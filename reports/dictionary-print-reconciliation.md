@@ -277,10 +277,6 @@ The 1913 printing has a Supplement of new words after its main vocabulary, and n
 - **Text search:** it returns about three lines around a phrase, one phrase at a time. Ten phrases from eight of these entries found five of them: Parka, Visayan, Nixie clerk, Declass and Robalo. Only Robalo's result reaches the heading, and it shows a pronunciation as the damaged letters "rd/ba-)". So the search can show that some entries print a pronunciation, one entry at a time, but never its vowel marks. Gutenberg's text tells the two kinds of entry apart without it.
 - **Holds:** the 24 rows stay open with this reason. Piña cloth waits on the main vocabulary's page of the same printing.
 
-### Set Type's specimens in their own typefaces
-
-Type's ten face names, fourteen alphabets and point-system diagram are [crops of the printed page](dictionary-audit-printed-tables.md#type-specimens), and so are the 20 [lines that name their own type](../public/illustrations/README.md#lines-that-name-their-own-type) in 19 other entries, such as Minion's and Script's. The owner named a later refinement on 2026-12-22: identify the typefaces that the page shows and recreate the samples in them. It is deferred, and no typeface has been identified.
-
 ### Open holds
 
 The [open-holds register](dictionary-audit-holds.md) lists the unresolved fields, with their count by kind and the question each one waits on.

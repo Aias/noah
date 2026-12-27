@@ -127,6 +127,7 @@ async function main(): Promise<void> {
   writeFileSync(join(OUTPUT, 'Webster1913.xml'), xml);
   const styles = [
     'app/entry/entry.css',
+    'app/type-samples.css',
     'scripts/macos-dictionary.css',
     'app/pronunciation/guide.css',
   ];
@@ -142,18 +143,7 @@ async function main(): Promise<void> {
     recursive: true,
   });
   cpSync(join(ROOT, 'LICENSE'), join(OUTPUT, 'OtherResources', 'LICENSE'));
-  const fonts = join(OUTPUT, 'OtherResources', 'fonts');
-  mkdirSync(fonts, { recursive: true });
-  for (const name of [
-    'OldStandard-Regular.woff2',
-    'OldStandard-Italic.woff2',
-    'OldStandard-BoldItalic.woff2',
-    'OldStandard-OFL.txt',
-    'Besley-ExtraBold.woff2',
-    'Besley-OFL.txt',
-    'Noto-OFL.txt',
-  ])
-    cpSync(join(ROOT, 'app', 'fonts', name), join(fonts, name));
+  cpSync(join(ROOT, 'app', 'fonts'), join(OUTPUT, 'OtherResources', 'fonts'), { recursive: true });
   db.close();
   console.log(`Wrote ${parsedEntries.length} entries to ${OUTPUT}`);
 }

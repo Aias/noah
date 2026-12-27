@@ -47,7 +47,11 @@ export function Dictionary({
     const { current } = scroller;
     const unlinkWords = linkWords(current);
     let left = false;
-    void Promise.allSettled(Array.from(document.fonts, (font) => font.load())).then(() => {
+    const { fontFamily } = getComputedStyle(current);
+    const fonts = Array.from(document.fonts).filter(({ family }) =>
+      fontFamily.includes(family.replaceAll('"', ''))
+    );
+    void Promise.allSettled(fonts.map((font) => font.load())).then(() => {
       if (left) return;
       pages.current = new Pages(current, chunks, (word, isBookmarks, isThesaurus) => {
         setPair(filingKey(word).slice(0, 2));

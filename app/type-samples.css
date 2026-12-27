@@ -1,0 +1,174 @@
+@font-face {
+  font-family: 'Manufacturing Consent';
+  src: url('fonts/ManufacturingConsent.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Goudy Bookletter 1911';
+  src: url('fonts/GoudyBookletter.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('fonts/PlayfairDisplay.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Old Standard Bold';
+  src: url('fonts/OldStandard-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Zilla Slab';
+  src: url('fonts/ZillaSlab.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Libre Franklin';
+  font-weight: 400 700;
+  src: url('fonts/LibreFranklin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('fonts/CourierPrime.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Pinyon Script';
+  src: url('fonts/PinyonScript.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Grenze Gotisch';
+  src: url('fonts/GrenzeGotisch.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Roboto Serif Extended';
+  src: url('fonts/RobotoSerif-Extended.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Besley Regular';
+  src: url('fonts/Besley-Regular.woff2') format('woff2');
+}
+
+.type-old-english {
+  font-family: 'Manufacturing Consent';
+}
+
+.type-old-style {
+  font-family: 'Goudy Bookletter 1911';
+}
+
+.type-french-elzevir {
+  font-family: 'Playfair Display';
+}
+
+.type-boldface {
+  font-family: 'Old Standard Bold';
+}
+
+.type-antique {
+  font-family: 'Zilla Slab';
+}
+
+.type-clarendon {
+  font-weight: 700;
+  /* The small letters of the text, which those of the bold typeface are taller than. */
+  font-size-adjust: 0.456;
+}
+
+.type-gothic {
+  font-family: 'Libre Franklin';
+}
+
+.type-typewriter {
+  font-family: 'Courier Prime';
+}
+
+.type-script {
+  font-family: 'Pinyon Script';
+}
+
+.type-german-text {
+  font-family: 'Grenze Gotisch';
+}
+
+.type-extended {
+  font-family: 'Roboto Serif Extended';
+}
+
+.type-ionic {
+  font-family: 'Besley Regular';
+}
+
+/* The small type around a sample is nonpareil, whose body is 6 points. */
+.type-brilliant {
+  font-size: calc(3em / 6);
+}
+
+.type-diamond {
+  font-size: calc(4.5em / 6);
+}
+
+.type-pearl {
+  font-size: calc(5em / 6);
+}
+
+.type-agate {
+  font-size: calc(5.5em / 6);
+}
+
+.type-nonpareil {
+  font-size: 1em;
+}
+
+.type-emerald {
+  font-size: calc(6.5em / 6);
+}
+
+.type-minion {
+  font-size: calc(7em / 6);
+}
+
+.type-brevier {
+  font-size: calc(8em / 6);
+}
+
+.type-bourgeois {
+  font-size: calc(9em / 6);
+}
+
+.type-long-primer {
+  font-size: calc(10em / 6);
+}
+
+.type-small-pica {
+  font-size: calc(11em / 6);
+}
+
+.type-pica {
+  font-size: calc(12em / 6);
+}
+
+.type-english {
+  font-size: calc(14em / 6);
+}
+
+.type-columbian {
+  font-size: calc(16em / 6);
+}
+
+.type-great-primer {
+  font-size: calc(18em / 6);
+}
+
+.type-canon {
+  font-size: calc(48em / 6);
+}
+
+[class^='type-'] .sc {
+  font-variant-caps: small-caps;
+}

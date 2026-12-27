@@ -45,7 +45,7 @@ export const ADDED_END = '\uF00C';
 /** Punctuation right after a mark of added words, which leaves no space there to draw the mark in. */
 export const TOUCHES_PUNCTUATION =
   /^(?:[\uE000-\uE1FF]|\uF000[^\uF000]*\uF000)*[.,;:?!\p{Pe}\p{Pf}]/u;
-/** Surrounds the file, size and description of a picture that stands in a line like a word. */
+/** Surrounds a type sample, or the file, size and description of a picture, that stands in a line like a word. */
 export const SIGN = '\uF00D';
 /** Starts a cell in a row of a table. */
 export const CELL = '\uF00E';

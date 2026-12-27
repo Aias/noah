@@ -389,6 +389,31 @@ export class Typesetter {
     };
   }
 
+  /** A sample of a typeface or of a size of type, measured on the page because its styles set it. */
+  private sample(html: string): Word {
+    const probe = document.createElement('span');
+    const size = this.size * SMALL_SCALE;
+    probe.style.cssText = `position:absolute;white-space:nowrap;line-height:1;font-size:${size}rem`;
+    probe.innerHTML = html;
+    document.body.append(probe);
+    const bounds = probe.getBoundingClientRect();
+    probe.remove();
+    const width = bounds.width / this.rem;
+    const height = bounds.height / this.rem;
+    // Large letters stand mostly above their baseline, so it moves down to center them in the line.
+    const drop = 0.3 * (height - size);
+    return {
+      text: '',
+      style: 0,
+      width,
+      hangingAtStart: 0,
+      hangingAtEnd: 0,
+      divisions: [],
+      height,
+      html: `<span style="font-size:min(1em,(var(--column-width) - 2.25rem) / ${width / size});vertical-align:${-drop}rem">${html}</span>`,
+    };
+  }
+
   read(text: string): Chunk {
     const words: Word[] = [];
     const befores: Before[] = [];
@@ -522,7 +547,8 @@ export class Typesetter {
           continue;
         }
         if (first === SIGN) {
-          put(this.sign(part.slice(1, -1)));
+          const sign = part.slice(1, -1);
+          put(sign.startsWith('<') ? this.sample(sign) : this.sign(sign));
           before = 'nothing';
           continue;
         }
