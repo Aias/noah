@@ -16,6 +16,7 @@ async function showWord({ key, slug, partsOfSpeech: [partOfSpeech] }: SearchResu
   const description = `${key}${partOfSpeech && ` (${partOfSpeech})`}: ${page.definition}`;
   const set = (name: string, value: string) => (element: Element) =>
     element.setAttribute(name, value);
+  // Google finds the pages by these links. All the others open the dictionary, which is one page to it.
   const nameNeighbour = (neighbour: WordPage['next']) => (element: Element) =>
     neighbour ? element.setAttribute('href', address(neighbour.slug)) : element.setInnerContent('');
   const changes: Array<[string, (element: Element) => unknown]> = [

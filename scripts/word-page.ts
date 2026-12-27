@@ -4,7 +4,8 @@ import { shorten } from '../app/lib/shorten';
 import type { DictionaryEntry, Synonyms, WordPage } from '../app/lib/types';
 import { renderEntry } from './entry-html';
 
-const ADDRESS = '/entry/';
+/** The dictionary, open at a word. */
+const ADDRESS = '/#';
 /** About as much as a search result shows. */
 const LONGEST_DEFINITION = 200;
 
@@ -13,9 +14,9 @@ export function wordPage(
   thesaurus: ReadonlyMap<string, Synonyms>,
   findSlug: (slug: string) => string | undefined
 ): Omit<WordPage, 'previous' | 'next'> {
-  const $ = renderEntry(entry, (name, section) => {
+  const $ = renderEntry(entry, (name) => {
     const slug = findSlug(name);
-    return slug ? ADDRESS + encodeURIComponent(slug) + (section ? `#${section}` : '') : null;
+    return slug ? ADDRESS + encodeURIComponent(slug) : null;
   });
   const first = $('.homograph').first();
   const definitions = first.find('.definition');

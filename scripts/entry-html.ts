@@ -130,7 +130,7 @@ function renderCompound({ id, headwordHtml, content }: CompoundForm): string {
 /** An entry as HTML for `app/entry/entry.css`. A link without an address becomes plain text. */
 export function renderEntry(
   { homographs, later }: DictionaryEntry,
-  addressOf: (slug: string, section?: string) => string | null,
+  addressOf: (slug: string) => string | null,
   writeSpeech = (partOfSpeech: string) => partOfSpeech
 ): cheerio.CheerioAPI {
   const html = homographs
@@ -146,8 +146,8 @@ export function renderEntry(
     $(element).remove();
   });
   $('a[href^="/entry/"]').attr('href', (_, href) => {
-    const [slug, section] = href.slice('/entry/'.length).split('#');
-    return addressOf(decodeURIComponent(slug), section);
+    const [slug] = href.slice('/entry/'.length).split('#');
+    return addressOf(decodeURIComponent(slug));
   });
   $(':is(div, em, span, strong):empty').remove();
   for (const node of printedText($('.pos, .partOfSpeech').toArray()))
