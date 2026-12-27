@@ -2,9 +2,7 @@ import { HEADWORD, readBookmarks } from './bookmarks';
 import { CONTENTS, contentsPages } from './contents';
 import {
   chunkFor,
-  ENTRY,
   filingKey,
-  headwordId,
   hrefOf,
   isSection,
   SIGN,
@@ -15,6 +13,7 @@ import { keyLine, SHOWS_KEY } from './key-line';
 import {
   CAPTION_SIZE,
   FONT_SIZE,
+  headwordAt,
   INDENT,
   lastAtOrBefore,
   layOutPage,
@@ -46,8 +45,6 @@ const FIRST: Cursor = { ...TITLE, chunk: 0 };
 /** Milliseconds that the pointer stays on a word before its page is laid out. */
 const REST = 50;
 
-const ENTRY_TEXT = new RegExp(`${ENTRY}([^${ENTRY}]*)${ENTRY}([^${ENTRY}]*)`, 'g');
-
 /** The sections and entries of the book, in chunks that load as the reader comes to them. */
 interface Edition {
   index: ReadonlyArray<ChunkSummary>;
@@ -55,23 +52,21 @@ interface Edition {
   /** Characters before each chunk, and in all of them. */
   charactersBefore: number[];
   loading: Map<number, Promise<void>>;
-  /** The book that the reader's bookmarks were taken from. */
-  whole?: Edition;
 }
 
-function editionOf(index: ReadonlyArray<ChunkSummary>, chunks: Chunk[] = []): Edition {
+function editionOf(index: ReadonlyArray<ChunkSummary>): Edition {
   const charactersBefore = [0];
   for (const [i, { characters }] of index.entries())
     charactersBefore.push(charactersBefore[i] + characters);
-  return { index, chunks, charactersBefore, loading: new Map() };
+  return { index, chunks: [], charactersBefore, loading: new Map() };
 }
 
 interface Page {
   edition: Edition;
   start: Cursor;
-  /** The entry that starts the page after a resize. */
+  /** The headword that starts the page after a resize. */
   place: Cursor;
-  /** The entry whose headword is marked. */
+  /** The headword that is marked. */
   opened?: Cursor;
 }
 
@@ -110,7 +105,7 @@ export class Pages {
   private dictionary: Edition;
   private thesaurus: Edition;
   private contents: string[] = [];
-  /** One of the two books, or the reader's bookmarks from it. */
+  /** The book in view. */
   private edition: Edition;
   /** Where each known page starts and the last one ends, from page number `lowest` on. */
   private starts: Cursor[] = [];
@@ -134,18 +129,16 @@ export class Pages {
   private settling?: Promise<unknown>;
   /** The word that starts the page after a resize. */
   private place = TITLE;
-  /** The entry whose headword is marked. */
+  /** The headword that is marked. */
   private opened?: Cursor;
   /** The page in view for each entry of the browser's history. */
   private visited = new Map<string, Page>();
-  /** The page that the bookmarks took the place of. */
-  private covered?: Page;
   private entry = '';
   private visits = 0;
   private opening: Promise<void>;
   /** The line that the reader clicked. */
   private clicked?: Element;
-  /** The whole book to open the next word in, if the reader searched for it. */
+  /** The book to open the next word in, if the reader chose it in the search. */
   private searched?: Edition;
   private hovered?: Hovered;
   private resting = 0;
@@ -162,8 +155,8 @@ export class Pages {
     private scroller: HTMLElement,
     private contentsHtml: string,
     index: ReadonlyArray<DictionaryChunk>,
-    /** Hears the slug of the page in view, or one from about there until its text is known. */
-    private onMove: (slug: string, isBookmarks: boolean, isThesaurus: boolean) => void
+    /** Hears the id of the headword or section in view, or one from about there until its text is known. */
+    private onMove: (id: string, isThesaurus: boolean) => void
   ) {
     this.edition = this.dictionary = editionOf(index);
     this.thesaurus = editionOf(index.map((chunk) => ({ ...chunk, ...chunk.thesaurus })));
@@ -208,14 +201,9 @@ export class Pages {
     this.track.remove();
   }
 
-  /** The book in view, or the one that the bookmarks in view were taken from. */
-  private get whole(): Edition {
-    return this.edition.whole ?? this.edition;
-  }
-
-  /** The pages before the text. The bookmarks come without the contents. */
+  /** The pages before the text. */
   private get front(): string[] {
-    return [TITLE_PAGE, ...(this.edition === this.whole ? this.contents : [])];
+    return [TITLE_PAGE, ...this.contents];
   }
 
   private get startsAtTitle(): boolean {
@@ -223,8 +211,8 @@ export class Pages {
     return chunk < 0 && !word;
   }
 
-  private report(slug: string): void {
-    this.onMove(slug, this.edition !== this.whole, this.whole === this.thesaurus);
+  private report(id: string): void {
+    this.onMove(id, this.edition === this.thesaurus);
   }
 
   // ─── Text ──────────────────────────────────────────────
@@ -274,6 +262,12 @@ export class Pages {
     const slug = this.slugAt(place, offset);
     const { index } = this.edition;
     return isSection(slug) ? index[chunkFor(slug, index)].headword : slug.replace(/_/g, ' ');
+  }
+
+  /** The id of the headword or section that a place in the book belongs to. */
+  private headwordAt(place: Cursor): string {
+    const text = this.edition.chunks[place.chunk];
+    return text ? headwordAt(text, place.word) : this.slugAt(place);
   }
 
   private characterAt({ chunk, word }: Cursor): number {
@@ -593,28 +587,33 @@ export class Pages {
     this.guessed = false;
     this.number();
     const [start, end] = this.starts.slice(this.current - this.lowest);
-    const entries = this.entriesBetween(start, end);
+    const headwords = this.headwordsBetween(start, end);
     const { opened } = this;
     this.place =
-      entries.find(({ chunk, word }) => chunk === opened?.chunk && word === opened.word) ??
-      entries[0] ??
+      headwords.find(({ chunk, word }) => chunk === opened?.chunk && word === opened.word) ??
+      headwords[0] ??
       start;
-    const slug = this.slugAt(this.place);
-    if (decodeURIComponent(location.hash.slice(1)) !== slug)
-      history.replaceState(history.state, '', slug ? hrefOf(slug) : '/');
+    const id = this.headwordAt(this.place);
+    if (decodeURIComponent(location.hash.slice(1)) !== id)
+      history.replaceState(history.state, '', id ? hrefOf(id) : '/');
     this.visited.set(this.entry, { edition: this.edition, start, place: this.place, opened });
-    this.report(slug);
+    this.report(id);
   }
 
-  private entriesBetween(start: Cursor, end: Cursor): Cursor[] {
-    const entries: Cursor[] = [];
-    for (let { chunk } = start; chunk <= end.chunk; chunk++)
-      for (const word of this.edition.chunks[chunk]?.entries ?? []) {
+  private headwordsBetween(start: Cursor, end: Cursor): Cursor[] {
+    const headwords: Cursor[] = [];
+    for (let { chunk } = start; chunk <= end.chunk; chunk++) {
+      // A headword without text starts where the next one does.
+      const starts = this.edition.chunks[chunk]?.headwords.flatMap((words) =>
+        words.filter((word, i) => word < words[i + 1])
+      );
+      for (const word of starts ?? []) {
         const isAfter = chunk > start.chunk || word > start.word - (start.offset ? 0 : 1);
         if (isAfter && (chunk < end.chunk || word < end.word))
-          entries.push({ chunk, word, offset: 0, waiting: [] });
+          headwords.push({ chunk, word, offset: 0, waiting: [] });
       }
-    return entries;
+    }
+    return headwords;
   }
 
   /** Lays out the page for the word under the pointer, so that a click can show it at once. */
@@ -637,19 +636,20 @@ export class Pages {
     const slug = word.startsWith('#') ? decodeURIComponent(word.slice(1)) : await lookupWord(word);
     if (!slug || this.hovered !== hovered || this.scrolling || !this.starts.length) return;
     if (this.prepared?.slug === slug && this.prepared.line === line) return;
-    const page = this.find(slug, this.whole, line);
+    const page = this.find(slug, this.edition, line);
     this.prepared = { slug, line, page };
     await page.catch(() => (this.prepared = undefined));
   }
 
-  /** Loads the page for an entry, which stands near a line of the page in view if one is given. */
-  private async find(slug: string, edition: Edition, line?: Element): Promise<Page> {
-    if (!slug || slug === CONTENTS) {
-      const start = { ...TITLE, word: slug ? 1 : 0 };
+  /** Loads the page for a headword, which stands near a line of the page in view if one is given. */
+  private async find(id: string, edition: Edition, line?: Element): Promise<Page> {
+    if (!id || id === CONTENTS) {
+      const start = { ...TITLE, word: id ? 1 : 0 };
       return { edition, start, place: start };
     }
     const { index, chunks } = edition;
     const spot = line && spotOf(line);
+    const [slug, number = '1'] = isSection(id) ? [id] : id.split('/');
     const chunk = chunkFor(slug, index);
     await Promise.all([this.load(chunk, edition), spot && chunk && this.load(chunk - 1, edition)]);
     const text = chunks[chunk];
@@ -661,9 +661,10 @@ export class Pages {
         : text.slugs.findIndex((other) => filingKey(other) >= filingKey(slug));
     const isBetween = found < 0 && chunk + 1 < index.length;
     if (found < 0) found = text.slugs.length - 1;
+    const [first, next] = text.headwords[found].slice(Number(number) - 1);
     const place = isBetween
       ? { ...FIRST, chunk: chunk + 1 }
-      : { chunk, word: text.entries[found], offset: 0, waiting: [] };
+      : { chunk, word: first < next ? first : text.entries[found], offset: 0, waiting: [] };
     for (;;) {
       const { grid, typesetter } = this;
       const start = spot ? startOfPageAround(chunks, place, spot, grid, typesetter) : place;
@@ -688,7 +689,7 @@ export class Pages {
     const visited = isReplaced ? undefined : this.visited.get(entry);
     this.entry = entry;
     const { clicked, prepared } = this;
-    const edition = this.searched ?? (clicked ? this.whole : this.edition);
+    const edition = this.searched ?? this.edition;
     this.clicked = this.prepared = this.searched = undefined;
     this.leave();
     if (visited) {
@@ -708,61 +709,16 @@ export class Pages {
   showThesaurus(isShown: boolean): void {
     this.opening = this.opening.then(async () => {
       const { entry } = this;
-      const slug = this.slugAt(this.place);
+      const id = this.headwordAt(this.place);
       this.leave();
       const book = isShown ? this.thesaurus : this.dictionary;
-      const page = await this.find(slug, book).catch(() => undefined);
+      const page = await this.find(id, book).catch(() => undefined);
       if (entry === this.entry) this.show(page);
     });
   }
 
-  // ─── Bookmarks ─────────────────────────────────────────
-
-  /** Makes the next word open among all entries, where a letter would open among the bookmarks. */
-  search(isThesaurus: boolean): void {
-    this.searched = isThesaurus ? this.thesaurus : this.whole;
-  }
-
-  /** Shows only the reader's bookmarks, or the page that they took the place of. */
-  showBookmarks(isShown: boolean): void {
-    this.opening = this.opening.then(async () => {
-      const { entry } = this;
-      this.leave();
-      const page = isShown ? await this.collectBookmarks().catch(() => undefined) : this.covered;
-      if (entry !== this.entry) return;
-      if (isShown) this.covered = this.visited.get(entry);
-      this.show(page);
-    });
-  }
-
-  /** Makes an edition of the bookmarks that the book in view has, with a chunk for each entry. */
-  private async collectBookmarks(): Promise<Page | undefined> {
-    const { whole } = this;
-    const ids = new Set(readBookmarks().split(' '));
-    const numbers = new Set(Array.from(ids, (id) => chunkFor(id.split('/')[0], whole.index)));
-    await Promise.all(Array.from(numbers, (chunk) => this.load(chunk, whole)));
-    const entries = Array.from(numbers)
-      .sort((a, b) => a - b)
-      .flatMap((chunk) => Array.from(whole.chunks[chunk]?.text.matchAll(ENTRY_TEXT) ?? []))
-      .map(([, slug, text]) => ({
-        slug,
-        // An empty line keeps the place of a headword that is not a bookmark.
-        lines: text
-          .split('\n')
-          .map((line, place) => (ids.has(headwordId(slug, place)) ? line : '')),
-      }))
-      .filter(({ lines }) => lines.some(Boolean))
-      .map(({ slug, lines }) => ({ slug, text: ENTRY + slug + ENTRY + lines.join('\n') }));
-    if (!entries.length) return undefined;
-    const edition = editionOf(
-      entries.map(({ slug, text }) => ({
-        first: filingKey(slug),
-        headword: slug.replace(/_/g, ' '),
-        characters: text.length,
-        file: '',
-      })),
-      entries.map(({ text }) => this.typesetter.read(text))
-    );
-    return { edition: { ...edition, whole }, start: FIRST, place: FIRST };
+  /** Makes the next word open in the thesaurus. */
+  searchThesaurus(): void {
+    this.searched = this.thesaurus;
   }
 }

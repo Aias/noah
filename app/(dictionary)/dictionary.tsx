@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { isMac } from '~/lib/platform';
 import { AccountMenu } from './account-menu';
+import { BookmarkList } from './bookmark-list';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
 import { CONTENTS } from './contents';
 import { filingKey, hrefOf, isSection, type DictionaryChunk } from './format';
@@ -38,10 +39,8 @@ export function Dictionary({
   chunks: ReadonlyArray<DictionaryChunk>;
   pairs: ReadonlyArray<string>;
 }) {
-  /** The first two letters of the word in view, or an empty text before the first word. */
-  const [pair, setPair] = useState<string>();
-  /** Whether the page in view is of the text between the contents and the first word. */
-  const [isFrontMatter, setIsFrontMatter] = useState(false);
+  /** The id of the headword in view, or the slug of the section. */
+  const [headword, setHeadword] = useState('');
   const [isBookmarks, setIsBookmarks] = useState(false);
   const [isThesaurus, setIsThesaurus] = useState(false);
   const pages = useRef<Pages>(null);
@@ -59,10 +58,8 @@ export function Dictionary({
     );
     void Promise.allSettled(fonts.map((font) => font.load())).then(() => {
       if (left) return;
-      pages.current = new Pages(current, contents, chunks, (slug, isBookmarks, isThesaurus) => {
-        setPair(isSection(slug) ? '' : filingKey(slug).slice(0, 2));
-        setIsFrontMatter(isSection(slug) && slug !== CONTENTS);
-        setIsBookmarks(isBookmarks);
+      pages.current = new Pages(current, contents, chunks, (id, isThesaurus) => {
+        setHeadword(id);
         setIsThesaurus(isThesaurus);
       });
       loadWords();
@@ -117,28 +114,36 @@ export function Dictionary({
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
 
-  const switches = {
+  /** Shows the page on a phone, where the bookmarks cover it. */
+  function uncover() {
+    if (matchMedia('(width < 40rem)').matches) setIsBookmarks(false);
+  }
+
+  /** The first two letters of the word in view, or an empty text before the first word. */
+  const pair = filingKey(headword.split('/')[0]).slice(0, 2);
+  const controls = {
     isBookmarks,
     isThesaurus,
-    onSwitchBookmarks() {
-      setIsBookmarks(!isBookmarks);
-      pages.current?.showBookmarks(!isBookmarks);
-    },
+    onHome: uncover,
+    onSearch: () => setIsSearching(true),
+    onSwitchBookmarks: () => setIsBookmarks(!isBookmarks),
     onSwitchThesaurus() {
+      uncover();
       setIsThesaurus(!isThesaurus);
       pages.current?.showThesaurus(!isThesaurus);
     },
   };
 
   return (
-    <div className="fixed inset-0 grid grid-cols-[auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
-      <Rail pair={pair ?? ''} pairs={pairs} onSearch={() => setIsSearching(true)} {...switches} />
+    <div className="fixed inset-0 grid grid-cols-[auto_auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
+      <Rail pair={pair} pairs={pairs} {...controls} />
+      {isBookmarks && <BookmarkList current={headword} onOpen={uncover} />}
       <div
         ref={scroller}
         tabIndex={0}
         role="document"
         aria-label="Dictionary"
-        className="dictionary relative min-h-0 min-w-0 snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none]"
+        className="dictionary relative isolate col-start-3 min-h-0 min-w-0 snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1 max-sm:row-start-1"
         onClick={(event) => {
           const button = buttonAt(event.target);
           if (!button) void openWord(event);
@@ -146,7 +151,7 @@ export function Dictionary({
           else setIsSearching(true);
         }}
       >
-        {isFrontMatter && (
+        {isSection(headword) && headword !== CONTENTS && (
           <a
             href="#a"
             className="to-entries"
@@ -163,13 +168,16 @@ export function Dictionary({
           <section dangerouslySetInnerHTML={{ __html: TITLE_PAGE }} />
         </noscript>
       </div>
-      <Edge pair={pair ?? ''} />
-      <Bar onSearch={() => setIsSearching(true)} {...switches} />
+      <Edge pair={pair} />
+      <Bar {...controls} />
       {!isThesaurus && <SynonymsPopover chunks={chunks} />}
       <AccountMenu />
       {isSearching && (
         <SearchDialog
-          onOpen={(isThesaurus) => pages.current?.search(isThesaurus)}
+          onOpen={(isThesaurus) => {
+            uncover();
+            if (isThesaurus) pages.current?.searchThesaurus();
+          }}
           onClose={() => setIsSearching(false)}
         />
       )}

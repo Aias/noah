@@ -93,14 +93,19 @@ function startsPage(chunks: ReadonlyArray<Chunk | undefined>, chunk: number): bo
   return [chunk - 1, chunk].some((at) => isSection(chunks[at]?.slugs[0] ?? ''));
 }
 
+/** The id of the headword, or the slug of the section, that a word of the text belongs to. */
+export function headwordAt({ slugs, entries, headwords }: Chunk, word: number): string {
+  const entry = lastAtOrBefore(entries, word);
+  return headwordId(slugs[entry], lastAtOrBefore(headwords[entry], word));
+}
+
 /**
  * A bookmark, which stands in the indent before the headword. It is drawn slightly
  * low in its box, because the notch at the bottom makes it look higher than it is.
  */
-function bookmarkButton({ slugs, entries, headwords }: Chunk, word: number): string {
-  const entry = lastAtOrBefore(entries, word);
-  if (isSection(slugs[entry])) return '';
-  const id = headwordId(slugs[entry], headwords[entry].lastIndexOf(word));
+function bookmarkButton(chunk: Chunk, word: number): string {
+  const id = headwordAt(chunk, word);
+  if (isSection(id)) return '';
   return (
     `<button type="button" class="bookmark" value="${id}" aria-label="Bookmark ${id.replace(/[_/]/g, ' ')}">` +
     `<svg viewBox="3.625 1.16 8.75 12.9"><path d="${BOOKMARK_PATH}"/></svg></button>`

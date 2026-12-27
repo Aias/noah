@@ -37,9 +37,20 @@ function NamedIcon({
   );
 }
 
-function HomeLink() {
+interface Controls {
+  /** Whether the list of bookmarks is shown. */
+  isBookmarks: boolean;
+  /** Whether the thesaurus is shown instead of the dictionary. */
+  isThesaurus: boolean;
+  onHome: () => void;
+  onSearch: () => void;
+  onSwitchBookmarks: () => void;
+  onSwitchThesaurus: () => void;
+}
+
+function HomeLink({ onHome }: Controls) {
   return (
-    <a href="#">
+    <a href="#" onClick={onHome}>
       <NamedIcon label="Home">
         <path d="M2.5 7.5 8 2.75l5.5 4.75M4 6.5v6.75h8V6.5" />
       </NamedIcon>
@@ -49,7 +60,7 @@ function HomeLink() {
 
 const followNothing = () => () => {};
 
-function SearchButton({ onSearch }: { onSearch: () => void }) {
+function SearchButton({ onSearch }: Controls) {
   const hasCommandKey = useSyncExternalStore(followNothing, isMac, () => true);
   return (
     <button type="button" aria-haspopup="dialog" aria-keyshortcuts="/" onClick={onSearch}>
@@ -61,16 +72,7 @@ function SearchButton({ onSearch }: { onSearch: () => void }) {
   );
 }
 
-interface Switches {
-  /** Whether only the bookmarks are shown. */
-  isBookmarks: boolean;
-  /** Whether the thesaurus is shown instead of the dictionary. */
-  isThesaurus: boolean;
-  onSwitchBookmarks: () => void;
-  onSwitchThesaurus: () => void;
-}
-
-function ThesaurusSwitch({ isThesaurus, onSwitchThesaurus }: Switches) {
+function ThesaurusSwitch({ isThesaurus, onSwitchThesaurus }: Controls) {
   return (
     <button
       type="button"
@@ -86,7 +88,7 @@ function ThesaurusSwitch({ isThesaurus, onSwitchThesaurus }: Switches) {
   );
 }
 
-function BookmarksSwitch({ isBookmarks, onSwitchBookmarks }: Switches) {
+function BookmarksSwitch({ isBookmarks, onSwitchBookmarks }: Controls) {
   const bookmarks = useSyncExternalStore(followStorage, readBookmarks, () => '');
   return (
     <button
@@ -151,12 +153,10 @@ function Letters({
 export function Rail({
   pair,
   pairs,
-  onSearch,
-  ...switches
-}: Switches & {
+  ...controls
+}: Controls & {
   pair: string;
   pairs: ReadonlyArray<string>;
-  onSearch: () => void;
 }) {
   const letter = pair.slice(0, 1);
   const shown = Array.from(new Set(pairs).add(pair))
@@ -185,8 +185,8 @@ export function Rail({
       // Leaves the focus on the page, so that keys still scroll it.
       onMouseDown={(event) => event.preventDefault()}
     >
-      <HomeLink />
-      <SearchButton onSearch={onSearch} />
+      <HomeLink {...controls} />
+      <SearchButton {...controls} />
       <Letters current={letter}>
         {(first) => (
           <ol>
@@ -206,8 +206,8 @@ export function Rail({
           </ol>
         )}
       </Letters>
-      <ThesaurusSwitch {...switches} />
-      <BookmarksSwitch {...switches} />
+      <ThesaurusSwitch {...controls} />
+      <BookmarksSwitch {...controls} />
       <AccountButton />
     </nav>
   );
@@ -252,13 +252,13 @@ export function Edge({ pair }: { pair: string }) {
   );
 }
 
-export function Bar({ onSearch, ...switches }: Switches & { onSearch: () => void }) {
+export function Bar(controls: Controls) {
   return (
     <nav aria-label="Dictionary" className="bar">
-      <HomeLink />
-      <SearchButton onSearch={onSearch} />
-      <ThesaurusSwitch {...switches} />
-      <BookmarksSwitch {...switches} />
+      <HomeLink {...controls} />
+      <SearchButton {...controls} />
+      <ThesaurusSwitch {...controls} />
+      <BookmarksSwitch {...controls} />
       <AccountButton />
     </nav>
   );
