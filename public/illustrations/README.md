@@ -1,6 +1,6 @@
 # Dictionary illustrations
 
-[`dictionary-pictures.jsonl`](../../reports/dictionary-pictures.jsonl) lists every picture with its entry, its printing and printed page (`readIn`), and its bounds in the page scan (`rect`: left, top, right, bottom, in pixels). The notes below say how each group was cut.
+[`dictionary-pictures.jsonl`](../../reports/dictionary-pictures.jsonl) lists every picture with its entry, its printing and printed page (`readIn`), and its bounds in the page scan (`rect`: left, top, right, bottom, in pixels). Many pictures contain a printed note of their scale, such as 1/20 beside an animal drawn at a twentieth of its size, or ×5 beside an enlarged insect. `scale` lists these notes with their bounds in the picture, so that a page can hide them, color them, or show them as text. The notes below say how each group was cut.
 
 ## Ampersand
 
