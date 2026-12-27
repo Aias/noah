@@ -36,7 +36,7 @@
     var(--font-webster), 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
 
   /* For the controls around the dictionary. */
-  --font-sans: var(--font-franklin), system-ui, sans-serif;
+  --font-sans: system-ui, sans-serif;
 
   --color-background: light-dark(oklch(98% 0.009 85), oklch(21.58% 0.0097 53.5));
   --color-foreground: light-dark(oklch(26% 0.014 60), oklch(89% 0.016 80));

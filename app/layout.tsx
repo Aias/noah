@@ -18,14 +18,6 @@ const webster = localFont({
   adjustFontFallback: 'Times New Roman',
 });
 
-const franklin = localFont({
-  src: './fonts/LibreFranklin.woff2',
-  weight: '400 600',
-  variable: '--font-franklin',
-  display: 'swap',
-  preload: false,
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL('https://noah.barnsworthburning.net'),
   title: 'Webster’s 1913',
@@ -37,12 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-theme="auto"
-      className={`${webster.variable} ${franklin.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" data-theme="auto" className={webster.variable} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

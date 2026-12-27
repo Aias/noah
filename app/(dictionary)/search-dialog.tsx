@@ -82,7 +82,7 @@ export function SearchDialog({ onOpen, onClose }: { onOpen: () => void; onClose:
             className="max-h-64 overflow-y-auto overscroll-contain border-t border-border py-1"
           >
             {!results.length && (
-              <li className="px-4 py-1.5 text-muted-foreground">No entries found</li>
+              <li className="px-4 py-1.5 font-sans text-muted-foreground">No entries found</li>
             )}
             {results.map(({ key, slug, partsOfSpeech: [partOfSpeech] }, i) => (
               <li
