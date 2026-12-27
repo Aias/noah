@@ -1,7 +1,7 @@
 import { WordList } from '~/lib/lookup';
 
 export interface Question {
-  kind: 'search' | 'lookup';
+  kind: 'search' | 'lookup' | 'slugs';
   text: string;
 }
 
@@ -22,9 +22,14 @@ function ready(): Promise<WordList> {
 
 void ready();
 
+const ANSWERS: Record<Question['kind'], (words: WordList, text: string) => unknown[]> = {
+  search: (words, text) => words.search(text),
+  lookup: (words, text) => [words.lookUp(text)].filter(Boolean),
+  slugs: (words, text) => text.split(' ').flatMap((slug) => words.bySlug.get(slug) ?? []),
+};
+
 async function answer({ kind, text }: Question, port: MessagePort): Promise<void> {
-  const words = await ready();
-  port.postMessage(kind === 'search' ? words.search(text) : [words.lookUp(text)].filter(Boolean));
+  port.postMessage(ANSWERS[kind](await ready(), text));
 }
 
 addEventListener('message', ({ data, ports }: MessageEvent<Question>) => {

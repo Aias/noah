@@ -133,27 +133,6 @@
     height: 0.875rem;
   }
 
-  /* An edge fades while there is more to scroll to, after `scroll-fade` in shadcn/ui. */
-  & > ol {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
-    mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      #000 var(--fade-top),
-      #000 calc(100% - var(--fade-bottom)),
-      transparent
-    );
-    animation:
-      fade-top 1ms ease-in-out both,
-      fade-bottom 1ms ease-in-out both;
-    animation-timeline: scroll(self y), scroll(self y);
-    animation-range:
-      0 0.5rem,
-      calc(100% - 0.5rem) 100%;
-  }
-
   /* Every row shares the height of the rail, so the letters move closer to make room for pairs. */
   & :is(li, li ol) {
     display: contents;
@@ -196,6 +175,114 @@
       font-weight: bold;
     }
   }
+}
+
+/* A list beside the page, set as a page of contents. */
+.side-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 15rem;
+  padding: 0 1rem 0 0.75rem;
+  border-right: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+
+  /* Covers the page. */
+  @media (width < 40rem) {
+    z-index: 1;
+    grid-area: 1 / 1;
+    width: auto;
+    border: none;
+    background: var(--color-background);
+    font-size: 0.9375rem;
+    line-height: 2.25rem;
+  }
+
+  & h2 {
+    flex: none;
+    height: 1.75rem;
+    font-size: 0.625rem;
+    line-height: 1.875rem;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+
+  & > ol {
+    padding: 0.125rem 0 1.75rem;
+  }
+
+  & li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    position: relative;
+
+    /* The dots of every row are on the same grid, so they line up down the list. */
+    &:has(i:not(:empty)) {
+      background: radial-gradient(
+          circle at 0.5px 0.5px,
+          color-mix(in oklab, var(--color-muted-foreground) 50%, var(--color-background)) 0.4px,
+          transparent 0.6px
+        )
+        right 0 top calc(0.5lh + 0.1875rem) / 0.3125rem 1px repeat-x;
+    }
+
+    & > a {
+      padding-right: 0.375rem;
+      background: var(--color-background);
+
+      /* Extends the link over the row. */
+      &::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+      }
+    }
+  }
+
+  & i {
+    padding-left: 0.375rem;
+    background: var(--color-background);
+    color: var(--color-muted-foreground);
+
+    & a {
+      position: relative;
+    }
+  }
+
+  & a:hover {
+    text-decoration: underline 0.075em;
+    text-underline-offset: 0.175em;
+  }
+
+  & [aria-current],
+  & [aria-current] + i:not(:has(a)) {
+    color: var(--color-accent);
+  }
+}
+
+/* An edge fades while there is more to scroll to, after `scroll-fade` in shadcn/ui. */
+:is(.rail, .side-list) > ol {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade-top),
+    #000 calc(100% - var(--fade-bottom)),
+    transparent
+  );
+  animation:
+    fade-top 1ms ease-in-out both,
+    fade-bottom 1ms ease-in-out both;
+  animation-timeline: scroll(self y), scroll(self y);
+  animation-range:
+    0 0.5rem,
+    calc(100% - 0.5rem) 100%;
 }
 
 /* How far a pair is open, from 0 to 1. */

@@ -5,6 +5,7 @@ import * as cheerio from 'cheerio';
 import { tieSuffixes } from '../app/(dictionary)/format';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
+import { abbreviateSpeech } from '../app/lib/part-of-speech';
 import { numberedParts, readFrontMatter } from '../app/lib/printed-blocks';
 import { guideHtml, partHtml, readGuide } from '../app/lib/pronunciation-guide';
 import type { DictionaryEntry } from '../app/lib/types';
@@ -17,7 +18,6 @@ import {
 import { entryAliases } from './entry-aliases';
 import { renderEntry } from './entry-html';
 import { decodeEntryKey } from './entry-references';
-import { abbreviateSpeech } from './notation';
 
 const ROOT = join(import.meta.dir, '..');
 const OUTPUT = join(ROOT, 'build', 'macos');

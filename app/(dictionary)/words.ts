@@ -24,6 +24,10 @@ export function searchWords(text: string): Promise<SearchResult[]> {
   return ask({ kind: 'search', text });
 }
 
+export function findEntries(slugs: Iterable<string>): Promise<SearchResult[]> {
+  return ask({ kind: 'slugs', text: Array.from(slugs).join(' ') });
+}
+
 /** The slug of the entry for a word in the text. */
 export async function lookupWord(text: string): Promise<string | undefined> {
   const [entry] = await ask({ kind: 'lookup', text });

@@ -81,11 +81,13 @@ export class WordList {
   private headwords: string[] = [];
   /** The entry for each name. */
   readonly entries = new Map<string, SearchResult>();
+  readonly bySlug = new Map<string, SearchResult>();
 
   constructor(list: string) {
     for (const line of list.split('\n')) {
       const [key, slug, partsOfSpeech, ...names] = line.split('\t');
       const entry = { key, slug, partsOfSpeech: partsOfSpeech.split('|') };
+      this.bySlug.set(slug, entry);
       const headword = normalizeLookup(key);
       this.headwords.push(headword);
       for (const name of [headword, ...names]) this.entries.set(name, entry);

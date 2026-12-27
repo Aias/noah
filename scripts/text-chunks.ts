@@ -41,6 +41,7 @@ import {
 import { groupSynonyms, wordsHtml } from '../app/(dictionary)/synonyms';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
+import { abbreviateSpeech } from '../app/lib/part-of-speech';
 import { readFrontMatter, type Block } from '../app/lib/printed-blocks';
 import type {
   DictionaryEntry,
@@ -51,7 +52,7 @@ import type {
 } from '../app/lib/types';
 import { DATABASE_FILE } from './dictionary-source';
 import { INSIDE_SENTENCE } from './entry-html';
-import { abbreviateSpeech, italicizeLetters, markLanguages } from './notation';
+import { italicizeLetters, markLanguages } from './notation';
 import { scaleNotes } from './scale-notes';
 import { Syllables } from './syllables';
 import { buildThesaurus } from './thesaurus';
