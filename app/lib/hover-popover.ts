@@ -37,7 +37,8 @@ export function followPointer<Source extends HTMLElement>(
     source = wanted;
     const isFilled = await fill(wanted);
     if (source !== wanted) return;
-    popover.hidePopover();
+    // Closes it, and makes the browser forget the side where it last fitted.
+    popover.replaceWith(popover);
     if (isFilled && wanted.isConnected) popover.showPopover({ source: wanted });
   }
 
