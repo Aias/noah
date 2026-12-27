@@ -6,7 +6,10 @@ import { followPointer } from '~/lib/hover-popover';
 
 const parts = new Map<string, Promise<string>>();
 
-/** Reads the root, or the part of the guide to pronunciation, that a link names. */
+/** The address of a section of the guide to pronunciation, or of a numbered part of another one. */
+const PART = /^\/pronunciation#|^#\/[^/]+\/\d/;
+
+/** Reads the part that a link names. */
 function readPart(link: HTMLAnchorElement): Promise<string> {
   const address = link.getAttribute('href') ?? '';
   const known = parts.get(address);
@@ -22,9 +25,9 @@ function readPart(link: HTMLAnchorElement): Promise<string> {
 
 /** The link to such a part at a place on the page, unless it stands in that part. */
 function linkAt(target: EventTarget | null): HTMLAnchorElement | null {
-  if (!(target instanceof Element)) return null;
-  const link = target.closest<HTMLAnchorElement>('a[href^="/pronunciation#"], a[href^="#/roots/"]');
-  return link?.closest(`[id="${link.hash.slice(1)}"]`) ? null : link;
+  const link = target instanceof Element ? target.closest('a') : null;
+  if (!link || !PART.test(link.getAttribute('href') ?? '')) return null;
+  return link.closest(`[id="${link.hash.slice(1)}"]`) ? null : link;
 }
 
 export function FrontMatterPopover() {

@@ -175,8 +175,9 @@ class EntryText {
         if (tag === 'pre' || tag === 'table') this.mark(this.inNote ? NOTE : END);
         if (open.pop()?.isAuthor) this.mark(AUTHOR);
       } else {
-        if (tag === 'pre' || tag === 'table') this.mark(QUOTATION);
         if (/^h[1-3]$/.test(tag) || attributes.includes('class="byline"')) this.mark(HEADING);
+        else if (/^(?:pre|table)$/.test(tag) || attributes.includes('class="verse"'))
+          this.mark(QUOTATION);
         else if (tag === 'p' && !this.text.endsWith(ENTRY)) this.mark(SENSE);
         if (/^t[dh]$/.test(tag)) this.mark(CELL);
         const classes = attributes.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
@@ -246,8 +247,7 @@ function tagStyle(tag: string, classes: string[], outer: number): number {
   if (classes.some((name) => SMALL_CAPS_CLASSES.has(name))) style |= SMALL_CAPS;
   if (classes.includes('language')) style |= LANGUAGE;
   if (/^(?:em|i)$/.test(tag) || classes.some((name) => ITALIC_CLASSES.has(name))) style |= ITALIC;
-  if (/^(?:strong|b|h1)$/.test(tag) || classes.some((name) => BOLD_CLASSES.has(name)))
-    style |= BOLD;
+  if (/^(?:strong|b)$/.test(tag) || classes.some((name) => BOLD_CLASSES.has(name))) style |= BOLD;
   if (tag === 'sup') style |= SUPERSCRIPT;
   if (tag === 'sub') style |= SUBSCRIPT;
   if (classes.includes('vinc')) style |= OVERLINE;
@@ -377,7 +377,7 @@ function sectionText(blocks: ReadonlyArray<Block>): string {
   for (const { id, html } of blocks) {
     if (id && text.text) text.endParagraph();
     if (id) text.mark(`${ENTRY}/${id}${ENTRY}`);
-    text.addHtml(html, 0);
+    text.addHtml(html, 0, VERSE);
   }
   text.endParagraph();
   return tidy(text.text);
@@ -498,7 +498,8 @@ export function writeTextChunks(db: Database): number {
     syllables.add(entry);
   }
   let id = 0;
-  for (const { id: name, title, blocks } of readFrontMatter()) {
+  const [, ...sections] = readFrontMatter();
+  for (const { id: name, title, blocks } of sections) {
     const text = sectionText(blocks);
     const characters = countCharacters(text);
     const file = addFile(markSyllables(text, syllables));

@@ -1,10 +1,15 @@
+import './contents.css';
 import './dictionary.css';
 import './rail.css';
 import './title-page.css';
 import chunks from '~/data/chunks.json';
 import { getPairs } from '~/lib/db.server';
+import { readFrontMatter } from '~/lib/printed-blocks';
 import { Dictionary } from './dictionary';
 
+const [{ title, blocks }] = readFrontMatter();
+const CONTENTS = `<h1>${title}</h1>${blocks[1].html.replace('/entry/', '#')}`;
+
 export default function DictionaryPage() {
-  return <Dictionary chunks={chunks} pairs={getPairs()} />;
+  return <Dictionary contents={CONTENTS} chunks={chunks} pairs={getPairs()} />;
 }

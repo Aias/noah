@@ -1,0 +1,111 @@
+.dictionary section:has(> .contents) {
+  container-type: size;
+}
+
+/* Set like the contents page of the 1890 printing. */
+.contents {
+  display: flex;
+  flex-direction: column;
+  max-width: 60rem;
+  margin: 0 auto;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+
+  .dictionary & {
+    height: calc(100% - 1.5rem);
+    padding: clamp(1rem, 16cqh - 5.5rem, 4rem) 0 1rem;
+  }
+
+  & h1 {
+    margin-bottom: 1rem;
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+
+  & dl {
+    columns: 2 19.5rem;
+    column-gap: 2.25rem;
+    column-rule: 1px solid var(--color-border);
+  }
+
+  /* On a page before the last, each column fills in turn. */
+  &.full dl {
+    flex: 1;
+    min-height: 0;
+    column-fill: auto;
+  }
+
+  & dl > div {
+    padding-bottom: 0.25rem;
+    break-inside: avoid;
+
+    &:has(dd),
+    &:has(+ div dd) {
+      padding-bottom: 0.75rem;
+    }
+  }
+
+  & dl > div:not(:has(> :not([hidden]))) {
+    display: none;
+  }
+
+  /* In a single column, a section may run on to the next page. */
+  @container (width < 41.25rem) {
+    & dl > div {
+      break-inside: auto;
+    }
+
+    & dt {
+      break-after: avoid;
+    }
+  }
+
+  & :is(dt, dd) {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.375rem;
+  }
+
+  & dt {
+    font-size: 1rem;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.02em;
+  }
+
+  & dd {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--color-muted-foreground);
+  }
+
+  /* The last line runs on in dots, which the text hides below itself. */
+  & :is(dt, dd) > div {
+    --dots: color-mix(in oklab, var(--color-muted-foreground) 50%, var(--color-background));
+    flex: 1;
+    padding-left: 1.25rem;
+    text-indent: -1.25rem;
+    text-wrap: balance;
+    background: radial-gradient(circle, var(--dots) 0.045rem, transparent 0.06rem) right 0 bottom
+      0.1875rem / 0.5rem 0.5rem repeat-x content-box;
+  }
+
+  & a {
+    padding-right: 0.375rem;
+    background: var(--color-background);
+
+    &:hover {
+      text-decoration: underline 0.075em;
+      text-underline-offset: 0.175em;
+    }
+  }
+
+  /* The page in the printed book. */
+  & span {
+    font-size: 0.875rem;
+    font-variant-caps: normal;
+    letter-spacing: 0;
+  }
+}

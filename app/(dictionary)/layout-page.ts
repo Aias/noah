@@ -3,7 +3,7 @@ import { headwordId, isSection, pictureMasks } from './format';
 import { SHOWS_KEY } from './key-line';
 import {
   escapeHtml,
-  isHeading,
+  headingAt,
   isSmall,
   PICTURE_SCALE,
   startsEntry,
@@ -22,16 +22,23 @@ export const CAPTION_SIZE = 0.6875;
 export const INDENT = 0.6875;
 /** Space above each headword. */
 const ENTRY_GAP = 0.25;
+/** Space above a heading, and around the title of a section. */
 const HEADING_GAP = 0.75;
 const LINE_HEIGHT = 1;
+const TITLE_LINE_HEIGHT = 1.75;
 const SMALL_LINE_HEIGHT = 0.875;
 /** Space between text and the smaller type of a quotation or a note. */
 const SMALL_GAP = 0.125;
+/** Space between paragraphs of a section, and around its verse, its tables and its numbered parts. */
+const PARAGRAPH_GAP = 0.25;
+const PART_GAP = 0.5;
 const CAPTION_LINE_HEIGHT = 0.8125;
 const MIN_COLUMN = 19.5;
 const COLUMN_GAP = 2.25;
 const MARGIN = 1;
 const HEAD = 1.5;
+/** Room above the foot of a section's pages for the link that skips to the entries. */
+const SKIP_LINK = 2.25;
 /** The line that explains the marks of pronunciation. */
 const FOOT = 1.75;
 const PICTURE_GAP = 0.75;
@@ -174,11 +181,13 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
 export function layOutPage(
   chunks: ReadonlyArray<Chunk | undefined>,
   cursor: Cursor,
-  grid: Grid,
+  { columnHeight, ...widths }: Grid,
   typesetter: Typesetter,
   end?: Cursor
 ): { columns: string[]; paragraphs: Array<Place & Spot>; next: Cursor } {
   let { chunk, word, offset } = cursor;
+  const isBeforeEntries = isSection(chunks[chunk]?.slugs[0] ?? '');
+  const grid = { ...widths, columnHeight: columnHeight - (isBeforeEntries ? SKIP_LINK : 0) };
   let lines: Line[] = [];
   const pictures: Picture[] = [];
   const waiting: PlacedPicture[] = [];
@@ -197,7 +206,7 @@ export function layOutPage(
     let besideUntil = 0;
     let leading = 0;
     let wasSmall = false;
-    let wasHeading = false;
+    let lastHeading: ReturnType<typeof headingAt>;
     const started: Array<Place & { y: number; rows: number }> = [];
     for (;;) {
       const text = chunks[chunk];
@@ -224,12 +233,16 @@ export function layOutPage(
         lines = [];
       }
       const small = !ended && isSmall(text, start);
-      const heading = !ended && isHeading(text, start);
-      const lineHeight = small ? SMALL_LINE_HEIGHT : LINE_HEIGHT;
-      let gap = small === wasSmall ? 0 : SMALL_GAP;
-      if (ended || !y) gap = 0;
+      const heading = ended ? undefined : headingAt(text, start);
+      const isTitle = heading === 'title';
+      const lineHeight = small ? SMALL_LINE_HEIGHT : isTitle ? TITLE_LINE_HEIGHT : LINE_HEIGHT;
+      const inSection = !ended && isSection(text.slugs[0]);
+      let gap = small === wasSmall ? 0 : inSection ? PART_GAP : SMALL_GAP;
+      if (ended || (!y && !isTitle)) gap = 0;
       else if (heading) gap = startsParagraph(text, start) ? HEADING_GAP : 0;
-      else if (wasHeading || startsEntry(text, start)) gap = ENTRY_GAP;
+      else if (lastHeading) gap = lastHeading === 'title' ? HEADING_GAP : PART_GAP;
+      else if (startsEntry(text, start)) gap = inSection ? PART_GAP : ENTRY_GAP;
+      else if (inSection && !gap && !small && startsParagraph(text, start)) gap = PARAGRAPH_GAP;
       if (!ended && !lines.length)
         lines = typesetter.lines(
           text,
@@ -248,14 +261,14 @@ export function layOutPage(
         break;
       }
       wasSmall = small;
-      wasHeading = heading;
+      lastHeading = heading;
       y += gap;
       const starts = startsEntry(text, start);
       if (starts) started.push({ chunk, ...start, y, rows });
       const [line, ...rest] = lines;
       lines = rest;
       const tall = height > lineHeight ? `line-height:calc(${height}rem + var(--leading));` : '';
-      const name = small ? 'small' : heading ? 'heading' : '';
+      const name = small ? 'small' : isTitle ? 'heading title-heading' : (heading ?? '');
       const spacing = heading ? Math.min(0, line.spacing) : line.spacing;
       html += `<div${starts ? ` data-start="${chunk}-${word}"` : ''}${name && ` class="${name}"`} style="${tall}margin:${gap}rem 0 0 ${line.indent}rem;word-spacing:${spacing}rem">${starts ? bookmarkButton(text, word) : ''}${typesetter.html(text, line)}</div>`;
       for (; word < line.end.word; word++) text.pictures.get(word)?.forEach(pass);

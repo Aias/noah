@@ -5,7 +5,7 @@ import * as cheerio from 'cheerio';
 import { tieSuffixes } from '../app/(dictionary)/format';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
-import { readFrontMatter, readRoots } from '../app/lib/printed-blocks';
+import { numberedParts, readFrontMatter } from '../app/lib/printed-blocks';
 import { guideHtml, partHtml, readGuide } from '../app/lib/pronunciation-guide';
 import type { DictionaryEntry } from '../app/lib/types';
 import {
@@ -28,10 +28,17 @@ function wordAddress(slug: string, entryIds: ReadonlyMap<string, string>): strin
   return target ? `x-dictionary:r:${target}:${BUNDLE_ID}` : null;
 }
 
-/** Points links to the pages outside the words, and pictures, to their places in the bundle. */
+/**
+ * Points links to the pages outside the words, and pictures, to their places in the bundle, where
+ * the parts of a page without a number have no place of their own.
+ */
 function placeInBundle($: cheerio.CheerioAPI): void {
   $('a[href^="/pronunciation"], a[href^="#/"]').attr('href', (_, href) => {
-    const page = href.replace('/pronunciation', 'guide').replace('#/', '').replace(/[#/]/, '-');
+    const page = href
+      .replace('/pronunciation', 'guide')
+      .replace('#/', '')
+      .replace(/\/\D.*/, '')
+      .replace(/[#/]/, '-');
     return `x-dictionary:r:${page}:${BUNDLE_ID}`;
   });
   $('img[src^="/illustrations/"]').attr('src', (_, src) => src.slice(1));
@@ -63,17 +70,19 @@ function renderPages(entryIds: ReadonlyMap<string, string>): string[] {
         ? page(`guide-${part.id}`, guide, `<div class="guide">${partHtml(part)}</div>`, 'guide')
         : []
     ),
-    ...readFrontMatter().map(({ id, title, blocks: [heading, ...blocks] }) => {
+    ...readFrontMatter().flatMap(({ id, title, blocks: [heading, ...blocks] }) => {
       const places = blocks.map((block) => (block.id ? '</section><section>' : '') + block.html);
-      return page(
-        id,
-        title,
-        `<main class="guide">${heading.html}<section>${places.join('')}</section></main>`
-      );
+      return [
+        page(
+          id,
+          title,
+          `<main class="guide${id === 'contents' ? ' contents' : ''}">${heading.html}<section>${places.join('')}</section></main>`
+        ),
+        ...Array.from(numberedParts(blocks), ([part, html]) =>
+          page(part.replace('/', '-'), title, `<div class="guide">${html}</div>`, id)
+        ),
+      ];
     }),
-    ...Array.from(readRoots(), ([number, html]) =>
-      page(`roots-${number}`, `Root ${number}`, `<div class="guide">${html}</div>`, 'roots')
-    ),
   ];
 }
 
@@ -154,6 +163,7 @@ async function main(): Promise<void> {
     'app/type-samples.css',
     'scripts/macos-dictionary.css',
     'app/pronunciation/guide.css',
+    'app/(dictionary)/contents.css',
   ];
   writeFileSync(
     join(OUTPUT, 'Webster1913.css'),

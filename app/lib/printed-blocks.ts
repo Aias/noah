@@ -54,12 +54,12 @@ export function readFrontMatter(): Section[] {
   return sections;
 }
 
-/** The roots by themselves, each with its number as a link to its place in the list. */
-export function readRoots(): Map<string, string> {
+/** The numbered parts among some blocks by address, each with its number as a link to its place. */
+export function numberedParts(blocks: ReadonlyArray<Block>): Map<string, string> {
   return new Map(
-    readBlocks(FRONT_MATTER_FILE).flatMap(({ id, html }) =>
-      id?.startsWith('roots/')
-        ? [[id.slice('roots/'.length), html.replace(/<b>.*?<\/b>/, `<a href="#/${id}">$&</a>`)]]
+    blocks.flatMap(({ id, html }) =>
+      id && /\/\d/.test(id)
+        ? [[id, html.replace(/(?:§ )?<b>.*?<\/b>/, `<a href="#/${id}">$&</a>`)]]
         : []
     )
   );

@@ -34,9 +34,10 @@ import {
   VERSE,
 } from './format';
 
-/** Where a line may break inside a word: after a hyphen or dash that follows a letter. */
-const AFTER_HYPHEN = /(?<=[\p{L}\p{M}\p{N}′][-–—/])(?=[^-–—/])/u;
+/** Where a line may break inside a word: after a hyphen or dash, but not between two years. */
+const AFTER_HYPHEN = /(?<=[\p{L}\p{M}\p{N}′][-–—/])(?<!\d–(?=\d))(?=[^-–—/])/u;
 const ENDS_IN_HYPHEN = /[\p{L}\p{M}\p{N}′][-–—/]$/u;
+const CLOSES = /^[,.;:!?)\]”’]/;
 
 const SCRIPT_SCALE = 0.7;
 /** The upright bold is another typeface, whose small letters are taller than those of the text. */
@@ -60,7 +61,17 @@ const ENDS_IN_STRESS = /[′ˊ]$/;
 const AUTHOR_GAP = 0.75;
 /** The most ems between two columns of a table. */
 const CELL_GAP = 1;
+/** The least part of the rows of a table that must fit in the column for its cells to line up. */
+const SHORT_ROWS = 0.75;
+/** The least text in the first of two columns, beside that in the second, for them to be halves. */
+const PAIRED = 0.6;
 const FIGURES = /^[−-]?[\d.,]*\d[\d.,]*$|^—$/;
+
+/** The sizes of headings beside that of the text, and the ems of space after each of their letters. */
+const HEADINGS = {
+  title: { scale: 1.25 / 0.8125, spacing: 0.12 },
+  heading: { scale: 0.9375 / 0.8125, spacing: 0.08 },
+};
 
 /** What a space may give up, and what it may gain before the line looks loose, in ems. */
 const SHRINK = 0.055;
@@ -139,7 +150,7 @@ export interface Picture {
 type Before = 'space' | 'break' | 'tie' | 'nothing' | 'paragraph' | 'author';
 
 /** The rest of a paragraph stands after a quotation, without an indent. */
-type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note' | 'heading';
+type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note' | keyof typeof HEADINGS;
 
 /** The paragraphs that marks in the text start. */
 const STARTED_BY: Readonly<Record<string, Kind>> = {
@@ -174,6 +185,10 @@ interface Word {
   height?: number;
   /** What draws a mark or a picture, which is not text. */
   html?: string;
+  /** Rems from the edge of a table to the cell that starts here, where its rows run on. */
+  cellStart?: number;
+  /** Rems of the space before it, in a heading. */
+  space?: number;
 }
 
 export interface Chunk {
@@ -263,8 +278,14 @@ export function isSmall(chunk: Chunk, { word }: Position): boolean {
   return isInset(kindOf(chunk, word));
 }
 
-export function isHeading(chunk: Chunk, { word }: Position): boolean {
-  return kindOf(chunk, word) === 'heading';
+function isHeading(kind?: Kind): kind is keyof typeof HEADINGS {
+  return kind === 'title' || kind === 'heading';
+}
+
+/** Which kind of heading a place stands in, if any. */
+export function headingAt(chunk: Chunk, { word }: Position): keyof typeof HEADINGS | undefined {
+  const kind = kindOf(chunk, word);
+  return isHeading(kind) ? kind : undefined;
 }
 
 export function escapeHtml(text: string): string {
@@ -351,6 +372,22 @@ export class Typesetter {
       });
     }
     return word;
+  }
+
+  /** A word in small capitals with space after each letter. It is never divided. */
+  private headingWord(marked: string, kind: keyof typeof HEADINGS): Word {
+    const word = this.word(marked, LANGUAGE);
+    const { scale, spacing } = HEADINGS[kind];
+    const spaced = (width: number, letters: number) =>
+      scale * (width + letters * spacing * this.size);
+    return {
+      ...word,
+      width: spaced(word.width, word.text.length),
+      space: spaced(this.spaces[LANGUAGE], 1),
+      hangingAtStart: 0,
+      hangingAtEnd: 0,
+      divisions: [],
+    };
   }
 
   /**
@@ -522,7 +559,7 @@ export class Typesetter {
         before = 'nothing';
       } else if (first in STARTED_BY) {
         isTable = false;
-        start(STARTED_BY[first]);
+        start(first === HEADING && !words.length ? 'title' : STARTED_BY[first]);
         if (first !== QUOTATION && first !== END) inCompounds = false;
       } else if (first === LINK) slug = part.slice(1, -1);
       else if (first === ENTRY) {
@@ -566,10 +603,12 @@ export class Typesetter {
           before = 'nothing';
           continue;
         }
+        if (before === 'break' && CLOSES.test(part)) before = 'nothing';
+        const { kind } = paragraph;
         const set = style | (inAuthor ? SMALL | ITALIC : small);
         for (const segment of part.split(AFTER_HYPHEN)) {
           if (slug) links.set(words.length, slug);
-          put(this.word(segment, set));
+          put(isHeading(kind) ? this.headingWord(segment, kind) : this.word(segment, set));
           before = 'break';
         }
         if (!ENDS_IN_HYPHEN.test(part)) before = 'nothing';
@@ -593,14 +632,22 @@ export class Typesetter {
   }
 
   private spaceBefore(word: Word, previous: Word, isSmall: boolean): number {
-    return this.spaces[word.style === previous.style ? word.style : isSmall ? SMALL : 0];
+    return (
+      word.space ?? this.spaces[word.style === previous.style ? word.style : isSmall ? SMALL : 0]
+    );
   }
 
   /** Rems from the edge of the column to a line of the paragraph that a word belongs to. */
   private indentOf(chunk: Chunk, word: number, isFirstLine: boolean): number {
     const kind = kindOf(chunk, word);
-    if (isInset(kind)) return this.indent * (kind === 'verse' && !isFirstLine ? 2 : 1);
-    return isFirstLine && kind !== 'rest' && kind !== 'heading' ? this.indent : 0;
+    if (kind === 'verse' && !isFirstLine) {
+      let cell = word;
+      while (chunk.before[cell] !== 'paragraph' && chunk.words[cell].cellStart === undefined)
+        cell--;
+      return this.indent * 2 + (chunk.words[cell].cellStart ?? 0);
+    }
+    if (isInset(kind)) return this.indent;
+    return isFirstLine && kind !== 'rest' && !isHeading(kind) ? this.indent : 0;
   }
 
   /** Sets the cells of a table below each other, or apart where its rows are wider than the column. */
@@ -610,6 +657,7 @@ export class Typesetter {
       const widths: number[] = [];
       /** Cells of each column that are figures, less four for each other one that is not empty. */
       const figures: number[] = [];
+      const totals: number[] = [];
       let column = 0;
       const cells = table.map((index, cell) => {
         column = before[index] === 'paragraph' ? 0 : column + 1;
@@ -622,6 +670,7 @@ export class Typesetter {
         }
         widths[column] ??= 0;
         figures[column] ??= 0;
+        totals[column] = (totals[column] ?? 0) + length;
         if (length)
           figures[column] += end === index + 2 && FIGURES.test(words[index + 1].text) ? 1 : -4;
         return { index, column, length, span: 1 };
@@ -635,18 +684,33 @@ export class Typesetter {
           0,
           length + space - room(column, column + span, space)
         );
-      const gap = Math.min(
-        CELL_GAP * this.size,
-        (width - this.indent - room(0, widths.length, 0)) / Math.max(1, widths.length - 1)
-      );
+      const half = (width - this.indent) / 2 - CELL_GAP * this.size;
+      if (widths.length === 2 && widths[0] <= half && totals[0] > totals[1] * PAIRED)
+        widths.fill(half);
+      const widestGap = () =>
+        Math.min(
+          CELL_GAP * this.size,
+          (width - this.indent - room(0, widths.length, 0)) / Math.max(1, widths.length - 1)
+        );
+      let gap = widestGap();
+      if (gap < space) {
+        const last = widths.length - 1;
+        const lengths = cells
+          .flatMap(({ column, length }) => (column === last ? [length] : []))
+          .sort((a, b) => a - b);
+        widths[last] = lengths[Math.floor(lengths.length * SHORT_ROWS)];
+        gap = widestGap();
+      }
       let x = 0;
       for (const { index, column, length } of cells) {
         if (!column) x = 0;
-        const at = room(0, column, gap) + (figures[column] >= 0 ? widths[column] - length : 0);
+        const at =
+          room(0, column, gap) + (figures[column] >= 0 ? Math.max(0, widths[column] - length) : 0);
         const next = gap >= space ? at - x : before[index] === 'space' ? CELL_GAP * this.size : 0;
         const wide = Math.max(0, next - (before[index] === 'space' ? space : 0));
         words[index].width = wide;
-        words[index].hangingAtStart = gap < space ? wide : 0;
+        words[index].hangingAtStart = column ? wide : 0;
+        words[index].cellStart = gap < space ? 0 : room(0, column, gap);
         words[index].html = `<span class="inline-block" style="width:${wide}rem"></span>`;
         x = Math.max(x, at) + length;
       }
@@ -656,7 +720,7 @@ export class Typesetter {
   /** The places from `from` to the end of its paragraph where a line may break. */
   private breaks(chunk: Chunk, from: Position): Break[] {
     const { words, before } = chunk;
-    const later = this.indentOf(chunk, from.word, false);
+    let later = this.indentOf(chunk, from.word, false);
     const indent = startsParagraph(chunk, from) ? this.indentOf(chunk, from.word, true) : later;
     const small = isSmall(chunk, from);
     let afterAuthor = false;
@@ -668,6 +732,7 @@ export class Typesetter {
       const word = words[index];
       const first = index === from.word;
       if (!first && before[index] === 'paragraph') break;
+      if (word.cellStart !== undefined) later = this.indentOf(chunk, index, false);
       const previous = words[index - 1];
       const end = x;
       const endSpaces = spaces;
@@ -731,9 +796,9 @@ export class Typesetter {
 
   /**
    * Breaks the rest of a paragraph where its lines come out most even, by the method of Knuth and
-   * Plass. The lines of a heading come out about as long as each other. The first `narrowLines`
-   * lines are `narrowWidth` wide. A line ends at `until` if that is a place in the paragraph, and
-   * the lines after it are left out.
+   * Plass. The lines of a heading come out about as long as each other, and those of verse and tables
+   * end where their text ends. The first `narrowLines` lines are `narrowWidth` wide. A line ends at
+   * `until` if that is a place in the paragraph, and the lines after it are left out.
    */
   lines(
     chunk: Chunk,
@@ -766,7 +831,8 @@ export class Typesetter {
   ): Line[] {
     const [first, ...breaks] = this.breaks(chunk, from);
     const size = this.size * (isSmall(chunk, from) ? SMALL_SCALE : 1);
-    const heading = isHeading(chunk, from);
+    const heading = headingAt(chunk, from);
+    const isVerse = kindOf(chunk, from.word) === 'verse';
     const cut = breaks.findIndex(
       ({ word, offset }) => word === until?.word && offset === until.offset
     );
@@ -804,7 +870,8 @@ export class Typesetter {
             lines: lines + 1,
             fit,
             cost,
-            spacing: spacing > WIDEST_SPACING || (last && spacing > 0) ? 0 : spacing * size,
+            spacing:
+              spacing > WIDEST_SPACING || ((last || isVerse) && spacing > 0) ? 0 : spacing * size,
             authorGap: start.author
               ? Math.max(0, room)
               : at.afterAuthor && !start.afterAuthor
