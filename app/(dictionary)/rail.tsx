@@ -9,6 +9,7 @@ import {
 import { isMac } from '~/lib/platform';
 import { ACCOUNT_MENU } from './account-menu';
 import { BOOKMARK_PATH, followStorage, readAccount, readBookmarks } from './bookmarks';
+import { GALLERY, hrefOf } from './format';
 import { Icon } from './svg-icon';
 import { HOVER_DELAY } from './words';
 
@@ -38,19 +39,22 @@ function NamedIcon({
 }
 
 interface Controls {
+  /** Whether the pictures by subject are in view. */
+  isGallery: boolean;
   /** Whether the list of bookmarks is shown. */
   isBookmarks: boolean;
   /** Whether the thesaurus is shown instead of the dictionary. */
   isThesaurus: boolean;
-  onHome: () => void;
+  /** Hears that a link opens a page. */
+  onOpen: () => void;
   onSearch: () => void;
   onSwitchBookmarks: () => void;
   onSwitchThesaurus: () => void;
 }
 
-function HomeLink({ onHome }: Controls) {
+function HomeLink({ onOpen }: Controls) {
   return (
-    <a href="#" onClick={onHome}>
+    <a href="#" onClick={onOpen}>
       <NamedIcon label="Home">
         <path d="M2.5 7.5 8 2.75l5.5 4.75M4 6.5v6.75h8V6.5" />
       </NamedIcon>
@@ -60,15 +64,35 @@ function HomeLink({ onHome }: Controls) {
 
 const followNothing = () => () => {};
 
-function SearchButton({ onSearch }: Controls) {
+function SearchButton({ isGallery, onSearch }: Controls) {
   const hasCommandKey = useSyncExternalStore(followNothing, isMac, () => true);
   return (
     <button type="button" aria-haspopup="dialog" aria-keyshortcuts="/" onClick={onSearch}>
-      <NamedIcon label="Look up a word" shortcut={hasCommandKey ? '⌘F' : 'Ctrl+F'}>
+      <NamedIcon
+        label={isGallery ? 'Search the pictures' : 'Look up a word'}
+        shortcut={hasCommandKey ? '⌘F' : 'Ctrl+F'}
+      >
         <circle cx="7" cy="7" r="4.25" />
         <path d="m10.25 10.25 3.25 3.25" />
       </NamedIcon>
     </button>
+  );
+}
+
+function GalleryLink({ isGallery, onOpen }: Controls) {
+  return (
+    <a
+      href={hrefOf(GALLERY)}
+      aria-current={isGallery || undefined}
+      aria-keyshortcuts="P"
+      onClick={onOpen}
+    >
+      <NamedIcon label="A Classified Selection of Pictorial Illustrations" shortcut="P">
+        <rect x="2.25" y="3" width="11.5" height="10" />
+        <path d="m2.25 11 3.5-3.5 2.75 2.75 1.75-1.75 3.5 3.25" />
+        <circle cx="10.75" cy="5.75" r=".75" />
+      </NamedIcon>
+    </a>
   );
 }
 
@@ -234,6 +258,7 @@ export function Rail({
           </ol>
         )}
       </Letters>
+      <GalleryLink {...controls} />
       <ThesaurusSwitch {...controls} />
       <BookmarksSwitch {...controls} />
       <FloatingWindowButton />
@@ -286,6 +311,7 @@ export function Bar(controls: Controls) {
     <nav aria-label="Dictionary" className="bar">
       <HomeLink {...controls} />
       <SearchButton {...controls} />
+      <GalleryLink {...controls} />
       <ThesaurusSwitch {...controls} />
       <BookmarksSwitch {...controls} />
       <AccountButton />

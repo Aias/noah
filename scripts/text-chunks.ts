@@ -42,7 +42,7 @@ import { groupSynonyms, wordsHtml } from '../app/(dictionary)/synonyms';
 import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
 import { abbreviateSpeech } from '../app/lib/part-of-speech';
-import { readFrontMatter, type Block } from '../app/lib/printed-blocks';
+import { readFrontMatter, type Block, type Section } from '../app/lib/printed-blocks';
 import type {
   DictionaryEntry,
   HeaderPart,
@@ -52,6 +52,7 @@ import type {
 } from '../app/lib/types';
 import { DATABASE_FILE } from './dictionary-source';
 import { INSIDE_SENTENCE } from './entry-html';
+import { Gallery } from './gallery';
 import { italicizeLetters, markLanguages } from './notation';
 import { scaleNotes } from './scale-notes';
 import { Syllables } from './syllables';
@@ -148,10 +149,14 @@ class EntryText {
       { tag: '', style: base, hidden: false, isAuthor: false, isSpeech: false, spanned: 0 },
     ];
     for (const match of italicizeLetters(html).matchAll(
-      /<span class="type-[^>]*>(?:<span[^>]*>[^<]*<\/span>|<\/?(?:em|strong)[^>]*>|[^<])*<\/span>|<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g
+      /<figure>.*?<\/figure>|<span class="type-[^>]*>(?:<span[^>]*>[^<]*<\/span>|<\/?(?:em|strong)[^>]*>|[^<])*<\/span>|<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g
     )) {
       const [token, close, tag, attributes] = match;
       const { style, hidden, isSpeech } = open[open.length - 1];
+      if (token.startsWith('<figure>')) {
+        this.addPicture(token);
+        continue;
+      }
       if (token.startsWith('<span class="type-')) this.text += SIGN + token + SIGN;
       else if (!tag) {
         const text = ENTITIES.get(token) ?? token;
@@ -500,13 +505,14 @@ export function writeTextChunks(db: Database): number {
     syllables.add(entry);
   }
   let id = 0;
-  const [, ...sections] = readFrontMatter();
-  for (const { id: name, title, blocks } of sections) {
-    const text = sectionText(blocks);
+  const addSection = ({ id: name, title, blocks }: Section) => {
+    const text = resolveLinks(sectionText(blocks), db);
     const characters = countCharacters(text);
     const file = addFile(markSyllables(text, syllables));
     insert.run(id++, `/${name}`, title, characters, file, addFile('{}'), characters, file);
-  }
+  };
+  readFrontMatter().slice(1).forEach(addSection);
+  const gallery = new Gallery();
   let first = order[0];
   let previous = first;
   let text = '';
@@ -541,6 +547,7 @@ export function writeTextChunks(db: Database): number {
       const row = read.get(entry.key);
       if (!row) continue;
       const data: DictionaryEntry = JSON.parse(row.data);
+      gallery.add(data);
       const added = resolveLinks(entryText(data), db);
       text += added;
       characters += countCharacters(added);
@@ -558,6 +565,7 @@ export function writeTextChunks(db: Database): number {
       previous = entry;
     }
     finish();
+    gallery.sections().forEach(addSection);
   })();
   return id;
 }

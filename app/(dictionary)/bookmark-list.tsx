@@ -1,8 +1,9 @@
-import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Fragment, useEffect, useState, useSyncExternalStore } from 'react';
 import { abbreviateSpeech } from '~/lib/part-of-speech';
 import type { SearchResult } from '~/lib/types';
 import { followStorage, readBookmarks } from './bookmarks';
 import { filingKey, headwordId, hrefOf } from './format';
+import { SideList } from './side-list';
 import { findEntries } from './words';
 
 /** An entry with the headwords in it that are bookmarks. */
@@ -35,7 +36,6 @@ function rowsOf(entries: ReadonlyArray<SearchResult>, ids: ReadonlySet<string>):
 export function BookmarkList({ current, onOpen }: { current: string; onOpen: () => void }) {
   const stored = useSyncExternalStore(followStorage, readBookmarks, () => '');
   const [entries, setEntries] = useState<SearchResult[]>([]);
-  const nearest = useRef<HTMLLIElement>(null);
   const rows = rowsOf(entries, new Set(stored.split(' ')));
   const filing = filingKey(current.split('/')[0]);
   const near = rows.find((row) => row.filing >= filing) ?? rows.at(-1);
@@ -45,12 +45,6 @@ export function BookmarkList({ current, onOpen }: { current: string; onOpen: () 
     void findEntries(slugs).then(setEntries);
   }, [stored]);
 
-  useEffect(() => {
-    // The list keeps still under the pointer.
-    if (nearest.current?.closest('nav:hover')) return;
-    nearest.current?.scrollIntoView({ block: 'center' });
-  }, [near?.slug]);
-
   const linkTo = (id: string, isCurrent = id === current) => ({
     href: hrefOf(id),
     'aria-current': isCurrent || undefined,
@@ -58,20 +52,15 @@ export function BookmarkList({ current, onOpen }: { current: string; onOpen: () 
   });
 
   return (
-    <nav
-      aria-label="Bookmarks"
-      className="side-list"
-      // Leaves the focus on the page, so that keys still scroll it.
-      onMouseDown={(event) => event.preventDefault()}
-    >
-      <h2>Bookmarks</h2>
-      <ol>
-        {rows.map(({ slug, word, filing: [letter], headwords }, i) => (
-          <li
-            key={slug}
-            ref={slug === near?.slug ? nearest : undefined}
-            className={i && letter !== rows[i - 1].filing[0] ? 'mt-4' : undefined}
-          >
+    <SideList
+      title="Bookmarks"
+      nearest={near?.slug}
+      isOpen
+      rows={rows.map(({ slug, word, filing: [letter], headwords }, i) => ({
+        key: slug,
+        startsGroup: letter !== rows[i - 1]?.filing[0],
+        content: (
+          <>
             <a
               {...linkTo(
                 headwords[0].id,
@@ -90,9 +79,9 @@ export function BookmarkList({ current, onOpen }: { current: string; onOpen: () 
                     </Fragment>
                   ))}
             </i>
-          </li>
-        ))}
-      </ol>
-    </nav>
+          </>
+        ),
+      }))}
+    />
   );
 }

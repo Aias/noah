@@ -105,6 +105,19 @@ export function isSection(slug: string): boolean {
   return slug.startsWith('/');
 }
 
+/** The section of the pictures by subject, which contains one for each subject. */
+export const GALLERY = '/pictures';
+
+/** Whether a slug names a subject of the gallery, as "/pictures/birds" does, or a picture in it. */
+export function isPlate(slug: string): boolean {
+  return slug.startsWith(`${GALLERY}/`);
+}
+
+/** Whether a slug names a place in the gallery. */
+export function isInGallery(slug: string): boolean {
+  return slug === GALLERY || isPlate(slug);
+}
+
 /** The address of an entry or a section. */
 export function hrefOf(slug: string): string {
   return `#${encodeURIComponent(slug).replace(/%2F/g, '/')}`;
@@ -122,12 +135,11 @@ export function filingKey(word: string): string {
 
 /** The chunk that an entry or a section stands in, or would if there were one. */
 export function chunkFor(slug: string, index: ReadonlyArray<ChunkSummary>): number {
-  if (isSection(slug))
-    return Math.max(
-      0,
-      index.findIndex(({ first }) => slug === first || slug.startsWith(`${first}/`))
-    );
   const key = filingKey(slug);
-  const after = index.findIndex(({ first }) => first > key);
-  return Math.max(0, (after < 0 ? index.length : after) - 1);
+  const chunk = index.findLastIndex(({ first }) =>
+    isSection(slug)
+      ? slug === first || slug.startsWith(`${first}/`)
+      : !isSection(first) && first <= key
+  );
+  return Math.max(0, chunk);
 }

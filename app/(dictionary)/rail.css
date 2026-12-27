@@ -188,6 +188,14 @@
   font-size: 0.8125rem;
   line-height: 1.375rem;
 
+  /* The page leaves room for it. */
+  &[data-over] {
+    z-index: 1;
+    grid-area: 1 / 3;
+    justify-self: start;
+    background: var(--color-background);
+  }
+
   /* Covers the page. */
   @media (width < 40rem) {
     z-index: 1;
@@ -197,6 +205,15 @@
     background: var(--color-background);
     font-size: 0.9375rem;
     line-height: 2.25rem;
+
+    &[data-over] {
+      grid-area: 1 / 1;
+      justify-self: stretch;
+    }
+
+    &:not([data-open]) {
+      display: none;
+    }
   }
 
   & h2 {
