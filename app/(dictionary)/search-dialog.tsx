@@ -10,7 +10,13 @@ import type { SearchResult } from '~/lib/types';
 import { searchWords } from './words';
 
 /** A search field over the page. */
-export function SearchDialog({ onOpen, onClose }: { onOpen: () => void; onClose: () => void }) {
+export function SearchDialog({
+  onOpen,
+  onClose,
+}: {
+  onOpen: (isThesaurus: boolean) => void;
+  onClose: () => void;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLUListElement>(null);
   /** The results for what was typed last, so that a quick Enter opens the right entry. */
@@ -20,9 +26,9 @@ export function SearchDialog({ onOpen, onClose }: { onOpen: () => void; onClose:
 
   useEffect(() => dialog.current?.showModal(), []);
 
-  function open(slug: string) {
+  function open(slug: string, isThesaurus = false) {
     dialog.current?.close();
-    onOpen();
+    onOpen(isThesaurus);
     location.assign(`#${encodeURIComponent(slug)}`);
   }
 
@@ -35,13 +41,14 @@ export function SearchDialog({ onOpen, onClose }: { onOpen: () => void; onClose:
     });
   }
 
-  async function submit(event: SubmitEvent) {
+  async function submit(event: SubmitEvent | KeyboardEvent, isThesaurus = false) {
     event.preventDefault();
     const found = await latest.current;
-    if (found.length) open(found[active].slug);
+    if (found.length) open(found[active].slug, isThesaurus);
   }
 
-  function move(event: KeyboardEvent) {
+  function press(event: KeyboardEvent) {
+    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) void submit(event, true);
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
     if (!step || !results?.length) return;
     event.preventDefault();
@@ -63,7 +70,7 @@ export function SearchDialog({ onOpen, onClose }: { onOpen: () => void; onClose:
       <form onSubmit={(event) => void submit(event)}>
         <input
           onChange={search}
-          onKeyDown={move}
+          onKeyDown={press}
           placeholder="Look up a word…"
           aria-label="Search dictionary"
           aria-expanded={!!results}
