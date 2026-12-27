@@ -12,6 +12,10 @@
     text-wrap: balance;
   }
 
+  & h1 {
+    font-variant-caps: small-caps;
+  }
+
   /* The upright bold is another typeface, whose small letters are taller than those of the text. */
   & b {
     font-size: 0.88em;

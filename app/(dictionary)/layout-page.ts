@@ -25,7 +25,7 @@ const ENTRY_GAP = 0.25;
 /** Space above a heading, and around the title of a section. */
 const HEADING_GAP = 0.75;
 const LINE_HEIGHT = 1;
-const TITLE_LINE_HEIGHT = 1.75;
+const TITLE_LINE_HEIGHT = 1.625;
 const SMALL_LINE_HEIGHT = 0.875;
 /** Space between text and the smaller type of a quotation or a note. */
 const SMALL_GAP = 0.125;

@@ -155,7 +155,7 @@
 
   & .title-heading {
     font-size: 1.25rem;
-    line-height: calc(1.75rem + var(--leading));
+    line-height: calc(1.625rem + var(--leading));
     letter-spacing: 0.12em;
     text-indent: 0.12em;
   }
