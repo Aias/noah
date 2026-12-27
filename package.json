@@ -14,7 +14,7 @@
     "check": "bun run lint && bun run type-check && bun run format",
     "check:fonts": "bun run scripts/check-fonts.ts",
     "db:migrate": "wrangler d1 migrations apply noah --local",
-    "deploy": "wrangler d1 migrations apply noah --remote && wrangler deploy",
+    "deploy": "case ${WORKERS_CI_BRANCH:-main} in main) wrangler d1 migrations apply noah --remote && wrangler deploy ;; *) wrangler preview ;; esac",
     "dev": "bun run db:migrate && bun run --parallel dev:pages dev:api",
     "dev:api": "wrangler dev",
     "dev:pages": "next dev",
