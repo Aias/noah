@@ -75,6 +75,10 @@ The print sets a comma after the headword, or after its pronunciation, before th
 | Two commas                      |       8 |
 | A space where the comma belongs |       2 |
 
+## The capital at the start
+
+Every headword starts with a capital, as the print sets it. 408 headings in 331 entries that had a small letter now have the capital. The suffix `’s` keeps its small letter. The [Gutenberg survey](dictionary-gutenberg-survey.md) had corrected 1,662 others, but it compared the record with the main vocabulary only, so it passed over the Supplement ("wedge gauge"), and over later spellings and entries that the print does not have ("aeon", "turaco"). Gutenberg's transcription of the Supplement has 126 of the 408, all with the capital. The rest follow the other 121,000 headings and were not looked up on a page.
+
 ## What stayed
 
 | Reason                                                                       | Headwords |
