@@ -1,4 +1,5 @@
 .rail,
+.corners,
 .edge,
 .bar {
   color: var(--color-muted-foreground);
@@ -81,7 +82,8 @@
   }
 }
 
-.rail {
+.rail,
+.corners {
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -111,7 +113,7 @@
 
   & .popout {
     position-area: right;
-    margin-left: 0.25rem;
+    margin-inline: 0.25rem;
     padding: 0.375rem 0.5rem;
     border-radius: 0.25rem;
     font-weight: 500;
@@ -132,7 +134,24 @@
     width: 0.875rem;
     height: 0.875rem;
   }
+}
 
+.corners {
+  grid-area: 1 / 4;
+  justify-content: space-between;
+
+  & .popout {
+    position-area: left;
+
+    &::after {
+      right: -0.1875rem;
+      left: auto;
+      border-radius: 0 0.125rem 0 0;
+    }
+  }
+}
+
+.rail {
   /* Every row shares the height of the rail, so the letters move closer to make room for pairs. */
   & :is(li, li ol) {
     display: contents;

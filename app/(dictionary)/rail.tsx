@@ -259,11 +259,19 @@ export function Rail({
         )}
       </Letters>
       <GalleryLink {...controls} />
-      <ThesaurusSwitch {...controls} />
       <BookmarksSwitch {...controls} />
-      <FloatingWindowButton />
       <AccountButton />
     </nav>
+  );
+}
+
+/** The margin across from the rail, with an icon in each of its corners. */
+export function Corners(controls: Controls) {
+  return (
+    <div className="corners" onMouseDown={(event) => event.preventDefault()}>
+      <ThesaurusSwitch {...controls} />
+      <FloatingWindowButton />
+    </div>
   );
 }
 
