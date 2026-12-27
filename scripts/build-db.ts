@@ -27,6 +27,7 @@ import {
   phraseName,
   type EntryResolver,
 } from './entry-references';
+import { subjects } from './gallery';
 import { markLaterAdditions, readLaterAdditions } from './later-additions';
 import { entryQuotations } from './quotation-authors';
 import { slugify } from './slug';
@@ -818,6 +819,7 @@ async function main(options: BuildOptions): Promise<void> {
   mkdirSync(LISTS, { recursive: true });
   writeFileSync(join(LISTS, 'words.txt'), wordList(db));
   writeFileSync(join(LISTS, 'chunks.json'), JSON.stringify(chunkList(db)));
+  writeFileSync(join(LISTS, 'subjects.json'), JSON.stringify(subjects()));
   db.close();
 }
 

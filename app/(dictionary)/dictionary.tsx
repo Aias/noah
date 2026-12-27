@@ -1,18 +1,22 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { isMac } from '~/lib/platform';
 import { AccountMenu } from './account-menu';
 import { BookmarkList } from './bookmark-list';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
 import { CONTENTS } from './contents';
-import { filingKey, isSection, type DictionaryChunk } from './format';
+import { filingKey, isInGallery, isSection, type DictionaryChunk } from './format';
 import { Pages } from './pages';
+import { PictureSearch } from './picture-search';
+import { PlatePopover } from './plate-popover';
 import { Bar, Edge, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
+import { SubjectList } from './subject-list';
 import { Icon } from './svg-icon';
 import { SynonymsPopover } from './synonyms-popover';
 import { TITLE_PAGE } from './title-page';
+import { WordSearch } from './word-search';
 import { linkWords, loadWords, openWord } from './words';
 
 /** The button that a click presses, either itself or by the headword beside it. */
@@ -34,6 +38,8 @@ export function Dictionary({
   /** The id of the headword in view, or the slug of the section. */
   const [headword, setHeadword] = useState('');
   const [isBookmarks, setIsBookmarks] = useState(false);
+  /** Whether a phone shows the subjects of the gallery. */
+  const [isSubjects, setIsSubjects] = useState(false);
   const [isThesaurus, setIsThesaurus] = useState(false);
   const pages = useRef<Pages>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -86,7 +92,7 @@ export function Dictionary({
     function pressButton(event: KeyboardEvent) {
       const { key, altKey, metaKey, ctrlKey, repeat } = event;
       if (altKey || metaKey || ctrlKey || repeat || document.querySelector('dialog[open]')) return;
-      const button = Array.from(document.querySelectorAll('button')).find(
+      const button = Array.from(document.querySelectorAll<HTMLElement>('button, a')).find(
         ({ ariaKeyShortcuts }) => ariaKeyShortcuts === key.toUpperCase()
       );
       if (!button) return;
@@ -106,17 +112,27 @@ export function Dictionary({
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
 
-  /** Shows the page on a phone, where the bookmarks cover it. */
+  const isPhone = () => matchMedia('(width < 40rem)').matches;
+
+  /** Shows the page on a phone, where the lists cover it. */
   function uncover() {
-    if (matchMedia('(width < 40rem)').matches) setIsBookmarks(false);
+    setIsSubjects(false);
+    if (isPhone()) setIsBookmarks(false);
   }
+
+  const readPlate = useCallback(
+    async (plate: HTMLAnchorElement) => (await pages.current?.readPlate(plate)) ?? '',
+    []
+  );
 
   /** The first two letters of the word in view, or an empty text before the first word. */
   const pair = filingKey(headword.split('/')[0]).slice(0, 2);
+  const isGallery = isInGallery(headword);
   const controls = {
+    isGallery,
     isBookmarks,
     isThesaurus,
-    onHome: uncover,
+    onOpen: uncover,
     onSearch: () => setIsSearching(true),
     onSwitchBookmarks: () => setIsBookmarks(!isBookmarks),
     onSwitchThesaurus() {
@@ -130,20 +146,22 @@ export function Dictionary({
     <div className="fixed inset-0 grid grid-cols-[auto_auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
       <Rail pair={pair} pairs={pairs} {...controls} />
       {isBookmarks && <BookmarkList current={headword} onOpen={uncover} />}
+      {isGallery && <SubjectList current={headword} isOpen={isSubjects} onOpen={uncover} />}
       <div
         ref={scroller}
         tabIndex={0}
         role="document"
         aria-label="Dictionary"
-        className="dictionary relative isolate col-start-3 min-h-0 min-w-0 snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1 max-sm:row-start-1"
+        className="dictionary relative isolate col-start-3 row-start-1 min-h-0 min-w-0 snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1"
         onClick={(event) => {
           const button = buttonAt(event.target);
           if (!button) void openWord(event);
           else if (button.value) toggleBookmark(button.value);
+          else if (isGallery && isPhone()) setIsSubjects(true);
           else setIsSearching(true);
         }}
       >
-        {isSection(headword) && headword !== CONTENTS && (
+        {isSection(headword) && headword !== CONTENTS && !isGallery && (
           <a
             href="#a"
             className="to-entries"
@@ -163,15 +181,30 @@ export function Dictionary({
       <Edge pair={pair} />
       <Bar {...controls} />
       {!isThesaurus && <SynonymsPopover chunks={chunks} />}
+      <PlatePopover read={readPlate} />
       <AccountMenu />
       {isSearching && (
         <SearchDialog
+          label={isGallery ? 'Search the pictures' : 'Look up a word'}
+          className={
+            isGallery
+              ? 'mt-[14vh] w-[min(44rem,100vw-2rem)]'
+              : 'mt-[20vh] w-[min(28rem,100vw-2rem)]'
+          }
           onOpen={(isThesaurus) => {
             uncover();
-            if (isThesaurus) pages.current?.searchThesaurus();
+            if (isThesaurus && !isGallery) pages.current?.searchThesaurus();
           }}
           onClose={() => setIsSearching(false)}
-        />
+        >
+          {(open) =>
+            isGallery ? (
+              <PictureSearch chunks={chunks} onOpen={open} />
+            ) : (
+              <WordSearch onOpen={open} />
+            )
+          }
+        </SearchDialog>
       )}
     </div>
   );

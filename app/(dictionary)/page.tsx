@@ -1,5 +1,6 @@
 import './contents.css';
 import './dictionary.css';
+import './plates.css';
 import './rail.css';
 import './title-page.css';
 import chunks from '~/data/chunks.json';

@@ -1,8 +1,9 @@
 import { BOOKMARK_PATH } from './bookmarks';
-import { headwordId, isSection, pictureMasks } from './format';
+import { headwordId, isInGallery, isSection } from './format';
 import { SHOWS_KEY } from './key-line';
+import { layOutPlates, platesBefore } from './plates';
 import {
-  escapeHtml,
+  engraving,
   headingAt,
   isSmall,
   PICTURE_SCALE,
@@ -58,9 +59,11 @@ export interface Grid {
   columns: number;
   columnWidth: number;
   columnHeight: number;
+  /** The width of a page of the gallery, beside the list of its subjects. */
+  platesWidth: number;
 }
 
-interface Place extends Position {
+export interface Place extends Position {
   chunk: number;
 }
 
@@ -90,6 +93,10 @@ export function lastAtOrBefore(sorted: ReadonlyArray<number>, value: number): nu
   return (after < 0 ? sorted.length : after) - 1;
 }
 
+function isGallery(chunk?: Chunk): boolean {
+  return isInGallery(chunk?.slugs[0] ?? '');
+}
+
 /** Whether a chunk starts at the top of a page: a section, or the text after one. */
 function startsPage(chunks: ReadonlyArray<Chunk | undefined>, chunk: number): boolean {
   return [chunk - 1, chunk].some((at) => isSection(chunks[at]?.slugs[0] ?? ''));
@@ -115,13 +122,14 @@ function bookmarkButton(chunk: Chunk, word: number): string {
 }
 
 /** Divides a window into as many columns as fit. */
-export function pageGrid(windowWidth: number, windowHeight: number): Grid {
+export function pageGrid(windowWidth: number, windowHeight: number, subjectsWidth = 0): Grid {
   const width = windowWidth - 2 * MARGIN;
   const columns = Math.max(1, Math.floor((width + COLUMN_GAP) / (MIN_COLUMN + COLUMN_GAP)));
   return {
     columns,
     columnWidth: (width - (columns - 1) * COLUMN_GAP) / columns,
     columnHeight: Math.max(LINE_HEIGHT, windowHeight - HEAD - (SHOWS_KEY ? FOOT : MARGIN)),
+    platesWidth: width - subjectsWidth,
   };
 }
 
@@ -162,9 +170,7 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
   const size = `width:${width}rem;height:${height}rem`;
   return {
     html:
-      (picture.file
-        ? `<img class="engraving" src="${picture.file}" alt="${escapeHtml(picture.description)}" style="${size};${pictureMasks(picture.file, picture.scale)}">`
-        : letters(picture, size)) +
+      (picture.file ? engraving(picture, size) : letters(picture, size)) +
       (captions && caption.length
         ? `<figcaption>${caption
             .map(
@@ -191,8 +197,10 @@ export function layOutPage(
   { columnHeight, ...widths }: Grid,
   typesetter: Typesetter,
   end?: Cursor
-): { columns: string[]; paragraphs: Array<Place & Spot>; next: Cursor } {
+): { html: string; paragraphs: Array<Place & Spot>; next: Cursor } {
   let { chunk, word, offset } = cursor;
+  if (isGallery(chunks[chunk]))
+    return layOutPlates(chunks, cursor, { columnHeight, ...widths }, typesetter, end);
   const isBeforeEntries = isSection(chunks[chunk]?.slugs[0] ?? '');
   const grid = { ...widths, columnHeight: columnHeight - (isBeforeEntries ? SKIP_LINK : 0) };
   let lines: Line[] = [];
@@ -291,12 +299,16 @@ export function layOutPage(
     }
     if (!html && column) break;
     columns.push(
-      `<div style="--leading:${leading}rem;line-height:${LINE_HEIGHT + leading}rem">${html}</div>`
+      `<div><div style="--leading:${leading}rem;line-height:${LINE_HEIGHT + leading}rem">${html}</div></div>`
     );
     for (const { y: above, rows: before, ...place } of started)
       paragraphs.push({ ...place, column, top: above + before * leading });
   }
-  return { columns, paragraphs, next: { chunk, word, offset, waiting: pictures } };
+  return {
+    html: `<div>${columns.join('')}</div>`,
+    paragraphs,
+    next: { chunk, word, offset, waiting: pictures },
+  };
 }
 
 /** The starts of the lines before a place, up to a page of them, or of the chunk to load for them. */
@@ -306,6 +318,7 @@ function linesBefore(
   grid: Grid,
   typesetter: Typesetter
 ): Cursor[] {
+  if (isGallery(chunks[end.chunk - (end.word ? 0 : 1)])) return platesBefore(chunks, end);
   const mostLines = grid.columns * Math.floor(grid.columnHeight / LINE_HEIGHT);
   let starts: Cursor[] = [];
   let { chunk, word, offset } = end;

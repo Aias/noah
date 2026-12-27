@@ -295,6 +295,14 @@ export function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/** A picture in the colors of the theme, with a size in CSS. */
+export function engraving(
+  { file, description, scale }: Omit<Picture, 'width' | 'height' | 'caption'>,
+  size: string
+): string {
+  return `<img class="engraving" src="${file}" alt="${escapeHtml(description)}" style="${size};${pictureMasks(file, scale)}">`;
+}
+
 /** Pixels in a rem, which follow the font size that the reader chose in the browser. */
 export function pixelsPerRem(): number {
   return parseFloat(getComputedStyle(document.documentElement).fontSize);

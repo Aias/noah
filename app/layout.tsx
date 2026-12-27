@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: 'Webster’s 1913 Dictionary', template: '%s – Webster’s 1913 Dictionary' },
   description:
-    'Webster’s Revised Unabridged Dictionary of 1913, corrected against scans of the printed pages, with its pronunciations and about 3,600 engravings.',
+    'Webster’s Revised Unabridged Dictionary of 1913, corrected against scans of the printed pages, with its pronunciations and about 3,800 engravings.',
   alternates: { canonical: './' },
   openGraph: { type: 'website', siteName: 'Noah', locale: 'en_US', url: './' },
 };

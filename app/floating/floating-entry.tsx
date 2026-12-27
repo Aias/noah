@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   chunkFor,
+  GALLERY,
   hrefOf,
   isSection,
   wordPagesFile,
@@ -25,6 +26,8 @@ async function readEntry(slug: string, chunks: ReadonlyArray<DictionaryChunk>): 
   const pages: Record<string, WordPage | undefined> = await response.json();
   const html = pages[slug]?.html.replaceAll('href="/#', 'href="#') ?? '';
   const { body } = new DOMParser().parseFromString(html, 'text/html');
+  for (const link of body.querySelectorAll(`a[href^="${hrefOf(GALLERY)}/"]`))
+    link.replaceWith(...link.childNodes);
   for (const etymology of body.querySelectorAll('.homograph > .etymology'))
     etymology.parentElement?.append(etymology);
   for (const figure of body.querySelectorAll('figure')) {

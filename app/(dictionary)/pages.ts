@@ -3,7 +3,10 @@ import { CONTENTS, contentsPages } from './contents';
 import {
   chunkFor,
   filingKey,
+  GALLERY,
   hrefOf,
+  isInGallery,
+  isPlate,
   isSection,
   SIGN,
   type ChunkSummary,
@@ -24,6 +27,7 @@ import {
   type Grid,
   type Spot,
 } from './layout-page';
+import { noteHtml, plateHtml, startOfPlates } from './plates';
 import { pixelsPerRem, Typesetter, type Chunk } from './text';
 import { TITLE_PAGE } from './title-page';
 import { fadeIn, fadeOut } from './transition';
@@ -42,6 +46,8 @@ const ROOM = 100;
 /** Where the title page stands, before the first word. The contents follow it, a word for each page. */
 const TITLE: Cursor = { chunk: -1, word: 0, offset: 0, waiting: [] };
 const FIRST: Cursor = { ...TITLE, chunk: 0 };
+/** Rems that the list of subjects takes beside the pages of the gallery. */
+const SUBJECTS_WIDTH = 15;
 /** Milliseconds that the pointer stays on a word before its page is laid out. */
 const REST = 50;
 
@@ -101,7 +107,7 @@ function spotOf(line: Element): Spot {
 export class Pages {
   private typesetter: Typesetter;
   private height = 0;
-  private grid: Grid = { columns: 0, columnWidth: 0, columnHeight: 0 };
+  private grid: Grid = { columns: 0, columnWidth: 0, columnHeight: 0, platesWidth: 0 };
   private dictionary: Edition;
   private thesaurus: Edition;
   private contents: string[] = [];
@@ -298,7 +304,8 @@ export class Pages {
     const rem = pixelsPerRem();
     this.height = this.scroller.clientHeight;
     this.track.style.setProperty('--page-height', `${this.height}px`);
-    this.grid = pageGrid(this.scroller.clientWidth / rem, this.height / rem);
+    const subjectsWidth = matchMedia('(width < 40rem)').matches ? 0 : SUBJECTS_WIDTH;
+    this.grid = pageGrid(this.scroller.clientWidth / rem, this.height / rem, subjectsWidth);
     const changed = height !== this.height || grid.columnWidth !== this.grid.columnWidth;
     if (changed) {
       this.prepared = undefined;
@@ -421,25 +428,27 @@ export class Pages {
       return this.front[start.word];
     }
     const end = number < this.anchor ? after : undefined;
-    const { columns, next } = layOutPage(
-      this.edition.chunks,
-      start,
-      this.grid,
-      this.typesetter,
-      end
-    );
+    const { html, next } = layOutPage(this.edition.chunks, start, this.grid, this.typesetter, end);
     if (!this.has(next.chunk)) return undefined;
     if (number === this.highest) this.starts.push(next);
-    const words = new Set([this.titleAt(start), this.titleAt(next, -1)]);
-    const divs = columns.map((column) => `<div>${column}</div>`);
+    const [first, last] = [this.titleAt(start), this.titleAt(next, -1)];
+    if (isInGallery(this.slugAt(start))) return this.galleryHead(first, last) + html;
     const foot = SHOWS_KEY ? keyLine(number, this.scroller.clientWidth / pixelsPerRem()) : '';
-    return `${this.head(words)}<div>${divs.join('')}</div>${foot}`;
+    return this.head(new Set([first, last])) + html + foot;
+  }
+
+  /** The subjects at the edges and the title of the gallery between them, which its first page shows below. */
+  private galleryHead(first: string, last: string): string {
+    const title = this.titleAt({ ...FIRST, chunk: chunkFor(GALLERY, this.edition.index) });
+    if (first === title) return this.head([last, '', '']);
+    return this.head([first, title, last === first ? '' : last]);
   }
 
   private head(words: Iterable<string>): string {
     const spans = Array.from(
       words,
-      (word) => `<span><button type="button" aria-haspopup="dialog">${word}</button></span>`
+      (word) =>
+        `<span>${word && `<button type="button" aria-haspopup="dialog">${word}</button>`}</span>`
     );
     return `<header>${spans.join('')}</header>`;
   }
@@ -549,9 +558,10 @@ export class Pages {
       page.element.innerHTML = html;
       page.complete = true;
       this.markBookmarks();
+      const at = `[data-start="${this.opened?.chunk}-${this.opened?.word}"]`;
       if (this.opened)
         page.element
-          .querySelector(`[data-start="${this.opened.chunk}-${this.opened.word}"]${HEADWORD}`)
+          .querySelector(`${at}${HEADWORD}, .plates a${at}`)
           ?.setAttribute('aria-current', 'location');
       if (number === current) this.arrive(page.element);
     }
@@ -648,7 +658,7 @@ export class Pages {
       return { edition, start, place: start };
     }
     const { index, chunks } = edition;
-    const spot = line && spotOf(line);
+    const spot = line && !isInGallery(id) ? spotOf(line) : undefined;
     const [slug, number = '1'] = isSection(id) ? [id] : id.split('/');
     const chunk = chunkFor(slug, index);
     await Promise.all([this.load(chunk, edition), spot && chunk && this.load(chunk - 1, edition)]);
@@ -667,7 +677,11 @@ export class Pages {
       : { chunk, word: first < next ? first : text.entries[found], offset: 0, waiting: [] };
     for (;;) {
       const { grid, typesetter } = this;
-      const start = spot ? startOfPageAround(chunks, place, spot, grid, typesetter) : place;
+      const start = isPlate(id)
+        ? startOfPlates(chunks, place, grid, typesetter)
+        : spot
+          ? startOfPageAround(chunks, place, spot, grid, typesetter)
+          : place;
       const { next } = layOutPage(chunks, start, grid, typesetter);
       if (chunks[next.chunk] || next.chunk === index.length)
         return { edition, start, place, opened: place };
@@ -715,6 +729,22 @@ export class Pages {
       const page = await this.find(id, book).catch(() => undefined);
       if (entry === this.entry) this.show(page);
     });
+  }
+
+  /** What stands beside a picture of the gallery, or beside a link to one. */
+  async readPlate({ dataset, hash }: HTMLAnchorElement): Promise<string> {
+    const { edition, typesetter } = this;
+    const { start } = dataset;
+    if (start) {
+      const [chunk, word] = start.split('-').map(Number);
+      const text = edition.chunks[chunk];
+      return text ? noteHtml(typesetter, text, word) : '';
+    }
+    const slug = decodeURIComponent(hash.slice(1));
+    const chunk = chunkFor(slug, edition.index);
+    await this.load(chunk, edition);
+    const text = edition.chunks[chunk];
+    return text ? plateHtml(typesetter, text, slug) : '';
   }
 
   /** Makes the next word open in the thesaurus. */

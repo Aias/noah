@@ -2,7 +2,7 @@
 const OUT = 100;
 const IN = 400;
 /** The parts of a page that change from one to the next: all but the lines between columns. */
-const PARTS = 'header, header + div > div > div, .title, .contents';
+const PARTS = 'header, header + div > div > div, .title, .contents, .plates';
 
 function fade(
   elements: Iterable<Element>,
@@ -20,11 +20,13 @@ export function fadeOut(page: Element): Animation[] {
 
 /**
  * Fades a page in once the old ones are gone, which began to fade `elapsed` milliseconds ago. The
- * lines fade too if either is the title page, which has none, or the contents, which have their own.
+ * lines fade too if either is a page of another kind, which has none or its own.
  */
 export function fadeIn(page: Element, old: Element[], elapsed: number): Animation[] {
   const delay = Math.max(0, OUT - elapsed);
-  const changesLines = [page, ...old].some((either) => either.querySelector('.title, .contents'));
+  const changesLines = [page, ...old].some((either) =>
+    either.querySelector('.title, .contents, .plates')
+  );
   return [
     ...fade(changesLines ? old : [], [{ opacity: 0 }], { duration: delay, fill: 'forwards' }),
     ...fade(changesLines ? [page] : page.querySelectorAll(PARTS), [{ opacity: 0 }, {}], {
