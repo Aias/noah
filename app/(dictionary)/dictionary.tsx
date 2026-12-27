@@ -1,33 +1,25 @@
 'use client';
 
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { isMac } from '~/lib/platform';
 import { AccountMenu } from './account-menu';
 import { BookmarkList } from './bookmark-list';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
 import { CONTENTS } from './contents';
-import { filingKey, hrefOf, isSection, type DictionaryChunk } from './format';
+import { filingKey, isSection, type DictionaryChunk } from './format';
 import { Pages } from './pages';
 import { Bar, Edge, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
 import { Icon } from './svg-icon';
 import { SynonymsPopover } from './synonyms-popover';
 import { TITLE_PAGE } from './title-page';
-import { getWordAtPoint, linkWords, loadWords, lookupWord } from './words';
+import { linkWords, loadWords, openWord } from './words';
 
 /** The button that a click presses, either itself or by the headword beside it. */
 function buttonAt(target: EventTarget): HTMLButtonElement | null | undefined {
   if (!(target instanceof Element)) return null;
   const headword = getSelection()?.isCollapsed ? target.closest(HEADWORD) : null;
   return target.closest('button') ?? headword?.parentElement?.querySelector('button');
-}
-
-async function openWord({ target, clientX, clientY }: MouseEvent): Promise<void> {
-  if (target instanceof Element && target.closest('a')) return;
-  if (!getSelection()?.isCollapsed) return;
-  const hit = getWordAtPoint(clientX, clientY);
-  const slug = hit && (await lookupWord(hit.word));
-  if (slug) location.assign(hrefOf(slug));
 }
 
 export function Dictionary({

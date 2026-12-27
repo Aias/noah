@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import type { SearchResult } from '~/lib/types';
 import { HEADWORD } from './bookmarks';
 import { hrefOf } from './format';
@@ -90,6 +91,15 @@ function getNearestWord(x: number, y: number): WordAtPoint | null {
   range.setEnd(textNode, end);
 
   return { word, ranges: [range] };
+}
+
+/** Opens the entry for the word that a click hits. */
+export async function openWord({ target, clientX, clientY }: MouseEvent): Promise<void> {
+  if (target instanceof Element && target.closest('a')) return;
+  if (!getSelection()?.isCollapsed) return;
+  const hit = getWordAtPoint(clientX, clientY);
+  const slug = hit && (await lookupWord(hit.word));
+  if (slug) location.assign(hrefOf(slug));
 }
 
 // ─── Links ───────────────────────────────────────────────

@@ -105,6 +105,34 @@ function BookmarksSwitch({ isBookmarks, onSwitchBookmarks }: Controls) {
   );
 }
 
+/** Shows the word in view in a small window over the reader's other windows. */
+async function openFloatingWindow(): Promise<void> {
+  const floating = await documentPictureInPicture.requestWindow({ width: 380, height: 520 });
+  // A link in a frame changes only the frame. In the window itself it would close the window.
+  const frame = document.createElement('iframe');
+  frame.title = 'Dictionary';
+  frame.src = `/floating${location.hash}`;
+  const { backgroundColor } = getComputedStyle(document.body);
+  frame.style.cssText = `position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: ${backgroundColor}`;
+  floating.document.body.append(frame);
+}
+
+const canFloat = () => 'documentPictureInPicture' in window;
+
+function FloatingWindowButton() {
+  const isShown = useSyncExternalStore(followNothing, canFloat, () => false);
+  return (
+    isShown && (
+      <button type="button" onClick={() => void openFloatingWindow()}>
+        <NamedIcon label="Floating window">
+          <path d="M6.5 12.5h-4v-9h11v4" />
+          <path d="M8.5 9.5h5v3.5h-5z" fill="currentColor" />
+        </NamedIcon>
+      </button>
+    )
+  );
+}
+
 function AccountButton() {
   const account = useSyncExternalStore(followStorage, readAccount, () => '');
   return (
@@ -208,6 +236,7 @@ export function Rail({
       </Letters>
       <ThesaurusSwitch {...controls} />
       <BookmarksSwitch {...controls} />
+      <FloatingWindowButton />
       <AccountButton />
     </nav>
   );
