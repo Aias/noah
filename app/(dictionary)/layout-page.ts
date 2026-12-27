@@ -27,6 +27,9 @@ const LINE_HEIGHT = 1;
 const SMALL_LINE_HEIGHT = 0.875;
 /** Space between text and the smaller type of a quotation or a note. */
 const SMALL_GAP = 0.125;
+/** Space between paragraphs of a section, and around its verse, its tables and its numbered parts. */
+const PARAGRAPH_GAP = 0.25;
+const PART_GAP = 0.5;
 const CAPTION_LINE_HEIGHT = 0.8125;
 const MIN_COLUMN = 19.5;
 const COLUMN_GAP = 2.25;
@@ -226,10 +229,13 @@ export function layOutPage(
       const small = !ended && isSmall(text, start);
       const heading = !ended && isHeading(text, start);
       const lineHeight = small ? SMALL_LINE_HEIGHT : LINE_HEIGHT;
-      let gap = small === wasSmall ? 0 : SMALL_GAP;
+      const inSection = !ended && isSection(text.slugs[0]);
+      let gap = small === wasSmall ? 0 : inSection ? PART_GAP : SMALL_GAP;
       if (ended || !y) gap = 0;
       else if (heading) gap = startsParagraph(text, start) ? HEADING_GAP : 0;
-      else if (wasHeading || startsEntry(text, start)) gap = ENTRY_GAP;
+      else if (wasHeading) gap = ENTRY_GAP;
+      else if (startsEntry(text, start)) gap = inSection ? PART_GAP : ENTRY_GAP;
+      else if (inSection && !gap && !small && startsParagraph(text, start)) gap = PARAGRAPH_GAP;
       if (!ended && !lines.length)
         lines = typesetter.lines(
           text,

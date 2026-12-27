@@ -25,7 +25,13 @@
   }
 
   & .verse {
+    margin-block: 0.5em;
     text-indent: 0;
+  }
+
+  & p + table,
+  & table + p {
+    margin-top: 0.5em;
   }
 
   & .sc {
