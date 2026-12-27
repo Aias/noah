@@ -13,6 +13,7 @@ export const LATER_ADDITIONS_FILE = join(
   'reports',
   'dictionary-later-additions.jsonl'
 );
+export const PICTURES_FILE = join(import.meta.dir, '..', 'reports', 'dictionary-pictures.jsonl');
 
 function isEntry(value: unknown): value is { key: string; html: string } {
   return (
@@ -55,7 +56,13 @@ export const THESAURUS_FILES = ['soule', 'ordway', 'judged'].map((name) =>
 
 /** Changes with the dictionary, and with the code that turns it into the database. */
 export async function sourceFingerprint(
-  files: ReadonlyArray<string> = [SOURCE_FILE, LATER_ADDITIONS_FILE, GUIDE_FILE, ...THESAURUS_FILES]
+  files: ReadonlyArray<string> = [
+    SOURCE_FILE,
+    LATER_ADDITIONS_FILE,
+    PICTURES_FILE,
+    GUIDE_FILE,
+    ...THESAURUS_FILES,
+  ]
 ): Promise<string> {
   const hash = createHash('sha256');
   const { outputs } = await Bun.build({

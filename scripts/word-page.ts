@@ -1,8 +1,9 @@
-import { headwordId } from '../app/(dictionary)/format';
+import { headwordId, pictureMasks } from '../app/(dictionary)/format';
 import { synonymsHtml } from '../app/(dictionary)/synonyms';
 import { shorten } from '../app/lib/shorten';
 import type { DictionaryEntry, Synonyms, WordPage } from '../app/lib/types';
 import { renderEntry } from './entry-html';
+import { scaleNotes } from './scale-notes';
 
 /** The dictionary, open at a word. */
 const ADDRESS = '/#';
@@ -24,7 +25,12 @@ export function wordPage(
     .map((_, element) => $(element).text())
     .get()
     .join(' ');
-  $('img').addClass('dark:opacity-85 dark:invert');
+  $('img')
+    .addClass('engraving')
+    .attr('style', (index) => {
+      const file = $('img').eq(index).attr('src') ?? '';
+      return pictureMasks(file, scaleNotes(file));
+    });
   $('h2.headword').first().prop('tagName', 'h1');
   $('.homograph').each((place, homograph) => {
     const synonyms = thesaurus.get(headwordId(entry.slug, place));

@@ -61,6 +61,11 @@ export function tieDots(text: string): string {
   return text.replace(/\. (?=\.)/g, `.${TIE}`);
 }
 
+/** The styles of a picture: its ink, the outline of what it shows, and the notes of its scale, for the dark theme to color. */
+export function pictureMasks(file: string, scale = ''): string {
+  return `--ink:url(${file});--outline:url(${file.replace('illustrations', 'outlines')});--scale:${scale}`;
+}
+
 export interface ChunkSummary {
   /** Filing key of the first entry. */
   first: string;

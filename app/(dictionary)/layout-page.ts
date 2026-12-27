@@ -1,5 +1,5 @@
 import { BOOKMARK_PATH } from './bookmarks';
-import { headwordId } from './format';
+import { headwordId, pictureMasks } from './format';
 import { SHOWS_KEY } from './key-line';
 import {
   escapeHtml,
@@ -113,7 +113,7 @@ function letters({ width, height, description }: Picture, size: string): string 
     )
   );
   return (
-    `<svg viewBox="0 0 ${width} ${height}" fill="currentColor" font-size="13" text-anchor="middle" ${size}>` +
+    `<svg viewBox="0 0 ${width} ${height}" fill="currentColor" font-size="13" text-anchor="middle" style="${size}">` +
     `${rows.join('')}</svg>`
   );
 }
@@ -135,11 +135,11 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
   width = Math.min(width, (tallest * picture.width) / picture.height);
   const height = (width * picture.height) / picture.width;
   const rows = Math.ceil((height + captionHeight + LINE_HEIGHT / 2) / LINE_HEIGHT);
-  const size = `style="width:${width}rem;height:${height}rem"`;
+  const size = `width:${width}rem;height:${height}rem`;
   return {
     html:
       (picture.file
-        ? `<img class="dark:opacity-85 dark:invert" src="${picture.file}" alt="${escapeHtml(picture.description)}" ${size}>`
+        ? `<img class="engraving" src="${picture.file}" alt="${escapeHtml(picture.description)}" style="${size};${pictureMasks(picture.file, picture.scale)}">`
         : letters(picture, size)) +
       (captions && caption.length
         ? `<figcaption>${caption
