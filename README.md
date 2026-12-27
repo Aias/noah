@@ -267,7 +267,7 @@ The database needs a new file in [`migrations/`](migrations) for each change. Se
 
 ## Data Notes
 
-- `next build` reads the database with `better-sqlite3`.
+- `next build` reads the database with Node's built-in `node:sqlite`.
 - The browser loads the text in pieces as the reader moves through the book. It searches a list of all the words (`scripts/word-list.ts`) in a worker.
 - Database generation (`build:db`) uses Bun's built-in SQLite API.
 - The database is in `.next/cache/`, which Cloudflare's build cache saves between builds. It contains a fingerprint of the dictionary and of the code that parses it, and `build:db` skips the rebuild while both are the same.
