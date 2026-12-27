@@ -41,7 +41,8 @@
     }
 
     & > .popout {
-      display: none;
+      visibility: hidden;
+      transition-property: none;
     }
   }
 
@@ -96,12 +97,14 @@
     height: 1.75rem;
 
     &:focus-visible > .popout {
-      display: block;
+      visibility: visible;
+      transition-property: visibility;
     }
 
     @media (hover: hover) {
       &:hover > .popout {
-        display: block;
+        visibility: visible;
+        transition-property: visibility;
       }
     }
   }

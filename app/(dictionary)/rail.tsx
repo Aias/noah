@@ -9,13 +9,18 @@ import {
 import { ACCOUNT_MENU } from './account-menu';
 import { BOOKMARK_PATH, followStorage, readAccount, readBookmarks } from './bookmarks';
 import { Icon } from './svg-icon';
+import { HOVER_DELAY } from './words';
 
 /** An icon whose name stands beside it in the rail, under the pointer or the focus. */
 function NamedIcon({ label, children }: { label: string; children: ReactNode }) {
   return (
     <>
       <Icon label={label}>{children}</Icon>
-      <span aria-hidden className="popout scheme-dark dark:scheme-light">
+      <span
+        aria-hidden
+        className="popout scheme-dark dark:scheme-light"
+        style={{ transitionDelay: `${HOVER_DELAY}ms` }}
+      >
         {label}
       </span>
     </>
