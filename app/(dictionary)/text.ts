@@ -177,6 +177,8 @@ interface Word {
   height?: number;
   /** What draws a mark or a picture, which is not text. */
   html?: string;
+  /** Rems from the edge of a table to the cell that starts here, where its rows run on. */
+  cellStart?: number;
 }
 
 export interface Chunk {
@@ -603,7 +605,13 @@ export class Typesetter {
   /** Rems from the edge of the column to a line of the paragraph that a word belongs to. */
   private indentOf(chunk: Chunk, word: number, isFirstLine: boolean): number {
     const kind = kindOf(chunk, word);
-    if (isInset(kind)) return this.indent * (kind === 'verse' && !isFirstLine ? 2 : 1);
+    if (kind === 'verse' && !isFirstLine) {
+      let cell = word;
+      while (chunk.before[cell] !== 'paragraph' && chunk.words[cell].cellStart === undefined)
+        cell--;
+      return this.indent * 2 + (chunk.words[cell].cellStart ?? 0);
+    }
+    if (isInset(kind)) return this.indent;
     return isFirstLine && kind !== 'rest' && kind !== 'heading' ? this.indent : 0;
   }
 
@@ -661,7 +669,8 @@ export class Typesetter {
         const next = gap >= space ? at - x : before[index] === 'space' ? CELL_GAP * this.size : 0;
         const wide = Math.max(0, next - (before[index] === 'space' ? space : 0));
         words[index].width = wide;
-        words[index].hangingAtStart = gap < space ? wide : 0;
+        words[index].hangingAtStart = column ? wide : 0;
+        words[index].cellStart = gap < space ? 0 : room(0, column, gap);
         words[index].html = `<span class="inline-block" style="width:${wide}rem"></span>`;
         x = Math.max(x, at) + length;
       }
@@ -671,7 +680,7 @@ export class Typesetter {
   /** The places from `from` to the end of its paragraph where a line may break. */
   private breaks(chunk: Chunk, from: Position): Break[] {
     const { words, before } = chunk;
-    const later = this.indentOf(chunk, from.word, false);
+    let later = this.indentOf(chunk, from.word, false);
     const indent = startsParagraph(chunk, from) ? this.indentOf(chunk, from.word, true) : later;
     const small = isSmall(chunk, from);
     let afterAuthor = false;
@@ -683,6 +692,7 @@ export class Typesetter {
       const word = words[index];
       const first = index === from.word;
       if (!first && before[index] === 'paragraph') break;
+      if (word.cellStart !== undefined) later = this.indentOf(chunk, index, false);
       const previous = words[index - 1];
       const end = x;
       const endSpaces = spaces;
