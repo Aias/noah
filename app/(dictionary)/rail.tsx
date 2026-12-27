@@ -9,13 +9,30 @@ import {
 import { ACCOUNT_MENU } from './account-menu';
 import { BOOKMARK_PATH, followStorage, readAccount, readBookmarks } from './bookmarks';
 import { Icon } from './svg-icon';
+import { HOVER_DELAY } from './words';
+
+/** An icon whose name stands beside it in the rail, under the pointer or the focus. */
+function NamedIcon({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <>
+      <Icon label={label}>{children}</Icon>
+      <span
+        aria-hidden
+        className="popout scheme-dark dark:scheme-light"
+        style={{ transitionDelay: `${HOVER_DELAY}ms` }}
+      >
+        {label}
+      </span>
+    </>
+  );
+}
 
 function HomeLink() {
   return (
     <a href="#">
-      <Icon label="Home">
+      <NamedIcon label="Home">
         <path d="M2.5 7.5 8 2.75l5.5 4.75M4 6.5v6.75h8V6.5" />
-      </Icon>
+      </NamedIcon>
     </a>
   );
 }
@@ -23,10 +40,10 @@ function HomeLink() {
 function SearchButton({ onSearch }: { onSearch: () => void }) {
   return (
     <button type="button" aria-haspopup="dialog" onClick={onSearch}>
-      <Icon label="Look up a word">
+      <NamedIcon label="Look up a word">
         <circle cx="7" cy="7" r="4.25" />
         <path d="m10.25 10.25 3.25 3.25" />
-      </Icon>
+      </NamedIcon>
     </button>
   );
 }
@@ -48,9 +65,9 @@ function ThesaurusSwitch({ isThesaurus, onSwitchThesaurus }: Switches) {
       className="thesaurus-switch"
       onClick={onSwitchThesaurus}
     >
-      <Icon label="Thesaurus">
+      <NamedIcon label="Thesaurus">
         <path d="M2.5 6.25c1.8-2.2 3.7-2.2 5.5 0s3.7 2.2 5.5 0M2.5 10.75c1.8-2.2 3.7-2.2 5.5 0s3.7 2.2 5.5 0" />
-      </Icon>
+      </NamedIcon>
     </button>
   );
 }
@@ -64,9 +81,9 @@ function BookmarksSwitch({ isBookmarks, onSwitchBookmarks }: Switches) {
       disabled={!bookmarks && !isBookmarks}
       onClick={onSwitchBookmarks}
     >
-      <Icon label="Bookmarks">
+      <NamedIcon label="Bookmarks">
         <path d={BOOKMARK_PATH} />
-      </Icon>
+      </NamedIcon>
     </button>
   );
 }
@@ -195,7 +212,7 @@ export function Edge({ pair }: { pair: string }) {
     >
       <Letters current={touched ?? pair.slice(0, 1)}>
         {touched && (
-          <output className="scheme-dark dark:scheme-light">{touched.toUpperCase()}</output>
+          <output className="popout scheme-dark dark:scheme-light">{touched.toUpperCase()}</output>
         )}
       </Letters>
     </nav>
