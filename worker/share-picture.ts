@@ -28,6 +28,7 @@ const CSS = `
   .pronunciation { margin: 14px 0 22px; font-size: 42px; }
   img { align-self: center; width: 440px; max-height: 420px; object-fit: contain; }
   footer { display: flex; align-items: center; gap: 20px; font-size: 25px; letter-spacing: 0.16em; text-transform: uppercase; }
+  footer span { position: relative; top: 0.14em; }
   svg { width: 62px; height: 57px; }
 `;
 
@@ -48,7 +49,7 @@ export async function drawSharePicture(
         </div>
         ${picture && html`<img src="${env.ORIGIN}${picture}" />`}
       </section>
-      <footer>${raw(wreath)} Webster’s 1913 Dictionary</footer>
+      <footer>${raw(wreath)}<span>Webster’s 1913 Dictionary</span></footer>
     </main>`,
     {
       width: WIDTH,
