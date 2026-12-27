@@ -65,7 +65,7 @@ describe('macOS dictionary source', () => {
     expect(xml).not.toContain('<span class="matrix"><div');
   });
 
-  test('joins a compound headword to following punctuation', () => {
+  test('sets only the names of a compound in bold, and joins them to following punctuation', () => {
     const xml = renderDictionaryEntry(
       {
         key: 'Café',
@@ -80,8 +80,9 @@ describe('macOS dictionary source', () => {
             content: [
               {
                 kind: 'compound',
-                headwords: ['Café noir'],
-                headwordHtml: 'Café noir',
+                headwords: ['Café noir', 'Black coffee'],
+                headwordHtml:
+                  '<strong>Café noir</strong> <em>or</em> <strong>Black coffee</strong>',
                 content: [
                   { kind: 'text', html: ', ' },
                   { kind: 'definition', html: 'black coffee.' },
@@ -95,7 +96,9 @@ describe('macOS dictionary source', () => {
       'e1',
       entriesBySlug
     );
-    expect(xml).toContain('<strong>Caf&#xe9; noir</strong><span class="text">, </span>');
+    expect(xml).toContain(
+      '<strong>Caf&#xe9; noir</strong> <em>or</em> <strong>Black coffee</strong><span class="text">, </span>'
+    );
   });
 
   test('marks the names of authors and the words added after 1913', () => {

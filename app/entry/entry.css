@@ -175,6 +175,7 @@ h2.headword {
 .header > .text,
 .label,
 .etymology,
+.ety,
 .forms,
 .note,
 .usage,
@@ -184,6 +185,7 @@ blockquote.q {
 
 .label,
 .etymology,
+.ety,
 .forms,
 .note,
 .synonyms,
@@ -262,7 +264,7 @@ blockquote.q {
   font-style: italic;
 }
 
-:is(.etymology, .forms, .note, .synonyms, .usage, blockquote.q) .author {
+:is(.etymology, .forms, .note, .synonyms, .usage, blockquote.q) :is(.author, .ety) {
   font-size: 1em;
 }
 
