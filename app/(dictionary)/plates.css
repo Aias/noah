@@ -56,7 +56,7 @@
   }
 
   & > h2 {
-    font-size: 1.125rem;
+    font-size: 0.9375rem;
     line-height: 1.75rem;
     letter-spacing: 0.2em;
     /* Balances the space after the last letter. */
@@ -64,9 +64,7 @@
     white-space: nowrap;
 
     @media (width < 40rem) {
-      font-size: 0.875rem;
-      letter-spacing: 0.14em;
-      text-indent: 0.14em;
+      font-size: 0.75rem;
     }
 
     & > div {
