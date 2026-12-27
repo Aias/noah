@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { joinAccount, readAccount, syncBookmarks } from '~/(dictionary)/bookmarks';
-import { authClient, signIn } from '~/lib/auth-client';
+import { authClient, PROVIDERS, signIn } from '~/lib/auth-client';
 
 interface App {
   name: string;
@@ -48,9 +48,18 @@ export function Connect() {
 
   if (isSignedOut)
     return (
-      <button type="button" className={BUTTON} onClick={() => void signIn()}>
-        Sign in with Google
-      </button>
+      <div className="mx-auto grid w-fit gap-2">
+        {PROVIDERS.map(({ provider, name }) => (
+          <button
+            key={provider}
+            type="button"
+            className={BUTTON}
+            onClick={() => void signIn(provider)}
+          >
+            Sign in with {name}
+          </button>
+        ))}
+      </div>
     );
   if (!app) return null;
   const answer = (accept: boolean) => void authClient.oauth2.consent({ accept });

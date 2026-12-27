@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { authClient, signInOverPage } from '~/lib/auth-client';
+import { authClient, PROVIDERS, signInOverPage } from '~/lib/auth-client';
 import { AccountDialog } from './account-dialog';
 import { followStorage, leaveAccount, readAccount } from './bookmarks';
 import { Icon } from './svg-icon';
@@ -117,9 +117,16 @@ export function AccountMenu() {
               </button>
             </>
           ) : (
-            <button type="button" className={ITEM} onClick={() => void signInOverPage()}>
-              Sign in with Google
-            </button>
+            PROVIDERS.map(({ provider, name }) => (
+              <button
+                key={provider}
+                type="button"
+                className={ITEM}
+                onClick={() => void signInOverPage(provider)}
+              >
+                Sign in with {name}
+              </button>
+            ))
           )}
         </div>
       </div>

@@ -96,7 +96,7 @@ The [roadmap](ROADMAP.md) lists what we plan to do next.
 
 ## API
 
-You can bookmark words on the website without an account, and the bookmarks stay in your browser. If you sign in with Google, from the menu at the bottom of the sidebar, we save them in your account so that you see the same ones in every browser. You can then use them from your own programs and from AI apps too.
+You can bookmark words on the website without an account, and the bookmarks stay in your browser. If you sign in with Google or GitHub, from the menu at the bottom of the sidebar, we save them in your account so that you see the same ones in every browser. You can then use them from your own programs and from AI apps too.
 
 To call the API, create a key under "API and apps..." in the same menu and send it with each request:
 
@@ -185,9 +185,11 @@ ORIGIN=http://localhost:3000
 BETTER_AUTH_SECRET=   # openssl rand -base64 32
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
 ```
 
-The last two come from an [OAuth client](https://console.cloud.google.com/auth/clients) of the type "Web application". Give it the redirect address `http://localhost:3000/api/auth/callback/google`, and the same path on the website for production. You only need them to test signing in, so any text will do otherwise.
+The Google values come from an [OAuth client](https://console.cloud.google.com/auth/clients) of the type "Web application", and the GitHub values come from an [OAuth app](https://github.com/settings/developers). Give them the redirect addresses `http://localhost:3000/api/auth/callback/google` and `http://localhost:3000/api/auth/callback/github`, and the same paths on the website for production. You only need the values to test signing in, so any text will do otherwise.
 
 ## Development
 

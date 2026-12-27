@@ -23,6 +23,9 @@ export const auth = betterAuth({
           prompt: 'select_account',
         }
       : undefined,
+    github: env.GITHUB_CLIENT_ID
+      ? { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET }
+      : undefined,
   },
   session: { expiresIn: 90 * DAY, freshAge: 0 },
   user: {
