@@ -265,7 +265,7 @@ export function Rail({
   );
 }
 
-/** The margin across from the rail, with an icon in each of its corners. */
+/** Icons at the ends of the rows above and below the page, across from the rail. */
 export function Corners(controls: Controls) {
   return (
     <div className="corners" onMouseDown={(event) => event.preventDefault()}>

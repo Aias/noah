@@ -149,7 +149,7 @@ export function Dictionary({
   };
 
   return (
-    <div className="fixed inset-0 grid grid-cols-[auto_auto_1fr_auto] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
+    <div className="fixed inset-0 grid grid-cols-[auto_auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
       <Rail pair={pair} pairs={pairs} {...controls} />
       {isBookmarks && <BookmarkList current={headword} onOpen={uncover} />}
       {isGallery && <SubjectList current={headword} isOpen={isListed} onOpen={uncover} />}
@@ -159,7 +159,7 @@ export function Dictionary({
         tabIndex={0}
         role="document"
         aria-label="Dictionary"
-        className="dictionary relative isolate col-start-3 row-start-1 min-h-0 min-w-0 snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1 sm:mb-2"
+        className="dictionary relative isolate col-start-3 row-start-1 min-h-0 min-w-0 snap-y snap-mandatory [scrollbar-width:none] overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1 sm:mb-2"
         onClick={(event) => {
           const button = buttonAt(event.target);
           if (!button) void openWord(event);

@@ -28,9 +28,12 @@
     /* Each word stands over an outer column, or at an edge of an only column. */
     & span {
       flex: 0 1 var(--column-width);
+      /* Leaves room for the icon at the end of the row. */
+      padding-inline: 1.5rem;
 
       @media (width < 40rem) {
         flex: none;
+        padding: 0;
       }
     }
 
