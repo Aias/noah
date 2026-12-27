@@ -389,30 +389,31 @@ function thesaurusText(
   thesaurus: ReadonlyMap<string, Synonyms>
 ): string {
   if (!homographs.some((_, place) => thesaurus.has(headwordId(slug, place)))) return '';
-  const text = new EntryText(later ? LATER : 0);
-  for (const [place, { header }] of homographs.entries()) {
+  const lines = homographs.map(({ header }, place) => {
     const synonyms = thesaurus.get(headwordId(slug, place));
-    if (synonyms) {
-      const kinds = ['headword', 'partOfSpeech'];
-      addHeader(
-        text,
-        kinds.flatMap((kind) => header.find((part) => part.kind === kind) ?? [])
-      );
-      for (const [i, { name, kind, words }] of groupSynonyms(synonyms).entries()) {
-        if (kind === 'source' || kind === 'opposites') {
-          if (i) text.mark(SYNONYMS);
-          text.add(name, SMALL_CAPS | MUTED);
-          text.add(' — ', 0);
-        } else if (name) {
-          text.add(name, SMALL | (kind === 'label' ? ITALIC : BOLD));
-          text.add(TIE, 0);
-        }
-        text.addHtml(`${wordsHtml(words)}. `, 0);
+    // An empty line keeps the place of a headword that has no synonyms.
+    if (!synonyms) return '\n';
+    const text = new EntryText(later ? LATER : 0);
+    const kinds = ['headword', 'partOfSpeech'];
+    addHeader(
+      text,
+      kinds.flatMap((kind) => header.find((part) => part.kind === kind) ?? [])
+    );
+    for (const [i, { name, kind, words }] of groupSynonyms(synonyms).entries()) {
+      if (kind === 'source' || kind === 'opposites') {
+        if (i) text.mark(SYNONYMS);
+        text.add(name, SMALL_CAPS | MUTED);
+        text.add(' — ', 0);
+      } else if (name) {
+        text.add(name, SMALL | (kind === 'label' ? ITALIC : BOLD));
+        text.add(TIE, 0);
       }
+      text.addHtml(`${wordsHtml(words)}. `, 0);
     }
     text.endParagraph();
-  }
-  return ENTRY + slug + ENTRY + text.text;
+    return text.text;
+  });
+  return ENTRY + slug + ENTRY + lines.join('');
 }
 
 function markSyllables(text: string, syllables: Syllables): string {
