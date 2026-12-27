@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { isMac } from '~/lib/platform';
 import { AccountMenu } from './account-menu';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
 import { filingKey, type DictionaryChunk } from './format';
@@ -64,14 +65,13 @@ export function Dictionary({
   }, [chunks]);
 
   useEffect(() => {
-    const isMac = /^(?:Mac|iP)/.test(navigator.platform);
     function searchOnShortcut(event: KeyboardEvent) {
-      const { key, altKey, metaKey, ctrlKey, target } = event;
-      const isCommand = isMac ? metaKey && !ctrlKey : ctrlKey;
+      const { key, altKey, metaKey, ctrlKey } = event;
+      const isCommand = isMac() ? metaKey && !ctrlKey : ctrlKey;
       if (altKey || !isCommand || !['f', 'k', '/'].includes(key)) return;
-      if (target instanceof HTMLInputElement) {
+      if (document.querySelector('dialog[open]')) {
         // A second press closes the search, and leaves the key to the browser's own.
-        target.closest('dialog')?.close();
+        document.querySelector('dialog[open] [role=combobox]')?.closest('dialog')?.close();
         return;
       }
       event.preventDefault();

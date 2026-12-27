@@ -6,6 +6,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
+import { isMac } from '~/lib/platform';
 import { ACCOUNT_MENU } from './account-menu';
 import { BOOKMARK_PATH, followStorage, readAccount, readBookmarks } from './bookmarks';
 import { Icon } from './svg-icon';
@@ -46,10 +47,13 @@ function HomeLink() {
   );
 }
 
+const followNothing = () => () => {};
+
 function SearchButton({ onSearch }: { onSearch: () => void }) {
+  const hasCommandKey = useSyncExternalStore(followNothing, isMac, () => true);
   return (
     <button type="button" aria-haspopup="dialog" aria-keyshortcuts="/" onClick={onSearch}>
-      <NamedIcon label="Look up a word" shortcut="/">
+      <NamedIcon label="Look up a word" shortcut={hasCommandKey ? '⌘F' : 'Ctrl+F'}>
         <circle cx="7" cy="7" r="4.25" />
         <path d="m10.25 10.25 3.25 3.25" />
       </NamedIcon>
