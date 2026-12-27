@@ -38,11 +38,6 @@
       flex: 0 1 auto;
       min-width: 0;
       margin: auto;
-
-      @media (width < 40rem) {
-        /* Leaves room for the link to the entries. */
-        margin: 0 6rem 0 0;
-      }
     }
 
     & button {
@@ -225,22 +220,35 @@
 /* Leads from the pages before the entries to the first one. */
 .to-entries {
   position: absolute;
-  top: 0.3125rem;
-  right: 1rem;
+  bottom: 0.625rem;
+  left: 50%;
+  translate: -50%;
   grid-area: 1 / 2;
-  padding: 0 0.5rem;
-  font-size: 0.625rem;
-  line-height: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-muted-foreground);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2rem;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
 
   &:hover {
-    color: var(--color-foreground);
+    background: var(--color-muted);
+  }
+
+  /* Makes room for a finger around the link. */
+  &::after {
+    position: absolute;
+    inset: -0.5rem;
+    content: '';
+  }
+
+  & svg {
+    width: 0.75rem;
+    height: 0.75rem;
   }
 
   @media (width < 40rem) {
-    grid-area: 1 / 1;
+    grid-area: 1 / 1 / 2 / 2;
   }
 }
 

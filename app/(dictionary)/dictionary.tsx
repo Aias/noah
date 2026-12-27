@@ -8,6 +8,7 @@ import { filingKey, hrefOf, isSection, type DictionaryChunk } from './format';
 import { Pages } from './pages';
 import { Bar, Edge, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
+import { Icon } from './svg-icon';
 import { SynonymsPopover } from './synonyms-popover';
 import { TITLE_PAGE } from './title-page';
 import { getWordAtPoint, linkWords, loadWords, lookupWord } from './words';
@@ -151,6 +152,9 @@ export function Dictionary({
           onMouseDown={(event) => event.preventDefault()}
         >
           Skip to A
+          <Icon>
+            <path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" />
+          </Icon>
         </a>
       )}
       <Edge pair={pair ?? ''} />

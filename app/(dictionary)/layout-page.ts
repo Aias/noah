@@ -35,6 +35,8 @@ const MIN_COLUMN = 19.5;
 const COLUMN_GAP = 2.25;
 const MARGIN = 1;
 const HEAD = 1.5;
+/** Room above the foot of a section's pages for the link that skips to the entries. */
+const SKIP_LINK = 2.25;
 /** The line that explains the marks of pronunciation. */
 const FOOT = 1.75;
 const PICTURE_GAP = 0.75;
@@ -177,11 +179,13 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
 export function layOutPage(
   chunks: ReadonlyArray<Chunk | undefined>,
   cursor: Cursor,
-  grid: Grid,
+  { columnHeight, ...widths }: Grid,
   typesetter: Typesetter,
   end?: Cursor
 ): { columns: string[]; paragraphs: Array<Place & Spot>; next: Cursor } {
   let { chunk, word, offset } = cursor;
+  const isBeforeEntries = isSection(chunks[chunk]?.slugs[0] ?? '');
+  const grid = { ...widths, columnHeight: columnHeight - (isBeforeEntries ? SKIP_LINK : 0) };
   let lines: Line[] = [];
   const pictures: Picture[] = [];
   const waiting: PlacedPicture[] = [];

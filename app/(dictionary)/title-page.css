@@ -9,7 +9,7 @@
   flex-direction: column;
   align-items: center;
   height: 100%;
-  padding: calc(8 * var(--unit)) 0 calc(6 * var(--unit));
+  padding: calc(8 * var(--unit)) 0 max(3.25rem, 6 * var(--unit));
   font-size: max(0.6875rem, 1.6 * var(--unit));
   font-variant-numeric: oldstyle-nums;
   letter-spacing: 0.14em;
@@ -70,7 +70,7 @@
 
   @container (aspect-ratio < 1) {
     --unit: min(1cqh, 1.62cqw);
-    padding-block: 7cqh 5cqh;
+    padding-block: 7cqh max(3.25rem, 5cqh);
 
     & h1 br {
       display: inline;

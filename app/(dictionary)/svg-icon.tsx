@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 
 interface IconProps {
-  label: string;
+  /** Its name, unless words beside it say the same. */
+  label?: string;
   className?: string;
   children: ReactNode;
 }
@@ -13,8 +14,9 @@ export function Icon({ label, className, children }: IconProps) {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.25"
-      role="img"
+      role={label && 'img'}
       aria-label={label}
+      aria-hidden={!label}
       className={className}
     >
       {children}
