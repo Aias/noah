@@ -175,8 +175,10 @@ class EntryText {
         if (tag === 'pre' || tag === 'table') this.mark(this.inNote ? NOTE : END);
         if (open.pop()?.isAuthor) this.mark(AUTHOR);
       } else {
-        if (tag === 'pre' || tag === 'table') this.mark(QUOTATION);
         if (/^h[1-3]$/.test(tag) || attributes.includes('class="byline"')) this.mark(HEADING);
+        else if (/^(?:pre|table|dd)$/.test(tag) || attributes.includes('class="verse"'))
+          this.mark(QUOTATION);
+        else if (tag === 'dt') this.mark(END);
         else if (tag === 'p' && !this.text.endsWith(ENTRY)) this.mark(SENSE);
         if (/^t[dh]$/.test(tag)) this.mark(CELL);
         const classes = attributes.match(/class="([^"]*)"/)?.[1].split(' ') ?? [];
@@ -377,7 +379,7 @@ function sectionText(blocks: ReadonlyArray<Block>): string {
   for (const { id, html } of blocks) {
     if (id && text.text) text.endParagraph();
     if (id) text.mark(`${ENTRY}/${id}${ENTRY}`);
-    text.addHtml(html, 0);
+    text.addHtml(html, 0, VERSE);
   }
   text.endParagraph();
   return tidy(text.text);

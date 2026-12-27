@@ -24,6 +24,10 @@
     text-indent: 1.25em;
   }
 
+  & .verse {
+    text-indent: 0;
+  }
+
   & .sc {
     font-variant-caps: small-caps;
   }
