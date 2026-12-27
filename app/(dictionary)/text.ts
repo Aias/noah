@@ -63,6 +63,8 @@ const AUTHOR_GAP = 0.75;
 const CELL_GAP = 1;
 /** The least part of the rows of a table that must fit in the column for its cells to line up. */
 const SHORT_ROWS = 0.75;
+/** The least text in the first of two columns, beside that in the second, for them to be halves. */
+const PAIRED = 0.6;
 const FIGURES = /^[−-]?[\d.,]*\d[\d.,]*$|^—$/;
 
 /** The sizes of headings beside that of the text, and the ems of space after each of their letters. */
@@ -655,6 +657,7 @@ export class Typesetter {
       const widths: number[] = [];
       /** Cells of each column that are figures, less four for each other one that is not empty. */
       const figures: number[] = [];
+      const totals: number[] = [];
       let column = 0;
       const cells = table.map((index, cell) => {
         column = before[index] === 'paragraph' ? 0 : column + 1;
@@ -667,6 +670,7 @@ export class Typesetter {
         }
         widths[column] ??= 0;
         figures[column] ??= 0;
+        totals[column] = (totals[column] ?? 0) + length;
         if (length)
           figures[column] += end === index + 2 && FIGURES.test(words[index + 1].text) ? 1 : -4;
         return { index, column, length, span: 1 };
@@ -680,6 +684,9 @@ export class Typesetter {
           0,
           length + space - room(column, column + span, space)
         );
+      const half = (width - this.indent) / 2 - CELL_GAP * this.size;
+      if (widths.length === 2 && widths[0] <= half && totals[0] > totals[1] * PAIRED)
+        widths.fill(half);
       const widestGap = () =>
         Math.min(
           CELL_GAP * this.size,
