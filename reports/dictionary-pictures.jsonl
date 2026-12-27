@@ -484,7 +484,6 @@
 {"image": "candelabrum.png", "owner": "Candelabrum, noun, sense 2", "readIn": {"1898": [209]}, "rect": [1444, 1802, 1714, 2320]}
 {"image": "canister.png", "owner": "Canister, noun, sense 3", "readIn": {"1898": [210]}, "rect": [965, 3189, 1124, 3454]}
 {"image": "cankerworm.png", "owner": "Cankerworm, noun, entry", "readIn": {"1907": [210]}, "rect": [1251, 1628, 1617, 1869]}
-{"image": "canon-type.png", "owner": "Canon, noun, sense 8", "readIn": {"1898": [211]}, "rect": [640, 1641, 877, 1778]}
 {"image": "canopy.png", "owner": "Canopy, noun, sense 2 (b)", "readIn": {"1898": [211]}, "rect": [1439, 1743, 1723, 2236]}
 {"image": "cant-hook.png", "owner": "Cant hook, entry", "readIn": {"1898": [212]}, "rect": [570, 1830, 1116, 1956]}
 {"image": "cantharis.png", "owner": "Cantharis, noun, entry", "readIn": {"1898": [212]}, "rect": [850, 1341, 1119, 1685]}
@@ -1634,7 +1633,6 @@
 {"image": "involute.png", "owner": "Involute, noun, entry", "readIn": {"1898": [786]}, "rect": [2460, 922, 2678, 1162]}
 {"image": "io-moth.png", "owner": "Io moth, entry", "readIn": {"1907": [787]}, "rect": [1003, 1093, 1454, 1475]}
 {"image": "ionic-order.png", "owner": "Ionic, adjective, sense 2", "readIn": {"1898": [787]}, "rect": [1458, 2265, 1802, 2678]}
-{"image": "ionic-type-specimen.png", "owner": "Ionic type", "readIn": {"1907": [787]}, "rect": [854, 2424, 1195, 2457]}
 {"image": "iron-cleat.png", "owner": "Cleat, noun, sense 2", "readIn": {"1898": [264]}, "rect": [1582, 1437, 1962, 1571]}
 {"image": "iron-clews.png", "owner": "Clue, noun 1, sense 3 (b.)", "readIn": {"1898": [265]}, "rect": [1282, 1197, 1686, 1452]}
 {"image": "isis.png", "owner": "Isis, noun, sense 1", "readIn": {"1898": [791]}, "rect": [576, 2363, 866, 2847]}
@@ -3324,30 +3322,7 @@
 {"image": "two-forms-of-stopcock.png", "owner": "Stopcock, noun, sense 1", "readIn": {"1898": [1419]}, "rect": [2165, 3207, 2547, 3568]}
 {"image": "two-part-flask.png", "owner": "Flask, noun, sense 4", "readIn": {"1898": [567]}, "rect": [2171, 953, 2566, 1141]}
 {"image": "two-toed-sloth.png", "owner": "Sloth, noun, sense 3", "readIn": {"1898": [1356]}, "rect": [1463, 873, 1909, 1230]}
-{"image": "type-faces.png", "owner": "Type", "readIn": {"1895": [1558]}, "rect": [862, 1900, 1545, 2164]}
 {"image": "type-point-system.png", "owner": "Type, noun, compound Point system of type bodies", "readIn": {"1898": [1558]}, "rect": [1981, 885, 2743, 2060]}
-{"image": "type-sizes.png", "owner": "Type", "readIn": {"1895": [1558]}, "rect": [862, 2483, 1545, 3046]}
-{"image": "type-specimen-agate.png", "owner": "Agate", "readIn": {"1907": [31]}, "rect": [190, 2742, 707, 2778]}
-{"image": "type-specimen-bold-faced.png", "owner": "Bold-faced", "readIn": {"1907": [163]}, "rect": [853, 598, 1373, 630]}
-{"image": "type-specimen-bourgeois.png", "owner": "Bourgeois", "readIn": {"1907": [171]}, "rect": [199, 2560, 766, 2605]}
-{"image": "type-specimen-brevier.png", "owner": "Brevier", "readIn": {"1907": [180]}, "rect": [330, 1039, 818, 1076]}
-{"image": "type-specimen-brilliant.png", "owner": "Brilliant", "readIn": {"1907": [182]}, "rect": [265, 988, 605, 1011]}
-{"image": "type-specimen-clarendon.png", "owner": "Clarendon", "readIn": {"1907": [262]}, "rect": [244, 1657, 734, 1694]}
-{"image": "type-specimen-diamond-first.png", "owner": "Diamond", "readIn": {"1907": [406]}, "rect": [916, 2914, 1267, 2940]}
-{"image": "type-specimen-diamond-second.png", "owner": "Diamond", "readIn": {"1907": [406]}, "rect": [852, 2937, 951, 2956]}
-{"image": "type-specimen-emerald.png", "owner": "Emerald", "readIn": {"1907": [484]}, "rect": [1623, 524, 2197, 555]}
-{"image": "type-specimen-english.png", "owner": "English", "readIn": {"1907": [493]}, "rect": [184, 2556, 803, 2614]}
-{"image": "type-specimen-extended.png", "owner": "Extend", "readIn": {"1907": [531]}, "rect": [187, 1348, 640, 1382]}
-{"image": "type-specimen-german-text.png", "owner": "German", "readIn": {"1907": [622]}, "rect": [1676, 1908, 2061, 1948]}
-{"image": "type-specimen-gothic.png", "owner": "Gothic", "readIn": {"1907": [640]}, "rect": [1683, 2257, 2022, 2289]}
-{"image": "type-specimen-great-primer.png", "owner": "Primer", "readIn": {"1895": [1137]}, "rect": [1520, 2564, 2098, 2638]}
-{"image": "type-specimen-long-primer.png", "owner": "Long primer", "readIn": {"1907": [867]}, "rect": [1606, 1086, 2193, 1131]}
-{"image": "type-specimen-minion.png", "owner": "Minion", "readIn": {"1907": [926]}, "rect": [1666, 699, 2144, 736]}
-{"image": "type-specimen-nonpareil.png", "owner": "Nonpareil", "readIn": {"1895": [981]}, "rect": [177, 867, 750, 900]}
-{"image": "type-specimen-pearl.png", "owner": "Pearl", "readIn": {"1895": [1055]}, "rect": [894, 306, 1363, 331]}
-{"image": "type-specimen-pica.png", "owner": "Pica", "readIn": {"1895": [1082]}, "rect": [985, 2425, 1545, 2479]}
-{"image": "type-specimen-script.png", "owner": "Script", "readIn": {"1895": [1293]}, "rect": [170, 2442, 723, 2509]}
-{"image": "type-specimen-small-pica.png", "owner": "Pica", "readIn": {"1895": [1082]}, "rect": [930, 2646, 1544, 2694]}
 {"image": "typical-mermaid.png", "owner": "Mermaid, noun, entry", "readIn": {"1898": [914]}, "rect": [2402, 1040, 2798, 1415]}
 {"image": "tyrant-flycatcher.png", "owner": "Tyrant, noun, compound Tyrant flycatcher", "readIn": {"1898": [1559]}, "rect": [2079, 890, 2540, 1112]}
 {"image": "u-uropods-of-a-pill-bug.png", "owner": "Uropod, noun, entry", "readIn": {"1898": [1587]}, "rect": [1420, 847, 1682, 1052]}

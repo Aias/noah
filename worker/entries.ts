@@ -74,7 +74,9 @@ function plainText(text: string): string {
     .replace(/[\uE000-\uEFFF]/g, '')
     .replaceAll(SYLLABLE, '')
     .replaceAll(TIE, ' ')
-    .replace(SIGNS, (_, picture: string) => `[${picture.split('|')[3]}]`)
+    .replace(SIGNS, (_, sign: string) =>
+      sign.startsWith('<') ? sign.replace(/<[^>]*>/g, '') : `[${sign.split('|')[3]}]`
+    )
     .replace(LINKS, '')
     .replaceAll(ADDED, `[${LATER_TITLE}: `)
     .replaceAll(ADDED_END, ']')

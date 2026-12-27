@@ -143,11 +143,12 @@ class EntryText {
       { tag: '', style: base, hidden: false, isAuthor: false, isSpeech: false, spanned: 0 },
     ];
     for (const match of italicizeLetters(html).matchAll(
-      /<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g
+      /<span class="type-[^>]*>(?:<span[^>]*>[^<]*<\/span>|<\/?(?:em|strong)[^>]*>|[^<])*<\/span>|<(\/?)([a-z0-9]+)([^>]*)>|&[a-z]+;|[^<&]+/g
     )) {
       const [token, close, tag, attributes] = match;
       const { style, hidden, isSpeech } = open[open.length - 1];
-      if (!tag) {
+      if (token.startsWith('<span class="type-')) this.text += SIGN + token + SIGN;
+      else if (!tag) {
         const text = ENTITIES.get(token) ?? token;
         if (hidden) continue;
         const inRows = open.some(({ tag }) => tag === 'pre');

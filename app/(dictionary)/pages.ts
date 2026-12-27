@@ -4,6 +4,7 @@ import {
   ENTRY,
   filingKey,
   headwordId,
+  SIGN,
   type ChunkSummary,
   type DictionaryChunk,
 } from './format';
@@ -224,7 +225,10 @@ export class Pages {
         if (!response.ok) throw new Error(`Text ${chunk} did not load`);
         return response.text();
       })
-      .then((text) => {
+      .then(async (text) => {
+        // A type sample is measured in its own typeface, which loads only here.
+        if (text.includes(`${SIGN}<`))
+          await Promise.allSettled(Array.from(document.fonts, (font) => font.load()));
         chunks[chunk] = this.typesetter.read(text);
       })
       .finally(() => loading.delete(chunk));

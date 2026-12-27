@@ -27,6 +27,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 OLD_STANDARD = 'https://mirrors.ctan.org/fonts/oldstandard.zip'
 BESLEY = 'https://github.com/google/fonts/raw/85c5cea9da66117723c05bf5d7a7143fd10a411b/ofl/besley/Besley%5Bwght%5D.ttf'
 GOOGLE_FONTS = 'https://raw.githubusercontent.com/google/fonts/85c5cea9da66117723c05bf5d7a7143fd10a411b/ofl/'
+SAMPLE_FONTS = 'https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/'
 DONORS = {
     'notomusic/NotoMusic-Regular.ttf': (0x2669, 0x266A, 0x266D, 0x266E, 0x266F, 0x1D10B, 0x1D110, 0x1D135, 0x1D197, 0x1D198, 0x1D19A, 0x1D1B8),
     'notosanssymbols2/NotoSansSymbols2-Regular.ttf': (0x25B3, 0x261E, 0x2BC9),
@@ -35,6 +36,19 @@ DONORS = {
     'notosansphoenician/NotoSansPhoenician-Regular.ttf': (0x10900,),
     'notoserif/NotoSerif-Regular.ttf': (0x283, 0x1D7A),
     'cardo/Cardo-Regular.ttf': (0x20B0, 0x2125, 0x2609, 0x260A, 0x260B, 0x260C, 0x260D, 0x263F, 0x2640, *range(0x2642, 0x2647), *range(0x2648, 0x2654)),
+}
+# The typefaces of the type samples, by the class that sets each: a name, a file, and its place on the font's axes.
+SAMPLES = {
+    'old-english': ('ManufacturingConsent', 'manufacturingconsent/ManufacturingConsent-Regular.ttf', {}),
+    'old-style': ('GoudyBookletter', 'goudybookletter1911/GoudyBookletter1911.ttf', {}),
+    'french-elzevir': ('PlayfairDisplay', 'playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf', {'wght': 400}),
+    'antique': ('ZillaSlab', 'zillaslab/ZillaSlab-Bold.ttf', {}),
+    'gothic': ('LibreFranklin', 'librefranklin/LibreFranklin%5Bwght%5D.ttf', {'wght': (400, 700)}),
+    'typewriter': ('CourierPrime', 'courierprime/CourierPrime-Regular.ttf', {}),
+    'script': ('PinyonScript', 'pinyonscript/PinyonScript-Regular.ttf', {}),
+    'german-text': ('GrenzeGotisch', 'grenzegotisch/GrenzeGotisch%5Bwght%5D.ttf', {'wght': 300}),
+    'extended': ('RobotoSerif-Extended', 'robotoserif/RobotoSerif%5BGRAD,opsz,wdth,wght%5D.ttf', {'GRAD': 0, 'opsz': 14, 'wdth': 150, 'wght': 300}),
+    'ionic': ('Besley-Regular', 'besley/Besley%5Bwght%5D.ttf', {'wght': 400}),
 }
 APP = Path(__file__).resolve().parents[1] / 'app'
 OUT = APP / 'fonts'
@@ -319,7 +333,8 @@ def save_complete(font, name):
 
 
 with sqlite3.connect(APP.parent / '.next' / 'cache' / 'dictionary.db') as db:
-    dictionary = {ord(c) for (entry,) in db.execute('SELECT data FROM entries') for c in entry}
+    entries = '\n'.join(entry for (entry,) in db.execute('SELECT data FROM entries'))
+dictionary = {*map(ord, entries)} - {0x0A}
 dictionary |= {ord(c) for line in (APP.parent / 'src' / 'pronunciation-guide.jsonl').open() for c in line.rstrip()}
 (OUT / 'characters.txt').write_text('\n'.join(map(chr, sorted(dictionary))) + '\n')
 
@@ -340,3 +355,10 @@ for style in ('Regular', 'Italic', 'BoldItalic'):
 save_complete(besley, 'Besley-ExtraBold')
 semibold = instantiateVariableFont(TTFont(io.BytesIO(variable)), {'wght': 600})
 save(semibold, 'Besley-SemiBold-Capitals', range(ord('A'), ord('Z') + 1))
+
+samples = re.findall(r'class=\\"type-([a-z-]+)[^>]*>(?:<strong>)?([^<]*)', entries)
+drawn = lambda sample: {ord(c) for name, text in samples if name == sample for c in text}
+save(faces['Bold'], 'OldStandard-Bold', drawn('boldface'))
+for sample, (name, path, axes) in SAMPLES.items():
+    font = TTFont(io.BytesIO(fetch(SAMPLE_FONTS + path)))
+    save(instantiateVariableFont(font, axes) if axes else font, name, drawn(sample))

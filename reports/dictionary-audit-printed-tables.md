@@ -68,17 +68,26 @@ GCIDE's own words stay in the table, marked as later: the rows Astatine, Europiu
 
 ## Type specimens
 
-Type's three blocks of specimens are not tables of text, and the owner's ruling of 22 December 2026 shows them as crops of the printed page. The ten face names stand each in its own face, from "Old English. Black Letter." to "Typewriter. Script." The alphabets stand in fourteen sizes from Brilliant to Great primer, and the page cuts them shorter from Small pica on: to x, v, s, o and n. The diagram of the point system has 21 bars, from 1 American to 20 Paragon. GCIDE had set all fourteen alphabets from a to z and the diagram as loose labels with a stroke for each bar.
+Type's three blocks of specimens come from printed page 1558 of the 1895 printing. The ten face names stand each in its own face, from "Old English. Black Letter." to "Typewriter. Script." The alphabets stand in fourteen sizes from Brilliant to Great primer, and the page cuts them shorter from Small pica on: to x, v, s, o and n. The diagram of the point system has 21 bars, from 1 American to 20 Paragon. GCIDE had set all fourteen alphabets from a to z and the diagram as loose labels with a stroke for each bar.
 
-The crops come from printed page 1558 of the 1895 printing, and the [illustrations README](../public/illustrations/README.md) gives their bounds. Each image's alternative text holds its printed words, and the diagram's caption stays as text below it. The three page readings agree on every face name, size name and letter. They pass over the bars of the diagram, whose labels rest on the crop itself and on two closer readings. The text search of the 1913 printing finds "Old Style. French Elzevir.", a whole alphabet between Diamond and Pearl, and diagram labels such as "18 Great Primer" and "6 Nonpareil". The later-additions row for the diagram's labels had already moved to the [retired rows](dictionary-audit-classification-2-retired.jsonl), because both closer readings find the diagram on the page.
+Under the owner's ruling of 27 December 2026, the faces and the alphabets are tables of text in modern versions of the typefaces, and so are the 20 lines in 19 other entries that name their own type, such as Minion's and Script's. The diagram is a crop of the page, and its caption is text below it. The three page readings agree on every face name, size name and letter. They pass over the bars of the diagram, whose labels rest on the crop itself and on two closer readings. The text search of the 1913 printing finds "Old Style. French Elzevir.", a whole alphabet between Diamond and Pearl, and diagram labels such as "18 Great Primer" and "6 Nonpareil". The later-additions row for the diagram's labels had already moved to the [retired rows](dictionary-audit-classification-2-retired.jsonl), because both closer readings find the diagram on the page.
 
-| Crop         | Pixels    | At 390 pixels | At 1440 pixels |
-| ------------ | --------- | ------------- | -------------- |
-| Faces        | 683 × 264 | 300 × 116     | 455 × 176      |
-| Alphabets    | 683 × 563 | 300 × 247     | 455 × 375      |
-| Point system | 638 × 980 | 358 × 550     | 425 × 653      |
+The sizes follow the points of the entry's own diagram, against small type of 6 points, the nonpareil in which the page sets its notes. A sample wider than its column shrinks to fit. The typefaces are free fonts chosen by eye from the crops:
 
-The Brilliant line is legible at both widths. On the dark theme the crops keep the color of the paper, as the other illustrations do. The macOS stylesheet keeps every illustration within the window's width and sets all but the inline ones on lines of their own, as the site does.
+| Sample                    | Font                         |
+| ------------------------- | ---------------------------- |
+| Old English, Black Letter | Manufacturing Consent        |
+| Old Style                 | Goudy Bookletter 1911        |
+| French Elzevir            | Playfair Display             |
+| Boldface                  | Old Standard Bold            |
+| Antique                   | Zilla Slab                   |
+| Clarendon                 | Besley ExtraBold             |
+| Gothic                    | Libre Franklin               |
+| Typewriter                | Courier Prime                |
+| Script                    | Pinyon Script                |
+| German Text               | Grenze Gotisch               |
+| Extended                  | Roboto Serif, widest setting |
+| Ionic                     | Besley                       |
 
 ## Arranged text
 

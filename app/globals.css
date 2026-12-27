@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './type-samples.css';
 
 @custom-variant dark {
   :root[data-theme='dark'] & {
