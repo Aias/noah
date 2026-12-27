@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { authClient, PROVIDERS, signInOverPage } from '~/lib/auth-client';
+import { authClient } from '~/lib/auth-client';
 import { AccountDialog } from './account-dialog';
 import { followStorage, leaveAccount, readAccount } from './bookmarks';
+import { SignInDialog } from './sign-in-dialog';
 import { Icon } from './svg-icon';
 import { HOVER_DELAY } from './words';
 
@@ -70,7 +71,7 @@ export function AccountMenu() {
   const menu = useRef<HTMLDivElement>(null);
   const account = useSyncExternalStore(followStorage, readAccount, () => '');
   const current = useSyncExternalStore(followStorage, readTheme, () => 'auto');
-  const [isManaging, setIsManaging] = useState(false);
+  const [dialog, setDialog] = useState<'access' | 'sign-in'>();
   useEffect(() => (menu.current ? followPointer(menu.current) : undefined), []);
 
   async function signOut() {
@@ -109,7 +110,7 @@ export function AccountMenu() {
           {account ? (
             <>
               <p className="px-4 py-1.5 text-muted-foreground">{account}</p>
-              <button type="button" className={ITEM} onClick={() => setIsManaging(true)}>
+              <button type="button" className={ITEM} onClick={() => setDialog('access')}>
                 API and apps…
               </button>
               <button type="button" className={ITEM} onClick={() => void signOut()}>
@@ -117,20 +118,14 @@ export function AccountMenu() {
               </button>
             </>
           ) : (
-            PROVIDERS.map(({ provider, name }) => (
-              <button
-                key={provider}
-                type="button"
-                className={ITEM}
-                onClick={() => void signInOverPage(provider)}
-              >
-                Sign in with {name}
-              </button>
-            ))
+            <button type="button" className={ITEM} onClick={() => setDialog('sign-in')}>
+              Sign in…
+            </button>
           )}
         </div>
       </div>
-      {isManaging && <AccountDialog onClose={() => setIsManaging(false)} />}
+      {dialog === 'access' && <AccountDialog onClose={() => setDialog(undefined)} />}
+      {dialog === 'sign-in' && <SignInDialog onClose={() => setDialog(undefined)} />}
     </>
   );
 }

@@ -4,13 +4,7 @@ import { createAuthClient } from 'better-auth/client';
 
 export const authClient = createAuthClient({ plugins: [apiKeyClient(), oauthProviderClient()] });
 
-/** The accounts that a reader can sign in with. */
-export const PROVIDERS = [
-  { provider: 'google', name: 'Google' },
-  { provider: 'github', name: 'GitHub' },
-] as const;
-
-type Provider = (typeof PROVIDERS)[number]['provider'];
+export type Provider = 'google' | 'github';
 
 const RETURN = { callbackURL: '/connect', errorCallbackURL: '/connect' };
 
