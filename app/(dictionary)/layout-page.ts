@@ -165,7 +165,7 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
       ? captions.lines(picture.caption, { word: 0, offset: 0 }, captionWidth)
       : [];
   const captionHeight = caption.length * CAPTION_LINE_HEIGHT;
-  const tallest = grid.columnHeight - captionHeight - LINE_HEIGHT;
+  const tallest = Math.floor(grid.columnHeight) - captionHeight - LINE_HEIGHT;
   width = Math.min(width, (tallest * picture.width) / picture.height);
   const height = (width * picture.height) / picture.width;
   const rows = Math.ceil((height + captionHeight + LINE_HEIGHT / 2) / LINE_HEIGHT);
