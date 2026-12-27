@@ -18,7 +18,7 @@ import { italicizeLetters, markLanguages } from './notation';
 import { textNodes } from './source-dom';
 
 /** What stands before a name that belongs to a sentence, as in "mentioned in Rev. xiii. 18". */
-export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF00F]*$/;
+export const INSIDE_SENTENCE = /[a-z0-9,;([—][\s\uE000-\uF010]*$/;
 /** The elements that start on a new line, as entry.css shows them. */
 const PARAGRAPH = 'div:not(.compound > .etymology, .compound > .forms), blockquote, figure, table';
 
@@ -118,7 +118,7 @@ function renderContent(content: ReadonlyArray<LexicalBlock>): string {
         return `<figure${block.wide ? ' class="wide"' : ''}>${block.html}</figure>`;
       if (block.kind === 'etymology')
         return `<div class="etymology">${markLanguages(block.html)}</div>`;
-      if (['forms', 'note', 'synonyms', 'usage'].includes(block.kind))
+      if (['forms', 'legend', 'note', 'synonyms', 'usage'].includes(block.kind))
         return `<div class="${block.kind}">${block.html}</div>`;
       const separator = block.kind === 'label' && needsLeadingSpace(content[index + 1]) ? ' ' : '';
       return `<span class="${block.kind}">${block.html}</span>${separator}`;

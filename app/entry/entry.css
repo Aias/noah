@@ -130,10 +130,6 @@ figure img {
   margin: 0 auto;
 }
 
-.caption {
-  display: block;
-}
-
 figcaption {
   width: 0;
   min-width: 100%;
@@ -180,6 +176,7 @@ h2.headword {
 .mark,
 .pr,
 .forms,
+.legend,
 .note,
 .usage,
 blockquote.q {
@@ -193,6 +190,7 @@ blockquote.q {
 .mark,
 .pr,
 .forms,
+.legend,
 .note,
 .synonyms,
 .usage,
@@ -248,8 +246,14 @@ pre {
   display: inline;
 }
 
+.legend,
 .note {
   margin-top: 0.25em;
+}
+
+.legend {
+  padding-left: 1.25em;
+  text-indent: -1.25em;
 }
 
 .usage {

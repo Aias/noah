@@ -102,7 +102,7 @@ const ALLOW = new Set([
   'sd',
   'wordforms',
   'altsp',
-  'caption',
+  'legend',
 ]);
 const INLINE = new Set(['ex', 'xex', 'qex']);
 const MAX_DISTANCE = 8;

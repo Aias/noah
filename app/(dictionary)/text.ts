@@ -8,6 +8,7 @@ import {
   END,
   ENTRY,
   HEADING,
+  LEGEND,
   hrefOf,
   ITALIC,
   LANGUAGE,
@@ -150,21 +151,30 @@ export interface Picture {
 type Before = 'space' | 'break' | 'tie' | 'nothing' | 'paragraph' | 'author';
 
 /** The rest of a paragraph stands after a quotation, without an indent. */
-type Kind = 'entry' | 'text' | 'rest' | 'quotation' | 'verse' | 'note' | keyof typeof HEADINGS;
+type Kind =
+  | 'entry'
+  | 'text'
+  | 'rest'
+  | 'quotation'
+  | 'verse'
+  | 'note'
+  | 'legend'
+  | keyof typeof HEADINGS;
 
 /** The paragraphs that marks in the text start. */
 const STARTED_BY: Readonly<Record<string, Kind>> = {
   [SENSE]: 'text',
   [SYNONYMS]: 'text',
   [NOTE]: 'note',
+  [LEGEND]: 'legend',
   [QUOTATION]: 'quotation',
   [END]: 'rest',
   [HEADING]: 'heading',
 };
 
-/** Whether all lines of a paragraph start at the edge that quotations and notes share. */
+/** Whether a paragraph is set small, from the edge that quotations and notes share. */
 function isInset(kind?: Kind): boolean {
-  return kind === 'quotation' || kind === 'verse' || kind === 'note';
+  return kind === 'quotation' || kind === 'verse' || kind === 'note' || kind === 'legend';
 }
 
 /** A place where a word may be divided. */
@@ -264,6 +274,10 @@ export function startsParagraph({ before }: Chunk, { word, offset }: Position): 
 
 export function startsEntry(chunk: Chunk, { word, offset }: Position): boolean {
   return !offset && chunk.paragraphs.get(word) === 'entry';
+}
+
+export function startsLegend(chunk: Chunk, { word, offset }: Position): boolean {
+  return !offset && chunk.paragraphs.get(word) === 'legend';
 }
 
 function kindOf({ paragraphs }: Chunk, word: number): Kind | undefined {
@@ -524,10 +538,10 @@ export class Typesetter {
       author = -1;
     };
     for (const { 0: part, index } of text.matchAll(
-      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE1FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|\uF00E|\uF00F|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF00F]+/gu
+      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE1FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|[\uF00E-\uF010]|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF010]+/gu
     )) {
       const first = part[0];
-      if (isForeign && /[\n\uE000-\uF00F]/.test(first)) {
+      if (isForeign && /[\n\uE000-\uF010]/.test(first)) {
         before = 'nothing';
         put(this.foreignMark(words[words.length - 1]));
         isForeign = false;
@@ -652,7 +666,7 @@ export class Typesetter {
         cell--;
       return this.indent * 2 + (chunk.words[cell].cellStart ?? 0);
     }
-    if (isInset(kind)) return this.indent;
+    if (isInset(kind)) return kind === 'legend' && isFirstLine ? 0 : this.indent;
     return isFirstLine && kind !== 'rest' && !isHeading(kind) ? this.indent : 0;
   }
 

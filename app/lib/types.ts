@@ -14,7 +14,7 @@ export type HeaderPart =
 
 export type InlineBlock =
   | {
-      kind: 'text' | 'definition' | 'etymology' | 'forms' | 'usage' | 'label';
+      kind: 'text' | 'definition' | 'etymology' | 'forms' | 'usage' | 'label' | 'legend';
       html: InlineHTML;
     }
   | { kind: 'note' | 'synonyms'; html: InlineHTML; ownerSense?: string }

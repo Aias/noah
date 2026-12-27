@@ -12,6 +12,7 @@ import {
   ENTRY,
   filingKey,
   HEADING,
+  LEGEND,
   headwordId,
   hrefOf,
   isSection,
@@ -337,6 +338,12 @@ function addContent(
         text.addHtml(block.html, MUTED, NOTE);
         text.mark(END);
         break;
+      case 'legend':
+        text.add(' ', 0);
+        text.mark(LEGEND);
+        text.addHtml(block.html, MUTED);
+        text.mark(END);
+        break;
       case 'synonyms':
       case 'usage':
         text.add(' ', 0);
@@ -467,7 +474,7 @@ function quotationsText(entry: DictionaryEntry, author: string): string {
 function markSyllables(text: string, syllables: Syllables): string {
   const seen = new Set<string>();
   return text.replace(
-    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|\uF00D[^\uF00D]*\uF00D|[^ \n\u00A0\uE000-\uF00F]+/g,
+    /\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|\uF00D[^\uF00D]*\uF00D|[^ \n\u00A0\uE000-\uF010]+/g,
     (part) => {
       if (/^[\uF000-\uF002\uF00D]/.test(part) || seen.has(part)) return part;
       seen.add(part);

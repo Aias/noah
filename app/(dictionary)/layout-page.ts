@@ -8,6 +8,7 @@ import {
   isSmall,
   PICTURE_SCALE,
   startsEntry,
+  startsLegend,
   startsParagraph,
   type Chunk,
   type Line,
@@ -189,9 +190,9 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
 /**
  * Fills a page with the text from a cursor. A picture stands to the right of the text after it, or
  * across the column when little room is left. One that would not fit above the foot of its column
- * moves to the top of the next, as in the printed book. The lines of a full column spread to end at
- * its foot. A heading moves to the next column with the text below it. When the page has to stop at
- * `end`, the pictures that wait there are left for the page after it.
+ * moves to the top of the next, as in the printed book, and its legend waits for it. The lines of a
+ * full column spread to end at its foot. A heading moves to the next column with the text below it.
+ * When the page has to stop at `end`, the pictures that wait there are left for the page after it.
  */
 export function layOutPage(
   chunks: ReadonlyArray<Chunk | undefined>,
@@ -249,6 +250,11 @@ export function layOutPage(
         besideUntil = y + height;
         lines = [];
       }
+      const waits =
+        !ended &&
+        y > 0 &&
+        startsLegend(text, start) &&
+        pictures.some((passed) => passed === text.pictures.get(word - 1)?.[0]);
       const small = !ended && isSmall(text, start);
       const heading = ended ? undefined : headingAt(text, start);
       const isTitle = heading === 'title';
@@ -272,7 +278,7 @@ export function layOutPage(
         );
       const height = Math.max(lineHeight, ended ? 0 : lines[0].height);
       const below = heading && y ? HEADING_FOLLOWERS * LINE_HEIGHT : 0;
-      if (ended || y + gap + height + below > grid.columnHeight) {
+      if (ended || waits || y + gap + height + below > grid.columnHeight) {
         const share = (grid.columnHeight - Math.max(y, besideUntil)) / rows;
         if (share < MOST_LEADING) leading = share;
         if (y < besideUntil) lines = [];
