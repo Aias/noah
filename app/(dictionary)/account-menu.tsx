@@ -4,6 +4,7 @@ import { AccountDialog } from './account-dialog';
 import { followStorage, leaveAccount, readAccount } from './bookmarks';
 import { SignInDialog } from './sign-in-dialog';
 import { Icon } from './svg-icon';
+import { TextSizeSlider } from './text-size-slider';
 import { HOVER_DELAY } from './words';
 
 /** The menu that a button with this `popoverTarget` opens. */
@@ -131,6 +132,7 @@ export function AccountMenu() {
             </button>
           ))}
         </div>
+        <TextSizeSlider />
         <div className="border-t border-border pt-1">
           {account ? (
             <>

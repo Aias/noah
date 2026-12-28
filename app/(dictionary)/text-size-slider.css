@@ -1,0 +1,35 @@
+.text-size-slider {
+  --thumb: 0.875rem;
+  flex: 1;
+  width: 8rem;
+  height: 1.75rem;
+  appearance: none;
+  cursor: pointer;
+  /* A line with a tick at each stop, which starts and ends under the middle of the thumb. */
+  background:
+    linear-gradient(currentColor 0 0) center / calc(100% - var(--thumb)) 1px no-repeat,
+    repeating-linear-gradient(
+        to right,
+        currentColor 0 1px,
+        transparent 1px calc((100% - 1px) / var(--stops))
+      )
+      center / calc(100% - var(--thumb) + 1px) 0.4375rem no-repeat;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 1.25px solid var(--color-foreground);
+    border-radius: 50%;
+    background: var(--color-background);
+  }
+
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 1.25px solid var(--color-foreground);
+    border-radius: 50%;
+    background: var(--color-background);
+  }
+}

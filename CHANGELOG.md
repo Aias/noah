@@ -4,6 +4,10 @@ These are the changes to Noah since the website became public. The website publi
 
 ## Unreleased
 
+### Added
+
+- You can change the size of the text with a slider in the menu at the bottom of the sidebar, under the themes. There are six sizes, from 85% to 160%. The lines also move slightly further apart as the text gets larger. Your browser remembers the size ([#154](https://github.com/Aias/noah/pull/154)).
+
 ### Fixed
 
 - On a phone, a link to _Type_ opens at the headword. It used to open far below it ([#154](https://github.com/Aias/noah/pull/154)).

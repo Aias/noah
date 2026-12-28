@@ -171,7 +171,11 @@
   }
 
   & .consonants {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
     margin: 1em auto 0;
+    overflow-x: auto;
 
     & :is(td, thead th:not(:first-child)) {
       text-align: center;

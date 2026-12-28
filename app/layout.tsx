@@ -33,7 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}`,
+            __html: `try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;const s=localStorage.getItem("text-size");if(s)document.documentElement.style.fontSize=s+"%"}catch{}`,
           }}
         />
       </head>
