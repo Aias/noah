@@ -15,7 +15,6 @@ import {
   LANGUAGE,
   LINK,
   LONGEST_AUTHOR,
-  MUTED,
   NOTE,
   OVERLINE,
   PICTURE,
@@ -26,28 +25,21 @@ import {
   SMALL,
   SMALL_CAPS,
   STYLE_BASE,
-  STYLE_COUNT,
-  SUBSCRIPT,
-  SUPERSCRIPT,
   SYLLABLE,
   SYNONYMS,
   TIE,
   TOUCHES_PUNCTUATION,
   VERSE,
 } from './format';
+import { attributes, scales, SMALL_SCALE } from './styles';
 
 /** Where a line may break inside a word: after a hyphen or dash, but not between two years. */
 const AFTER_HYPHEN = /(?<=[\p{L}\p{M}\p{N}′][-–—/])(?<!\d–(?=\d))(?=[^-–—/])/u;
 const ENDS_IN_HYPHEN = /[\p{L}\p{M}\p{N}′][-–—/]$/u;
 const CLOSES = /^[,.;:!?)\]”’]/;
 
-const SCRIPT_SCALE = 0.7;
-/** The upright bold is another typeface, whose small letters are taller than those of the text. */
-const BOLD_SCALE = 0.88;
 /** Rems for each pixel of a picture, in proportion to the smaller type. */
 export const PICTURE_SCALE = 0.75 / 16;
-/** The size of quotations, notes and authors beside that of the text. */
-export const SMALL_SCALE = 0.6875 / 0.8125;
 /**
  * Stands before a foreign word in the book and in the text, and is drawn small and raised after it.
  * The explanatory notes print the mark itself, with a space after it.
@@ -111,32 +103,6 @@ const HANGING_AT_START: Readonly<Record<string, number>> = {
   '(': 0.15,
   '[': 0.15,
 };
-
-const STYLE_CLASSES: ReadonlyArray<readonly [number, string]> = [
-  [ITALIC, 'italic'],
-  [BOLD, 'font-bold'],
-  [SMALL_CAPS, '[font-variant-caps:small-caps]'],
-  [LANGUAGE, '[font-variant-caps:all-small-caps]'],
-  [MUTED, 'text-muted-foreground'],
-  [ACCENT, 'text-accent'],
-  [SUPERSCRIPT, 'align-super'],
-  [SUBSCRIPT, 'align-sub'],
-];
-
-const scales = Array.from(
-  { length: STYLE_COUNT },
-  (_, style) =>
-    (style & SMALL ? SMALL_SCALE : 1) *
-    (style & (SUPERSCRIPT | SUBSCRIPT) ? SCRIPT_SCALE : 1) *
-    ((style & (BOLD | ITALIC)) === BOLD ? BOLD_SCALE : 1)
-);
-const attributes = scales.map((scale, style) => {
-  const names = STYLE_CLASSES.flatMap(([bit, name]) => (style & bit ? [name] : []));
-  return (
-    (names.length ? ` class="${names.join(' ')}"` : '') +
-    (scale === 1 ? '' : ` style="font-size:${scale}em"`)
-  );
-});
 
 export interface Picture {
   /** Empty for a picture made of letters, as beside Abracadabra, whose lines are the description. */
@@ -934,8 +900,9 @@ export class Typesetter {
     return lines.reverse();
   }
 
-  html(chunk: Chunk, { start, end, authorGap }: Line): string {
+  html(chunk: Chunk, line: Line): string {
     const { words, before, links } = chunk;
+    const { start, end, authorGap } = line;
     const inherited = isSmall(chunk, start) ? SMALL : 0;
     let html = '';
     let run = '';
@@ -952,7 +919,7 @@ export class Typesetter {
     };
     for (let index = start.word; index < end.word + (end.offset ? 1 : 0); index++) {
       const { text: whole, style: sized, html: drawn } = words[index];
-      const style = sized & ~inherited;
+      const style = drawn ? runStyle : sized & ~inherited;
       const slug = links.get(index) ?? '';
       const divided = end.offset && index === end.word;
       const from = index === start.word ? start.offset : 0;
@@ -962,9 +929,10 @@ export class Typesetter {
           : escapeHtml(whole);
       const spaced = before[index] === 'space' || before[index] === 'tie';
       let space = index > start.word && spaced ? ' ' : '';
-      if ((style & OVERLINE) !== (runStyle & OVERLINE)) {
+      if ((style ^ runStyle) & (OVERLINE | ACCENT)) {
         finish();
-        html += (runStyle & OVERLINE ? '</span>' : '') + space;
+        html += endsOf(runStyle) + space;
+        if (style & ACCENT) html += quotationMark(words, index, line);
         if (style & OVERLINE)
           html +=
             '<span class="bg-[linear-gradient(currentColor,currentColor)] bg-size-[100%_1px] bg-position-[0_4%] bg-no-repeat">';
@@ -988,8 +956,22 @@ export class Typesetter {
       }
     }
     finish();
-    return html + (runStyle & OVERLINE ? '</span>' : '');
+    return html + endsOf(runStyle);
   }
+}
+
+/** Closes the elements that contain runs of more than one style. */
+function endsOf(style: number): string {
+  return (style & OVERLINE ? '</span>' : '') + (style & ACCENT ? '</mark>' : '');
+}
+
+/** Opens the part in a line of a quotation from the author shown, and tells whether it starts and ends there. */
+function quotationMark(words: ReadonlyArray<Word>, index: number, { start, end }: Line): string {
+  const isQuoted = (at: number) => (words[at]?.style & ACCENT) > 0;
+  const isFirst = index > start.word || (!start.offset && !isQuoted(index - 1));
+  let last = index;
+  while (isQuoted(last + 1)) last++;
+  return `<mark${isFirst ? ' data-first' : ''}${last < end.word ? ' data-last' : ''}>`;
 }
 
 /** The part of a divided word on one line. Its letters name the whole word, for a click to look up. */

@@ -262,6 +262,28 @@
     color: var(--color-accent);
   }
 
+  /* As tall as its line, so that the lines of a quotation meet without overlapping. */
+  & .columns mark {
+    display: inline-block;
+    margin-inline: -0.15em;
+    padding-inline: 0.15em;
+    background: light-dark(
+      color-mix(in oklab, var(--color-accent) 8%, var(--color-background)),
+      color-mix(in oklab, var(--color-accent) 18%, var(--color-background))
+    );
+    color: light-dark(oklch(24% 0.055 31), oklch(93% 0.03 33));
+
+    &[data-first] {
+      border-top-left-radius: 2px;
+      border-top-right-radius: 2px;
+    }
+
+    &[data-last] {
+      border-bottom-right-radius: 2px;
+      border-bottom-left-radius: 2px;
+    }
+  }
+
   & a:is(:hover, [data-hover-link]) {
     text-decoration: underline 0.075em;
     text-underline-offset: 0.175em;

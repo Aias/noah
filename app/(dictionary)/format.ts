@@ -11,7 +11,7 @@ export const SMALL = 64;
 export const LANGUAGE = 128;
 /** A bar over the letters, as in a root or a vinculum. */
 export const OVERLINE = 256;
-/** A quotation from the author whose quotations are shown. */
+/** A quotation from the author whose quotations are shown, which stands on a pale ground. */
 export const ACCENT = 512;
 export const STYLE_BASE = 0xe000;
 export const STYLE_COUNT = 1024;
