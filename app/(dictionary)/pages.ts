@@ -885,7 +885,7 @@ export class Pages {
     }
     const { index, chunks } = edition;
     const spot = line && !isInGallery(id) ? spotOf(line) : undefined;
-    const [slug, number = '1', meaning = ''] = isSection(id) ? [id] : id.split('/');
+    const [slug, number = '1', meaning] = isSection(id) ? [id] : id.split('/');
     const chunk = chunkFor(slug, index);
     await Promise.all([edition.load(chunk), spot && chunk && edition.load(chunk - 1)]);
     const text = chunks[chunk];
@@ -901,7 +901,8 @@ export class Pages {
     let place = isBetween
       ? { ...FIRST, chunk: chunk + 1 }
       : { chunk, word: first < next ? first : text.entries[found], offset: 0, waiting: [] };
-    const opened = { ...place, word: meaningAt(text, meaning, first, next) ?? place.word, id };
+    const marked = meaning ? meaningAt(text, meaning, first, next) : undefined;
+    const opened = { ...place, word: marked ?? place.word, id };
     if (isInGallery(id)) return { edition, place, opened, ...this.startAt(place, edition) };
     const { grid, typesetter } = this;
     const pages = { ...grid, isSmooth: false };
