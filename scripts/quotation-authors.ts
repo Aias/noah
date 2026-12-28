@@ -55,6 +55,22 @@ export function quotationsIn(block: LexicalBlock): Quotation[] {
   }));
 }
 
+/** A block with the quotations that are wanted inside `mark` elements. */
+export function markQuotations(
+  block: LexicalBlock,
+  isWanted: (quotation: Quotation) => boolean
+): LexicalBlock {
+  if ('content' in block || block.kind === 'figure') return block;
+  if (block.kind === 'quotation')
+    return isWanted(block) ? { ...block, html: `<mark>${block.html}</mark>` } : block;
+  const html = block.html.replace(QUOTED, (found, html: string, _start, author: string) =>
+    isWanted({ kind: 'quotation', html, authors: [plainText(author)] })
+      ? found.replace(`“${html}”`, '<mark>$&</mark>')
+      : found
+  );
+  return { ...block, html };
+}
+
 function* quotations(
   content: ReadonlyArray<LexicalBlock>,
   owner: QuotationOwner | null
