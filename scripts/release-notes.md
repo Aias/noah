@@ -1,3 +1,5 @@
+## About Noah
+
 Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 printing, corrected against scans of the printed pages.
 
 ## Downloads
@@ -16,7 +18,7 @@ To update, replace the file in the same folder.
 
 ## Still incomplete
 
-The 1913 Supplement has not been checked against the page. Everything that the book prints before A is included, and nothing yet of the appendix. The [roadmap](https://github.com/Aias/noah/blob/main/ROADMAP.md) lists what is planned.
+The 1913 Supplement has not been checked against the page. Everything that the book prints before A is included, and of the appendix only the pages of pictures, which are on the website. The [roadmap](https://github.com/Aias/noah/blob/main/ROADMAP.md) lists what is planned.
 
 ## Sources and license
 

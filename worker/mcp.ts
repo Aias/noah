@@ -1,6 +1,7 @@
 import { requireMcpAuth } from '@better-auth/mcp';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod';
+import { version } from '../package.json';
 import { auth, MCP_ADDRESS } from './auth';
 import { BookmarkChanges, BookmarkParts, changeBookmarks, listBookmarks } from './bookmarks';
 import { database } from './database';
@@ -12,7 +13,7 @@ const answer = (value: unknown) => ({
 });
 
 function serverFor(reader: string): McpServer {
-  const server = new McpServer({ name: 'noah', title: 'Webster’s 1913', version: '1.0.0' });
+  const server = new McpServer({ name: 'noah', title: 'Webster’s 1913', version });
   const readOnly = { annotations: { readOnlyHint: true } };
   server.registerTool(
     'look_up_words',
