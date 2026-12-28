@@ -58,6 +58,12 @@
   }
 }
 
+/* A picture that leads to the gallery from a line of text, set level with its capitals. */
+a > .engraving.inline {
+  position: relative;
+  top: -0.16em;
+}
+
 /* The frame of everything that opens over the page, and of the button that opens the dictionary. */
 @utility panel {
   border: 3px double color-mix(in oklab, var(--color-muted-foreground) 50%, var(--color-background));
