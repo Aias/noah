@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import {
   chunkFor,
   GALLERY,
   hrefOf,
-  isSection,
   wordPagesFile,
   type DictionaryChunk,
 } from '~/(dictionary)/format';
@@ -15,11 +15,12 @@ import { linkWords, openWord } from '~/(dictionary)/words';
 import { isSearchShortcut } from '~/lib/platform';
 import type { WordPage } from '~/lib/types';
 
-const readSlug = () => decodeURIComponent(location.hash.slice(1));
+const readId = () => decodeURIComponent(location.hash.slice(1));
 
 /** Reads an entry, with its etymologies last, and its pictures beside the text unless they are long. */
-async function readEntry(slug: string, chunks: ReadonlyArray<DictionaryChunk>): Promise<string> {
-  if (!slug || isSection(slug)) return '';
+async function readEntry(id: string, chunks: ReadonlyArray<DictionaryChunk>): Promise<string> {
+  const [slug] = id.split('/');
+  if (!slug) return '';
   const response = await fetch(`/text/${wordPagesFile(chunks[chunkFor(slug, chunks)])}`);
   // A newer version of the website has other files.
   if (response.status === 404) location.reload();
@@ -42,6 +43,15 @@ async function readEntry(slug: string, chunks: ReadonlyArray<DictionaryChunk>): 
   return body.innerHTML;
 }
 
+/** Scrolls to the headword or the meaning at an address such as "bottom/1/8". */
+function scrollToPlace(article: HTMLElement, id: string): void {
+  const [, number = '1', meaning] = id.split('/');
+  const homograph = article.querySelectorAll('.homograph')[Number(number) - 1];
+  const numbers = Array.from(homograph?.querySelectorAll('.number') ?? []);
+  const sense = numbers.find(({ textContent }) => textContent.replace(/\.$/, '') === meaning);
+  (sense ?? homograph?.querySelector('.header'))?.scrollIntoView();
+}
+
 /** One word at a time, for the window that floats over the reader's other windows. */
 export function FloatingEntry({ chunks }: { chunks: ReadonlyArray<DictionaryChunk> }) {
   const article = useRef<HTMLElement>(null);
@@ -56,16 +66,18 @@ export function FloatingEntry({ chunks }: { chunks: ReadonlyArray<DictionaryChun
 
   useEffect(() => {
     async function show() {
-      const slug = readSlug();
-      const entry = await readEntry(slug, chunks);
-      if (slug !== readSlug()) return;
-      setHtml(entry);
-      setVisits((visits) => {
-        if (visits.trail[visits.place] === slug) return visits;
-        const place = visits.place + 1;
-        return { trail: [...visits.trail.slice(0, place), slug], place };
+      const id = readId();
+      const entry = await readEntry(id, chunks);
+      if (id !== readId()) return;
+      flushSync(() => {
+        setHtml(entry);
+        setVisits((visits) => {
+          if (visits.trail[visits.place] === id) return visits;
+          const place = visits.place + 1;
+          return { trail: [...visits.trail.slice(0, place), id], place };
+        });
       });
-      scrollTo(0, 0);
+      if (article.current) scrollToPlace(article.current, id);
     }
     const onHashChange = () => void show();
     onHashChange();

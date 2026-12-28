@@ -2,6 +2,13 @@
 
 These are the changes to Noah since the website became public. The website publishes each change as soon as it is merged, and changes that are not in a version yet are listed under "Unreleased". The README explains [what the version numbers mean](README.md#releases). Some versions have the Mac dictionary, the entries and the database as [downloads](https://github.com/Aias/noah/releases).
 
+## Unreleased
+
+### Fixed
+
+- After a link such as "_Naut._ bottom, 8" in the thesaurus, switching to the dictionary opens _Bottom_ with the 8 in red. The dictionary also marks the same meaning again when you switch to the thesaurus and back ([#153](https://github.com/Aias/noah/pull/153)).
+- In the floating window, a link to a meaning, such as "_Naut._ bottom, 8" under _Ship_, opens the entry at that meaning. It used to show nothing. The window also opens at the word in view when that is a later entry for the same word, such as `#ship/2`, or when only your bookmarks are shown ([#153](https://github.com/Aias/noah/pull/153)).
+
 ## 1.5.0 (2026-12-28)
 
 ### Added
