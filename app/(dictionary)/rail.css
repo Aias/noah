@@ -17,6 +17,11 @@
       color: var(--color-foreground);
     }
 
+    &:is(:disabled, [aria-disabled='true']) {
+      color: inherit;
+      cursor: auto;
+    }
+
     &[aria-current] {
       color: var(--color-accent);
       font-weight: bold;
@@ -29,15 +34,6 @@
 
     &.thesaurus-switch[aria-pressed='true'] {
       color: var(--color-accent);
-    }
-
-    &:disabled {
-      color: inherit;
-      cursor: auto;
-
-      & svg {
-        opacity: 0.4;
-      }
     }
 
     & > .popout {
@@ -71,6 +67,7 @@
   background: var(--color-background);
   color: var(--color-foreground);
 
+  &::before,
   &::after {
     position: absolute;
     top: 50%;
@@ -78,6 +75,50 @@
     rotate: 45deg;
     background: inherit;
     content: '';
+  }
+}
+
+/* A few words to the right of what they explain. */
+.tooltip {
+  position-area: right;
+  margin-left: 0.25rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+  /* There is an arrow on each side, and this hides the one that is not in the margin. The half
+     pixel hides its edge where the width is not a whole number of pixels. */
+  clip-path: inset(0 0.5px) margin-box;
+
+  &::before,
+  &::after {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  &::before {
+    right: -0.1875rem;
+    border-radius: 0 0.125rem 0 0;
+  }
+
+  &::after {
+    left: -0.1875rem;
+    border-radius: 0 0 0 0.125rem;
+  }
+
+  /* To the left if there is no room, and at most as wide as one side of a phone always is. */
+  &[popover] {
+    position-anchor: auto;
+    position-try-fallbacks: flip-inline;
+    inset: auto;
+    width: max-content;
+    max-width: calc(50vw - 1.5rem);
+    overflow: visible;
+    white-space: normal;
+    text-wrap: balance;
   }
 }
 
@@ -106,25 +147,6 @@
         visibility: visible;
         transition-property: visibility;
       }
-    }
-  }
-
-  & .popout {
-    position-area: right;
-    margin-left: 0.25rem;
-    padding: 0.375rem 0.5rem;
-    border-radius: 0.25rem;
-    font-weight: 500;
-    font-size: 0.75rem;
-    font-family: var(--font-sans);
-    white-space: nowrap;
-    pointer-events: none;
-
-    &::after {
-      left: -0.1875rem;
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 0 0 0 0.125rem;
     }
   }
 
@@ -179,6 +201,11 @@
 
 /* A list beside the page, set as a page of contents. */
 .side-list {
+  /* The page leaves room for it. */
+  z-index: 1;
+  grid-area: 1 / 2;
+  justify-self: start;
+  background: var(--color-background);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -189,28 +216,14 @@
   font-size: 0.8125rem;
   line-height: 1.375rem;
 
-  /* The page leaves room for it. */
-  &[data-over] {
-    z-index: 1;
-    grid-area: 1 / 3;
-    justify-self: start;
-    background: var(--color-background);
-  }
-
   /* Covers the page. */
   @media (width < 40rem) {
-    z-index: 1;
     grid-area: 1 / 1;
+    justify-self: stretch;
     width: auto;
     border: none;
-    background: var(--color-background);
     font-size: 0.9375rem;
     line-height: 2.25rem;
-
-    &[data-over] {
-      grid-area: 1 / 1;
-      justify-self: stretch;
-    }
 
     &:not([data-open]) {
       display: none;

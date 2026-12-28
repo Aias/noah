@@ -12,17 +12,14 @@ export function SideList({
   title,
   rows,
   nearest,
-  isOver,
   isOpen,
 }: {
   title: string;
   rows: ReadonlyArray<Row>;
   /** The key of that row. */
   nearest?: string;
-  /** Whether it stands over the page, which leaves room for it. */
-  isOver?: boolean;
   /** Whether a phone shows it. */
-  isOpen?: boolean;
+  isOpen: boolean;
 }) {
   const row = useRef<HTMLLIElement>(null);
 
@@ -36,7 +33,6 @@ export function SideList({
     <nav
       aria-label={title}
       className="side-list"
-      data-over={isOver || undefined}
       data-open={isOpen || undefined}
       // Leaves the focus on the page, so that keys still scroll it.
       onMouseDown={(event) => event.preventDefault()}

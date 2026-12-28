@@ -1,4 +1,4 @@
-import { headwordId } from './format';
+import { filingKey, headwordId } from './format';
 
 /** Starts the address of a word among the reader's bookmarks, as in "/bookmarks/azure". */
 export const BOOKMARKS = '/bookmarks/';
@@ -48,6 +48,29 @@ export function readBookmarks(): string {
 export function isBookmark(id: string): boolean {
   const [slug, number = '1'] = id.split('/');
   return readIds(STORED).has(headwordId(slug, Number(number) - 1));
+}
+
+export interface Bookmark {
+  id: string;
+  /** What puts it in the order of the book. */
+  filing: string;
+}
+
+/** The bookmarks in the order of the book. */
+export function sortBookmarks(stored: string): Bookmark[] {
+  return stored
+    .split(' ')
+    .filter(Boolean)
+    .map((id) => ({ id, filing: filingKey(id.split('/')[0]) }))
+    .sort((a, b) => a.filing.localeCompare(b.filing) || a.id.localeCompare(b.id));
+}
+
+/** The id of a headword if it is a bookmark, or of the bookmark after it, or of the last one. */
+export function bookmarkNear(id: string): string {
+  const bookmarks = sortBookmarks(readBookmarks());
+  const filing = filingKey(id.split('/')[0]);
+  const near = bookmarks.find((other) => other.filing >= filing) ?? bookmarks.at(-1);
+  return isBookmark(id) || !near ? id : near.id;
 }
 
 /** The email address of the account that the bookmarks are saved in, if the reader signed in. */

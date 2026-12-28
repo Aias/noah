@@ -120,7 +120,7 @@
     font-size: 0.75rem;
   }
 
-  /* Below its link or its mark, where it leaves the others in the line in view. */
+  /* Below its link, where it leaves the others in the line in view. */
   &:not(:has(p)) {
     position-area: bottom span-right;
     width: max-content;

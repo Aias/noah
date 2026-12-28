@@ -1,4 +1,4 @@
-import { BOOKMARKS, HEADWORD, isBookmark, readBookmarks } from './bookmarks';
+import { BOOKMARKS, bookmarkNear, HEADWORD, isBookmark, readBookmarks } from './bookmarks';
 import { CONTENTS, contentsPages } from './contents';
 import { Edition } from './edition';
 import {
@@ -51,7 +51,7 @@ const ROOM = 100;
 /** Where the title page stands, before the first word. The contents follow it, a word for each page. */
 const TITLE: Cursor = { chunk: -1, word: 0, offset: 0, waiting: [] };
 const FIRST: Cursor = { ...TITLE, chunk: 0 };
-/** Rems that a list takes beside the pages of the gallery or of an author. */
+/** Rems that a list takes beside the pages of the gallery, of an author or of the bookmarks. */
 const LIST_WIDTH = 15;
 /** Milliseconds that the pointer stays on a word before its page is laid out. */
 const REST = 50;
@@ -158,6 +158,8 @@ export class Pages {
   /** The page for the word under the pointer. */
   private prepared?: { slug: string; line: Element; page: Promise<Page> };
   private scrolling = false;
+  /** Where the pages last put the view, which the browser may not report as a scroll that ended. */
+  private placed = 0;
   /** Where the reader was when the words over a smooth text last changed, unless they have to. */
   private namedAt?: number;
   private frame = 0;
@@ -283,7 +285,7 @@ export class Pages {
 
   /** Rems from the edge of the window to the pages. */
   private get inset(): number {
-    return this.edition.author ? this.listWidth : 0;
+    return this.edition.title ? this.listWidth : 0;
   }
 
   /** Divides the window into columns, and returns whether they changed. */
@@ -453,6 +455,7 @@ export class Pages {
     this.smooth.style.top = `${this.smoothTop}px`;
     this.track.style.height = `${total + (hasSmooth ? this.head : 0)}px`;
     this.scroller.scrollTop = top;
+    this.placed = this.scroller.scrollTop;
   }
 
   /** Puts a page on the track, below the line of words if that stays over it. */
@@ -664,7 +667,7 @@ export class Pages {
   }
 
   private scroll(scrolling: boolean): void {
-    this.scrolling = scrolling;
+    this.scrolling = scrolling && this.scroller.scrollTop !== this.placed;
     this.schedule();
   }
 
@@ -773,7 +776,7 @@ export class Pages {
   private updateAddress(): void {
     this.guessed = false;
     this.number();
-    const { edition, opened, starts, tops } = this;
+    const { edition, openedInView, starts, tops } = this;
     const { scrollTop } = this.scroller;
     const index = Math.max(0, lastAtOrBefore(tops.slice(0, -1), scrollTop + 1));
     const places = this.placesInView();
@@ -782,9 +785,8 @@ export class Pages {
       return text && startsEntry(text, place);
     });
     const first = this.isSmooth(starts[index].chunk) ? this.placeAt(scrollTop) : starts[index];
-    const isOpenedInView = opened && places.some((place) => isSamePlace(place, opened));
-    const place = isOpenedInView
-      ? (headwords.findLast((headword) => !isBefore(opened, headword)) ?? opened)
+    const place = openedInView
+      ? (headwords.findLast((headword) => !isBefore(openedInView, headword)) ?? openedInView)
       : (headwords[0] ?? first);
     this.place = { ...place, waiting: [] };
     const id = this.edition.headwordAt(this.place);
@@ -798,9 +800,15 @@ export class Pages {
       start: starts[index],
       offset: scrollTop - tops[index],
       place: this.place,
-      opened,
+      opened: this.opened,
     });
     this.report(id);
+  }
+
+  /** The headword or the meaning that is marked, if the reader sees it. */
+  private get openedInView(): Placed | undefined {
+    const { opened } = this;
+    return opened && this.placesInView().find((place) => isSamePlace(place, opened));
   }
 
   /** The paragraphs and pictures whose tops are in view. */
@@ -959,9 +967,12 @@ export class Pages {
     } else this.reopen(isShown ? this.thesaurus : this.dictionary, Boolean(this.edition.whole));
   }
 
-  /** Shows the word in view in the whole book again, instead of among the bookmarks. */
-  leaveBookmarks(): void {
-    this.reopen(this.book, false);
+  /** Shows only the bookmarks, open near the marked word or else at the first, or the whole book. */
+  showBookmarks(isShown: boolean): void {
+    const { openedInView, edition } = this;
+    const id = openedInView ? edition.headwordAt(openedInView) : '';
+    if (isShown) location.assign(hrefOf(BOOKMARKS + bookmarkNear(id)));
+    else this.reopen(this.book, false);
   }
 
   /** What stands beside a picture of the gallery, or beside a link to one. */

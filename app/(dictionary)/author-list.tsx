@@ -16,7 +16,6 @@ export function AuthorList({
     <SideList
       title="Authors"
       nearest={current}
-      isOver
       isOpen={isOpen}
       rows={authors.map(({ slug, filed, quotations, startsGroup }) => {
         const [first] = filed.split(',');

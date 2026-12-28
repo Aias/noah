@@ -19,7 +19,6 @@ export function SubjectList({
     <SideList
       title="Subjects"
       nearest={nearest}
-      isOver
       isOpen={isOpen}
       rows={subjects.map(({ slug, name, pictures, startsGroup }) => ({
         key: slug,

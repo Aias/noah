@@ -8,7 +8,15 @@ import {
 } from 'react';
 import { isMac } from '~/lib/platform';
 import { ACCOUNT_MENU } from './account-menu';
-import { BOOKMARK_PATH, followStorage, readAccount, readBookmarks } from './bookmarks';
+import {
+  BOOKMARK_PATH,
+  BOOKMARKS,
+  followStorage,
+  readAccount,
+  readBookmarks,
+  sortBookmarks,
+  type Bookmark,
+} from './bookmarks';
 import { GALLERY, hrefOf } from './format';
 import { Icon } from './svg-icon';
 import { HOVER_DELAY } from './words';
@@ -28,7 +36,7 @@ function NamedIcon({
       <Icon label={label}>{children}</Icon>
       <span
         aria-hidden
-        className="popout scheme-dark dark:scheme-light"
+        className="popout tooltip scheme-dark dark:scheme-light"
         style={{ transitionDelay: `${HOVER_DELAY}ms` }}
       >
         {label}
@@ -41,7 +49,7 @@ function NamedIcon({
 interface Controls {
   /** Whether the pictures by subject are in view. */
   isGallery: boolean;
-  /** Whether the list of bookmarks is shown, or pages with only the bookmarks. */
+  /** Whether the pages contain only the bookmarks. */
   isBookmarks: boolean;
   /** Whether the thesaurus is shown instead of the dictionary. */
   isThesaurus: boolean;
@@ -112,8 +120,10 @@ function ThesaurusSwitch({ isThesaurus, onSwitchThesaurus }: Controls) {
   );
 }
 
+const useStoredBookmarks = () => useSyncExternalStore(followStorage, readBookmarks, () => '');
+
 function BookmarksSwitch({ isBookmarks, onSwitchBookmarks }: Controls) {
-  const bookmarks = useSyncExternalStore(followStorage, readBookmarks, () => '');
+  const bookmarks = useStoredBookmarks();
   return (
     <button
       type="button"
@@ -171,31 +181,53 @@ function AccountButton() {
 
 const ALPHABET = Array.from('abcdefghijklmnopqrstuvwxyz');
 
+/** The bookmarks in the order of the book, if the pages contain only those. */
+function useBookmarksInView(isBookmarks: boolean): Bookmark[] | undefined {
+  const stored = useStoredBookmarks();
+  return isBookmarks ? sortBookmarks(stored) : undefined;
+}
+
+/** The address of the first word with some letters at its start, unless no bookmark has them. */
+function hrefTo(letters: string, bookmarks?: ReadonlyArray<Bookmark>): string | undefined {
+  if (!bookmarks) return `#${letters}`;
+  const first = bookmarks.find(({ filing }) => filing.startsWith(letters));
+  return first && hrefOf(BOOKMARKS + first.id);
+}
+
 /** Links to every letter, each with something more after it. */
 function Letters({
   current,
+  bookmarks,
   children,
 }: {
   current: string;
+  bookmarks?: ReadonlyArray<Bookmark>;
   children: (letter: string) => ReactNode;
 }) {
   return (
     <ol>
-      {ALPHABET.map((letter) => (
-        <li key={letter}>
-          <a href={`#${letter}`} aria-current={letter === current || undefined}>
-            {letter.toUpperCase()}
-          </a>
-          {children(letter)}
-        </li>
-      ))}
+      {ALPHABET.map((letter) => {
+        const href = hrefTo(letter, bookmarks);
+        return (
+          <li key={letter}>
+            <a
+              href={href}
+              aria-disabled={!href || undefined}
+              aria-current={letter === current || undefined}
+            >
+              {letter.toUpperCase()}
+            </a>
+            {children(letter)}
+          </li>
+        );
+      })}
     </ol>
   );
 }
 
 /**
  * Letters beside the page. The current one opens into the pairs of letters that many words start
- * with, and the pair of the word in view.
+ * with and the pair of the word in view, or into those of the bookmarks if only they are in view.
  */
 export function Rail({
   pair,
@@ -206,7 +238,9 @@ export function Rail({
   pairs: ReadonlyArray<string>;
 }) {
   const letter = pair.slice(0, 1);
-  const shown = Array.from(new Set(pairs).add(pair))
+  const bookmarks = useBookmarksInView(controls.isBookmarks);
+  const starts = bookmarks?.map(({ filing }) => filing.slice(0, 2)) ?? [...pairs, pair];
+  const shown = Array.from(new Set(starts))
     .filter((other) => other.length === 2)
     .sort();
   const marked = shown.includes(pair)
@@ -234,7 +268,7 @@ export function Rail({
     >
       <HomeLink {...controls} />
       <SearchButton {...controls} />
-      <Letters current={letter}>
+      <Letters current={letter} bookmarks={bookmarks}>
         {(first) => (
           <ol>
             {shown
@@ -243,7 +277,7 @@ export function Rail({
                 <li key={other}>
                   <a
                     ref={other === marked ? current : undefined}
-                    href={`#${other}`}
+                    href={hrefTo(other, bookmarks)}
                     aria-current={other === marked || undefined}
                   >
                     {first.toUpperCase() + other[1]}
@@ -263,17 +297,19 @@ export function Rail({
 }
 
 /** Letters at the edge of a phone. The page follows a finger that slides over them. */
-export function Edge({ pair }: { pair: string }) {
+export function Edge({ pair, isBookmarks }: { pair: string; isBookmarks: boolean }) {
   const [touched, setTouched] = useState<string>();
+  const bookmarks = useBookmarksInView(isBookmarks);
   function touch({ clientY, currentTarget }: PointerEvent<HTMLElement>) {
     const below = Array.from(currentTarget.querySelectorAll('li')).findIndex(
       (item) => clientY < item.getBoundingClientRect().bottom
     );
     const letter = ALPHABET.at(below);
-    if (!letter || letter === touched) return;
+    const href = letter && hrefTo(letter, bookmarks);
+    if (!href || letter === touched) return;
     setTouched(letter);
-    if (touched) location.replace(`#${letter}`);
-    else location.assign(`#${letter}`);
+    if (touched) location.replace(href);
+    else location.assign(href);
   }
   const release = () => setTouched(undefined);
   return (
@@ -290,7 +326,7 @@ export function Edge({ pair }: { pair: string }) {
       onDragStart={(event) => event.preventDefault()}
       onClick={(event) => event.detail && event.preventDefault()}
     >
-      <Letters current={touched ?? pair.slice(0, 1)}>
+      <Letters current={touched ?? pair.slice(0, 1)} bookmarks={bookmarks}>
         {(letter) =>
           letter === touched && (
             <output className="popout scheme-dark dark:scheme-light">{letter.toUpperCase()}</output>
