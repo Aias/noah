@@ -9,6 +9,7 @@ import { abbreviateSpeech } from '../app/lib/part-of-speech';
 import { numberedParts, readFrontMatter } from '../app/lib/printed-blocks';
 import { guideHtml, partHtml, readGuide } from '../app/lib/pronunciation-guide';
 import type { DictionaryEntry } from '../app/lib/types';
+import { version } from '../package.json';
 import {
   DATABASE_FILE,
   databaseFingerprint,
@@ -175,7 +176,7 @@ async function main(): Promise<void> {
   );
   writeFileSync(
     join(OUTPUT, 'Webster1913.plist'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>CFBundleDevelopmentRegion</key><string>English</string><key>CFBundleDisplayName</key><string>Webster's 1913 Dictionary</string><key>CFBundleIdentifier</key><string>${BUNDLE_ID}</string><key>CFBundleName</key><string>Webster's 1913 Dictionary</string><key>CFBundleShortVersionString</key><string>1.0</string><key>DCSDictionaryFrontMatterReferenceID</key><string>contents</string><key>DCSDictionaryManufacturerName</key><string>Webster's 1913 Dictionary</string></dict></plist>\n`
+    `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>CFBundleDevelopmentRegion</key><string>English</string><key>CFBundleDisplayName</key><string>Webster's 1913 Dictionary</string><key>CFBundleIdentifier</key><string>${BUNDLE_ID}</string><key>CFBundleName</key><string>Webster's 1913 Dictionary</string><key>CFBundleShortVersionString</key><string>${version}</string><key>DCSDictionaryFrontMatterReferenceID</key><string>contents</string><key>DCSDictionaryManufacturerName</key><string>Webster's 1913 Dictionary</string></dict></plist>\n`
   );
   cpSync(join(ROOT, 'public', 'illustrations'), join(OUTPUT, 'OtherResources', 'illustrations'), {
     recursive: true,

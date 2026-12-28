@@ -1,0 +1,160 @@
+# Changelog
+
+These are the changes to Noah since the website became public. The website publishes each change as soon as it is merged, and changes that are not in a version yet are listed under "Unreleased". The README explains [what the version numbers mean](README.md#releases).
+
+## 1.5.0 (2026-12-28)
+
+### Added
+
+- The pictures that the book prints only in its Appendix, such as the frost crystals of _Hoarfrost_, are also in their entries, as tall as a line of text. Point at one or tap it to see it at full size. On the picture pages, their captions end in "[App.]" ([#145](https://github.com/Aias/noah/pull/145), [#149](https://github.com/Aias/noah/pull/149)).
+- When a synonym comes from a later meaning of another entry, you can see which one, such as "_Naut._ bottom, 8" under _Ship_, and the link opens that meaning. The API returns this as `subject` and `meaning` ([#141](https://github.com/Aias/noah/pull/141)).
+- The API and the MCP server can look up as many as 100 words at once. You choose what you get for each word: the text, the pictures, the synonyms, a short definition, or any combination ([#148](https://github.com/Aias/noah/pull/148)).
+- The API and the MCP server can search the pictures, and find the definitions that quote an author ([#148](https://github.com/Aias/noah/pull/148)).
+- The API and the MCP server can give a short definition with each of your bookmarks ([#148](https://github.com/Aias/noah/pull/148)).
+
+### Changed
+
+- Pressing Bookmarks shows only your bookmarked words right away, and the letters in the sidebar lead to them. A word that you open from the list appears among your other bookmarks ([#144](https://github.com/Aias/noah/pull/144), [#149](https://github.com/Aias/noah/pull/149)).
+- When there is only room for one column, such as on a phone, the text scrolls smoothly instead of stopping at every page. The pictures after Z scroll the same way on every screen ([#144](https://github.com/Aias/noah/pull/144)).
+- When you open an author's quotations, they are marked in pale red, so you can find them among the definitions ([#143](https://github.com/Aias/noah/pull/143), [#146](https://github.com/Aias/noah/pull/146)).
+- The list that explains the letters and numbers in a picture is a paragraph of its own after the picture, in the order of the book. _Ship_, _Aorta_, _Castle_, _Lung_ and _Spicule_ had them out of place ([#140](https://github.com/Aias/noah/pull/140)).
+- The MCP tool `look_up_word` is called `look_up_words` and takes a list. Apps ask for the list of tools when they connect, so you don't have to change anything ([#148](https://github.com/Aias/noah/pull/148)).
+
+### Fixed
+
+- _Bird_ gets back the names of the 22 parts in its picture ([#140](https://github.com/Aias/noah/pull/140)).
+- A picture that is taller than its column always appears. At some window heights it was left out, together with every picture after it ([#140](https://github.com/Aias/noah/pull/140)).
+- The lines between columns fade out when the next page has them in other places. For half a second you used to see both sets ([#143](https://github.com/Aias/noah/pull/143)).
+- The account menu closes when you tap its button a second time ([#144](https://github.com/Aias/noah/pull/144)).
+- The API accepts the ids that it returns, such as `strand/3`, and it includes the pictures of entries like _Hoarfrost_ that only have small ones from the Appendix. Two pictures that are made of letters no longer come with the address of the home page ([#148](https://github.com/Aias/noah/pull/148)).
+- When you switch to the thesaurus with your bookmarks on, the sidebar marks the word at the top of the page and not one further down ([#149](https://github.com/Aias/noah/pull/149)).
+
+## 1.4.0 (2026-12-27)
+
+The Mac dictionary, the entries and the database of this version are in the release [2026.12.27](https://github.com/Aias/noah/releases/tag/2026.12.27).
+
+### Added
+
+- Every word has a page of its own that search engines can find, such as [_Isobar_](https://noah.barnsworthburning.net/entry/isobar). A shared link to it shows a picture with the word, its pronunciation, the start of its definition and its engraving. The words on these pages open the dictionary ([#122](https://github.com/Aias/noah/pull/122), [#125](https://github.com/Aias/noah/pull/125)).
+- You can read everything that the book prints before A, on the website and in the Mac dictionary: the prefaces, the memoir of Noah Webster, the history of the English language, the authors quoted, the spelling rules, the abbreviations and the list of 313 roots. A number such as √36 in an etymology opens its root ([#123](https://github.com/Aias/noah/pull/123), [#126](https://github.com/Aias/noah/pull/126)).
+- After Z, you can browse the pictures by subject, as in the back of the book, or press P to go there. They include 239 pictures that the book prints only on those pages. Searching from there finds pictures by their captions and descriptions. The Mac dictionary doesn't include these pages ([#136](https://github.com/Aias/noah/pull/136), [#139](https://github.com/Aias/noah/pull/139)).
+- Click the name of an author to see all the definitions that quote them, with the number of quotations from each author beside the page ([#137](https://github.com/Aias/noah/pull/137)).
+- Your bookmarks are listed beside the page, so you can look through them and still read the dictionary. A link can open a later entry for the same word, such as `#bat/4` ([#129](https://github.com/Aias/noah/pull/129)).
+- In Chrome, Edge and Firefox on a computer, you can open a word in a small window that floats over your other windows ([#132](https://github.com/Aias/noah/pull/132)).
+- You can sign in with GitHub as well as Google ([#121](https://github.com/Aias/noah/pull/121)).
+- `T` switches between the dictionary and the thesaurus, `B` shows your bookmarks, and `⌘Enter` in the search opens the word in the thesaurus. On Windows and Linux it is `Ctrl+Enter` ([#119](https://github.com/Aias/noah/pull/119)).
+- The buttons in the sidebar show their names and their keys when you point at them ([#116](https://github.com/Aias/noah/pull/116), [#119](https://github.com/Aias/noah/pull/119), [#120](https://github.com/Aias/noah/pull/120)).
+
+### Changed
+
+- In the dark theme, the pictures are filled with amber and drawn in dark ink, so they look like the engravings and not like negatives ([#128](https://github.com/Aias/noah/pull/128)).
+- The samples of type under _Type_, _Script_, _Minion_ and other entries are text in modern versions of their typefaces. They used to be small pictures of the page ([#124](https://github.com/Aias/noah/pull/124)).
+- The list of authors gives their full names, and 139 authors and publications that were missing from it are added ([#130](https://github.com/Aias/noah/pull/130)).
+- Headwords start with a capital, as in the book. This changes 408 headings ([#135](https://github.com/Aias/noah/pull/135)).
+- Labels and pronunciations are small and gray wherever they appear, including between the two names of a phrase ([#133](https://github.com/Aias/noah/pull/133)).
+- The synonyms of a headword open to its left when there is a column there, so they are closer to your pointer ([#134](https://github.com/Aias/noah/pull/134)).
+- The letters in the sidebar open and close smoothly, and the lines between columns fade when the title page comes or goes ([#115](https://github.com/Aias/noah/pull/115), [#120](https://github.com/Aias/noah/pull/120)).
+- The menus, the search and the buttons use your system's font ([#116](https://github.com/Aias/noah/pull/116)).
+- The database download also contains the text of the word pages, so it is 436 MB when you open it. It was 264 MB ([#122](https://github.com/Aias/noah/pull/122)).
+
+### Fixed
+
+- In about 1,200 headings with two names, such as _Oboe d'amore_ and _Oboe di caccia_, only the names are bold, and not the words between them ([#131](https://github.com/Aias/noah/pull/131)).
+- For 81 words, including _Bat_, bookmarking one entry in the thesaurus could save a different entry for the same word ([#129](https://github.com/Aias/noah/pull/129)).
+- The columns of a table line up even when a few of its rows are too long ([#126](https://github.com/Aias/noah/pull/126)).
+- In the Mac dictionary, a line no longer ends between the hyphen and the letters of a suffix such as _-ed_ ([#123](https://github.com/Aias/noah/pull/123)).
+- `⌘F`, `⌘K` and `⌘/` no longer close the "API and apps" window while you are typing in it ([#120](https://github.com/Aias/noah/pull/120)).
+
+### Development
+
+- The Cloudflare settings are in `cloudflare.config.ts` ([#117](https://github.com/Aias/noah/pull/117)).
+- `bun run deploy` publishes a preview when the branch is not `main`, and leaves the readers' database alone ([#115](https://github.com/Aias/noah/pull/115)).
+- `next build` reads the database with Node's own SQLite, so `better-sqlite3` is no longer installed ([#118](https://github.com/Aias/noah/pull/118)).
+
+## 1.3.0 (2026-12-26)
+
+### Added
+
+- You can sign in with Google to see the same bookmarks in every browser. The ones you already have are added to your account. Without an account, they are still saved in your browser ([#113](https://github.com/Aias/noah/pull/113)).
+- With a key from "API and apps...", your own programs can change your bookmarks, search the headwords and look up entries through an [API](README.md#api) ([#113](https://github.com/Aias/noah/pull/113)).
+- AI apps such as Claude Code can do the same through an [MCP server](README.md#mcp) ([#113](https://github.com/Aias/noah/pull/113)).
+
+### Changed
+
+- The sources of the synonyms, such as "Soule", are in small gray capitals, so they no longer look like headwords. The synonyms that come from Webster's itself start with "Syn." ([#114](https://github.com/Aias/noah/pull/114)).
+- The boxes that open over the page have a double border and no shadow ([#113](https://github.com/Aias/noah/pull/113)).
+
+### Fixed
+
+- The synonyms for each meaning are in order. _Farmer_ listed (b) before (a) ([#114](https://github.com/Aias/noah/pull/114)).
+- About 300 entries, such as _Evade_, showed two periods after the number of a meaning ([#114](https://github.com/Aias/noah/pull/114)).
+
+## 1.2.0 (2026-12-26)
+
+### Added
+
+- About 110,000 of the 117,000 headwords have synonyms or opposites. Rest the pointer on a headword to see them in a box ([#112](https://github.com/Aias/noah/pull/112)).
+- The ≈ button turns the whole book into a thesaurus and back, at the word you were reading ([#112](https://github.com/Aias/noah/pull/112)).
+- The synonyms come from the dictionary itself, from Richard Soule's _Dictionary of English Synonymes_ (1871) and from Edith B. Ordway's _Synonyms and Antonyms_ (1913). When these have too few, we add the nearest headwords in meaning, which a model chose. The README describes [how we put them together](README.md#synonyms) ([#112](https://github.com/Aias/noah/pull/112)).
+
+## 1.1.0 (2026-12-26)
+
+### Added
+
+- Click a headword to bookmark it, and use the bookmark button to see only the words you marked. The bookmarks are saved in your browser. When an entry has several headwords, such as the two verbs at _Dissemble_, each has its own bookmark ([#106](https://github.com/Aias/noah/pull/106), [#109](https://github.com/Aias/noah/pull/109)).
+- `⌘F`, `⌘K` and `⌘/` open the search, as `/` does. On Windows and Linux they use `Ctrl`. Press `⌘F` again for your browser's own search ([#106](https://github.com/Aias/noah/pull/106)).
+- A shared link to the website shows a picture and a description ([#98](https://github.com/Aias/noah/pull/98)).
+
+### Changed
+
+- Arrangements that had become strings of loose characters are set as the book prints them, such as the triangle at _Abracadabra_, the word square at _Word_, the determinant, Morse code, the calendars and the chart of rock layers at _Geology_ ([#99](https://github.com/Aias/noah/pull/99), [#100](https://github.com/Aias/noah/pull/100)).
+- The pictures that stand inside a line, such as the samples of type at _Pica_ and the signs at _Ampersand_, appear on the website ([#99](https://github.com/Aias/noah/pull/99)).
+- 1,071 phrases that were added after 1913 are back in the sentences they belong to, still marked as added ([#100](https://github.com/Aias/noah/pull/100)).
+- The marks around words added after 1913 no longer leave gaps in the line ([#110](https://github.com/Aias/noah/pull/110)).
+- The ‖ of a foreign word is small and raised after the word. In the Mac dictionary it is still before the word, as in the book ([#107](https://github.com/Aias/noah/pull/107)).
+
+### Fixed
+
+- The dictionary appears even when a font can't load. On Android, this left most of the window blank ([#101](https://github.com/Aias/noah/pull/101)).
+- We corrected 121 slips in words and sentences, such as "the ill or may do" for "the ill I may do" at _Stunt_ ([#100](https://github.com/Aias/noah/pull/100)), 318 marks and capitals ([#108](https://github.com/Aias/noah/pull/108)) and 12 ellipses ([#105](https://github.com/Aias/noah/pull/105)) against the printed page or, for the Supplement, the publisher's dictionary of 1915.
+- Notes that the editors of the electronic text wrote to themselves, such as "same fish or different?" at _Amber fish_, are gone from 12 entries ([#100](https://github.com/Aias/noah/pull/100)).
+- An ellipsis no longer breaks across two lines in the Mac dictionary and the guide to pronunciation ([#105](https://github.com/Aias/noah/pull/105)).
+- `dict.jsonl` has the spaces that were missing at 157 places, mostly between the part of speech and the etymology ([#108](https://github.com/Aias/noah/pull/108)).
+
+### Development
+
+- `bun run build` leaves out the Mac dictionary and takes about half as long. `bun run build:macos` builds it ([#102](https://github.com/Aias/noah/pull/102)).
+- The database is in `.next/cache/`, and it is rebuilt when the dictionary or the code that parses it changes ([#103](https://github.com/Aias/noah/pull/103)).
+- Next.js, TypeScript, oxlint and oxfmt are updated ([#111](https://github.com/Aias/noah/pull/111)).
+
+## 1.0.0 (2026-12-25)
+
+This is the first public version of the website, at [noah.barnsworthburning.net](https://noah.barnsworthburning.net). The Mac dictionary, the entries and the database of this version are in the release [2026.12.25](https://github.com/Aias/noah/releases/tag/2026.12.25). An earlier set of downloads, [2026.12.24](https://github.com/Aias/noah/releases/tag/2026.12.24), came out the day before.
+
+### The website
+
+- The whole dictionary is one book that you can page through from A to Z. It is set in columns like the printed page, in as many as fit in your window ([#85](https://github.com/Aias/noah/pull/85), [#86](https://github.com/Aias/noah/pull/86), [#87](https://github.com/Aias/noah/pull/87)).
+- Click any word to open its entry on the same page ([#85](https://github.com/Aias/noah/pull/85)).
+- The search finds headwords as you type, and close spellings when there are few exact matches. It runs in your browser, so you don't wait for a server ([#30](https://github.com/Aias/noah/pull/30), [#86](https://github.com/Aias/noah/pull/86), [#93](https://github.com/Aias/noah/pull/93)).
+- The letters beside the page lead to each part of the alphabet. On a phone, you can slide a finger over them ([#91](https://github.com/Aias/noah/pull/91), [#94](https://github.com/Aias/noah/pull/94)).
+- The guide to pronunciation from the front of the book is included. A number in a pronunciation, such as the 277 at _Sacrifice_, opens its section in a box ([#92](https://github.com/Aias/noah/pull/92)).
+- A title page comes before A, with the wreath and monogram of the 1907 printing ([#94](https://github.com/Aias/noah/pull/94)).
+- The website follows the light or dark theme of your device, or you can choose one ([#91](https://github.com/Aias/noah/pull/91)).
+
+### The text
+
+- There are about 101,000 entries. We compared the main vocabulary with every one of its printed pages, 1 to 1681, and corrected it where the readings of the page agreed ([#41](https://github.com/Aias/noah/pull/41), [#44](https://github.com/Aias/noah/pull/44), [#45](https://github.com/Aias/noah/pull/45), [#46](https://github.com/Aias/noah/pull/46), [#51](https://github.com/Aias/noah/pull/51), [#78](https://github.com/Aias/noah/pull/78)).
+- Thousands of Greek words, accents and other characters that the electronic copies had lost are back ([#24](https://github.com/Aias/noah/pull/24), [#25](https://github.com/Aias/noah/pull/25), [#26](https://github.com/Aias/noah/pull/26), [#29](https://github.com/Aias/noah/pull/29), [#54](https://github.com/Aias/noah/pull/54)).
+- The printed pronunciations are included and checked, apart from a list of open questions ([#43](https://github.com/Aias/noah/pull/43), [#46](https://github.com/Aias/noah/pull/46), [#50](https://github.com/Aias/noah/pull/50), [#76](https://github.com/Aias/noah/pull/76)).
+- About 3,600 engravings and diagrams are in the entries they illustrate, with their printed captions and a description for screen readers ([#56](https://github.com/Aias/noah/pull/56), [#64](https://github.com/Aias/noah/pull/64), [#67](https://github.com/Aias/noah/pull/67), [#68](https://github.com/Aias/noah/pull/68), [#69](https://github.com/Aias/noah/pull/69), [#70](https://github.com/Aias/noah/pull/70), [#71](https://github.com/Aias/noah/pull/71)).
+- Words that were added after 1913 are between small corner marks ([#47](https://github.com/Aias/noah/pull/47), [#48](https://github.com/Aias/noah/pull/48), [#86](https://github.com/Aias/noah/pull/86)).
+- The entries of the 1913 Supplement are separate from the main ones. They are typed text that we haven't been able to check against the page ([#49](https://github.com/Aias/noah/pull/49)).
+- Every cross-reference opens an entry or is plain text ([#79](https://github.com/Aias/noah/pull/79)).
+- We corrected 40 typing slips, most of which we found by comparing our text with a newer version of GCIDE, the electronic copy that it started from ([#96](https://github.com/Aias/noah/pull/96)).
+
+### The downloads
+
+- The dictionary for the Mac works in the Dictionary app and in Look Up, with the same text, pictures and guide to pronunciation as the website ([#40](https://github.com/Aias/noah/pull/40), [#42](https://github.com/Aias/noah/pull/42), [#56](https://github.com/Aias/noah/pull/56), [#87](https://github.com/Aias/noah/pull/87), [#92](https://github.com/Aias/noah/pull/92)).
+- `dict.jsonl` contains every entry, and `dictionary.db` is a database that the website is built from ([#18](https://github.com/Aias/noah/pull/18), [#66](https://github.com/Aias/noah/pull/66)).
+- [`sources.jsonl`](src/sources.jsonl) says which printing and page each entry comes from ([#75](https://github.com/Aias/noah/pull/75)).
+- The code and the dictionary are under the GNU General Public License, version 3 or later, and the pictures are under CC0 ([#60](https://github.com/Aias/noah/pull/60)).

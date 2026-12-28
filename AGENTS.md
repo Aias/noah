@@ -4,6 +4,12 @@
 
 Run `bun check` before committing. It handles type checking, linting, and formatting — auto-fixing what it can. Any issues that can't be auto-fixed must be resolved before committing.
 
+## Changelog and versions
+
+When readers, people who use the API, or people who use the downloads would notice a change, add it to `CHANGELOG.md` in the same PR. Put it under `## Unreleased`, above the newest version, and add that heading if it is missing. Say what they can see or do, and link the PR. Changes that only matter to people who build the project go under `### Development`.
+
+Leave `version` in `package.json` alone in those PRs, because several are often open at once and would choose the same number. The version changes in a PR of its own when we release, and [Releases](README.md#releases) in the README says how and which number goes up.
+
 ## Dictionary audits
 
 Agents auditing the dictionary at the same time work as one team and improve the process as they go. Follow the `dictionary-audit` skill in `.agents/skills/dictionary-audit/`, and coordinate through the shared claims file and log in `.context/dictionary-audit/` (`claims.jsonl` and `COORDINATION.md`):

@@ -6,7 +6,7 @@ Free electronic copies of this dictionary have circulated since the 1990s. Volun
 
 Every word also has a page of its own, such as [_Isobar_](https://noah.barnsworthburning.net/entry/isobar), which search engines can find and a shared link can show with a picture. In Chrome, Edge, and Firefox on a computer, a button in the sidebar opens the word in view in a small window that floats over your other windows.
 
-The [releases](https://github.com/Aias/noah/releases) have the macOS dictionary, the entries, and the database as downloads.
+The [releases](https://github.com/Aias/noah/releases) have the macOS dictionary, the entries, and the database as downloads. The [changelog](CHANGELOG.md) says what is new in each version.
 
 ## Sources
 
@@ -248,11 +248,19 @@ The compiled bundle is `build/macos/objects/Webster1913.dictionary`. Copy it to 
 
 ## Releases
 
+[`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version, and the current version is in `package.json`. We follow [semantic versioning](https://semver.org):
+
+- **Major** (2.0.0): something that other people's programs or links depend on stops working. For example, an API request is removed or answers in another format, an address no longer opens, or code that reads `dict.jsonl` or the database has to change.
+- **Minor** (1.6.0): there is something new to read or do.
+- **Patch** (1.5.1): only corrections to the text and other fixes.
+
+To make a version, replace "Unreleased" in the changelog with the next number and the date, and set the same number in `package.json`. After that is merged, run:
+
 ```sh
 DICTIONARY_DEVELOPMENT_KIT="/path/to/Dictionary Development Kit" bun run release
 ```
 
-`release` runs the checks and tests on the published `main` branch, builds the macOS dictionary, and drafts a GitHub release named by the date. It attaches the dictionary, the entries, and the database, with the text of [`release-notes.md`](scripts/release-notes.md). Publish the draft on GitHub after trying the download. The command needs macOS and the [`gh`](https://cli.github.com) CLI.
+`release` runs the checks and tests on the published `main` branch, builds the macOS dictionary, and drafts a GitHub release with a tag such as `v1.5.0`. It attaches the dictionary, the entries, and the database. The notes are the version's section of the changelog, followed by [`release-notes.md`](scripts/release-notes.md). Publish the draft on GitHub after trying the download. The command needs macOS and the [`gh`](https://cli.github.com) CLI.
 
 ## Quality
 
