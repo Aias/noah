@@ -2,6 +2,17 @@
 
 These are the changes to Noah since the website became public. The website publishes each change as soon as it is merged, and changes that are not in a version yet are listed under "Unreleased". The README explains [what the version numbers mean](README.md#releases). Some versions have the Mac dictionary, the entries and the database as [downloads](https://github.com/Aias/noah/releases).
 
+## Unreleased
+
+### Changed
+
+- The search in the floating window has more room, and the text is not as close to the edges of the window ([#151](https://github.com/Aias/noah/pull/151)).
+- While the floating window is open, ⌘F, ⌘K, ⌘/ and / go to its search instead of the one on the page. On Windows and Linux, press Ctrl instead of ⌘ ([#151](https://github.com/Aias/noah/pull/151)).
+
+### Fixed
+
+- In the floating window, "No entries found" is no longer printed on top of the entry ([#151](https://github.com/Aias/noah/pull/151)).
+
 ## 1.5.0 (2026-12-28)
 
 ### Added
