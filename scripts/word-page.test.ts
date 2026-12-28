@@ -8,12 +8,12 @@ test('opens the dictionary at the entry that a reference or a synonym means', ()
     '<h2 class="hw">I′so-bar</h2><div class="def">A line. See <span class="er">Isobars</span> and <span class="er">Nowhere</span>.</div>'
   );
   const synonym = { word: 'line', slug: 'line', sources: ['definition' as const] };
-  const { html } = wordPage(
+  const { page } = wordPage(
     entry,
     new Map([['isobar', { synonyms: [synonym], opposites: [], related: [] }]]),
     (slug) => (slug === 'isobars' ? 'isobar' : undefined)
   );
-  expect(html).toContain('<a class="er" href="/#isobar">Isobars</a>');
-  expect(html).toContain('<a class="er">Nowhere</a>');
-  expect(html).toContain('<a href="/#line">line</a>');
+  expect(page.html).toContain('<a class="er" href="/#isobar">Isobars</a>');
+  expect(page.html).toContain('<a class="er">Nowhere</a>');
+  expect(page.html).toContain('<a href="/#line">line</a>');
 });

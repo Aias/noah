@@ -10,21 +10,25 @@ const DICTIONARY = '/';
 /** About as much as a search result shows. */
 const LONGEST_DEFINITION = 200;
 
+/** The page of a word, and the short definition of each of its headwords. */
 export function wordPage(
   entry: DictionaryEntry,
   thesaurus: ReadonlyMap<string, Synonyms>,
   findSlug: (slug: string) => string | undefined
-): Omit<WordPage, 'previous' | 'next'> {
+): { page: Omit<WordPage, 'previous' | 'next'>; definitions: string[] } {
   const $ = renderEntry(entry, (name) => {
     const slug = findSlug(name);
     return slug ? DICTIONARY + hrefOf(slug) : null;
   });
   const first = $('.homograph').first();
-  const definitions = first.find('.definition');
-  const text = (definitions.length ? definitions : first.children(':not(.header)'))
-    .map((_, element) => $(element).text())
-    .get()
-    .join(' ');
+  const definitions = Array.from($('.homograph'), (homograph) => {
+    const defined = $(homograph).find('.definition').not('.compound .definition');
+    const text = (defined.length ? defined : $(homograph).children(':not(.header)'))
+      .map((_, element) => $(element).text())
+      .get()
+      .join(' ');
+    return shorten(text.replace(/\s+/g, ' ').trim(), LONGEST_DEFINITION);
+  });
   $('a[href^="#/"]').attr('href', (_, href) => `/${href}`);
   $('img')
     .addClass('engraving')
@@ -38,11 +42,12 @@ export function wordPage(
     if (synonyms)
       $(homograph).append(`<div class="thesaurus">${synonymsHtml(synonyms, DICTIONARY)}</div>`);
   });
-  return {
+  const page = {
     html: $.html(),
     headword: entry.homographs[0].headword,
     pronunciation: first.find('.header .pronunciation').first().html() ?? '',
-    definition: shorten(text.replace(/\s+/g, ' ').trim(), LONGEST_DEFINITION),
+    definition: definitions[0],
     picture: first.find('figure img').attr('src'),
   };
+  return { page, definitions };
 }

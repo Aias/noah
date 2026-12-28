@@ -99,6 +99,11 @@ export function wordPagesFile({ file }: Pick<ChunkSummary, 'file'>): string {
   return file.replace('.txt', '.json');
 }
 
+/** The file in `/text` with the short definition of each headword in a chunk. */
+export function definitionsFile({ file }: Pick<ChunkSummary, 'file'>): string {
+  return file.replace('.txt', '-definitions.json');
+}
+
 /** Identifies a headword by its place in the entry: `dissemble`, then `dissemble/2`. */
 export function headwordId(slug: string, place: number): string {
   return place ? `${slug}/${place + 1}` : slug;
