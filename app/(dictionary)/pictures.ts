@@ -3,11 +3,15 @@ import { ENTRY, isPlate, LINK, PICTURE, SYLLABLE, type ChunkSummary } from './fo
 /** A picture of the gallery as the search shows it. */
 export interface FoundPicture {
   slug: string;
+  /** The id of its headword. */
+  id: string;
   file: string;
   width: number;
   height: number;
   scale: string;
   label: string;
+  description: string;
+  subject: string;
 }
 
 interface SearchedPicture extends FoundPicture {
@@ -15,11 +19,11 @@ interface SearchedPicture extends FoundPicture {
   texts: [string, string];
 }
 
-const LINKED = new RegExp(`${LINK}[^${LINK}]*${LINK}([^${LINK}]*)`);
+const LINKED = new RegExp(`${LINK}([^${LINK}]*)${LINK}([^${LINK}]*)`);
 const MARKS = /[\uE000-\uF8FF]/g;
 
-/** Words for the search to compare, each after a space. One with a hyphen also counts as two. */
-function searchable(text: string): string {
+/** Words for a search to compare, each after a space. One with a hyphen also counts as two. */
+export function searchable(text: string): string {
   const letters = text
     .replace(MARKS, '')
     .replaceAll(SYLLABLE, '')
@@ -29,33 +33,58 @@ function searchable(text: string): string {
   return ` ${letters.replace(/-/g, '')} ${letters}`.replace(/[^a-z0-9]+/g, ' ');
 }
 
-async function readSubject({ file, headword }: ChunkSummary): Promise<SearchedPicture[]> {
-  const response = await fetch(`/text/${file}`);
-  if (!response.ok) throw new Error(`The pictures of ${headword} did not load`);
-  const [, , , ...parts] = (await response.text()).split(ENTRY);
+/** Tells whether every word of a text starts a word of a `searchable` one. */
+export function matcher(text: string): (searched: string) => boolean {
+  const words = searchable(text).trim().split(' ');
+  return (searched) => words.every((word) => searched.includes(` ${word}`));
+}
+
+/** Reads the pictures in the text of a subject. */
+export function picturesIn(text: string, subject: string): SearchedPicture[] {
+  const [, , , ...parts] = text.split(ENTRY);
   return parts.flatMap((slug, i) => {
     if (i % 2) return [];
     const [note, image, caption] = parts[i + 1].split(PICTURE);
-    const [address, width, height, description, scale] = image.split('|');
-    const word = note.match(LINKED)?.[1] ?? '';
+    const [file, width, height, description, scale] = image.split('|');
+    const [, id = '', word = ''] = note.match(LINKED) ?? [];
     return {
       slug,
-      file: address,
+      id,
+      file,
       width: Number(width),
       height: Number(height),
       scale,
       label: caption.replace(MARKS, ''),
-      texts: [searchable(`${word} ${caption}`), searchable(`${description} ${headword}`)],
+      description,
+      subject,
+      texts: [searchable(`${word} ${caption}`), searchable(`${description} ${subject}`)],
     };
   });
 }
-
-let reading: Promise<SearchedPicture[]> | undefined;
 
 /**
  * Finds the pictures that every word of a text starts a word of, those with all of them in the
  * headword or the caption first.
  */
+export function findPictures(
+  pictures: ReadonlyArray<SearchedPicture>,
+  text: string
+): FoundPicture[] {
+  const matches = matcher(text);
+  const named = pictures.filter(({ texts: [name] }) => matches(name));
+  const others = pictures.filter(({ texts }) => !matches(texts[0]) && matches(texts.join('')));
+  return [...named, ...others];
+}
+
+async function readSubject({ file, headword }: ChunkSummary): Promise<SearchedPicture[]> {
+  const response = await fetch(`/text/${file}`);
+  if (!response.ok) throw new Error(`The pictures of ${headword} did not load`);
+  return picturesIn(await response.text(), headword);
+}
+
+let reading: Promise<SearchedPicture[]> | undefined;
+
+/** Finds pictures among those that the browser loads for the first search. */
 export async function searchPictures(
   text: string,
   index: ReadonlyArray<ChunkSummary>
@@ -64,10 +93,5 @@ export async function searchPictures(
     (subjects) => subjects.flat()
   );
   reading.catch(() => (reading = undefined));
-  const words = searchable(text).trim().split(' ');
-  const starts = (searched: string) => words.every((word) => searched.includes(` ${word}`));
-  const pictures = await reading;
-  const named = pictures.filter(({ texts: [name] }) => starts(name));
-  const others = pictures.filter(({ texts }) => !starts(texts[0]) && starts(texts.join('')));
-  return [...named, ...others];
+  return findPictures(await reading, text);
 }

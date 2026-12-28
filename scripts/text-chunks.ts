@@ -9,6 +9,7 @@ import {
   BOLD,
   CELL,
   COMPOUND,
+  definitionsFile,
   END,
   ENTRY,
   filingKey,
@@ -600,9 +601,11 @@ export function writeTextChunks(db: Database): number {
   let thesaurusPart = '';
   let synonyms: Record<string, Synonyms> = {};
   let pages: Record<string, WordPage> = {};
+  let definitions: Record<string, string> = {};
   const finish = () => {
     const file = addFile(markSyllables(text, syllables));
     insertFile.run(wordPagesFile({ file }), JSON.stringify(pages));
+    insertFile.run(definitionsFile({ file }), JSON.stringify(definitions));
     insert.run(
       id++,
       first.filing,
@@ -617,6 +620,7 @@ export function writeTextChunks(db: Database): number {
     characters = 0;
     synonyms = {};
     pages = {};
+    definitions = {};
   };
   db.transaction(() => {
     for (const [index, entry] of order.entries()) {
@@ -655,13 +659,15 @@ export function writeTextChunks(db: Database): number {
         part.text += text;
         part.characters += countCharacters(text);
       }
+      const shown = wordPage(linked, thesaurus, (slug) => findSlug(slug, db));
       for (const place of data.homographs.keys()) {
         const key = headwordId(data.slug, place);
         const found = thesaurus.get(key);
         if (found) synonyms[key] = found;
+        definitions[key] = shown.definitions[place];
       }
       pages[entry.slug] = {
-        ...wordPage(linked, thesaurus, (slug) => findSlug(slug, db)),
+        ...shown.page,
         previous: linkTo(index - 1),
         next: linkTo(index + 1),
       };

@@ -2,9 +2,10 @@ import { requireMcpAuth } from '@better-auth/mcp';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod';
 import { auth, MCP_ADDRESS } from './auth';
-import { BookmarkChanges, changeBookmarks, listBookmarks } from './bookmarks';
+import { BookmarkChanges, BookmarkParts, changeBookmarks, listBookmarks } from './bookmarks';
 import { database } from './database';
-import { describe, readEntry, words } from './entries';
+import { describe, lookUpWords, Parts, words, Words } from './entries';
+import { findQuotations, Limit, searchPictures } from './search';
 
 const answer = (value: unknown) => ({
   content: [{ type: 'text' as const, text: JSON.stringify(value) }],
@@ -14,15 +15,14 @@ function serverFor(reader: string): McpServer {
   const server = new McpServer({ name: 'noah', title: 'Webster’s 1913', version: '1.0.0' });
   const readOnly = { annotations: { readOnlyHint: true } };
   server.registerTool(
-    'look_up_word',
+    'look_up_words',
     {
       description:
-        'Reads the entry for a word in Webster’s Revised Unabridged Dictionary of 1913. A plural or a tense finds its entry. The answer has a part for each headword of the entry, such as the noun and the verb, with its synonyms and opposites. A headword that has no synonyms may have related words instead.',
-      inputSchema: z.object({ word: z.string() }),
+        'Looks up words in Webster’s Revised Unabridged Dictionary of 1913, for their definitions, pictures, synonyms and opposites. The answer has each headword of an entry, such as the noun and the verb, by itself. A headword that has no synonyms may have related words instead. “unknown” lists the words that the dictionary doesn’t have.',
+      inputSchema: z.object({ words: Words, include: Parts }),
       ...readOnly,
     },
-    async ({ word }) =>
-      answer((await readEntry(word)) ?? `The dictionary has no entry for ${word}.`)
+    async ({ words, include }) => answer(await lookUpWords(words, include))
   );
   server.registerTool(
     'search_words',
@@ -34,9 +34,40 @@ function serverFor(reader: string): McpServer {
     ({ text }) => answer(words.search(text).map((entry) => describe(entry)))
   );
   server.registerTool(
+    'search_pictures',
+    {
+      description:
+        'Finds the engravings of the dictionary by words in their headwords, captions, descriptions and subjects, such as “ships” or “deer antlers”.',
+      inputSchema: z.object({ text: z.string(), limit: Limit }),
+      ...readOnly,
+    },
+    async ({ text, limit }) => answer(await searchPictures(text, limit))
+  );
+  server.registerTool(
+    'find_quotations',
+    {
+      description:
+        'Finds the definitions that quote an author, such as “Milton” or “Bible”. Of several authors with a name it takes the one quoted most, and “others” lists the rest.',
+      inputSchema: z.object({
+        author: z.string(),
+        text: z.string().default('').describe('Words that the definition or quotation contains.'),
+        limit: Limit,
+      }),
+      ...readOnly,
+    },
+    async ({ author, text, limit }) =>
+      answer(
+        (await findQuotations(author, text, limit)) ?? `The dictionary doesn’t quote ${author}.`
+      )
+  );
+  server.registerTool(
     'list_bookmarks',
-    { description: 'Lists the words that the reader has bookmarked.', ...readOnly },
-    async () => answer(await listBookmarks(reader))
+    {
+      description: 'Lists the words that the reader has bookmarked.',
+      inputSchema: z.object({ include: BookmarkParts }),
+      ...readOnly,
+    },
+    async ({ include }) => answer(await listBookmarks(reader, include))
   );
   server.registerTool(
     'change_bookmarks',

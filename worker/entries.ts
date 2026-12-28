@@ -1,4 +1,5 @@
 import { env } from 'cloudflare:workers';
+import * as z from 'zod';
 import {
   ADDED,
   ADDED_END,
@@ -6,6 +7,7 @@ import {
   CELL,
   chunkFor,
   COMPOUND,
+  definitionsFile,
   END,
   ENTRY,
   headwordId,
@@ -49,12 +51,18 @@ export function findEntry(name: string): SearchResult | undefined {
   return words.bySlug.get(name) ?? words.lookUp(name.replaceAll('_', ' '));
 }
 
+/** Finds the headwords of the entry for a word, or only the one that an id such as "fool/2" names. */
+function findHeadwords(text: string) {
+  const [name, number] = text.split('/');
+  const entry = findEntry(name);
+  if (!entry) return [];
+  const headwords = entry.partsOfSpeech.map((_, place) => describe(entry, place));
+  return number ? headwords.slice(Number(number) - 1, Number(number)) : headwords;
+}
+
 /** Finds a headword by its id, or the first one of the entry for a word. */
 export function findHeadword(text: string) {
-  const [name, number = '1'] = text.split('/');
-  const entry = findEntry(name);
-  const place = Number(number) - 1;
-  return entry && place in entry.partsOfSpeech ? describe(entry, place) : undefined;
+  return findHeadwords(text).at(0);
 }
 
 const between = (mark: string) => `${mark}([^${mark}]*)${mark}`;
@@ -67,7 +75,7 @@ const PARAGRAPHS = new RegExp(
 );
 
 /** The text of a headword as plain text, with a line for each sense, compound and quotation. */
-function plainText(text: string): string {
+export function plainText(text: string): string {
   return text
     .replace(/[\uE000-\uEFFF]/g, '')
     .replaceAll(SYLLABLE, '')
@@ -85,48 +93,109 @@ function plainText(text: string): string {
     .trim();
 }
 
+/** A picture as the API shows it. One that is made of letters has no address. */
+export function describePicture(file: string, description: string, caption = '') {
+  return {
+    url: file ? env.ORIGIN + file : null,
+    description: plainText(description),
+    caption: plainText(caption),
+  };
+}
+
+/** The pictures of a headword, then those as tall as a line, whose descriptions are only names. */
+function picturesOf(text: string) {
+  const pictures = Array.from(text.matchAll(PICTURES), ([, picture, caption]) => {
+    const [file, , , description] = picture.split('|');
+    return describePicture(file, description, caption);
+  });
+  const inLine = Array.from(text.matchAll(SIGNS), ([, sign]) => sign.split('|'))
+    .filter(([file]) => file.startsWith('/illustrations/'))
+    .map(([file, , , name]) => describePicture(file, name));
+  return [...pictures, ...inLine];
+}
+
 function readFile(file: string): Promise<Response> {
   return env.ASSETS.fetch(new URL(`/text/${file}`, env.ORIGIN));
 }
 
-const chunkOf = (slug: string) => chunks[chunkFor(slug, chunks)];
+export async function readText(file: string): Promise<string> {
+  return (await readFile(file)).text();
+}
+
+async function readJson<T>(file: string): Promise<Record<string, T>> {
+  return (await readFile(file)).json();
+}
 
 export async function readWordPage(slug: string): Promise<WordPage> {
-  const file = await readFile(wordPagesFile(chunkOf(slug)));
-  return (await file.json<Record<string, WordPage>>())[slug];
+  return (await readJson<WordPage>(wordPagesFile(chunks[chunkFor(slug, chunks)])))[slug];
 }
 
 const NO_SYNONYMS: Synonyms = { synonyms: [], opposites: [], related: [] };
 
 const withIds = (words: Synonym[]) => words.map(({ slug, ...word }) => ({ id: slug, ...word }));
 
-/** Reads an entry and its synonyms from the pieces of the two books that contain them. */
-export async function readEntry(word: string) {
-  const entry = words.lookUp(word);
-  if (!entry) return undefined;
-  const chunk = chunkOf(entry.slug);
-  const [text, thesaurus] = await Promise.all([
-    readFile(chunk.file).then(async (response) => (await response.text()).split(ENTRY)),
-    readFile(chunk.synonyms).then((response) => response.json<Record<string, Synonyms>>()),
-  ]);
-  const headwords = text[text.indexOf(entry.slug) + 1].split('\n');
-  return entry.partsOfSpeech.map((_, place) => {
-    const headword = describe(entry, place);
-    const { synonyms, opposites, related } = thesaurus[headword.id] ?? NO_SYNONYMS;
-    return {
-      ...headword,
-      text: plainText(headwords[place].replace(PICTURES, ' ')),
-      pictures: Array.from(headwords[place].matchAll(PICTURES), ([, picture, caption]) => {
-        const [file, , , description] = picture.split('|');
+const Part = z.enum(['definition', 'text', 'pictures', 'synonyms']);
+type Part = z.output<typeof Part>;
+
+export const Parts = z
+  .array(Part)
+  .default(['text', 'pictures', 'synonyms'])
+  .describe(
+    'What to include of each headword: “definition” is the start of its meaning, in about 200 characters, “text” is everything that the entry says, “pictures” are their addresses and descriptions, and “synonyms” come with the opposites and related words. For many words, include only what you need.'
+  );
+
+export const Words = z
+  .array(z.string())
+  .min(1)
+  .max(100)
+  .describe(
+    'Words to look up. A plural or a tense finds its entry. A word alone means all the headwords of the entry, and an id such as “fool/2” means one of them.'
+  );
+
+/** Adds the parts to some headwords from the pieces of the book that contain them. */
+export async function readHeadwords(
+  headwords: ReadonlyArray<ReturnType<typeof describe>>,
+  include: ReadonlyArray<Part>
+) {
+  const wants = (part: Part) => include.includes(part);
+  const pieces = Map.groupBy(headwords, ({ id }) => chunkFor(id.split('/')[0], chunks));
+  const read = await Promise.all(
+    Array.from(pieces, async ([index, group]) => {
+      const chunk = chunks[index];
+      const [definitions, entries, thesaurus] = await Promise.all([
+        wants('definition') ? readJson<string>(definitionsFile(chunk)) : undefined,
+        wants('text') || wants('pictures') ? readText(chunk.file) : undefined,
+        wants('synonyms') ? readJson<Synonyms>(chunk.synonyms) : undefined,
+      ]);
+      const texts = entries?.split(ENTRY);
+      return group.map((headword) => {
+        const { id } = headword;
+        const [slug, number = '1'] = id.split('/');
+        const text = texts?.[texts.indexOf(slug) + 1].split('\n')[Number(number) - 1] ?? '';
+        const { synonyms, opposites, related } = thesaurus?.[id] ?? NO_SYNONYMS;
         return {
-          url: `${env.ORIGIN}${file}`,
-          description: plainText(description),
-          caption: plainText(caption),
+          ...headword,
+          ...(definitions && { definition: definitions[id] }),
+          ...(wants('text') && { text: plainText(text.replace(PICTURES, ' ')) }),
+          ...(wants('pictures') && { pictures: picturesOf(text) }),
+          ...(thesaurus && {
+            synonyms: withIds(synonyms),
+            opposites: withIds(opposites),
+            related: withIds(related),
+          }),
         };
-      }),
-      synonyms: withIds(synonyms),
-      opposites: withIds(opposites),
-      related: withIds(related),
-    };
-  });
+      });
+    })
+  );
+  const found = new Map(read.flat().map((headword) => [headword.id, headword]));
+  return headwords.flatMap(({ id }) => found.get(id) ?? []);
+}
+
+/** Looks up any number of words, each headword once. */
+export async function lookUpWords(words: ReadonlyArray<string>, include: ReadonlyArray<Part>) {
+  const found = new Map(words.flatMap(findHeadwords).map((headword) => [headword.id, headword]));
+  return {
+    headwords: await readHeadwords(Array.from(found.values()), include),
+    unknown: words.filter((word) => !findHeadword(word)),
+  };
 }
