@@ -1,4 +1,5 @@
 import {
+  ACCENT,
   ADDED,
   ADDED_END,
   AUTHOR,
@@ -117,6 +118,7 @@ const STYLE_CLASSES: ReadonlyArray<readonly [number, string]> = [
   [SMALL_CAPS, '[font-variant-caps:small-caps]'],
   [LANGUAGE, '[font-variant-caps:all-small-caps]'],
   [MUTED, 'text-muted-foreground'],
+  [ACCENT, 'text-accent'],
   [SUPERSCRIPT, 'align-super'],
   [SUBSCRIPT, 'align-sub'],
 ];
@@ -538,7 +540,7 @@ export class Typesetter {
       author = -1;
     };
     for (const { 0: part, index } of text.matchAll(
-      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE1FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|[\uF00E-\uF010]|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF010]+/gu
+      /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE3FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|[\uF00E-\uF010]|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF010]+/gu
     )) {
       const first = part[0];
       if (isForeign && /[\n\uE000-\uF010]/.test(first)) {
@@ -603,7 +605,7 @@ export class Typesetter {
             caption: this.captions.read(caption),
           },
         ]);
-      } else if (first >= '\uE000' && first <= '\uE1FF') style = first.charCodeAt(0) - STYLE_BASE;
+      } else if (first >= '\uE000' && first <= '\uE3FF') style = first.charCodeAt(0) - STYLE_BASE;
       else {
         if (!inAuthor && before !== 'paragraph') author = -1;
         const small = isInset(paragraph.kind) ? SMALL : 0;

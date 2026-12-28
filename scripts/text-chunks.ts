@@ -1,6 +1,7 @@
 import { Database } from 'bun:sqlite';
 import { createHash } from 'node:crypto';
 import {
+  ACCENT,
   ADDED,
   ADDED_END,
   AUTHOR,
@@ -112,6 +113,7 @@ class EntryText {
   private inAuthor = false;
   private inNote = false;
   private inAddition = false;
+  private inMarked = false;
   /** Where the last words added after 1913 end. */
   private additionEnd = 0;
 
@@ -121,7 +123,8 @@ class EntryText {
   add(value: string, marked: number): void {
     const words = value.replace(/[^\S\u00A0]+/g, ' ');
     if (!words) return;
-    const style = marked & ~LATER;
+    const plain = marked & ~LATER;
+    const style = this.inMarked && !this.inAuthor ? (plain & ~MUTED) | ACCENT : plain;
     const isAdded = ((marked | this.base) & LATER) > 0;
     const text = words.trimStart();
     if (text && !isAdded) this.endAddition();
@@ -162,6 +165,11 @@ class EntryText {
       const { style, hidden, isSpeech } = open[open.length - 1];
       if (token.startsWith('<figure>')) {
         this.addPicture(token);
+        continue;
+      }
+      // The tags in a quotation may start or end outside it.
+      if (tag === 'mark') {
+        this.inMarked = !close;
         continue;
       }
       if (token.startsWith('<span class="type-')) this.text += SIGN + token + SIGN;
@@ -372,7 +380,7 @@ function tidy(text: string): string {
   return tieDots(text)
     .replace(/☞ /g, `☞${TIE}`)
     .replace(/ (?=[\uE000-\uF000]* )/g, '')
-    .replace(/ (?=[\uE000-\uE1FF\uF00B\uF00C]*[,;][\uE000-\uE1FF]* )/g, '');
+    .replace(/ (?=[\uE000-\uE3FF\uF00B\uF00C]*[,;][\uE000-\uE3FF]* )/g, '');
 }
 
 export function entryText(entry: DictionaryEntry): string {

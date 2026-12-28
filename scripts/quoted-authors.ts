@@ -3,12 +3,18 @@ import { AUTHORS, filingKey, hrefOf, type ChunkSummary } from '../app/(dictionar
 import { escapeHtml } from '../app/(dictionary)/text';
 import type { LexicalBlock, Quotation } from '../app/lib/types';
 import authorFiling from './author-filing.json';
-import { CITED_AUTHOR, plainText, quotationAuthor, quotationsIn } from './quotation-authors';
+import {
+  CITED_AUTHOR,
+  markQuotations,
+  plainText,
+  quotationAuthor,
+  quotationsIn,
+} from './quotation-authors';
 
 /** What a quotation can illustrate, or stand after. */
 const LEADING = new Set(['definition', 'label', 'note', 'synonyms', 'text', 'usage']);
 
-/** The blocks that contain some quotations, or lead to them, without the others. */
+/** The blocks that contain some quotations, which it marks, or lead to them, without the others. */
 export function leadingTo(
   blocks: ReadonlyArray<LexicalBlock>,
   isWanted: (quotation: Quotation) => boolean
@@ -25,7 +31,7 @@ export function leadingTo(
       }
       const isKept = quotationsIn(block).some(isWanted) || (leads && LEADING.has(block.kind));
       leads ||= isKept;
-      return isKept ? [block] : [];
+      return isKept ? [markQuotations(block, isWanted)] : [];
     })
     .reverse();
 }

@@ -124,6 +124,11 @@ describe('quotation authors', () => {
     ).homographs;
     const found = JSON.stringify(leadingTo(content, ({ authors }) => authors.includes('Bacon.')));
     expect(found.match(/Bacon|First|Second|Shak|"\d\."/g)).toEqual(['"2."', 'Second', 'Bacon']);
+    expect(found).toContain('<mark>A third quote.');
+    const html = '“One.” <span class="au">Shak.</span> “Two.” <span class="au">Bacon.</span>';
+    expect(
+      leadingTo([{ kind: 'definition', html }], ({ authors }) => authors.includes('Bacon.'))
+    ).toEqual([{ kind: 'definition', html: html.replace('“Two.”', '<mark>$&</mark>') }]);
   });
 
   test('records the sense or compound that owns each quotation', () => {
