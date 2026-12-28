@@ -42,7 +42,10 @@ export function Dictionary({
   const [headword, setHeadword] = useState('');
   /** The author whose quotations are in view. */
   const [author, setAuthor] = useState<string>();
-  const [isBookmarks, setIsBookmarks] = useState(false);
+  /** Whether the list of bookmarks is shown. */
+  const [isBookmarkList, setIsBookmarkList] = useState(false);
+  /** Whether the pages contain only the bookmarks. */
+  const [isAmongBookmarks, setIsAmongBookmarks] = useState(false);
   /** Whether a phone shows the subjects of the gallery, or the authors. */
   const [isListed, setIsListed] = useState(false);
   const [isThesaurus, setIsThesaurus] = useState(false);
@@ -61,11 +64,17 @@ export function Dictionary({
     );
     void Promise.allSettled(fonts.map((font) => font.load())).then(() => {
       if (left) return;
-      pages.current = new Pages(current, contents, chunks, (id, isThesaurus, author) => {
-        setHeadword(id);
-        setIsThesaurus(isThesaurus);
-        setAuthor(author);
-      });
+      pages.current = new Pages(
+        current,
+        contents,
+        chunks,
+        (id, isThesaurus, isAmongBookmarks, author) => {
+          setHeadword(id);
+          setIsThesaurus(isThesaurus);
+          setIsAmongBookmarks(isAmongBookmarks);
+          setAuthor(author);
+        }
+      );
       loadWords();
       current.focus();
     });
@@ -123,7 +132,7 @@ export function Dictionary({
   /** Shows the page on a phone, where the lists cover it. */
   function uncover() {
     setIsListed(false);
-    if (isPhone()) setIsBookmarks(false);
+    if (isPhone()) setIsBookmarkList(false);
   }
 
   const readPlate = useCallback(
@@ -134,13 +143,17 @@ export function Dictionary({
   /** The first two letters of the word in view, or an empty text before the first word. */
   const pair = filingKey(headword.split('/')[0]).slice(0, 2);
   const isGallery = isInGallery(headword);
+  const isBookmarks = isBookmarkList || isAmongBookmarks;
   const controls = {
     isGallery,
     isBookmarks,
     isThesaurus,
     onOpen: uncover,
     onSearch: () => setIsSearching(true),
-    onSwitchBookmarks: () => setIsBookmarks(!isBookmarks),
+    onSwitchBookmarks() {
+      setIsBookmarkList(!isBookmarks);
+      if (isAmongBookmarks) pages.current?.leaveBookmarks();
+    },
     onSwitchThesaurus() {
       uncover();
       setIsThesaurus(!isThesaurus);
@@ -151,7 +164,7 @@ export function Dictionary({
   return (
     <div className="fixed inset-0 grid grid-cols-[auto_auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
       <Rail pair={pair} pairs={pairs} {...controls} />
-      {isBookmarks && <BookmarkList current={headword} onOpen={uncover} />}
+      {isBookmarkList && <BookmarkList current={headword} onOpen={uncover} />}
       {isGallery && <SubjectList current={headword} isOpen={isListed} onOpen={uncover} />}
       {author && <AuthorList current={author} isOpen={isListed} onOpen={uncover} />}
       <div
@@ -164,6 +177,7 @@ export function Dictionary({
           const button = buttonAt(event.target);
           if (!button) void openWord(event);
           else if (button.value) toggleBookmark(button.value);
+          else if (isAmongBookmarks && isPhone()) setIsBookmarkList(true);
           else if ((isGallery || author) && isPhone()) setIsListed(true);
           else setIsSearching(true);
         }}

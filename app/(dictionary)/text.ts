@@ -204,6 +204,7 @@ interface Word {
 }
 
 export interface Chunk {
+  text: string;
   words: Word[];
   before: Before[];
   slugs: string[];
@@ -639,6 +640,7 @@ export class Typesetter {
     }
     closeAuthor();
     return {
+      text,
       words,
       before: befores,
       slugs,

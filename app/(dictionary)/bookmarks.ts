@@ -1,5 +1,9 @@
+import { headwordId } from './format';
+
+/** Starts the address of a word among the reader's bookmarks, as in "/bookmarks/azure". */
+export const BOOKMARKS = '/bookmarks/';
 /** Readers' browsers have their bookmarks under this name. */
-const BOOKMARKS = 'favorites';
+const STORED = 'favorites';
 /** Ids of the headwords whose bookmarks changed since the account last heard of them. */
 const UNSENT = 'unsent';
 const ACCOUNT = 'account';
@@ -37,7 +41,13 @@ export function followStorage(onChange: () => void): () => void {
 
 /** The ids of the bookmarked headwords with spaces between them. */
 export function readBookmarks(): string {
-  return read(BOOKMARKS);
+  return read(STORED);
+}
+
+/** Whether a headword is a bookmark, or the headword that a meaning such as "bottom/1/8" belongs to. */
+export function isBookmark(id: string): boolean {
+  const [slug, number = '1'] = id.split('/');
+  return readIds(STORED).has(headwordId(slug, Number(number) - 1));
 }
 
 /** The email address of the account that the bookmarks are saved in, if the reader signed in. */
@@ -46,9 +56,9 @@ export function readAccount(): string {
 }
 
 export function toggleBookmark(id: string): void {
-  const ids = readIds(BOOKMARKS);
+  const ids = readIds(STORED);
   if (!ids.delete(id)) ids.add(id);
-  write(BOOKMARKS, ids);
+  write(STORED, ids);
   if (!readAccount()) return;
   write(UNSENT, readIds(UNSENT).add(id));
   void syncBookmarks();
@@ -62,7 +72,7 @@ export function joinAccount(email: string): void {
 
 /** Leaves the bookmarks to the account that the reader signed out of. */
 export function leaveAccount(): void {
-  for (const name of [BOOKMARKS, UNSENT, ACCOUNT]) write(name, '');
+  for (const name of [STORED, UNSENT, ACCOUNT]) write(name, '');
 }
 
 /** Leaves the bookmarks to this browser, when the reader has no account any more. */
@@ -82,7 +92,7 @@ async function sync(): Promise<void> {
   if (!readAccount()) return;
   const sent = Array.from(readIds(UNSENT));
   if (sent.length) {
-    const marked = readIds(BOOKMARKS);
+    const marked = readIds(STORED);
     const [add, remove] = [
       sent.filter((id) => marked.has(id)),
       sent.filter((id) => !marked.has(id)),
@@ -93,18 +103,18 @@ async function sync(): Promise<void> {
       body: JSON.stringify({ add, remove }),
     });
     const unsent = readIds(UNSENT);
-    const now = readIds(BOOKMARKS);
+    const now = readIds(STORED);
     for (const id of sent) if (now.has(id) === marked.has(id)) unsent.delete(id);
     write(UNSENT, unsent);
   }
   const saved: Array<{ id: string }> = await (await request()).json();
   const ids = new Set(saved.map(({ id }) => id));
-  const now = readIds(BOOKMARKS);
+  const now = readIds(STORED);
   for (const id of readIds(UNSENT)) {
     if (now.has(id)) ids.add(id);
     else ids.delete(id);
   }
-  write(BOOKMARKS, ids);
+  write(STORED, ids);
 }
 
 let syncing = Promise.resolve();

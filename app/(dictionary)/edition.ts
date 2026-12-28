@@ -1,0 +1,160 @@
+import { readBookmarks } from './bookmarks';
+import { CONTENTS } from './contents';
+import {
+  chunkFor,
+  ENTRY,
+  filingKey,
+  headwordId,
+  isInGallery,
+  isSection,
+  SIGN,
+  type ChunkSummary,
+} from './format';
+import { headwordAt, lastAtOrBefore, type Place } from './layout-page';
+import type { Chunk, Typesetter } from './text';
+
+const ENTRY_TEXT = new RegExp(`${ENTRY}([^${ENTRY}]*)${ENTRY}([^${ENTRY}]*)`, 'g');
+
+/** What an edition contains, if it is not a whole book. */
+interface Selection {
+  /** What stands over every page. */
+  title?: string;
+  /** The slug of the author, if it contains only the definitions that quote one. */
+  author?: string;
+  /** The book that the reader's bookmarks were taken from, if it contains only those. */
+  whole?: Edition;
+}
+
+/** The sections and entries of a book, in chunks that load as the reader comes to them. */
+export class Edition {
+  /** Characters before each chunk, and in all of them. */
+  readonly charactersBefore = [0];
+  /** The first chunk of the gallery, or the number of chunks if there is none. */
+  readonly gallery: number;
+  readonly title?: string;
+  readonly author?: string;
+  readonly whole?: Edition;
+  private loading = new Map<number, Promise<void>>();
+
+  constructor(
+    readonly index: ReadonlyArray<ChunkSummary>,
+    private typesetter: Typesetter,
+    /** Stops the chunks that are loading. */
+    private signal: AbortSignal,
+    { title, author, whole }: Selection = {},
+    readonly chunks: Array<Chunk | undefined> = []
+  ) {
+    for (const [i, { characters }] of index.entries())
+      this.charactersBefore.push(this.charactersBefore[i] + characters);
+    const gallery = index.findIndex(({ first }) => isInGallery(first));
+    this.gallery = gallery < 0 ? index.length : gallery;
+    this.title = title;
+    this.author = author;
+    this.whole = whole;
+  }
+
+  get characters(): number {
+    return this.charactersBefore[this.index.length];
+  }
+
+  get isLoading(): boolean {
+    return this.loading.size > 0;
+  }
+
+  load(chunk: number): Promise<void> {
+    const { index, chunks, loading, signal } = this;
+    if (chunks[chunk]) return Promise.resolve();
+    const known = loading.get(chunk);
+    if (known) return known;
+    const text = fetch(`/text/${index[chunk].file}`, { signal })
+      .then((response) => {
+        // The files of an older version are gone once a newer one is published.
+        if (response.status === 404) location.reload();
+        if (!response.ok) throw new Error(`Text ${chunk} did not load`);
+        return response.text();
+      })
+      .then(async (text) => {
+        // A type sample is measured in its own typeface, which loads only here.
+        if (text.includes(`${SIGN}<`))
+          await Promise.allSettled(Array.from(document.fonts, (font) => font.load()));
+        chunks[chunk] = this.typesetter.read(text);
+      })
+      .finally(() => loading.delete(chunk));
+    loading.set(chunk, text);
+    return text;
+  }
+
+  /** The slug of the entry or section that a place in the text belongs to. */
+  private slugAt({ chunk, word }: Place, offset = 0): string {
+    if (chunk < 0) return word ? CONTENTS : '';
+    const before = word + offset < 0;
+    const text = this.chunks[before ? chunk - 1 : chunk];
+    if (!text) return '';
+    const entry = before ? text.slugs.length - 1 : lastAtOrBefore(text.entries, word + offset);
+    return text.slugs[entry];
+  }
+
+  /** What stands over a page for a place on it. */
+  titleAt(place: Place, offset = 0): string {
+    const slug = this.slugAt(place, offset);
+    if (slug === CONTENTS) return 'Contents';
+    return isSection(slug)
+      ? this.index[chunkFor(slug, this.index)].headword
+      : slug.replace(/_/g, ' ');
+  }
+
+  /** The id of the headword or section that a place in the book belongs to. */
+  headwordAt(place: Place): string {
+    const text = this.chunks[place.chunk];
+    return text ? headwordAt(text, place.word) : this.slugAt(place);
+  }
+
+  /** Characters before a place. */
+  characterAt({ chunk, word }: Place): number {
+    if (chunk < 0) return 0;
+    const text = this.chunks[chunk];
+    const share = text ? word / text.words.length : 0;
+    return this.charactersBefore[chunk] + (text ? share * this.index[chunk].characters : 0);
+  }
+
+  /** The definitions that quote an author, or nothing if the list of authors has no such slug. */
+  async quotationsFrom(slug: string): Promise<Edition | undefined> {
+    const { default: authors } = await import('~/data/authors.json');
+    const author = authors.find((other) => other.slug === slug);
+    if (!author) return undefined;
+    const { name: title, chunks } = author;
+    return new Edition(chunks, this.typesetter, this.signal, { title, author: slug });
+  }
+
+  /** The reader's bookmarks in this book, with a chunk for each entry. */
+  async bookmarks(): Promise<Edition> {
+    const { index, typesetter, signal } = this;
+    const ids = new Set(readBookmarks().split(' '));
+    const numbers = new Set(Array.from(ids, (id) => chunkFor(id.split('/')[0], index)));
+    await Promise.all(Array.from(numbers, (chunk) => this.load(chunk)));
+    const entries = Array.from(numbers)
+      .sort((a, b) => a - b)
+      .flatMap((chunk) => Array.from(this.chunks[chunk]?.text.matchAll(ENTRY_TEXT) ?? []))
+      .map(([, slug, text]) => ({
+        slug,
+        // An empty line keeps the place of a headword that is not a bookmark.
+        lines: text
+          .split('\n')
+          .map((line, place) => (ids.has(headwordId(slug, place)) ? line : '')),
+      }))
+      .filter(({ lines }) => lines.some(Boolean))
+      .map(({ slug, lines }) => ({ slug, text: ENTRY + slug + ENTRY + lines.join('\n') }));
+    return new Edition(
+      entries.map(({ slug, text }) => ({
+        first: filingKey(slug),
+        headword: slug.replace(/_/g, ' '),
+        characters: text.length,
+        file: '',
+      })),
+      typesetter,
+      signal,
+      { title: 'Bookmarks', whole: this },
+      entries.map(({ text }) => typesetter.read(text))
+    );
+  }
+}

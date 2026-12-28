@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState, useSyncExternalStore } from 'react';
 import { abbreviateSpeech } from '~/lib/part-of-speech';
 import type { SearchResult } from '~/lib/types';
-import { followStorage, readBookmarks } from './bookmarks';
+import { BOOKMARKS, followStorage, readBookmarks } from './bookmarks';
 import { filingKey, headwordId, hrefOf } from './format';
 import { SideList } from './side-list';
 import { findEntries } from './words';
@@ -32,7 +32,7 @@ function rowsOf(entries: ReadonlyArray<SearchResult>, ids: ReadonlySet<string>):
     .sort((a, b) => a.filing.localeCompare(b.filing));
 }
 
-/** The reader's bookmarks beside the page, with space between the letters. */
+/** The reader's bookmarks beside the page. Each opens among the others, without the words between. */
 export function BookmarkList({ current, onOpen }: { current: string; onOpen: () => void }) {
   const stored = useSyncExternalStore(followStorage, readBookmarks, () => '');
   const [entries, setEntries] = useState<SearchResult[]>([]);
@@ -46,7 +46,7 @@ export function BookmarkList({ current, onOpen }: { current: string; onOpen: () 
   }, [stored]);
 
   const linkTo = (id: string, isCurrent = id === current) => ({
-    href: hrefOf(id),
+    href: hrefOf(BOOKMARKS + id),
     'aria-current': isCurrent || undefined,
     onClick: onOpen,
   });
