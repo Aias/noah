@@ -19,8 +19,8 @@ export function followPointer<Source extends HTMLElement>(
   /** What the popover stands beside, or will when its contents have loaded. */
   let source: Source | null = null;
   let shown: Promise<string | undefined> | undefined;
-  /** What the last press was made with, and whether the popover was open under it. */
-  let press = { touch: false, open: false };
+  /** What the last press was made with, and what the open popover stood beside. */
+  let press: { touch: boolean; beside: Source | null } = { touch: false, beside: null };
 
   async function fill(wanted: Source): Promise<boolean> {
     const before = source;
@@ -81,7 +81,8 @@ export function followPointer<Source extends HTMLElement>(
   document.addEventListener(
     'pointerdown',
     ({ pointerType }) => {
-      press = { touch: pointerType === 'touch', open: popover.matches(':popover-open') };
+      const isOpen = popover.matches(':popover-open');
+      press = { touch: pointerType === 'touch', beside: isOpen ? source : null };
     },
     { signal, capture: true }
   );
@@ -97,10 +98,10 @@ export function followPointer<Source extends HTMLElement>(
           event.preventDefault();
           void fill(next);
         }
-      } else if (press.touch && (next || press.open)) {
+      } else if (press.touch && (next || press.beside)) {
         event.preventDefault();
         event.stopPropagation();
-        if (next) void show(next);
+        if (next && next !== press.beside) void show(next);
       }
     },
     { signal, capture: true }

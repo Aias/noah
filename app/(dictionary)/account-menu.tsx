@@ -49,21 +49,46 @@ function chooseTheme(theme: string): void {
   dispatchEvent(new Event('storage'));
 }
 
-/** Opens the menu while a mouse rests on its button or on the menu. */
+/** Opens the menu while a mouse rests on its button or on the menu. A click closes it again. */
 function followPointer(menu: HTMLElement): () => void {
+  const stopped = new AbortController();
+  const { signal } = stopped;
+  const buttonAt = (target: EventTarget | null) =>
+    target instanceof Element
+      ? target.closest<HTMLElement>(`[popovertarget="${ACCOUNT_MENU}"]`)
+      : null;
   let timer = 0;
-  function rest({ target, pointerType }: PointerEvent) {
-    if (pointerType === 'touch' || !(target instanceof Element)) return;
-    clearTimeout(timer);
-    const source = target.closest<HTMLElement>(`[popovertarget="${ACCOUNT_MENU}"]`);
-    if (source) timer = window.setTimeout(() => menu.showPopover({ source }), HOVER_DELAY);
-    else if (!menu.contains(target))
-      timer = window.setTimeout(() => menu.hidePopover(), HOVER_DELAY);
-  }
-  document.addEventListener('pointerover', rest);
+  /** Whether it opened under a mouse, whose first click then leaves it open. */
+  let isRested = false;
+  document.addEventListener(
+    'pointerover',
+    ({ target, relatedTarget, pointerType }) => {
+      const source = buttonAt(target);
+      if (pointerType === 'touch' || (source && source === buttonAt(relatedTarget))) return;
+      clearTimeout(timer);
+      if (source)
+        timer = window.setTimeout(() => {
+          isRested = true;
+          menu.showPopover({ source });
+        }, HOVER_DELAY);
+      else if (target instanceof Node && !menu.contains(target))
+        timer = window.setTimeout(() => menu.hidePopover(), HOVER_DELAY);
+    },
+    { signal }
+  );
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!buttonAt(event.target)) return;
+      clearTimeout(timer);
+      if (isRested && menu.matches(':popover-open')) event.preventDefault();
+      isRested = false;
+    },
+    { signal }
+  );
   return () => {
     clearTimeout(timer);
-    document.removeEventListener('pointerover', rest);
+    stopped.abort();
   };
 }
 

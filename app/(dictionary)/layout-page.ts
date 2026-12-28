@@ -1,7 +1,7 @@
 import { BOOKMARK_PATH } from './bookmarks';
 import { headwordId, isInGallery, isSection } from './format';
 import { SHOWS_KEY } from './key-line';
-import { layOutPlates, platesBefore } from './plates';
+import { lastBand, layOutPlates } from './plates';
 import {
   engraving,
   headingAt,
@@ -26,6 +26,8 @@ export const INDENT = 0.6875;
 const ENTRY_GAP = 0.25;
 /** Space above a heading, and around the title of a section. */
 const HEADING_GAP = 0.75;
+/** Space between two sections that don't start on pages of their own. */
+const SECTION_GAP = 3;
 const LINE_HEIGHT = 1;
 const TITLE_LINE_HEIGHT = 1.625;
 const SMALL_LINE_HEIGHT = 0.875;
@@ -40,7 +42,8 @@ const CAPTION_LINE_HEIGHT = 0.8125;
 const MIN_COLUMN = 19.5;
 const COLUMN_GAP = 2.25;
 const MARGIN = 1;
-const HEAD = 1.5;
+/** The line of words over the text. */
+export const HEAD = 1.5;
 /** Room above the foot of a section's pages for the link that skips to the entries. */
 const SKIP_LINK = 2.25;
 /** The line that explains the marks of pronunciation. */
@@ -52,6 +55,10 @@ const NARROWEST_TEXT = 8.5;
 const HEADING_FOLLOWERS = 3;
 /** What each line of a column may gain in height to end at its foot. */
 const MOST_LEADING = 0.15;
+/** Words in about a window of a text that scrolls smoothly, which is laid out by such stretches. */
+const STRETCH = 300;
+/** The most words that a picture before them can stand beside. */
+const BESIDE = 80;
 /** How much of the height of a page a short text fills before it takes another column. */
 const TALLEST_SHARE = 0.6;
 
@@ -62,8 +69,10 @@ export interface Grid {
   columns: number;
   columnWidth: number;
   columnHeight: number;
-  /** The width of a page of the gallery, beside the list of its subjects. */
+  /** The width of the gallery, beside the list of its subjects. */
   platesWidth: number;
+  /** Whether the text scrolls smoothly, which it does in a single column, instead of filling pages. */
+  isSmooth: boolean;
 }
 
 export interface Place extends Position {
@@ -75,7 +84,7 @@ export interface Cursor extends Place {
   waiting: ReadonlyArray<Picture>;
 }
 
-function isSamePlace(a: Place, b: Place): boolean {
+export function isSamePlace(a: Place, b: Place): boolean {
   return a.chunk === b.chunk && a.word === b.word && a.offset === b.offset;
 }
 
@@ -87,6 +96,22 @@ export function isBefore(a: Place, b: Place): boolean {
 export interface Spot {
   column: number;
   top: number;
+}
+
+/** A paragraph or a picture where it stands. The height is that of a picture. */
+export interface Placed extends Place, Spot {
+  height?: number;
+}
+
+/** A page, or a stretch of a text that scrolls smoothly. */
+export interface Layout {
+  html: string;
+  /** What starts on it, from the top down in each column. */
+  places: ReadonlyArray<Placed>;
+  /** Rems from its top to its foot. */
+  height: number;
+  /** Where the text after it starts. */
+  next: Cursor;
 }
 
 interface PlacedPicture {
@@ -154,6 +179,7 @@ export function pageGrid(windowWidth: number, windowHeight: number, subjectsWidt
     columnWidth: (width - (columns - 1) * COLUMN_GAP) / columns,
     columnHeight: Math.max(LINE_HEIGHT, windowHeight - HEAD - (SHOWS_KEY ? FOOT : MARGIN)),
     platesWidth: width - subjectsWidth,
+    isSmooth: columns === 1,
   };
 }
 
@@ -208,25 +234,65 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
   };
 }
 
+/** Space between a place and the text above it. */
+function gapAbove(
+  text: Chunk,
+  place: Position,
+  { wasSmall, lastHeading }: { wasSmall?: boolean; lastHeading?: ReturnType<typeof headingAt> } = {}
+): number {
+  const inSection = isSection(text.slugs[0]);
+  const starts = startsParagraph(text, place);
+  const small = isSmall(text, place);
+  if (headingAt(text, place)) return starts ? HEADING_GAP : 0;
+  if (lastHeading) return lastHeading === 'title' ? HEADING_GAP : PART_GAP;
+  if (startsEntry(text, place)) return inSection ? PART_GAP : ENTRY_GAP;
+  if (small !== Boolean(wasSmall)) return inSection ? PART_GAP : SMALL_GAP;
+  return inSection && !small && starts ? PARAGRAPH_GAP : 0;
+}
+
+/** Whether a text can be divided before a word without changing the lines around it. */
+function divides(text: Chunk, word: number): boolean {
+  const kind = text.paragraphs.get(word);
+  const [place, before] = [word, word - 1].map((at) => ({ word: at, offset: 0 }));
+  if (!kind || kind === 'rest' || isSmall(text, place) || headingAt(text, before)) return false;
+  if (kind === 'text' && isSmall(text, before)) return false;
+  for (let at = word - BESIDE; at < word; at++) if (text.pictures.has(at)) return false;
+  return true;
+}
+
+/** Where the stretch from a cursor ends. */
+function endOfStretch(text: Chunk, { chunk, word }: Cursor): Cursor {
+  const { words } = text;
+  let end = word + STRETCH;
+  while (end < words.length && !divides(text, end)) end++;
+  return end < words.length
+    ? { chunk, word: end, offset: 0, waiting: [] }
+    : { chunk: chunk + 1, word: 0, offset: 0, waiting: [] };
+}
+
 /**
- * Fills a page with the text from a cursor. A picture stands to the right of the text after it, or
- * across the column when little room is left. One that would not fit above the foot of its column
- * moves to the top of the next, as in the printed book, and its legend waits for it. The lines of a
- * full column spread to end at its foot. A heading moves to the next column with the text below it.
- * When the page has to stop at `end`, the pictures that wait there are left for the page after it.
+ * Fills a page with the text from a cursor, or sets a stretch of a smooth text as tall as it needs.
+ * A picture stands to the right of the text after it, or across the column when little room is left.
+ * One that would not fit above the foot of its column moves to the top of the next, as in the printed
+ * book, and its legend waits for it. The lines of a full column spread to end at its foot. A heading
+ * moves to the next column with the text below it. When the page has to stop at `end`, the pictures
+ * that wait there are left for the page after it.
  */
 export function layOutPage(
   chunks: ReadonlyArray<Chunk | undefined>,
   cursor: Cursor,
-  { columnHeight, ...widths }: Grid,
+  page: Grid,
   typesetter: Typesetter,
   end?: Cursor
-): { html: string; paragraphs: Array<Place & Spot>; next: Cursor } {
+): Layout {
   let { chunk, word, offset } = cursor;
-  if (isGallery(chunks[chunk]))
-    return layOutPlates(chunks, cursor, { columnHeight, ...widths }, typesetter, end);
-  const isBeforeEntries = isSection(chunks[chunk]?.slugs[0] ?? '');
-  const grid = { ...widths, columnHeight: columnHeight - (isBeforeEntries ? SKIP_LINK : 0) };
+  const first = chunks[chunk];
+  const { isSmooth } = page;
+  if (first && isGallery(first)) return layOutPlates(first, cursor, page, typesetter);
+  if (first && isSmooth) end ??= endOfStretch(first, cursor);
+  const isBeforeEntries = isSection(first?.slugs[0] ?? '');
+  const grid = { ...page, columnHeight: page.columnHeight - (isBeforeEntries ? SKIP_LINK : 0) };
+  const foot = isSmooth ? Infinity : grid.columnHeight;
   let lines: Line[] = [];
   const pictures: Picture[] = [];
   const waiting: PlacedPicture[] = [];
@@ -236,7 +302,8 @@ export function layOutPage(
   };
   cursor.waiting.forEach(pass);
   const columns: string[] = [];
-  const paragraphs: Array<Place & Spot> = [];
+  const places: Placed[] = [];
+  let tallest = 0;
   for (let column = 0; column < grid.columns; column++) {
     let html = '';
     let y = 0;
@@ -256,7 +323,7 @@ export function layOutPage(
         (chunk > cursor.chunk && !word && !offset && startsPage(chunks, chunk));
       if (ended) y = Math.max(y, besideUntil);
       const [picture] = waiting;
-      if (picture && y >= besideUntil && y + picture.rows * LINE_HEIGHT <= grid.columnHeight) {
+      if (picture && y >= besideUntil && y + picture.rows * LINE_HEIGHT <= foot) {
         waiting.shift();
         pictures.shift();
         const height = picture.rows * LINE_HEIGHT;
@@ -282,12 +349,7 @@ export function layOutPage(
       const inSection = !ended && isSection(text.slugs[0]);
       const smallHeight = inSection ? SECTION_SMALL_LINE_HEIGHT : SMALL_LINE_HEIGHT;
       const lineHeight = small ? smallHeight : isTitle ? TITLE_LINE_HEIGHT : LINE_HEIGHT;
-      let gap = small === wasSmall ? 0 : inSection ? PART_GAP : SMALL_GAP;
-      if (ended || (!y && !isTitle)) gap = 0;
-      else if (heading) gap = startsParagraph(text, start) ? HEADING_GAP : 0;
-      else if (lastHeading) gap = lastHeading === 'title' ? HEADING_GAP : PART_GAP;
-      else if (startsEntry(text, start)) gap = inSection ? PART_GAP : ENTRY_GAP;
-      else if (inSection && !gap && !small && startsParagraph(text, start)) gap = PARAGRAPH_GAP;
+      const gap = ended || (!y && !isTitle) ? 0 : gapAbove(text, start, { wasSmall, lastHeading });
       if (!ended && !lines.length)
         lines = typesetter.lines(
           text,
@@ -299,8 +361,8 @@ export function layOutPage(
         );
       const height = Math.max(lineHeight, ended ? 0 : lines[0].height);
       const below = heading && y ? HEADING_FOLLOWERS * LINE_HEIGHT : 0;
-      if (ended || waits || y + gap + height + below > grid.columnHeight) {
-        const share = (grid.columnHeight - Math.max(y, besideUntil)) / rows;
+      if (ended || waits || y + gap + height + below > foot) {
+        const share = (foot - Math.max(y, besideUntil)) / rows;
         if (share < MOST_LEADING) leading = share;
         if (y < besideUntil) lines = [];
         break;
@@ -309,7 +371,7 @@ export function layOutPage(
       lastHeading = heading;
       y += gap;
       const starts = startsEntry(text, start);
-      if (starts) started.push({ chunk, ...start, y, rows });
+      if (startsParagraph(text, start)) started.push({ chunk, ...start, y, rows });
       const [line, ...rest] = lines;
       lines = rest;
       const tall = height > lineHeight ? `line-height:calc(${height}rem + var(--leading));` : '';
@@ -327,15 +389,19 @@ export function layOutPage(
       y += height;
     }
     if (!html && column) break;
+    tallest = Math.max(tallest, y, besideUntil);
     columns.push(
       `<div><div style="--leading:${leading}rem;line-height:${LINE_HEIGHT + leading}rem">${html}</div></div>`
     );
     for (const { y: above, rows: before, ...place } of started)
-      paragraphs.push({ ...place, column, top: above + before * leading });
+      places.push({ ...place, column, top: above + before * leading });
   }
+  let gapBelow = isBeforeEntries ? SECTION_GAP : ENTRY_GAP;
+  if (first && word) gapBelow = gapAbove(first, { word, offset });
   return {
-    html: `<div>${columns.join('')}</div>`,
-    paragraphs,
+    html: `<div class="columns">${columns.join('')}</div>`,
+    places,
+    height: tallest + (isSmooth ? gapBelow : 0),
     next: { chunk, word, offset, waiting: pictures },
   };
 }
@@ -351,7 +417,7 @@ export function layOutWhole(
 ): string {
   const start = { chunk: 0, word: 0, offset: 0, waiting: [] };
   const layOut = (columns: number, columnHeight: number) =>
-    layOutPage(chunks, start, { ...grid, columns, columnHeight }, typesetter);
+    layOutPage(chunks, start, { ...grid, columns, columnHeight, isSmooth: false }, typesetter);
   const fits = (columns: number, columnHeight: number) =>
     layOut(columns, columnHeight).next.chunk === chunks.length;
   let columns = 1;
@@ -364,7 +430,7 @@ export function layOutWhole(
     else low = middle;
   }
   const { html } = layOut(columns, high);
-  return html.replace('<div>', `<div class="whole" style="--columns:${columns}">`);
+  return html.replace('columns"', `columns whole" style="--columns:${columns}"`);
 }
 
 /** The starts of the lines before a place, up to a page of them, or of the chunk to load for them. */
@@ -374,7 +440,6 @@ function linesBefore(
   grid: Grid,
   typesetter: Typesetter
 ): Cursor[] {
-  if (isGallery(chunks[end.chunk - (end.word ? 0 : 1)])) return platesBefore(chunks, end);
   const mostLines = grid.columns * Math.floor(grid.columnHeight / LINE_HEIGHT);
   let starts: Cursor[] = [];
   let { chunk, word, offset } = end;
@@ -416,6 +481,24 @@ function firstWhere(starts: ReadonlyArray<Cursor>, passes: (start: Cursor) => bo
   return first;
 }
 
+/** Where the stretch or the band that ends at a cursor starts, or the chunk to load for it. */
+function startOfStretch(
+  chunks: ReadonlyArray<Chunk | undefined>,
+  end: Cursor,
+  grid: Grid,
+  typesetter: Typesetter
+): Cursor {
+  const chunk = end.word || end.offset ? end.chunk : end.chunk - 1;
+  const text = chunks[chunk];
+  const start = { chunk, word: 0, offset: 0, waiting: [] };
+  if (!text) return start;
+  if (isGallery(text))
+    return { ...start, offset: (end.offset || lastBand(text, chunk, grid, typesetter) + 1) - 1 };
+  let word = (end.word || text.words.length) - STRETCH;
+  while (word > 0 && !divides(text, word)) word--;
+  return { ...start, word: Math.max(0, word) };
+}
+
 /**
  * Finds the earliest line from which the text up to `end` fits on one page. A picture too tall to
  * stand below its own line there gets a page to itself. If the text has not loaded, the result is
@@ -427,6 +510,8 @@ export function startOfPageBefore(
   grid: Grid,
   typesetter: Typesetter
 ): Cursor {
+  if (grid.isSmooth || isGallery(chunks[end.chunk - (end.offset ? 0 : 1)]))
+    return startOfStretch(chunks, end, grid, typesetter);
   const starts = linesBefore(chunks, end, grid, typesetter);
   const layOut = (start: Cursor) => layOutPage(chunks, start, grid, typesetter, end).next;
   const start =
@@ -454,8 +539,8 @@ export function startOfPageAround(
   const starts = [...linesBefore(chunks, entry, grid, typesetter), entry];
   if (!chunks[starts[0].chunk]) return starts[0];
   const below = (start: Cursor) => {
-    const { paragraphs } = layOutPage(chunks, start, grid, typesetter);
-    const found = paragraphs.find((paragraph) => isSamePlace(paragraph, entry));
+    const { places } = layOutPage(chunks, start, grid, typesetter);
+    const found = places.find((place) => isSamePlace(place, entry));
     return found
       ? (found.column - spot.column) * grid.columnHeight + found.top - spot.top
       : Infinity;

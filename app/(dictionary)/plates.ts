@@ -1,5 +1,5 @@
 import { hrefOf, isPlate } from './format';
-import type { Cursor, Grid, Place, Spot } from './layout-page';
+import type { Cursor, Grid, Layout, Place, Placed } from './layout-page';
 import {
   engraving,
   PICTURE_SCALE,
@@ -22,18 +22,15 @@ const CAPTION_LINE_HEIGHT = 0.8125;
 const CAPTION_GAP = 0.1875;
 const COLUMN_GAP = 1.125;
 const ROW_GAP = 1;
-/** The heights of the title of the gallery, by how many lines it takes. */
-const TITLE_HEIGHTS = [3.625, 5.5];
+/** The heights of the title of the gallery with the room around it, by how many lines it takes. */
+const TITLE_HEIGHTS = [5.125, 7];
 const ONE_LINE_TITLE = 47.5;
-const SUBJECT_HEIGHT = 7.125;
+const SUBJECT_HEIGHT = 7.625;
+/** Room below the last pictures of a subject. */
 const SUBJECT_GAP = 2.5;
 /** The picture over the name of a subject. */
 const ORNAMENT_WIDTH = 7.5;
 const ORNAMENT_HEIGHT = 3.625;
-/** Room for pictures that a subject needs below its name. */
-const SUBJECT_ROOM = 11.25;
-/** More pictures than any page has room for. */
-const MOST_PICTURES = 160;
 /** How many of the next pictures may stand before their turn, to leave less room between them. */
 const LOOKAHEAD = 14;
 /** Rems of room left beside a picture that are as bad as standing one place before its turn. */
@@ -41,6 +38,10 @@ const TURN_COST = 0.875;
 const MOST_SPARE = 5.625;
 /** How far apart two pictures stand before one of them limits where the other can move. */
 const NEAR = 0.375;
+/** No empty part of the page is as tall as this. */
+const FAR = 40;
+/** A subject is drawn in bands of this height, so that only the pictures near the reader load. */
+const BAND = 60;
 
 interface Plate extends Position {
   picture: Picture;
@@ -102,23 +103,24 @@ function balancedLines(captions: Typesetter, caption: Chunk, widest: number): Li
   return lines;
 }
 
-/** Sizes a picture and its caption for a page. */
+/** Sizes a picture and its caption, which fit in the window together. */
 function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): Plate {
   const word = text.entries[entry];
   const [picture] = text.pictures.get((text.entries[entry + 1] ?? text.words.length) - 1) ?? [];
   const isNarrow = page.platesWidth < NARROW_PAGE;
-  const tallest =
-    page.columnHeight - TITLE_HEIGHTS[isNarrow ? 1 : 0] - SUBJECT_HEIGHT - 3 * CAPTION_LINE_HEIGHT;
   const scale = Math.min(
     isNarrow ? NARROW_SCALE : SCALE,
     page.platesWidth / picture.width,
-    tallest / picture.height
+    (page.columnHeight - 3 * CAPTION_LINE_HEIGHT) / picture.height
   );
   const imageWidth = picture.width * scale;
-  const width = Math.max(
-    imageWidth,
-    isNarrow ? NARROWEST_CAPTION_ON_NARROW_PAGE : NARROWEST_CAPTION,
-    longestWord(picture.caption)
+  const width = Math.min(
+    page.platesWidth,
+    Math.max(
+      imageWidth,
+      isNarrow ? NARROWEST_CAPTION_ON_NARROW_PAGE : NARROWEST_CAPTION,
+      longestWord(picture.caption)
+    )
   );
   const lines = balancedLines(captions, picture.caption, width);
   return {
@@ -138,15 +140,8 @@ function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): 
   };
 }
 
-/**
- * Sets pictures where the column is emptiest, in nearly their order, as the printed pages do.
- * Returns nothing if they don't all fit.
- */
-function pack(
-  plates: ReadonlyArray<Plate>,
-  width: number,
-  height: number
-): PlacedPlate[] | undefined {
+/** Sets pictures where the column is emptiest, in nearly their order, as the printed pages do. */
+function pack(plates: ReadonlyArray<Plate>, width: number): PlacedPlate[] {
   const rest = [...plates];
   const placed: PlacedPlate[] = [];
   /** The foot of what stands on each stretch of the page, from left to right. */
@@ -156,29 +151,28 @@ function pack(
     const at = feet.indexOf(highest);
     const { x, y } = highest;
     const left = x ? COLUMN_GAP : 0;
-    const top = y ? ROW_GAP : 0;
-    let next = -1;
+    let next = feet.length > 1 ? -1 : 0;
     let least = Infinity;
     for (const [turn, plate] of rest.slice(0, LOOKAHEAD).entries()) {
       const spare = highest.width - plate.width - left;
       const cost = turn * TURN_COST + Math.min(spare, MOST_SPARE);
-      if (spare < 0 || y + top + plate.height > height || cost >= least) continue;
+      if (spare < 0 || cost >= least) continue;
       next = turn;
       least = cost;
     }
     if (next >= 0) {
       const [plate] = rest.splice(next, 1);
       const taken = left + plate.width;
-      placed.push({ ...plate, x: x + left, y: y + top });
+      const top = y ? y + ROW_GAP : 0;
+      placed.push({ ...plate, x: x + left, y: top });
       feet.splice(
         at,
         1,
-        { x, width: taken, y: y + top + plate.height },
+        { x, width: taken, y: top + plate.height },
         { x: x + taken, width: highest.width - taken, y }
       );
     } else {
       const beside = [feet[at - 1], feet[at + 1]].filter(Boolean);
-      if (!beside.length) return undefined;
       highest.y = Math.min(...beside.map((foot) => foot.y));
     }
     feet = feet.reduce<typeof feet>((joined, foot) => {
@@ -191,35 +185,17 @@ function pack(
   return placed;
 }
 
-/** The most of the first pictures that fit together. */
-function countFitting(plates: ReadonlyArray<Plate>, width: number, height: number): number {
-  let most = 0;
-  let above = plates.length + 1;
-  while (above - most > 1) {
-    const count = (most + above) >> 1;
-    if (pack(plates.slice(0, count), width, height)) most = count;
-    else above = count;
-  }
-  return most;
-}
-
-/** The least height that all the pictures fit in. */
-function shortest(plates: ReadonlyArray<Plate>, width: number, height: number): number {
-  let low = 0;
-  let high = height;
-  while (high - low > 0.125) {
-    const middle = (low + high) / 2;
-    if (pack(plates, width, middle)) high = middle;
-    else low = middle;
-  }
-  return high;
-}
-
 /** Shares the room left over around the pictures. */
-function spread(plates: PlacedPlate[], width: number, height: number): PlacedPlate[] {
+function spread(plates: PlacedPlate[], width: number): PlacedPlate[] {
+  const height = Math.max(...plates.map((plate) => plate.y + plate.height));
+  const around = plates.map((plate) => ({
+    plate,
+    others: plates.filter(
+      (other) => other !== plate && Math.abs(other.y - plate.y) < other.height + FAR
+    ),
+  }));
   for (let round = 0; round < 24; round++)
-    for (const plate of plates) {
-      const others = plates.filter((other) => other !== plate);
+    for (const { plate, others } of around) {
       const across = others.filter(
         ({ y, height: tall }) => y < plate.y + plate.height + NEAR && plate.y < y + tall + NEAR
       );
@@ -243,120 +219,92 @@ function spread(plates: PlacedPlate[], width: number, height: number): PlacedPla
   return plates;
 }
 
-function subjectHtml(typesetter: Typesetter, text: Chunk, chunk: number, top: number): string {
+function subjectHtml(typesetter: Typesetter, text: Chunk, chunk: number): string {
   const [picture] = text.pictures.get(text.entries[1] - 1) ?? [];
   const name = run(typesetter, text, 0, text.entries[1]);
   const scale = Math.min(ORNAMENT_WIDTH / picture.width, ORNAMENT_HEIGHT / picture.height);
   const ornament = `<div aria-hidden="true">${imageHtml(picture, picture.width * scale)}</div>`;
-  return `<h2 data-start="${chunk}-0" style="top:${top}rem">${ornament}<span>${name}</span></h2>`;
+  return `<h2 data-start="${chunk}-0">${ornament}<span>${name}</span></h2>`;
 }
 
-/**
- * Fills a page with pictures from a cursor, or those up to `end`. A subject follows the one before
- * it, unless little room is left or a page of its own would show it whole.
- */
-export function layOutPlates(
-  chunks: ReadonlyArray<Chunk | undefined>,
-  cursor: Cursor,
-  page: Grid,
-  typesetter: Typesetter,
-  end?: Cursor
-): { html: string; paragraphs: Array<Place & Spot>; next: Cursor } {
-  const { columnHeight, platesWidth } = page;
-  let { chunk, word } = cursor;
-  let html = '';
-  let y = 0;
-  /** Whether a subject already stands on the page. */
-  let isStarted = false;
-  for (;;) {
-    const text = chunks[chunk];
-    if (!text || !typesetter.captions || (chunk === end?.chunk && word === end.word)) break;
-    if (!isPlate(text.slugs[0])) {
-      const name = run(typesetter, text, 0, text.words.length);
-      html += `<h1 data-start="${chunk}-0">${name}</h1>`;
-      y = TITLE_HEIGHTS[platesWidth < ONE_LINE_TITLE ? 1 : 0];
-      chunk++;
-      continue;
-    }
-    const { captions } = typesetter;
-    const { entries } = text;
-    const isWhole = !word;
-    const first = Math.max(1, entries.indexOf(word));
-    const last = chunk === end?.chunk ? entries.indexOf(end.word) : entries.length;
-    const plates = entries
-      .slice(first, Math.min(last, first + MOST_PICTURES))
-      .map((_, index) => measure(text, first + index, page, captions));
-    const above = isWhole ? (isStarted ? SUBJECT_GAP : 0) + SUBJECT_HEIGHT : 0;
-    const room = columnHeight - y - above;
-    let count = countFitting(plates, platesWidth, room);
-    if (isStarted) {
-      const wouldFit = () => countFitting(plates, platesWidth, columnHeight - SUBJECT_HEIGHT);
-      const isShort = room < columnHeight / 2 && count < plates.length;
-      if (room < SUBJECT_ROOM || (isShort && wouldFit() === plates.length)) break;
-    }
-    if (isWhole) html += subjectHtml(typesetter, text, chunk, y + above - SUBJECT_HEIGHT);
-    y += above;
-    if (!isStarted) count = Math.max(count, Math.min(1, plates.length));
-    isStarted = true;
-    const shown = plates.slice(0, count);
-    const isDone = first + count === entries.length;
-    const height = isDone ? shortest(shown, platesWidth, room) : room;
-    for (const plate of spread(
-      pack(shown, platesWidth, height) ?? shown.map((only) => ({ ...only, x: 0, y: 0 })),
-      platesWidth,
-      height
-    ))
-      html +=
-        `<a href="${plate.href}" data-start="${chunk}-${plate.word}" style="left:${plate.x}rem;top:${y + plate.y}rem;width:${plate.width}rem">` +
-        `<figure>${imageHtml(plate.picture, plate.imageWidth)}<figcaption>${plate.caption}</figcaption></figure></a>`;
-    y += height;
-    if (!isDone) {
-      word = entries[first + count];
-      break;
-    }
-    chunk++;
-    word = 0;
+/** A subject with its pictures where they stand, or the title of the gallery. */
+interface Subject {
+  plates: Array<PlacedPlate & Placed & { height: number }>;
+  height: number;
+  /** The page that it was set for. */
+  page: Grid;
+}
+
+const subjects = new WeakMap<Chunk, Subject>();
+
+/** Sets the pictures of a subject once for each size of the window. */
+function subjectAt(text: Chunk, chunk: number, page: Grid, typesetter: Typesetter): Subject {
+  const known = subjects.get(text);
+  if (known?.page === page) return known;
+  const { platesWidth } = page;
+  const { captions } = typesetter;
+  let plates: Subject['plates'] = [];
+  let height = TITLE_HEIGHTS[platesWidth < ONE_LINE_TITLE ? 1 : 0];
+  if (captions && isPlate(text.slugs[0])) {
+    const [, ...entries] = text.entries.keys();
+    const measured = entries.map((entry) => measure(text, entry, page, captions));
+    plates = spread(pack(measured, platesWidth), platesWidth)
+      .map((plate) => ({ ...plate, chunk, column: 0, top: SUBJECT_HEIGHT + plate.y }))
+      .sort((a, b) => a.top - b.top);
+    height = SUBJECT_GAP + Math.max(...plates.map((plate) => plate.top + plate.height));
   }
+  const subject = { plates, height, page };
+  subjects.set(text, subject);
+  return subject;
+}
+
+/** Sets a band of a subject, whose number is the offset of the cursor. */
+export function layOutPlates(
+  text: Chunk,
+  { chunk, offset: band }: Cursor,
+  page: Grid,
+  typesetter: Typesetter
+): Layout {
+  const { plates, height } = subjectAt(text, chunk, page, typesetter);
+  const above = band * BAND;
+  const isLast = above + BAND >= height;
+  const places = plates
+    .filter(({ top }) => top >= above && (isLast || top < above + BAND))
+    .map((plate) => ({ ...plate, top: plate.top - above }));
+  const title = isPlate(text.slugs[0])
+    ? subjectHtml(typesetter, text, chunk)
+    : `<h1 data-start="${chunk}-0">${run(typesetter, text, 0, text.words.length)}</h1>`;
+  const pictures = places.map(
+    ({ href, word, x, top, width, picture, imageWidth, caption }) =>
+      `<a href="${href}" data-start="${chunk}-${word}" style="left:${x}rem;top:${top}rem;width:${width}rem">` +
+      `<figure>${imageHtml(picture, imageWidth)}<figcaption>${caption}</figcaption></figure></a>`
+  );
+  const next = isLast ? { chunk: chunk + 1, offset: 0 } : { chunk, offset: band + 1 };
   return {
-    html: `<article class="plates" style="height:${columnHeight}rem">${html}</article>`,
-    paragraphs: [],
-    next: { chunk, word, offset: 0, waiting: [] },
+    html: `<article class="plates">${band ? '' : title}${pictures.join('')}</article>`,
+    places: band ? places : [{ chunk, word: 0, offset: 0, column: 0, top: 0 }, ...places],
+    height: isLast ? height - above : BAND,
+    next: { ...next, word: 0, waiting: [] },
   };
 }
 
-/** The pictures and headings before a place, more than a page of them, or the chunk to load for them. */
-export function platesBefore(chunks: ReadonlyArray<Chunk | undefined>, end: Cursor): Cursor[] {
-  let starts: Cursor[] = [];
-  let { chunk, word } = end;
-  while (starts.length < MOST_PICTURES) {
-    if (!word) {
-      const [slug] = chunks[chunk]?.slugs ?? [];
-      if (slug && !isPlate(slug)) break;
-      word = chunks[--chunk]?.words.length ?? 0;
-    }
-    const text = chunks[chunk];
-    if (!text) return [{ chunk, word: 0, offset: 0, waiting: [] }];
-    const before = text.entries.filter((entry) => entry < word);
-    const at = chunk;
-    starts = [
-      ...before.map((entry) => ({ chunk: at, word: entry, offset: 0, waiting: [] })),
-      ...starts,
-    ];
-    word = 0;
-  }
-  return starts;
+/** The number of the last band of a subject. */
+export function lastBand(text: Chunk, chunk: number, page: Grid, typesetter: Typesetter): number {
+  return Math.ceil(subjectAt(text, chunk, page, typesetter).height / BAND) - 1;
 }
 
-/** The start of the page to open for a picture: its subject if they stand together, or else the picture. */
-export function startOfPlates(
-  chunks: ReadonlyArray<Chunk | undefined>,
-  place: Cursor,
+/** The band to start with for a picture to stand in the middle of the window, and rems of it above that. */
+export function bandAround(
+  text: Chunk,
+  { chunk, word }: Place,
   page: Grid,
   typesetter: Typesetter
-): Cursor {
-  const subject = { ...place, word: 0 };
-  const { next } = layOutPlates(chunks, subject, page, typesetter);
-  return next.chunk > place.chunk || next.word > place.word ? subject : place;
+): { band: number; above: number } {
+  const { plates } = subjectAt(text, chunk, page, typesetter);
+  const { top = 0, height = 0 } = plates.find((plate) => plate.word === word) ?? {};
+  const above = word ? Math.max(0, top + (height - page.columnHeight) / 2) : 0;
+  const band = Math.floor(above / BAND);
+  return { band, above: above - band * BAND };
 }
 
 /** The words of a picture's paragraphs: its entry, and its whole caption if the page shows a shorter one. */

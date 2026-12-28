@@ -1,5 +1,10 @@
 .dictionary section:has(> .contents) {
   container-type: size;
+
+  [data-smooth] & {
+    container-type: inline-size;
+    height: auto;
+  }
 }
 
 /* Set like the contents page of the 1890 printing. */
@@ -14,6 +19,11 @@
   .dictionary & {
     height: calc(100% - 1.5rem);
     padding: clamp(1rem, 16cqh - 5.5rem, 4rem) 0 1rem;
+  }
+
+  [data-smooth] & {
+    height: auto;
+    padding-block: 1.5rem;
   }
 
   & h1 {

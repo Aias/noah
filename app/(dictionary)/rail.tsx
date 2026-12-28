@@ -41,7 +41,7 @@ function NamedIcon({
 interface Controls {
   /** Whether the pictures by subject are in view. */
   isGallery: boolean;
-  /** Whether the list of bookmarks is shown. */
+  /** Whether the list of bookmarks is shown, or pages with only the bookmarks. */
   isBookmarks: boolean;
   /** Whether the thesaurus is shown instead of the dictionary. */
   isThesaurus: boolean;
@@ -160,12 +160,7 @@ function FloatingWindowButton() {
 function AccountButton() {
   const account = useSyncExternalStore(followStorage, readAccount, () => '');
   return (
-    <button
-      type="button"
-      popoverTarget={ACCOUNT_MENU}
-      popoverTargetAction="show"
-      data-signed-in={account ? '' : undefined}
-    >
+    <button type="button" popoverTarget={ACCOUNT_MENU} data-signed-in={account ? '' : undefined}>
       <Icon label="Account and theme">
         <circle cx="8" cy="5.25" r="2.75" />
         <path d="M2.75 13.5a5.25 4.5 0 0 1 10.5 0z" />

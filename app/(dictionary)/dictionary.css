@@ -13,6 +13,54 @@
     scroll-snap-align: start;
   }
 
+  /* A text that scrolls smoothly is a single stop, which is taller than the window. */
+  & .smooth {
+    position: absolute;
+    inset: 0;
+
+    :not([data-smooth]) > & {
+      scroll-snap-align: start;
+    }
+
+    /* The first word in view, the title of what is shown, and the last word. */
+    & > header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding-inline: 1rem;
+      background: var(--color-background);
+
+      &[data-gallery] {
+        @media (width >= 40rem) {
+          margin-left: 15rem;
+        }
+
+        & > :nth-child(2) {
+          color: var(--color-foreground);
+
+          @media (width < 72rem) {
+            display: none;
+          }
+        }
+      }
+
+      & > span {
+        flex: 1;
+        text-align: start;
+
+        &:nth-child(2) {
+          flex: none;
+        }
+
+        &:nth-child(3) {
+          text-align: end;
+          /* Leaves out the space after the last letter. */
+          margin-right: -0.18em;
+        }
+      }
+    }
+  }
+
   & header {
     display: flex;
     justify-content: space-between;
@@ -25,51 +73,36 @@
     text-transform: uppercase;
     color: var(--color-muted-foreground);
 
-    /* Each word stands over an outer column, or at an edge of an only column. */
+    /* Each word stands over an outer column. */
     & span {
+      display: grid;
       flex: 0 1 var(--column-width);
-
-      @media (width < 40rem) {
-        flex: none;
-      }
+      min-width: 0;
     }
 
     & span:only-child {
       flex: 0 1 auto;
-      min-width: 0;
       margin: auto;
     }
 
     & button {
+      grid-area: 1 / 1;
       min-width: 2.75rem;
       max-width: 100%;
       overflow: hidden;
+      text-align: inherit;
       text-overflow: ellipsis;
       white-space: nowrap;
       text-transform: inherit;
       cursor: pointer;
 
-      @media (width < 40rem) {
-        text-align: start;
-
-        span + span > & {
-          /* Leaves out the space after the last letter. */
-          margin-right: -0.18em;
-          text-align: end;
-        }
-      }
-
       &:hover {
         color: var(--color-foreground);
-      }
-
-      @media (pointer: coarse) {
-        width: 100%;
       }
     }
   }
 
-  & header + div {
+  & .columns {
     display: grid;
     grid-template-columns: repeat(var(--columns), var(--column-width));
     column-gap: 2.25rem;
@@ -87,13 +120,17 @@
     align-content: safe center;
     justify-content: center;
     height: calc(100% - 3rem);
+
+    [data-smooth] & {
+      height: calc(100% - 1.5rem);
+    }
   }
 
-  & header + div > div {
+  & .columns > div {
     position: relative;
   }
 
-  & header + div > div + div::before {
+  & .columns > div + div::before {
     position: absolute;
     inset-block: 0;
     left: -1.125rem;
@@ -217,7 +254,7 @@
   }
 
   /* Bold and small text would otherwise make its line taller than the others. */
-  & header + div :is(span, a) {
+  & .columns :is(span, a) {
     line-height: 0;
   }
 
