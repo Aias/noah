@@ -33,7 +33,7 @@ export function AuthorList({
                 <span>{first}</span>
                 {filed.slice(first.length)}
               </a>
-              <span>{quotations}</span>
+              <span>{quotations.toLocaleString('en')}</span>
             </>
           ),
         };
