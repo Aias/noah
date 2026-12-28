@@ -1,6 +1,6 @@
 # Changelog
 
-These are the changes to Noah since the website became public. The website publishes each change as soon as it is merged, and changes that are not in a version yet are listed under "Unreleased". The README explains [what the version numbers mean](README.md#releases).
+These are the changes to Noah since the website became public. The website publishes each change as soon as it is merged, and changes that are not in a version yet are listed under "Unreleased". The README explains [what the version numbers mean](README.md#releases). Some versions have the Mac dictionary, the entries and the database as [downloads](https://github.com/Aias/noah/releases).
 
 ## 1.5.0 (2026-12-28)
 
@@ -30,8 +30,6 @@ These are the changes to Noah since the website became public. The website publi
 - When you switch to the thesaurus with your bookmarks on, the sidebar marks the word at the top of the page and not one further down ([#149](https://github.com/Aias/noah/pull/149)).
 
 ## 1.4.0 (2026-12-27)
-
-The Mac dictionary, the entries and the database of this version are in the release [2026.12.27](https://github.com/Aias/noah/releases/tag/2026.12.27).
 
 ### Added
 
@@ -129,7 +127,7 @@ The Mac dictionary, the entries and the database of this version are in the rele
 
 ## 1.0.0 (2026-12-25)
 
-This is the first public version of the website, at [noah.barnsworthburning.net](https://noah.barnsworthburning.net). The Mac dictionary, the entries and the database of this version are in the release [2026.12.25](https://github.com/Aias/noah/releases/tag/2026.12.25). An earlier set of downloads, [2026.12.24](https://github.com/Aias/noah/releases/tag/2026.12.24), came out the day before.
+This is the first public version of the website, at [noah.barnsworthburning.net](https://noah.barnsworthburning.net). An earlier set of downloads, [0.9.0](https://github.com/Aias/noah/releases/tag/v0.9.0), came out the day before.
 
 ### The website
 
