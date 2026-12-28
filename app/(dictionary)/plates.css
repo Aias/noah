@@ -7,6 +7,15 @@
     margin-left: 0;
   }
 
+  /* A tall picture reaches over the part of the subject below it, and can be pressed there too. */
+  section:has(> &) {
+    pointer-events: none;
+  }
+
+  & > a {
+    pointer-events: auto;
+  }
+
   & > * {
     position: absolute;
   }
