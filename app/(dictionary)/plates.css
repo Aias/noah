@@ -83,6 +83,14 @@
     margin-top: 0.1875rem;
     white-space: nowrap;
   }
+
+  & mark {
+    /* A larger place to point at. */
+    margin: -0.25rem;
+    padding: 0.25rem;
+    background: none;
+    color: var(--color-accent);
+  }
 }
 
 /* What a picture illustrates, or the picture that a link leads to, beside it. */
@@ -112,8 +120,11 @@
     font-size: 0.75rem;
   }
 
-  &:has(figure) {
+  /* Below its link or its mark, where it leaves the others in the line in view. */
+  &:not(:has(p)) {
+    position-area: bottom span-right;
     width: max-content;
+    margin: 0.375rem 0;
     max-width: min(24rem, 100vw - 2rem);
     text-align: center;
 

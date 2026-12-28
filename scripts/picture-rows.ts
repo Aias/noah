@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { PICTURES_FILE } from './dictionary-source';
 
-interface PictureRow {
+export interface PictureRow {
   image: string;
   /** The headword and its part of speech, then the sense, compound or item of a list that it illustrates. */
   owner?: string;

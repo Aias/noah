@@ -58,7 +58,7 @@ import type {
 } from '../app/lib/types';
 import { DATABASE_FILE } from './dictionary-source';
 import { INSIDE_SENTENCE } from './entry-html';
-import { Gallery } from './gallery';
+import { Gallery, isInAppendix, withPictures } from './gallery';
 import { italicizeLetters, markLanguages } from './notation';
 import { entryQuotations, quotationAuthor } from './quotation-authors';
 import { leadingTo, linkAuthors, quotedAuthors } from './quoted-authors';
@@ -239,7 +239,10 @@ class EntryText {
   }
 }
 
-/** The file, width, height, description and scale notes of a picture, or the lines of one made of letters. */
+/**
+ * The file, width, height, description and scale notes of a picture, then the abbreviation for the
+ * Appendix if it is only there. For a picture made of letters, its lines are the description.
+ */
 function pictureOf(html: string): string[] {
   const lines = html
     .match(/<pre>(.*)<\/pre>/s)?.[1]
@@ -256,7 +259,9 @@ function pictureOf(html: string): string[] {
   if (!image) throw new Error(`A picture without a size or description: ${html}`);
   const description = new EntryText();
   description.addHtml(image[4], 0);
-  return [image[1], image[2], image[3], description.text, scaleNotes(image[1])];
+  const [, file, width, height] = image;
+  const appendix = isInAppendix(file) ? 'App.' : '';
+  return [file, width, height, description.text, scaleNotes(file), appendix];
 }
 
 function tagStyle(tag: string, classes: string[], outer: number): number {
@@ -625,9 +630,13 @@ export function writeTextChunks(db: Database): number {
       gallery.add(data);
       const linked = {
         ...data,
-        homographs: data.homographs.map((homograph) => ({
+        homographs: data.homographs.map((homograph, place) => ({
           ...homograph,
-          content: linkAuthors(homograph.content, data.key, (author) => quoted.has(author)),
+          content: linkAuthors(
+            withPictures(homograph.content, headwordId(data.slug, place)),
+            data.key,
+            (author) => quoted.has(author)
+          ),
         })),
       };
       const added = resolveLinks(entryText(linked), db);

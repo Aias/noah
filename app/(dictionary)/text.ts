@@ -40,6 +40,8 @@ const CLOSES = /^[,.;:!?)\]”’]/;
 
 /** Rems for each pixel of a picture, in proportion to the smaller type. */
 export const PICTURE_SCALE = 0.75 / 16;
+/** Rems between linked pictures that stand in a line, beside the space. */
+const LINKED_PICTURE_GAP = 0.125;
 /**
  * Stands before a foreign word in the book and in the text, and is drawn small and raised after it.
  * The explanatory notes print the mark itself, with a space after it.
@@ -112,6 +114,8 @@ export interface Picture {
   description: string;
   /** The layers of the background that color the notes of its scale. */
   scale: string;
+  /** Whether it is only in the Appendix. */
+  isInAppendix: boolean;
   caption: Chunk;
 }
 
@@ -280,7 +284,7 @@ export function escapeHtml(text: string): string {
 
 /** A picture in the colors of the theme, with a size in CSS. */
 export function engraving(
-  { file, description, scale }: Omit<Picture, 'width' | 'height' | 'caption'>,
+  { file, description, scale }: Pick<Picture, 'file' | 'description' | 'scale'>,
   size: string
 ): string {
   return `<img class="engraving" src="${file}" alt="${escapeHtml(description)}" style="${size};${pictureMasks(file, scale)}">`;
@@ -413,19 +417,19 @@ export class Typesetter {
   }
 
   /** A picture in a line, which takes no height from it and shrinks to fit a narrow column. */
-  private sign(picture: string): Word {
+  private sign(picture: string, gap: number): Word {
     const [file, pixelsWide, pixelsHigh, description] = picture.split('|');
     const width = Number(pixelsWide) * PICTURE_SCALE;
     const height = Number(pixelsHigh) * PICTURE_SCALE;
     return {
       text: '',
       style: 0,
-      width,
-      hangingAtStart: 0,
+      width: width + gap,
+      hangingAtStart: gap,
       hangingAtEnd: 0,
       divisions: [],
       height,
-      html: `<img class="inline align-middle engraving [--color-engraving:currentColor]" src="${file}" alt="${escapeHtml(description)}" style="width:min(${width}rem,var(--column-width) - 2.25rem);margin-block:${-height / 2}rem;${pictureMasks(file)}">`,
+      html: `<img class="inline align-middle engraving [--color-engraving:currentColor]" src="${file}" alt="${escapeHtml(description)}" style="width:min(${width}rem,var(--column-width) - 2.25rem);margin:${-height / 2}rem 0 ${-height / 2}rem ${gap}rem;${pictureMasks(file)}">`,
     };
   }
 
@@ -558,7 +562,7 @@ export class Typesetter {
         headwords.push([words.length]);
       } else if (first === PICTURE) {
         const [, image, caption] = part.split(PICTURE);
-        const [file, width, height, description, scale] = image.split('|');
+        const [file, width, height, description, scale, appendix] = image.split('|');
         if (!this.captions) continue;
         const after = Math.max(0, words.length - 1);
         pictures.set(after, [
@@ -569,6 +573,7 @@ export class Typesetter {
             height: Number(height),
             description,
             scale,
+            isInAppendix: Boolean(appendix),
             caption: this.captions.read(caption),
           },
         ]);
@@ -589,7 +594,9 @@ export class Typesetter {
         }
         if (first === SIGN) {
           const sign = part.slice(1, -1);
-          put(sign.startsWith('<') ? this.sample(sign) : this.sign(sign));
+          if (slug) links.set(words.length, slug);
+          const gap = slug ? LINKED_PICTURE_GAP : 0;
+          put(sign.startsWith('<') ? this.sample(sign) : this.sign(sign, gap));
           before = 'nothing';
           continue;
         }
@@ -945,7 +952,7 @@ export class Typesetter {
       }
       if (drawn) {
         finish();
-        html += space + drawn;
+        html += space + (slug ? `<a href="${hrefOf(slug)}">${drawn}</a>` : drawn);
       } else if (style === runStyle && slug === runSlug) run += space + text;
       else {
         finish();
