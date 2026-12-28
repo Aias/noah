@@ -32,7 +32,12 @@ function serverFor(reader: string): McpServer {
       inputSchema: z.object({ text: z.string() }),
       ...readOnly,
     },
-    ({ text }) => answer(words.search(text).map((entry) => describe(entry)))
+    ({ text }) =>
+      answer(
+        words()
+          .search(text)
+          .map((entry) => describe(entry))
+      )
   );
   server.registerTool(
     'search_pictures',

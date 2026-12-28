@@ -34,7 +34,10 @@ import {
   type WordPage,
 } from '../app/lib/types';
 
-export const words = new WordList(list);
+let wordList: WordList | undefined;
+
+/** The words of the dictionary, read at the first lookup because Cloudflare limits how long a script takes to start. */
+export const words = () => (wordList ??= new WordList(list));
 
 /** A headword as the API shows it, with the address of its entry on the website. */
 export function describe({ key, slug, partsOfSpeech }: SearchResult, place = 0) {
@@ -48,7 +51,7 @@ export function describe({ key, slug, partsOfSpeech }: SearchResult, place = 0) 
 
 /** Finds an entry by its slug, or by a word that leads to it. */
 export function findEntry(name: string): SearchResult | undefined {
-  return words.bySlug.get(name) ?? words.lookUp(name.replaceAll('_', ' '));
+  return words().bySlug.get(name) ?? words().lookUp(name.replaceAll('_', ' '));
 }
 
 /** Finds the headwords of the entry for a word, or only the one that an id such as "fool/2" names. */

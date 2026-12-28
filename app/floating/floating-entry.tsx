@@ -12,6 +12,7 @@ import {
 import { Icon } from '~/(dictionary)/svg-icon';
 import { WordSearch } from '~/(dictionary)/word-search';
 import { linkWords, openWord } from '~/(dictionary)/words';
+import { isSearchShortcut } from '~/lib/platform';
 import type { WordPage } from '~/lib/types';
 
 const readSlug = () => decodeURIComponent(location.hash.slice(1));
@@ -75,10 +76,13 @@ export function FloatingEntry({ chunks }: { chunks: ReadonlyArray<DictionaryChun
   useEffect(() => (article.current ? linkWords(article.current) : undefined), []);
 
   useEffect(() => {
-    /** Starts a search with any letter. */
-    function search({ key, metaKey, ctrlKey, altKey }: KeyboardEvent) {
-      if (/^\p{L}$/u.test(key) && !metaKey && !ctrlKey && !altKey)
-        document.querySelector('input')?.focus();
+    /** Starts a search with any letter, or with the shortcuts of the dictionary. */
+    function search(event: KeyboardEvent) {
+      const { key, metaKey, ctrlKey, altKey } = event;
+      const isPlain = !metaKey && !ctrlKey && !altKey;
+      const isShortcut = isSearchShortcut(event) || (isPlain && key === '/');
+      if (isShortcut) event.preventDefault();
+      if (isShortcut || (isPlain && /^\p{L}$/u.test(key))) document.querySelector('input')?.focus();
     }
     addEventListener('keydown', search);
     focus();
@@ -93,6 +97,13 @@ export function FloatingEntry({ chunks }: { chunks: ReadonlyArray<DictionaryChun
   return (
     <div className="floating">
       <header onKeyDown={({ key }) => key === 'Escape' && setSearchKey(searchKey + 1)}>
+        <WordSearch
+          key={searchKey}
+          onOpen={(slug) => {
+            setSearchKey(searchKey + 1);
+            location.assign(hrefOf(slug));
+          }}
+        />
         <button type="button" disabled={place < 1} onClick={() => visit(place - 1)}>
           <Icon label="Back">
             <path d="m9.5 4-4 4 4 4" />
@@ -107,13 +118,6 @@ export function FloatingEntry({ chunks }: { chunks: ReadonlyArray<DictionaryChun
             <path d="m6.5 4 4 4-4 4" />
           </Icon>
         </button>
-        <WordSearch
-          key={searchKey}
-          onOpen={(slug) => {
-            setSearchKey(searchKey + 1);
-            location.assign(hrefOf(slug));
-          }}
-        />
       </header>
       <article
         ref={article}
