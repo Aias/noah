@@ -88,7 +88,11 @@ const app = new Hono()
     }
   )
   .get('/api/search', zValidator('query', z.object({ q: Query }), refuse), (context) =>
-    context.json(words.search(context.req.valid('query').q).map((entry) => describe(entry)))
+    context.json(
+      words()
+        .search(context.req.valid('query').q)
+        .map((entry) => describe(entry))
+    )
   )
   .get(
     '/api/pictures',
