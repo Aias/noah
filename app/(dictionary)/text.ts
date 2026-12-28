@@ -32,6 +32,7 @@ import {
   VERSE,
 } from './format';
 import { attributes, scales, SMALL_SCALE } from './styles';
+import { measureSample } from './type-sample';
 
 /** Where a line may break inside a word: after a hyphen or dash, but not between two years. */
 const AFTER_HYPHEN = /(?<=[\p{L}\p{M}\p{N}′][-–—/])(?<!\d–(?=\d))(?=[^-–—/])/u;
@@ -55,6 +56,8 @@ const FOREIGN_GAP_AFTER_STRESS = 0.22;
 const ENDS_IN_STRESS = /[′ˊ]$/;
 /** The least ems between a text and its author. */
 const AUTHOR_GAP = 0.75;
+/** Rems of a column that a sample of type leaves empty. */
+const BESIDE_SAMPLE = 2.25;
 /** The most ems between two columns of a table. */
 const CELL_GAP = 1;
 /** The least part of the rows of a table that must fit in the column for its cells to line up. */
@@ -167,6 +170,8 @@ interface Word {
   height?: number;
   /** What draws a mark or a picture, which is not text. */
   html?: string;
+  /** Draws a sample of type at a scale. */
+  draw?: ReturnType<typeof measureSample>;
   /** Rems from the edge of a table to the cell that starts here, where its rows run on. */
   cellStart?: number;
   /** Rems of the space before it, in a heading. */
@@ -433,29 +438,10 @@ export class Typesetter {
     };
   }
 
-  /** A sample of a typeface or of a size of type, measured on the page because its styles set it. */
+  /** A sample of a typeface or of a size of type, which shrinks to fit a narrow column. */
   private sample(html: string): Word {
-    const probe = document.createElement('span');
-    const size = this.size * SMALL_SCALE;
-    probe.style.cssText = `position:absolute;white-space:nowrap;line-height:1;font-size:${size}rem`;
-    probe.innerHTML = html;
-    document.body.append(probe);
-    const bounds = probe.getBoundingClientRect();
-    probe.remove();
-    const width = bounds.width / this.rem;
-    const height = bounds.height / this.rem;
-    // Large letters stand mostly above their baseline, so it moves down to center them in the line.
-    const drop = 0.3 * (height - size);
-    return {
-      text: '',
-      style: 0,
-      width,
-      hangingAtStart: 0,
-      hangingAtEnd: 0,
-      divisions: [],
-      height,
-      html: `<span style="font-size:min(1em,(var(--column-width) - 2.25rem) / ${width / size});vertical-align:${-drop}rem">${html}</span>`,
-    };
+    const draw = measureSample(html, this.size * SMALL_SCALE);
+    return { ...this.word('', 0), ...draw(1), draw };
   }
 
   read(text: string): Chunk {
@@ -650,6 +636,14 @@ export class Typesetter {
   /** Sets the cells of a table below each other, or apart where its rows are wider than the column. */
   private alignTables({ words, before, tables }: Chunk, width: number): void {
     const space = this.spaces[SMALL];
+    const cellGap = CELL_GAP * this.size;
+    const rowWidth = width - this.indent;
+    const inCells = new Set(tables.flat().map((index) => index + 1));
+    for (const [index, word] of words.entries()) {
+      if (!word.draw) continue;
+      const widest = inCells.has(index) ? Infinity : width - BESIDE_SAMPLE;
+      Object.assign(word, word.draw(Math.min(1, widest / word.draw(1).width)));
+    }
     for (const table of tables) {
       const widths: number[] = [];
       /** Cells of each column that are figures, less four for each other one that is not empty. */
@@ -681,14 +675,22 @@ export class Typesetter {
           0,
           length + space - room(column, column + span, space)
         );
-      const half = (width - this.indent) / 2 - CELL_GAP * this.size;
+      // The samples in a table shrink together, so that their sizes still compare.
+      const samples = cells.filter(({ length, index }) => length && words[index + 1].draw);
+      const sampled = new Set(samples.map(({ column }) => column));
+      const excess = room(0, widths.length, cellGap) - cellGap - rowWidth;
+      const scale = 1 - excess / Array.from(sampled).reduce((sum, at) => sum + widths[at], 0);
+      if (excess > 0 && samples.length) {
+        for (const at of sampled) widths[at] *= scale;
+        for (const cell of samples) cell.length *= scale;
+        for (const { index } of samples)
+          Object.assign(words[index + 1], words[index + 1].draw?.(scale));
+      }
+      const half = rowWidth / 2 - cellGap;
       if (widths.length === 2 && widths[0] <= half && totals[0] > totals[1] * PAIRED)
         widths.fill(half);
       const widestGap = () =>
-        Math.min(
-          CELL_GAP * this.size,
-          (width - this.indent - room(0, widths.length, 0)) / Math.max(1, widths.length - 1)
-        );
+        Math.min(cellGap, (rowWidth - room(0, widths.length, 0)) / Math.max(1, widths.length - 1));
       let gap = widestGap();
       if (gap < space) {
         const last = widths.length - 1;
@@ -703,7 +705,7 @@ export class Typesetter {
         if (!column) x = 0;
         const at =
           room(0, column, gap) + (figures[column] >= 0 ? Math.max(0, widths[column] - length) : 0);
-        const next = gap >= space ? at - x : before[index] === 'space' ? CELL_GAP * this.size : 0;
+        const next = gap >= space ? at - x : before[index] === 'space' ? cellGap : 0;
         const wide = Math.max(0, next - (before[index] === 'space' ? space : 0));
         words[index].width = wide;
         words[index].hangingAtStart = column ? wide : 0;

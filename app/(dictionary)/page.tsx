@@ -2,6 +2,7 @@ import './contents.css';
 import './dictionary.css';
 import './plates.css';
 import './rail.css';
+import './text-size-slider.css';
 import './title-page.css';
 import chunks from '~/data/chunks.json';
 import { getPairs } from '~/lib/db.server';

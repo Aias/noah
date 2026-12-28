@@ -53,6 +53,9 @@ const NARROWEST_CAPTION = 6;
 const NARROWEST_TEXT = 8.5;
 /** Lines that a heading needs below it in its column. */
 const HEADING_FOLLOWERS = 3;
+/** What each line gains in height when the text is twice as large as a browser usually sets it. */
+const LEADING_GROWTH = 0.15;
+const USUAL_REM = 16;
 /** What each line of a column may gain in height to end at its foot. */
 const MOST_LEADING = 0.15;
 /** Words in about a window of a text that scrolls smoothly, which is laid out by such stretches. */
@@ -69,6 +72,8 @@ export interface Grid {
   columns: number;
   columnWidth: number;
   columnHeight: number;
+  /** What each line gains in height because the text is large. */
+  leading: number;
   /** The width of the gallery, beside the list of its subjects. */
   platesWidth: number;
   /** Whether the text scrolls smoothly, which it does in a single column, instead of filling pages. */
@@ -170,14 +175,20 @@ function bookmarkButton(chunk: Chunk, word: number): string {
   );
 }
 
-/** Divides a window into as many columns as fit. */
-export function pageGrid(windowWidth: number, windowHeight: number, subjectsWidth = 0): Grid {
+/** Divides a window into as many columns as fit. Its sizes are in rems of some pixels. */
+export function pageGrid(
+  windowWidth: number,
+  windowHeight: number,
+  rem: number,
+  subjectsWidth: number
+): Grid {
   const width = windowWidth - 2 * MARGIN;
   const columns = Math.max(1, Math.floor((width + COLUMN_GAP) / (MIN_COLUMN + COLUMN_GAP)));
   return {
     columns,
     columnWidth: (width - (columns - 1) * COLUMN_GAP) / columns,
     columnHeight: Math.max(LINE_HEIGHT, windowHeight - HEAD - (SHOWS_KEY ? FOOT : MARGIN)),
+    leading: LEADING_GROWTH * Math.max(0, rem / USUAL_REM - 1),
     platesWidth: width - subjectsWidth,
     isSmooth: columns === 1,
   };
@@ -213,10 +224,11 @@ function placePicture(picture: Picture, { captions }: Typesetter, grid: Grid): P
       ? captions.lines(picture.caption, { word: 0, offset: 0 }, captionWidth)
       : [];
   const captionHeight = caption.length * CAPTION_LINE_HEIGHT;
-  const tallest = Math.floor(grid.columnHeight) - captionHeight - LINE_HEIGHT;
+  const lineHeight = LINE_HEIGHT + grid.leading;
+  const tallest = Math.floor(grid.columnHeight) - captionHeight - lineHeight;
   width = Math.min(width, (tallest * picture.width) / picture.height);
   const height = (width * picture.height) / picture.width;
-  const rows = Math.ceil((height + captionHeight + LINE_HEIGHT / 2) / LINE_HEIGHT);
+  const rows = Math.ceil((height + captionHeight + lineHeight / 2) / lineHeight);
   const size = `width:${width}rem;height:${height}rem`;
   return {
     html:
@@ -310,7 +322,7 @@ export function layOutPage(
     let rows = 0;
     let beside = 0;
     let besideUntil = 0;
-    let leading = 0;
+    let spread = 0;
     let wasSmall = false;
     let lastHeading: ReturnType<typeof headingAt>;
     const started: Array<Place & { y: number; rows: number }> = [];
@@ -323,10 +335,10 @@ export function layOutPage(
         (chunk > cursor.chunk && !word && !offset && startsPage(chunks, chunk));
       if (ended) y = Math.max(y, besideUntil);
       const [picture] = waiting;
-      if (picture && y >= besideUntil && y + picture.rows * LINE_HEIGHT <= foot) {
+      if (picture && y >= besideUntil && y + picture.rows * (LINE_HEIGHT + grid.leading) <= foot) {
         waiting.shift();
         pictures.shift();
-        const height = picture.rows * LINE_HEIGHT;
+        const height = picture.rows * (LINE_HEIGHT + grid.leading);
         if (grid.columnWidth - picture.width - PICTURE_GAP < NARROWEST_TEXT - 0.0625) {
           html += `<figure style="height:${picture.rows}lh">${picture.html}</figure>`;
           rows += picture.rows;
@@ -355,15 +367,15 @@ export function layOutPage(
           text,
           start,
           grid.columnWidth,
-          Math.max(0, Math.ceil((besideUntil - y - gap) / lineHeight)),
+          Math.max(0, Math.ceil((besideUntil - y - gap) / (lineHeight + grid.leading))),
           grid.columnWidth - beside,
           end?.chunk === chunk ? end : undefined
         );
       const height = Math.max(lineHeight, ended ? 0 : lines[0].height);
-      const below = heading && y ? HEADING_FOLLOWERS * LINE_HEIGHT : 0;
-      if (ended || waits || y + gap + height + below > foot) {
+      const below = heading && y ? HEADING_FOLLOWERS * (LINE_HEIGHT + grid.leading) : 0;
+      if (ended || waits || y + gap + height + grid.leading + below > foot) {
         const share = (foot - Math.max(y, besideUntil)) / rows;
-        if (share < MOST_LEADING) leading = share;
+        if (share < MOST_LEADING) spread = share;
         if (y < besideUntil) lines = [];
         break;
       }
@@ -386,15 +398,16 @@ export function layOutPage(
         word = 0;
       }
       rows++;
-      y += height;
+      y += height + grid.leading;
     }
     if (!html && column) break;
     tallest = Math.max(tallest, y, besideUntil);
+    const leading = grid.leading + spread;
     columns.push(
       `<div><div style="--leading:${leading}rem;line-height:${LINE_HEIGHT + leading}rem">${html}</div></div>`
     );
     for (const { y: above, rows: before, ...place } of started)
-      places.push({ ...place, column, top: above + before * leading });
+      places.push({ ...place, column, top: above + before * spread });
   }
   let gapBelow = isBeforeEntries ? SECTION_GAP : ENTRY_GAP;
   if (first && word) gapBelow = gapAbove(first, { word, offset });

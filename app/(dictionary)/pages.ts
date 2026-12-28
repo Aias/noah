@@ -27,7 +27,6 @@ import {
   startOfPageAround,
   startOfPageBefore,
   type Cursor,
-  type Grid,
   type Layout,
   type Placed,
   type Spot,
@@ -107,13 +106,7 @@ function spotOf(line: Element): Spot {
 export class Pages {
   private typesetter: Typesetter;
   private height = 0;
-  private grid: Grid = {
-    columns: 0,
-    columnWidth: 0,
-    columnHeight: 0,
-    platesWidth: 0,
-    isSmooth: false,
-  };
+  private grid = pageGrid(0, 0, 1, 0);
   private dictionary: Edition;
   private thesaurus: Edition;
   /** The pages before the text, each with its height in pixels. */
@@ -299,7 +292,7 @@ export class Pages {
     this.height = this.scroller.clientHeight;
     this.track.style.setProperty('--page-height', `${this.height}px`);
     const width = this.scroller.clientWidth / rem - this.inset;
-    this.grid = pageGrid(width, this.height / rem, this.listWidth);
+    this.grid = pageGrid(width, this.height / rem, rem, this.listWidth);
     this.track.toggleAttribute('data-smooth', this.grid.isSmooth);
     const changed = height !== this.height || grid.columnWidth !== this.grid.columnWidth;
     if (changed) {
@@ -885,7 +878,7 @@ export class Pages {
     }
     const { index, chunks } = edition;
     const spot = line && !isInGallery(id) ? spotOf(line) : undefined;
-    const [slug, number = '1', meaning = ''] = isSection(id) ? [id] : id.split('/');
+    const [slug, number = '1', meaning] = isSection(id) ? [id] : id.split('/');
     const chunk = chunkFor(slug, index);
     await Promise.all([edition.load(chunk), spot && chunk && edition.load(chunk - 1)]);
     const text = chunks[chunk];
@@ -901,7 +894,8 @@ export class Pages {
     let place = isBetween
       ? { ...FIRST, chunk: chunk + 1 }
       : { chunk, word: first < next ? first : text.entries[found], offset: 0, waiting: [] };
-    const opened = { ...place, word: meaningAt(text, meaning, first, next) ?? place.word, id };
+    const marked = meaning ? meaningAt(text, meaning, first, next) : undefined;
+    const opened = { ...place, word: marked ?? place.word, id };
     if (isInGallery(id)) return { edition, place, opened, ...this.startAt(place, edition) };
     const { grid, typesetter } = this;
     const pages = { ...grid, isSmooth: false };

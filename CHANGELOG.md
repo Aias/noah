@@ -4,8 +4,14 @@ These are the changes to Noah since the website became public. The website publi
 
 ## Unreleased
 
+### Added
+
+- You can change the size of the text with a slider in the menu at the bottom of the sidebar, under the themes. There are six sizes, from 85% to 160%. The lines also move slightly further apart as the text gets larger. Your browser remembers the size ([#154](https://github.com/Aias/noah/pull/154)).
+
 ### Fixed
 
+- On a phone, a link to _Type_ opens at the headword. It used to open far below it ([#154](https://github.com/Aias/noah/pull/154)).
+- _Type_, _Jewish calendar_ and _Perpetual calendar_ are red when you open them, like any other word ([#154](https://github.com/Aias/noah/pull/154)).
 - After a link such as "_Naut._ bottom, 8" in the thesaurus, switching to the dictionary opens _Bottom_ with the 8 in red. The dictionary also marks the same meaning again when you switch to the thesaurus and back ([#153](https://github.com/Aias/noah/pull/153)).
 - In the floating window, a link to a meaning, such as "_Naut._ bottom, 8" under _Ship_, opens the entry at that meaning. It used to show nothing. The window also opens at the word in view when that is a later entry for the same word, such as `#ship/2`, or when only your bookmarks are shown ([#153](https://github.com/Aias/noah/pull/153)).
 
