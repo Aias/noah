@@ -153,6 +153,16 @@ async function openFloatingWindow(): Promise<void> {
 
 const canFloat = () => 'documentPictureInPicture' in window;
 
+/** Moves the focus to the search in the floating window, if it is open. */
+export function focusFloatingSearch(): boolean {
+  const floating = canFloat() ? documentPictureInPicture.window : null;
+  const frame = floating?.document.querySelector('iframe');
+  const field = frame?.contentDocument?.querySelector('input');
+  floating?.focus();
+  field?.focus();
+  return !!field;
+}
+
 function FloatingWindowButton() {
   const isShown = useSyncExternalStore(followNothing, canFloat, () => false);
   return (

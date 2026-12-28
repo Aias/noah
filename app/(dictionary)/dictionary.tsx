@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { isMac } from '~/lib/platform';
+import { isSearchShortcut } from '~/lib/platform';
 import { AccountMenu } from './account-menu';
 import { BookmarkList } from './bookmark-list';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
@@ -11,7 +11,7 @@ import { filingKey, isInGallery, isSection, type DictionaryChunk } from './forma
 import { Pages } from './pages';
 import { PictureSearch } from './picture-search';
 import { AppendixTooltip, PlatePopover } from './plate-popover';
-import { Bar, Edge, Rail } from './rail';
+import { Bar, Edge, focusFloatingSearch, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
 import { SubjectList } from './subject-list';
 import { Icon } from './svg-icon';
@@ -86,16 +86,14 @@ export function Dictionary({
 
   useEffect(() => {
     function searchOnShortcut(event: KeyboardEvent) {
-      const { key, altKey, metaKey, ctrlKey } = event;
-      const isCommand = isMac() ? metaKey && !ctrlKey : ctrlKey;
-      if (altKey || !isCommand || !['f', 'k', '/'].includes(key)) return;
+      if (!isSearchShortcut(event)) return;
       if (document.querySelector('dialog[open]')) {
         // A second press closes the search, and leaves the key to the browser's own.
         document.querySelector('dialog[open] [role=combobox]')?.closest('dialog')?.close();
         return;
       }
       event.preventDefault();
-      setIsSearching(true);
+      if (!focusFloatingSearch()) setIsSearching(true);
     }
     addEventListener('keydown', searchOnShortcut);
     return () => removeEventListener('keydown', searchOnShortcut);
@@ -110,7 +108,7 @@ export function Dictionary({
       );
       if (!button) return;
       event.preventDefault();
-      button.click();
+      if (key !== '/' || !focusFloatingSearch()) button.click();
     }
     addEventListener('keydown', pressButton);
     return () => removeEventListener('keydown', pressButton);
