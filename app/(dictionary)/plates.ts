@@ -1,4 +1,4 @@
-import { hrefOf, isPlate } from './format';
+import { ACCENT, hrefOf, isPlate, ITALIC, STYLE_BASE } from './format';
 import type { Cursor, Grid, Layout, Place, Placed } from './layout-page';
 import {
   engraving,
@@ -42,6 +42,9 @@ const NEAR = 0.375;
 const FAR = 40;
 /** A subject is drawn in bands of this height, so that only the pictures near the reader load. */
 const BAND = 60;
+
+/** What stands after the caption of a picture that is only in the Appendix, as the book abbreviates it. */
+const APPENDIX = ` ${String.fromCharCode(STYLE_BASE + (ITALIC | ACCENT))}[App.]`;
 
 interface Plate extends Position {
   picture: Picture;
@@ -107,6 +110,9 @@ function balancedLines(captions: Typesetter, caption: Chunk, widest: number): Li
 function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): Plate {
   const word = text.entries[entry];
   const [picture] = text.pictures.get((text.entries[entry + 1] ?? text.words.length) - 1) ?? [];
+  const caption = picture.isInAppendix
+    ? captions.read(picture.caption.text + APPENDIX)
+    : picture.caption;
   const isNarrow = page.platesWidth < NARROW_PAGE;
   const scale = Math.min(
     isNarrow ? NARROW_SCALE : SCALE,
@@ -119,10 +125,10 @@ function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): 
     Math.max(
       imageWidth,
       isNarrow ? NARROWEST_CAPTION_ON_NARROW_PAGE : NARROWEST_CAPTION,
-      longestWord(picture.caption)
+      longestWord(caption)
     )
   );
-  const lines = balancedLines(captions, picture.caption, width);
+  const lines = balancedLines(captions, caption, width);
   return {
     word,
     offset: 0,
@@ -131,7 +137,7 @@ function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): 
     caption: lines
       .map(
         (line) =>
-          `<div style="word-spacing:${Math.min(0, line.spacing)}rem">${captions.html(picture.caption, line)}</div>`
+          `<div style="word-spacing:${Math.min(0, line.spacing)}rem">${captions.html(caption, line)}</div>`
       )
       .join(''),
     width,

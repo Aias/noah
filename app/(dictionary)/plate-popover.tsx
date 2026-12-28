@@ -2,11 +2,14 @@ import { useEffect, useRef } from 'react';
 import { followPointer } from '~/lib/hover-popover';
 import { GALLERY, hrefOf } from './format';
 
-/** The picture of the gallery at a place on the page, or the link to one. */
-function plateAt(target: EventTarget | null): HTMLAnchorElement | null {
+/** What "[App.]" after a caption means, in the words of the preface. */
+const APPENDIX = Promise.resolve('Appendix. Not in the body of the work.');
+
+/** The picture of the gallery at a place on the page, the mark after its caption, or a link to one. */
+function plateAt(target: EventTarget | null): HTMLElement | null {
   if (!(target instanceof Element)) return null;
-  return target.closest<HTMLAnchorElement>(
-    `.plates > a, .dictionary a[href^="${hrefOf(GALLERY)}/"]`
+  return target.closest<HTMLElement>(
+    `.plates mark, .plates > a, .dictionary a[href^="${hrefOf(GALLERY)}/"]`
   );
 }
 
@@ -15,7 +18,12 @@ export function PlatePopover({ read }: { read: (plate: HTMLAnchorElement) => Pro
   const popover = useRef<HTMLDivElement>(null);
   useEffect(
     () =>
-      popover.current ? followPointer(popover.current, { sourceAt: plateAt, read }) : undefined,
+      popover.current
+        ? followPointer(popover.current, {
+            sourceAt: plateAt,
+            read: (source) => (source instanceof HTMLAnchorElement ? read(source) : APPENDIX),
+          })
+        : undefined,
     [read]
   );
   return (

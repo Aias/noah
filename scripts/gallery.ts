@@ -2,7 +2,7 @@ import { headwordId } from '../app/(dictionary)/format';
 import { escapeHtml } from '../app/(dictionary)/text';
 import type { Block, Section } from '../app/lib/printed-blocks';
 import type { DictionaryEntry, InlineHTML, LexicalBlock } from '../app/lib/types';
-import { pictureRows } from './picture-rows';
+import { pictureRows, type PictureRow } from './picture-rows';
 
 const ID = 'pictures';
 const TITLE = 'A Classified Selection of Pictorial Illustrations';
@@ -55,6 +55,9 @@ const GROUPS: ReadonlyArray<ReadonlyArray<[name: string, ornament: string]>> = [
 
 /** Pixels of a picture on the page for each pixel of its scan. */
 const PRINTED_SCALE = 0.5552;
+/** The most pixels of a picture that stands in a line of text, at the size of the others in an entry. */
+const LINE_HEIGHT = 20;
+const WIDEST_IN_LINE = 100;
 /** Characters that a caption has beyond its label before the note beside the picture repeats it. */
 const LONGER_CAPTION = 12;
 
@@ -69,6 +72,64 @@ export interface Subject {
 function idOf(subject: string): string {
   const name = subject.replace(/ \(.*/, '').replace('æ', 'ae').toLowerCase();
   return `${ID}/${name.replace(/\W+/g, '-')}`;
+}
+
+function sizeOf({ rect: [left, top, right, bottom] }: PictureRow): [width: number, height: number] {
+  return [(right - left) * PRINTED_SCALE, (bottom - top) * PRINTED_SCALE];
+}
+
+function addressOf({ subject = '', image }: PictureRow): string {
+  return `${idOf(subject)}/${image.replace('.png', '')}`;
+}
+
+/** The pictures that only the gallery shows, by the ids of their headwords. */
+const ADDED = Map.groupBy(
+  [...pictureRows.values()].filter(({ entry }) => entry),
+  ({ entry }) => entry
+);
+
+/** Whether only the gallery shows a picture. */
+export function isInAppendix(file: string): boolean {
+  return Boolean(pictureRows.get(file.replace('/illustrations/', ''))?.entry);
+}
+
+const TO_PICTURE = /<a href="#\/(pictures\/[^"]*)">/g;
+
+/** Pictures as tall as a line, each of which leads to its place in the gallery. */
+function inLine(pictures: ReadonlyArray<PictureRow>): InlineHTML {
+  return pictures
+    .map((picture) => {
+      const [width, height] = sizeOf(picture);
+      const scale = Math.min(LINE_HEIGHT / height, WIDEST_IN_LINE / width);
+      const [owner] = picture.owner?.split(',') ?? [];
+      const name = escapeHtml(plain(picture.label ?? picture.caption ?? owner ?? ''));
+      return ` <a href="#/${addressOf(picture)}"><img class="inline" src="/illustrations/${picture.image}" width="${Math.round(width * scale)}" height="${Math.round(height * scale)}" alt="${name}"></a>`;
+    })
+    .join('');
+}
+
+/**
+ * The blocks of a headword with the pictures that only the gallery shows. They stand after the
+ * words that refer to them, or after the entry with such a reference.
+ */
+export function withPictures(blocks: ReadonlyArray<LexicalBlock>, id: string): LexicalBlock[] {
+  let rest = ADDED.get(id) ?? [];
+  const place = (among: ReadonlyArray<LexicalBlock>): LexicalBlock[] =>
+    among.map((block) => {
+      if ('content' in block) return { ...block, content: place(block.content) };
+      const addresses = Array.from(block.html.matchAll(TO_PICTURE), ([, address]) => address);
+      if (!addresses.length) return block;
+      const others = [...pictureRows.values()].filter(
+        (picture) => addresses.includes(addressOf(picture)) && !rest.includes(picture)
+      );
+      const html = block.html + inLine([...rest, ...others]);
+      rest = [];
+      return { ...block, html };
+    });
+  const placed = place(blocks);
+  if (!rest.length) return placed;
+  const reference = `[See <a href="#/${addressOf(rest[0])}"><em>Illust.</em> in Appendix</a>.]`;
+  return [...placed, { kind: 'note', html: reference + inLine(rest) }];
 }
 
 export function subjects(): Subject[] {
@@ -192,11 +253,8 @@ export class Gallery {
   private blocks = new Map<string, Block[]>(GROUPS.flat().map(([name]) => [name, []]));
   /** The pictures without their captions, by file. */
   private images = new Map<string, InlineHTML>();
-  /** Those that only the gallery shows, by the ids of their headwords. */
-  private added = Map.groupBy(
-    [...pictureRows.values()].filter(({ entry }) => entry),
-    ({ entry }) => entry
-  );
+  /** Those whose headwords it has not met. */
+  private added = new Map(ADDED);
 
   add({ slug, homographs }: DictionaryEntry): void {
     for (const [place, { headword, partOfSpeech, header, content }] of homographs.entries()) {
@@ -208,12 +266,9 @@ export class Gallery {
       });
       for (const [index, { kind, html }] of items.entries())
         if (kind === 'figure') this.show(id, html, items, index);
-      for (const { image, rect, label = '', caption = label, description = '' } of this.added.get(
-        id
-      ) ?? []) {
-        const [width, height] = [rect[2] - rect[0], rect[3] - rect[1]].map((pixels) =>
-          Math.round(pixels * PRINTED_SCALE)
-        );
+      for (const picture of this.added.get(id) ?? []) {
+        const { image, label = '', caption = label, description = '' } = picture;
+        const [width, height] = sizeOf(picture).map(Math.round);
         const figure = `<img src="/illustrations/${image}" width="${width}" height="${height}" alt="${escapeHtml(description)}"><figcaption>${caption}</figcaption>`;
         this.show(id, figure, items);
       }

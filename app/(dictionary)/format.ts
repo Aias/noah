@@ -11,7 +11,7 @@ export const SMALL = 64;
 export const LANGUAGE = 128;
 /** A bar over the letters, as in a root or a vinculum. */
 export const OVERLINE = 256;
-/** A quotation from the author whose quotations are shown, which stands on a pale ground. */
+/** Words that stand out: the quotations from the author whose pages these are, or "[App.]" in the gallery. */
 export const ACCENT = 512;
 export const STYLE_BASE = 0xe000;
 export const STYLE_COUNT = 1024;
@@ -24,7 +24,7 @@ export const LINK = '\uF000';
 /** Surrounds the slug of an entry or a section, before its first paragraph. */
 export const ENTRY = '\uF001';
 
-/** Surrounds the file, size and description of a picture, then its caption. */
+/** Surrounds what describes a picture, such as its file and size, then its caption. */
 export const PICTURE = '\uF002';
 
 /** Start the paragraphs inside an entry: a sense, a compound, a list of synonyms, a note, a quotation. */
