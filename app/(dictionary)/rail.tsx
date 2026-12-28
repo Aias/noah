@@ -145,7 +145,7 @@ async function openFloatingWindow(): Promise<void> {
   // A link in a frame changes only the frame. In the window itself it would close the window.
   const frame = document.createElement('iframe');
   frame.title = 'Dictionary';
-  frame.src = `/floating${location.hash}`;
+  frame.src = `/floating${location.hash.replace(BOOKMARKS, '')}`;
   const { backgroundColor } = getComputedStyle(document.body);
   frame.style.cssText = `position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: ${backgroundColor}`;
   floating.document.body.append(frame);

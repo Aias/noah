@@ -56,6 +56,12 @@ const LIST_WIDTH = 15;
 /** Milliseconds that the pointer stays on a word before its page is laid out. */
 const REST = 50;
 
+/** The headword or the meaning that is marked. */
+interface Opened extends Cursor {
+  /** The address that it was opened at, such as "bottom/1/8". The thesaurus marks only the headword. */
+  id: string;
+}
+
 interface Page {
   edition: Edition;
   start: Cursor;
@@ -63,8 +69,7 @@ interface Page {
   offset?: number;
   /** The headword that starts the page after a resize. */
   place: Cursor;
-  /** The headword or the meaning that is marked. */
-  opened?: Cursor;
+  opened?: Opened;
 }
 
 /** A page, or a stretch of a text that scrolls smoothly, on the track. */
@@ -142,8 +147,7 @@ export class Pages {
   private settling?: Promise<unknown>;
   /** The word that starts the page after a resize. */
   private place = TITLE;
-  /** The headword or the meaning that is marked. */
-  private opened?: Cursor;
+  private opened?: Opened;
   /** The page in view for each entry of the browser's history. */
   private visited = new Map<string, Page>();
   private entry = '';
@@ -897,7 +901,7 @@ export class Pages {
     let place = isBetween
       ? { ...FIRST, chunk: chunk + 1 }
       : { chunk, word: first < next ? first : text.entries[found], offset: 0, waiting: [] };
-    const opened = { ...place, word: meaningAt(text, meaning, first, next) ?? place.word };
+    const opened = { ...place, word: meaningAt(text, meaning, first, next) ?? place.word, id };
     if (isInGallery(id)) return { edition, place, opened, ...this.startAt(place, edition) };
     const { grid, typesetter } = this;
     const pages = { ...grid, isSmooth: false };
@@ -949,8 +953,9 @@ export class Pages {
   /** Shows the word in view again in another book. */
   private reopen(book: Edition, isAmongBookmarks: boolean): void {
     this.opening = this.opening.then(async () => {
-      const { entry } = this;
-      const id = this.edition.headwordAt(this.place);
+      const { entry, edition, opened } = this;
+      const headword = edition.headwordAt(this.place);
+      const id = opened && edition.headwordAt(opened) === headword ? opened.id : headword;
       this.leave();
       const address = isAmongBookmarks ? BOOKMARKS + id : id;
       const page = await this.find(address, book).catch(() => undefined);

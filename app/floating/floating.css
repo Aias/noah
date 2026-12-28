@@ -74,6 +74,11 @@
 
   & .header {
     margin-bottom: 0.125em;
+    scroll-margin-top: 3.125rem;
+  }
+
+  & .number {
+    scroll-margin-top: 3rem;
   }
 
   & .headword {
