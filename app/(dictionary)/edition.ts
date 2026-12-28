@@ -62,25 +62,30 @@ export class Edition {
   }
 
   load(chunk: number): Promise<void> {
-    const { index, chunks, loading, signal } = this;
+    const { chunks, loading } = this;
     if (chunks[chunk]) return Promise.resolve();
     const known = loading.get(chunk);
     if (known) return known;
-    const text = fetch(`/text/${index[chunk].file}`, { signal })
-      .then((response) => {
-        // The files of an older version are gone once a newer one is published.
-        if (response.status === 404) location.reload();
-        if (!response.ok) throw new Error(`Text ${chunk} did not load`);
-        return response.text();
-      })
-      .then(async (text) => {
-        // A type sample is measured in its own typeface, which loads only here.
-        if (text.includes(`${SIGN}<`))
-          await Promise.allSettled(Array.from(document.fonts, (font) => font.load()));
-        chunks[chunk] = this.typesetter.read(text);
-      })
+    const text = this.textOf(chunk)
+      .then((text) => void (chunks[chunk] = this.typesetter.read(text)))
       .finally(() => loading.delete(chunk));
     loading.set(chunk, text);
+    return text;
+  }
+
+  /** The text of a chunk, once the browser has the typefaces to measure it. */
+  private async textOf(chunk: number): Promise<string> {
+    const { index, chunks, signal } = this;
+    const loaded = chunks[chunk];
+    if (loaded) return loaded.text;
+    const response = await fetch(`/text/${index[chunk].file}`, { signal });
+    // The files of an older version are gone once a newer one is published.
+    if (response.status === 404) location.reload();
+    if (!response.ok) throw new Error(`Text ${chunk} did not load`);
+    const text = await response.text();
+    // A type sample is measured in its own typeface, which loads only here.
+    if (text.includes(`${SIGN}<`))
+      await Promise.allSettled(Array.from(document.fonts, (font) => font.load()));
     return text;
   }
 
@@ -131,10 +136,13 @@ export class Edition {
     const { index, typesetter, signal } = this;
     const ids = new Set(readBookmarks().split(' '));
     const numbers = new Set(Array.from(ids, (id) => chunkFor(id.split('/')[0], index)));
-    await Promise.all(Array.from(numbers, (chunk) => this.load(chunk)));
-    const entries = Array.from(numbers)
-      .sort((a, b) => a - b)
-      .flatMap((chunk) => Array.from(this.chunks[chunk]?.text.matchAll(ENTRY_TEXT) ?? []))
+    const texts = await Promise.all(
+      Array.from(numbers)
+        .sort((a, b) => a - b)
+        .map((chunk) => this.textOf(chunk))
+    );
+    const entries = texts
+      .flatMap((text) => Array.from(text.matchAll(ENTRY_TEXT)))
       .map(([, slug, text]) => ({
         slug,
         // An empty line keeps the place of a headword that is not a bookmark.

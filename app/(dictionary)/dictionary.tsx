@@ -10,7 +10,7 @@ import { CONTENTS } from './contents';
 import { filingKey, isInGallery, isSection, type DictionaryChunk } from './format';
 import { Pages } from './pages';
 import { PictureSearch } from './picture-search';
-import { PlatePopover } from './plate-popover';
+import { AppendixTooltip, PlatePopover } from './plate-popover';
 import { Bar, Edge, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
 import { SubjectList } from './subject-list';
@@ -42,11 +42,9 @@ export function Dictionary({
   const [headword, setHeadword] = useState('');
   /** The author whose quotations are in view. */
   const [author, setAuthor] = useState<string>();
-  /** Whether the list of bookmarks is shown. */
-  const [isBookmarkList, setIsBookmarkList] = useState(false);
   /** Whether the pages contain only the bookmarks. */
-  const [isAmongBookmarks, setIsAmongBookmarks] = useState(false);
-  /** Whether a phone shows the subjects of the gallery, or the authors. */
+  const [isBookmarks, setIsBookmarks] = useState(false);
+  /** Whether a phone shows the list of what is in the pages. */
   const [isListed, setIsListed] = useState(false);
   const [isThesaurus, setIsThesaurus] = useState(false);
   const pages = useRef<Pages>(null);
@@ -68,10 +66,10 @@ export function Dictionary({
         current,
         contents,
         chunks,
-        (id, isThesaurus, isAmongBookmarks, author) => {
+        (id, isThesaurus, isBookmarks, author) => {
           setHeadword(id);
           setIsThesaurus(isThesaurus);
-          setIsAmongBookmarks(isAmongBookmarks);
+          setIsBookmarks(isBookmarks);
           setAuthor(author);
         }
       );
@@ -130,10 +128,7 @@ export function Dictionary({
   const isPhone = () => matchMedia('(width < 40rem)').matches;
 
   /** Shows the page on a phone, where the lists cover it. */
-  function uncover() {
-    setIsListed(false);
-    if (isPhone()) setIsBookmarkList(false);
-  }
+  const uncover = () => setIsListed(false);
 
   const readPlate = useCallback(
     async (plate: HTMLAnchorElement) => (await pages.current?.readPlate(plate)) ?? '',
@@ -143,7 +138,6 @@ export function Dictionary({
   /** The first two letters of the word in view, or an empty text before the first word. */
   const pair = filingKey(headword.split('/')[0]).slice(0, 2);
   const isGallery = isInGallery(headword);
-  const isBookmarks = isBookmarkList || isAmongBookmarks;
   const controls = {
     isGallery,
     isBookmarks,
@@ -151,8 +145,9 @@ export function Dictionary({
     onOpen: uncover,
     onSearch: () => setIsSearching(true),
     onSwitchBookmarks() {
-      setIsBookmarkList(!isBookmarks);
-      if (isAmongBookmarks) pages.current?.leaveBookmarks();
+      setIsListed(!isBookmarks);
+      setIsBookmarks(!isBookmarks);
+      pages.current?.showBookmarks(!isBookmarks);
     },
     onSwitchThesaurus() {
       uncover();
@@ -162,9 +157,9 @@ export function Dictionary({
   };
 
   return (
-    <div className="fixed inset-0 grid grid-cols-[auto_auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
+    <div className="fixed inset-0 grid grid-cols-[auto_1fr] overflow-hidden max-sm:grid-cols-[1fr_auto] max-sm:grid-rows-[1fr_auto]">
       <Rail pair={pair} pairs={pairs} {...controls} />
-      {isBookmarkList && <BookmarkList current={headword} onOpen={uncover} />}
+      {isBookmarks && <BookmarkList current={headword} isOpen={isListed} onOpen={uncover} />}
       {isGallery && <SubjectList current={headword} isOpen={isListed} onOpen={uncover} />}
       {author && <AuthorList current={author} isOpen={isListed} onOpen={uncover} />}
       <div
@@ -172,13 +167,12 @@ export function Dictionary({
         tabIndex={0}
         role="document"
         aria-label="Dictionary"
-        className="dictionary relative isolate col-start-3 row-start-1 min-h-0 min-w-0 snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1"
+        className="dictionary relative isolate col-start-2 row-start-1 min-h-0 min-w-0 snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1"
         onClick={(event) => {
           const button = buttonAt(event.target);
           if (!button) void openWord(event);
           else if (button.value) toggleBookmark(button.value);
-          else if (isAmongBookmarks && isPhone()) setIsBookmarkList(true);
-          else if ((isGallery || author) && isPhone()) setIsListed(true);
+          else if ((isBookmarks || isGallery || author) && isPhone()) setIsListed(true);
           else setIsSearching(true);
         }}
       >
@@ -199,10 +193,11 @@ export function Dictionary({
           <section dangerouslySetInnerHTML={{ __html: TITLE_PAGE }} />
         </noscript>
       </div>
-      <Edge pair={pair} />
+      <Edge pair={pair} isBookmarks={isBookmarks} />
       <Bar {...controls} />
       {!isThesaurus && <SynonymsPopover chunks={chunks} />}
       <PlatePopover read={readPlate} />
+      <AppendixTooltip />
       <AccountMenu />
       {isSearching && (
         <SearchDialog

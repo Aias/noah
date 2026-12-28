@@ -33,7 +33,15 @@ function rowsOf(entries: ReadonlyArray<SearchResult>, ids: ReadonlySet<string>):
 }
 
 /** The reader's bookmarks beside the page. Each opens among the others, without the words between. */
-export function BookmarkList({ current, onOpen }: { current: string; onOpen: () => void }) {
+export function BookmarkList({
+  current,
+  isOpen,
+  onOpen,
+}: {
+  current: string;
+  isOpen: boolean;
+  onOpen: () => void;
+}) {
   const stored = useSyncExternalStore(followStorage, readBookmarks, () => '');
   const [entries, setEntries] = useState<SearchResult[]>([]);
   const rows = rowsOf(entries, new Set(stored.split(' ')));
@@ -55,7 +63,7 @@ export function BookmarkList({ current, onOpen }: { current: string; onOpen: () 
     <SideList
       title="Bookmarks"
       nearest={near?.slug}
-      isOpen
+      isOpen={isOpen}
       rows={rows.map(({ slug, word, filing: [letter], headwords }, i) => ({
         key: slug,
         startsGroup: letter !== rows[i - 1]?.filing[0],

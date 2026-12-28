@@ -17,15 +17,13 @@
       place-items: center;
       width: 1.375rem;
       color: var(--color-muted-foreground);
-      cursor: pointer;
 
-      &:hover {
-        color: var(--color-foreground);
-      }
+      &:enabled {
+        cursor: pointer;
 
-      &:disabled {
-        opacity: 0.4;
-        cursor: auto;
+        &:hover {
+          color: var(--color-foreground);
+        }
       }
     }
 
