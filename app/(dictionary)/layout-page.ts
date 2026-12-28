@@ -389,7 +389,7 @@ export function layOutPage(
       y += height;
     }
     if (!html && column) break;
-    tallest = Math.max(tallest, y);
+    tallest = Math.max(tallest, y, besideUntil);
     columns.push(
       `<div><div style="--leading:${leading}rem;line-height:${LINE_HEIGHT + leading}rem">${html}</div></div>`
     );
