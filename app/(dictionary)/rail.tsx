@@ -167,8 +167,8 @@ function FloatingWindowButton() {
   const isShown = useSyncExternalStore(followNothing, canFloat, () => false);
   return (
     isShown && (
-      <button type="button" onClick={() => void openFloatingWindow()}>
-        <NamedIcon label="Floating window">
+      <button type="button" aria-keyshortcuts="F" onClick={() => void openFloatingWindow()}>
+        <NamedIcon label="Floating window" shortcut="F">
           <path d="M6.5 12.5h-4v-9h11v4" />
           <path d="M8.5 9.5h5v3.5h-5z" fill="currentColor" />
         </NamedIcon>
