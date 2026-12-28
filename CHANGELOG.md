@@ -18,6 +18,7 @@ These are the changes to Noah since the website became public. The website publi
 - When there is only room for one column, such as on a phone, the text scrolls smoothly instead of stopping at every page. The pictures after Z scroll the same way on every screen ([#144](https://github.com/Aias/noah/pull/144)).
 - When you open an author's quotations, they are marked in pale red, so you can find them among the definitions ([#143](https://github.com/Aias/noah/pull/143), [#146](https://github.com/Aias/noah/pull/146)).
 - The list that explains the letters and numbers in a picture is a paragraph of its own after the picture, in the order of the book. _Ship_, _Aorta_, _Castle_, _Lung_ and _Spicule_ had them out of place ([#140](https://github.com/Aias/noah/pull/140)).
+- The search in the floating window has more room, and `⌘F`, `⌘K`, `⌘/` and `/` go to it while the window is open ([#151](https://github.com/Aias/noah/pull/151)).
 - The MCP tool `look_up_word` is called `look_up_words` and takes a list. Apps ask for the list of tools when they connect, so you don't have to change anything ([#148](https://github.com/Aias/noah/pull/148)).
 
 ### Fixed
@@ -28,6 +29,11 @@ These are the changes to Noah since the website became public. The website publi
 - The account menu closes when you tap its button a second time ([#144](https://github.com/Aias/noah/pull/144)).
 - The API accepts the ids that it returns, such as `strand/3`, and it includes the pictures of entries like _Hoarfrost_ that only have small ones from the Appendix. Two pictures that are made of letters no longer come with the address of the home page ([#148](https://github.com/Aias/noah/pull/148)).
 - When you switch to the thesaurus with your bookmarks on, the sidebar marks the word at the top of the page and not one further down ([#149](https://github.com/Aias/noah/pull/149)).
+- In the floating window, "No entries found" no longer appears on top of the entry ([#151](https://github.com/Aias/noah/pull/151)).
+
+### Development
+
+- The Worker reads the list of words at the first lookup, because Cloudflare refuses a script that takes more than a second to start ([#151](https://github.com/Aias/noah/pull/151)).
 
 ## 1.4.0 (2026-12-27)
 
