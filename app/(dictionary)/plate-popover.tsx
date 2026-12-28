@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 import { followPointer } from '~/lib/hover-popover';
 import { GALLERY, hrefOf } from './format';
 
-/** What "[App.]" after a caption means. */
-const APPENDIX = Promise.resolve('Appendix-only. Not in the body of the dictionary.');
+/** What "[App.]" after a caption means. The preface calls the entries "the body of the work". */
+const APPENDIX = Promise.resolve('Appendix-only. Not in the body of the work.');
 
 /** The mark after a caption at a place on the page. */
 function markAt(target: EventTarget | null): HTMLElement | null {
