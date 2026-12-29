@@ -4,16 +4,9 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { deriveProgress, preparePacket } from './packet';
-import type {
-  EntryReview,
-  FileProof,
-  FrozenKey,
-  ImageEvidence,
-  Packet,
-  Rect,
-  TextEvidence,
-} from './packet';
+import type { FileProof } from './file-proof';
+import { deriveProgress, preparePacket, type EntryReview, type FrozenKey } from './packet';
+import type { ImageEvidence, Packet, Rect, TextEvidence } from './packet-schema';
 
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 

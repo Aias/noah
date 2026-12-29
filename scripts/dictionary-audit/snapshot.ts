@@ -14,6 +14,7 @@ import {
   type LookupSnapshot,
   type TextCandidate,
 } from './conservation';
+import { isObject } from './file-proof';
 
 interface Header {
   type: 'header';
@@ -23,10 +24,6 @@ interface Header {
 }
 
 type RecordLine = Header | EntrySnapshot | LookupSnapshot;
-
-function isObject(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-}
 
 function isSourceEntry(value: unknown): value is { key: string; html: string } {
   return isObject(value) && typeof value.key === 'string' && typeof value.html === 'string';

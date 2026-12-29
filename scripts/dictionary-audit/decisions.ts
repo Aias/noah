@@ -1,7 +1,5 @@
-import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import type { FileProof } from './packet';
+import { digest, isObject, named, proof, proofReader, sha256, type FileProof } from './file-proof';
 
 export type FrozenEdit = {
   id: string;
@@ -39,39 +37,26 @@ export type DecisionCounts = {
   reverse: number;
 };
 
-const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-const object = (value: unknown): value is Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value);
-const named = (value: unknown): value is string => typeof value === 'string' && value.length > 0;
-const digest = (value: unknown): value is string =>
-  typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
-const proof = (value: unknown): value is FileProof =>
-  object(value) &&
-  named(value.path) &&
-  digest(value.sha256) &&
-  typeof value.byteLength === 'number' &&
-  Number.isSafeInteger(value.byteLength) &&
-  value.byteLength >= 0;
 const frozenEdit = (value: unknown): value is FrozenEdit =>
-  object(value) && frozenIdentity(value) && proof(value.source);
+  isObject(value) && frozenIdentity(value) && proof(value.source);
 const nativeReading = (value: unknown): value is NativeReading =>
-  object(value) &&
+  isObject(value) &&
   named(value.reviewer) &&
   typeof value.certain === 'boolean' &&
   digest(value.fragmentSha256) &&
-  object(value.native) &&
+  isObject(value.native) &&
   proof(value.native.file) &&
   named(value.native.pageId) &&
   named(value.native.entryKey) &&
   named(value.native.trace);
 const decision = (value: unknown): value is Decision =>
-  object(value) &&
+  isObject(value) &&
   frozenIdentity(value) &&
   (value.path === 'independent-agreement' ||
     value.path === 'source-adjudication' ||
     value.path === 'hold' ||
     value.path === 'reverse') &&
-  object(value.eligibility) &&
+  isObject(value.eligibility) &&
   typeof value.eligibility.supported === 'boolean' &&
   (value.eligibility.basis === 'source' || value.eligibility.basis === 'convention') &&
   named(value.eligibility.reason) &&
@@ -80,14 +65,14 @@ const decision = (value: unknown): value is Decision =>
   Array.isArray(value.readings) &&
   value.readings.every(nativeReading) &&
   (value.adjudication === undefined ||
-    (object(value.adjudication) &&
+    (isObject(value.adjudication) &&
       named(value.adjudication.reviewer) &&
       named(value.adjudication.reason) &&
       digest(value.adjudication.initialFragmentSha256)));
 
 function frozenIdentity(value: unknown): boolean {
   return (
-    object(value) &&
+    isObject(value) &&
     named(value.id) &&
     named(value.key) &&
     named(value.owner) &&
@@ -122,18 +107,7 @@ export async function validateDecisions(
   if (new Set(decisions.map((item) => item.id)).size !== decisions.length)
     throw new Error('Duplicate decision ID');
   if (decisions.length !== frozen.length) throw new Error('Decision partition is incomplete');
-  const files = new Map<string, Uint8Array>();
-  async function verified(file: FileProof): Promise<Uint8Array> {
-    const path = resolve(baseDir, file.path);
-    let bytes = files.get(path);
-    if (!bytes) {
-      bytes = await readFile(path);
-      files.set(path, bytes);
-    }
-    if (bytes.byteLength !== file.byteLength || sha256(bytes) !== file.sha256)
-      throw new Error(`File proof mismatch: ${file.path}`);
-    return bytes;
-  }
+  const verified = proofReader(baseDir);
   const counts: DecisionCounts = {
     independentAgreement: 0,
     sourceAdjudication: 0,
