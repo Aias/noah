@@ -1,4 +1,5 @@
 import './hover-popover.css';
+import { useEffect, useRef, type ComponentProps } from 'react';
 import { HOVER_DELAY } from '~/(dictionary)/words';
 
 interface Contents<Source extends HTMLElement> {
@@ -9,7 +10,7 @@ interface Contents<Source extends HTMLElement> {
 }
 
 /** Shows a popover beside its source when the pointer, focus or a finger rests there. */
-export function followPointer<Source extends HTMLElement>(
+function followPointer<Source extends HTMLElement>(
   popover: HTMLElement,
   { sourceAt, read }: Contents<Source>
 ): () => void {
@@ -116,5 +117,32 @@ export function followPointer<Source extends HTMLElement>(
   return () => {
     hide();
     stopped.abort();
+  };
+}
+
+/** A popover beside what the pointer, focus or a finger rests on. */
+export function HoverPopover<Source extends HTMLElement>({
+  sourceAt,
+  read,
+  ...props
+}: Contents<Source> & ComponentProps<'div'>) {
+  const popover = useRef<HTMLDivElement>(null);
+  useEffect(
+    () => (popover.current ? followPointer(popover.current, { sourceAt, read }) : undefined),
+    [sourceAt, read]
+  );
+  return <div ref={popover} popover="auto" {...props} />;
+}
+
+/** Remembers what was read from each address, except what failed to load. */
+export function readOnce<Result>(
+  read: (address: string) => Promise<Result>
+): (address: string) => Promise<Result> {
+  const known = new Map<string, Promise<Result>>();
+  return (address) => {
+    const reading = known.get(address) ?? read(address);
+    reading.catch(() => known.delete(address));
+    known.set(address, reading);
+    return reading;
   };
 }
