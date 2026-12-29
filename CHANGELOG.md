@@ -2,7 +2,7 @@
 
 These are the changes to Noah since the website became public. The website publishes each change as soon as it is merged, and changes that are not in a version yet are listed under "Unreleased". The README explains [what the version numbers mean](README.md#releases). Some versions have the Mac dictionary, the entries and the database as [downloads](https://github.com/Aias/noah/releases).
 
-## 2.0.0 (2026-12-29)
+## 1.6.0 (2026-12-29)
 
 ### Added
 
