@@ -58,7 +58,7 @@ function getNearestWord(x: number, y: number): WordAtPoint | null {
   const textNode = pos.offsetNode;
   const offset = pos.offset;
 
-  // Skip text inside existing links, and headwords, which a click marks instead
+  // Skip text inside existing links, and headwords, which a click selects instead
   if (textNode.parentElement?.closest(`a, ${HEADWORD}`)) return null;
 
   const text = textNode.textContent ?? '';

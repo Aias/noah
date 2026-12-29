@@ -1,4 +1,4 @@
-import { BOOKMARKS, bookmarkNear, HEADWORD, isBookmark, readBookmarks } from './bookmarks';
+import { BOOKMARKS, bookmarkNear, isBookmark, markBookmarks } from './bookmarks';
 import { CONTENTS, contentsPages } from './contents';
 import { Edition } from './edition';
 import {
@@ -23,6 +23,7 @@ import {
   lastAtOrBefore,
   layOutPage,
   layOutWhole,
+  markPlace,
   meaningAt,
   pageGrid,
   startOfPageAround,
@@ -203,7 +204,7 @@ export class Pages {
     scroller.addEventListener('scrollend', () => this.scroll(false), { signal });
     scroller.addEventListener('pointermove', (event) => this.hover(event), { signal });
     addEventListener('click', ({ target }) => (this.clicked = lineOf(target)), { signal });
-    addEventListener('storage', () => this.markBookmarks(), { signal });
+    addEventListener('storage', () => markBookmarks(this.track), { signal });
     addEventListener('popstate', () => void (this.opening = this.open()), { signal });
     this.resizing = new ResizeObserver(() => {
       if (this.measure()) this.show();
@@ -507,15 +508,8 @@ export class Pages {
     this.blanks.get(top)?.remove();
     this.blanks.delete(top);
     this.drawn.set(start, { element, places });
-    this.markBookmarks();
-    if (this.opened) {
-      const place = `"${this.opened.chunk}-${this.opened.word}"`;
-      const at = `[data-start=${place}]`;
-      const meaning = `[data-paragraph=${place}] > :nth-child(1 of .font-bold, .italic)`;
-      element
-        .querySelector(`${at}${HEADWORD}, .plates a${at}, ${meaning}`)
-        ?.setAttribute('aria-current', 'location');
-    }
+    markBookmarks(element);
+    if (this.opened) markPlace(element, this.opened);
     return true;
   }
 
@@ -762,12 +756,6 @@ export class Pages {
     return character ? index[chunk] : undefined;
   }
 
-  private markBookmarks(): void {
-    const ids = new Set(readBookmarks().split(' '));
-    for (const button of this.track.querySelectorAll<HTMLButtonElement>('.bookmark'))
-      button.setAttribute('aria-pressed', `${ids.has(button.value)}`);
-  }
-
   // ─── The address ───────────────────────────────────────
 
   /** Puts the opened word in the address, or the first word in view if it isn't there. */
@@ -956,6 +944,14 @@ export class Pages {
       const page = await this.find(address, book).catch(() => undefined);
       if (entry === this.entry) this.show(page);
     });
+  }
+
+  /** Marks the headword beside a bookmark as if it had been opened there, and leaves the page as it is. */
+  select({ value, parentElement }: HTMLButtonElement): void {
+    const [chunk, word] = (parentElement?.dataset.start ?? '').split('-').map(Number);
+    this.opened = { ...FIRST, chunk, word, id: value };
+    markPlace(this.track, this.opened);
+    this.schedule();
   }
 
   /** Shows the thesaurus or the dictionary, open at the same word. */

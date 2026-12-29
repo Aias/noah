@@ -11,7 +11,7 @@ const ACCOUNT = 'account';
 /** Draws a bookmark in a box of 16 by 16. */
 export const BOOKMARK_PATH = 'M4.25 2.5h7.5v11L8 10.6l-3.75 2.9z';
 
-/** Finds the headwords, which a click bookmarks. */
+/** Finds the headwords. A click selects one, and a click on the selected one bookmarks it. */
 export const HEADWORD = '[data-start] > :nth-child(1 of .font-bold)';
 
 /** What the browser stores under a name, or nothing if storage is blocked. */
@@ -42,6 +42,13 @@ export function followStorage(onChange: () => void): () => void {
 /** The ids of the bookmarked headwords with spaces between them. */
 export function readBookmarks(): string {
   return read(STORED);
+}
+
+/** Fills the bookmarks on some pages that the reader has. */
+export function markBookmarks(pages: Element): void {
+  const ids = readIds(STORED);
+  for (const button of pages.querySelectorAll<HTMLButtonElement>('.bookmark'))
+    button.setAttribute('aria-pressed', `${ids.has(button.value)}`);
 }
 
 /** Whether a headword is a bookmark, or the headword that a meaning such as "bottom/1/8" belongs to. */

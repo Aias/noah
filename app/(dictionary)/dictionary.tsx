@@ -7,7 +7,6 @@ import { AccountMenu } from './account-menu';
 import { BookmarkList } from './bookmark-list';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
 import { CONTENTS } from './contents';
-import { CopyKeys } from './copy-keys';
 import { filingKey, isInGallery, isSection, type DictionaryChunk } from './format';
 import { Pages } from './pages';
 import { PictureSearch } from './picture-search';
@@ -18,6 +17,7 @@ import { SubjectList } from './subject-list';
 import { Icon } from './svg-icon';
 import { SynonymsPopover } from './synonyms-popover';
 import { TITLE_PAGE } from './title-page';
+import { WordKeys } from './word-keys';
 import { WordSearch } from './word-search';
 import { linkWords, loadWords, openWord } from './words';
 
@@ -102,8 +102,10 @@ export function Dictionary({
 
   useEffect(() => {
     function pressButton(event: KeyboardEvent) {
-      const { key, altKey, metaKey, ctrlKey, repeat } = event;
+      const { key, shiftKey, altKey, metaKey, ctrlKey, repeat } = event;
       if (altKey || metaKey || ctrlKey || repeat || document.querySelector('dialog[open]')) return;
+      // Some keyboards have the slash on a key with Shift.
+      if (shiftKey && key !== '/') return;
       const button = Array.from(document.querySelectorAll<HTMLElement>('button, a')).find(
         ({ ariaKeyShortcuts }) => ariaKeyShortcuts === key.toUpperCase()
       );
@@ -167,10 +169,17 @@ export function Dictionary({
         role="document"
         aria-label="Dictionary"
         className="dictionary relative isolate col-start-2 row-start-1 min-h-0 min-w-0 snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1"
+        onMouseDown={(event) => {
+          // The second of two quick clicks would select the text of the headword.
+          if (event.detail > 1 && buttonAt(event.target)) event.preventDefault();
+        }}
         onClick={(event) => {
           const button = buttonAt(event.target);
           if (!button) void openWord(event);
-          else if (button.value) toggleBookmark(button.value);
+          // Without a pointer, the reader is on the bookmark itself.
+          else if (button.value && (!event.detail || button.matches(':has(~ [aria-current])')))
+            toggleBookmark(button.value);
+          else if (button.value) pages.current?.select(button);
           else if ((isBookmarks || isGallery || author) && isPhone()) setIsListed(true);
           else setIsSearching(true);
         }}
@@ -198,7 +207,7 @@ export function Dictionary({
       <PlatePopover read={readPlate} />
       <AppendixTooltip />
       <AccountMenu />
-      <CopyKeys id={headword} chunks={chunks} isThesaurus={isThesaurus} />
+      <WordKeys id={headword} chunks={chunks} isThesaurus={isThesaurus} />
       {isSearching && (
         <SearchDialog
           label={isGallery ? 'Search the illustrations' : 'Look up a word'}

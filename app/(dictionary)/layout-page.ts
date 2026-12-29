@@ -1,4 +1,4 @@
-import { BOOKMARK_PATH } from './bookmarks';
+import { BOOKMARK_PATH, HEADWORD } from './bookmarks';
 import { headwordId, isInGallery, isSection } from './format';
 import { SHOWS_KEY } from './key-line';
 import { lastBand, layOutPlates } from './plates';
@@ -165,6 +165,17 @@ export function meaningAt(
     if (text.replace(/\.$/, '') === number) return first;
   }
   return undefined;
+}
+
+/** Marks the headword, the picture or the meaning at a place on some pages, and nothing else. */
+export function markPlace(pages: Element, { chunk, word }: Place): void {
+  const place = `"${chunk}-${word}"`;
+  const at = `[data-start=${place}]`;
+  const meaning = `[data-paragraph=${place}] > :nth-child(1 of .font-bold, .italic)`;
+  pages.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  pages
+    .querySelector(`${at}${HEADWORD}, .plates a${at}, ${meaning}`)
+    ?.setAttribute('aria-current', 'location');
 }
 
 /**

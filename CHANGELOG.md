@@ -7,6 +7,11 @@ These are the changes to Noah since the website became public. The website publi
 ### Added
 
 - Press C to copy the word in view as Markdown, or Shift+C to copy it as a picture. The picture looks like the page, with its engravings, and in your theme and size of text. In the thesaurus, the keys copy the synonyms ([#160](https://github.com/Aias/noah/pull/160)).
+- Press Shift+B to bookmark the word in view, or to remove its bookmark. B still shows your bookmarks ([#161](https://github.com/Aias/noah/pull/161)).
+
+### Changed
+
+- Clicking a headword selects it, which turns it red. Click it again to bookmark it. The first click used to bookmark it, and nothing on the page became selected, so the keys that use the word in view could use a different one ([#161](https://github.com/Aias/noah/pull/161)).
 
 ### Fixed
 
