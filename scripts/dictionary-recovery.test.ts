@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { parseEntry } from './build-db.ts';
 import { readDictionarySource } from './dictionary-source';
+import { parseEntry } from './parse-entry';
 
 const source = readDictionarySource();
 

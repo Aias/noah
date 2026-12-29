@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseEntry } from '../build-db.ts';
 import { ownershipSignature } from '../dictionary-audit/conservation';
+import { parseEntry } from '../parse-entry.ts';
 import {
   PACKETS,
   encodeText,

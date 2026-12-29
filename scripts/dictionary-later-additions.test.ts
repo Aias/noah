@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import type { DictionaryEntry, LexicalBlock } from '../app/lib/types';
-import { parseEntry } from './build-db';
 import { readDictionarySource } from './dictionary-source';
 import { markLaterAdditions, readLaterAdditions } from './later-additions';
+import { parseEntry } from './parse-entry';
 
 const entities: Record<string, string> = {
   amp: '&',

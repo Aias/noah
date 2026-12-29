@@ -4,7 +4,7 @@
 
 ```text
 src/dict.jsonl + scripts/dictionary-source.ts
-    -> scripts/build-db.ts + source-preprocessing.ts + source-typography.ts + entry-references.ts + entry-aliases.ts
+    -> scripts/build-db.ts + parse-entry.ts + parse-content.ts + source-preprocessing.ts + source-typography.ts + entry-references.ts + entry-aliases.ts
     -> .next/cache/dictionary.db
        website: scripts/text-chunks.ts -> app/lib/db.server.ts -> app/(dictionary)/
        search:  scripts/word-list.ts -> app/data/words.txt -> app/(dictionary)/words.worker.ts

@@ -2,9 +2,9 @@ import { createHash } from 'node:crypto';
 import { closeSync, openSync, readFileSync, writeSync } from 'node:fs';
 import { createReadStream } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { parseEntry } from '../build-db';
 import { SOURCE_FILE } from '../dictionary-source';
 import { createEntryReferences } from '../entry-references';
+import { parseEntry } from '../parse-entry';
 import {
   compareEntry,
   compareLookup,

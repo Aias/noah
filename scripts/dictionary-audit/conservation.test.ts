@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { DictionaryEntry } from '../../app/lib/types';
-import { parseEntry } from '../build-db';
+import { parseEntry } from '../parse-entry';
 import {
   compareEntry,
   compareLookup,

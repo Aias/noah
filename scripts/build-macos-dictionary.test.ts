@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { parseEntry } from './build-db';
 import { renderDictionaryEntry } from './build-macos-dictionary';
+import { parseEntry } from './parse-entry';
 
 const entriesBySlug = new Map([
   ['cafe', 'e1'],

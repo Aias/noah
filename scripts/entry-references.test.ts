@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { parseEntry, preprocess } from './build-db';
 import { createEntryReferences, decodeEntryKey, entryReferenceSlug } from './entry-references';
+import { parseEntry } from './parse-entry';
+import { preprocess } from './source-preprocessing';
 
 const source = new Map([
   ['Reave', '<h2 class="hw">Reave</h2>'],

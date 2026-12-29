@@ -1,10 +1,11 @@
 import * as cheerio from 'cheerio';
 import { normalizeLookup } from '../../app/lib/lookup';
 import type { DictionaryEntry, LexicalBlock } from '../../app/lib/types';
-import { parseEntry, preprocess } from '../build-db';
 import { entryAliases } from '../entry-aliases';
 import { createEntryReferences, decodeEntryKey } from '../entry-references';
+import { parseEntry } from '../parse-entry';
 import { slugify } from '../slug';
+import { preprocess } from '../source-preprocessing';
 
 export interface TextPart {
   owner: string;

@@ -158,3 +158,11 @@ test('only codes, proportions and an open date have a space inside their marks',
 test('stores each entry on its own line in key order', () => {
   expect(readFileSync(SOURCE_FILE, 'utf8')).toBe(serializeDictionarySource(source));
 });
+
+test('holds no unknown character or unfilled mark', () => {
+  const printed = 'Armgaunt Dig Drug Flannel Glamour Step Tall Taxeopoda'.split(' ');
+  const mark = /\uFFFD|&#xFFFD;|\(#|##|\?\?|\(\?(?: or |[;,])|[a-z]\?[a-z]/i;
+  const words = [...source].map(([key, html]) => [key, html.replace(/<[^>]*>/g, '')] as const);
+  expect(words.filter(([, html]) => mark.test(html)).map(([key]) => key)).toEqual([]);
+  expect(words.filter(([, html]) => html.includes('(?)')).map(([key]) => key)).toEqual(printed);
+});

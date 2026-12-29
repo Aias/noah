@@ -312,3 +312,7 @@ export function loadPreprocessedDocument(
 
   return $;
 }
+
+export function preprocess(html: string, resolve?: EntryResolver): string {
+  return loadPreprocessedDocument(html, resolve).html();
+}
