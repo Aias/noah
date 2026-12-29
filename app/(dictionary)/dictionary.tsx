@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { isSearchShortcut } from '~/lib/platform';
+import { isPhone, isSearchShortcut } from '~/lib/platform';
 import { AccountMenu } from './account-menu';
 import { BookmarkList } from './bookmark-list';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
@@ -96,11 +96,6 @@ export function Dictionary({
       event.preventDefault();
       if (!focusFloatingSearch()) setIsSearching(true);
     }
-    addEventListener('keydown', searchOnShortcut);
-    return () => removeEventListener('keydown', searchOnShortcut);
-  }, []);
-
-  useEffect(() => {
     function pressButton(event: KeyboardEvent) {
       const { key, shiftKey, altKey, metaKey, ctrlKey, repeat } = event;
       if (altKey || metaKey || ctrlKey || repeat || document.querySelector('dialog[open]')) return;
@@ -113,8 +108,10 @@ export function Dictionary({
       event.preventDefault();
       if (key !== '/' || !focusFloatingSearch()) button.click();
     }
-    addEventListener('keydown', pressButton);
-    return () => removeEventListener('keydown', pressButton);
+    const stopped = new AbortController();
+    addEventListener('keydown', searchOnShortcut, stopped);
+    addEventListener('keydown', pressButton, stopped);
+    return () => stopped.abort();
   }, []);
 
   useEffect(() => {
@@ -125,8 +122,6 @@ export function Dictionary({
     document.addEventListener('visibilitychange', sync);
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
-
-  const isPhone = () => matchMedia('(width < 40rem)').matches;
 
   /** Shows the page on a phone, where the lists cover it. */
   const uncover = () => setIsListed(false);

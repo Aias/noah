@@ -43,7 +43,7 @@ export interface CompoundForm {
   content: ReadonlyArray<LexicalBlock>;
 }
 
-export interface LexicalSection {
+interface LexicalSection {
   kind: 'section';
   content: ReadonlyArray<LexicalBlock>;
 }

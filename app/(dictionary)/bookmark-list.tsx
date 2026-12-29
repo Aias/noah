@@ -3,7 +3,7 @@ import { abbreviateSpeech } from '~/lib/part-of-speech';
 import type { SearchResult } from '~/lib/types';
 import { BOOKMARKS, followStorage, readBookmarks } from './bookmarks';
 import { filingKey, headwordId, hrefOf } from './format';
-import { SideList } from './side-list';
+import { SideList, type ListProps } from './side-list';
 import { findEntries } from './words';
 
 /** An entry with the headwords in it that are bookmarks. */
@@ -33,15 +33,7 @@ function rowsOf(entries: ReadonlyArray<SearchResult>, ids: ReadonlySet<string>):
 }
 
 /** The reader's bookmarks beside the page. Each opens among the others, without the words between. */
-export function BookmarkList({
-  current,
-  isOpen,
-  onOpen,
-}: {
-  current: string;
-  isOpen: boolean;
-  onOpen: () => void;
-}) {
+export function BookmarkList({ current, isOpen, onOpen }: ListProps) {
   const stored = useSyncExternalStore(followStorage, readBookmarks, () => '');
   const [entries, setEntries] = useState<SearchResult[]>([]);
   const rows = rowsOf(entries, new Set(stored.split(' ')));

@@ -7,19 +7,27 @@ interface Row {
   content: ReactNode;
 }
 
+/** What a list beside the page shows and hears. */
+export interface ListProps {
+  /** The id of the headword or section in view, or the slug of the author. */
+  current: string;
+  /** Whether a phone shows it. */
+  isOpen: boolean;
+  /** Hears that a link opens a page. */
+  onOpen: () => void;
+}
+
 /** A list beside the page, which scrolls to the row nearest to what the reader sees. */
 export function SideList({
   title,
   rows,
   nearest,
   isOpen,
-}: {
+}: Pick<ListProps, 'isOpen'> & {
   title: string;
   rows: ReadonlyArray<Row>;
   /** The key of that row. */
   nearest?: string;
-  /** Whether a phone shows it. */
-  isOpen: boolean;
 }) {
   const row = useRef<HTMLLIElement>(null);
 

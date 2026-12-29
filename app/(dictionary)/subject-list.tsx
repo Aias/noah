@@ -1,17 +1,9 @@
 import subjects from '~/data/subjects.json';
 import { hrefOf } from './format';
-import { SideList } from './side-list';
+import { SideList, type ListProps } from './side-list';
 
 /** The subjects of the gallery, each with the number of its pictures. */
-export function SubjectList({
-  current,
-  isOpen,
-  onOpen,
-}: {
-  current: string;
-  isOpen: boolean;
-  onOpen: () => void;
-}) {
+export function SubjectList({ current, isOpen, onOpen }: ListProps) {
   const [first] = subjects;
   const { slug: nearest } =
     subjects.find(({ slug }) => `${current}/`.startsWith(`${slug}/`)) ?? first;
