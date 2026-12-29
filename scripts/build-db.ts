@@ -22,10 +22,6 @@ const UNFINISHED_FILE = `${DATABASE_FILE}.unfinished`;
 const LISTS = join(import.meta.dir, '..', 'app', 'data');
 const PROGRESS_EVERY = 10000;
 
-interface BuildOptions {
-  force: boolean;
-}
-
 // ─── Database writer ─────────────────────────────────────
 
 function writeDatabase(
@@ -139,26 +135,15 @@ function writeDatabase(
 
 // ─── Main ────────────────────────────────────────────────
 
-function parseBuildOptions(args: ReadonlyArray<string>): BuildOptions {
-  let force = false;
-
-  for (const arg of args) {
-    if (arg === '--force' || arg === '-f') {
-      force = true;
-      continue;
-    }
-
-    if (arg.startsWith('-')) {
-      throw new Error(`Unknown option: ${arg}`);
-    }
-  }
-
-  return { force };
+function isForced(args: ReadonlyArray<string>): boolean {
+  const unknown = args.find((arg) => arg.startsWith('-') && arg !== '--force' && arg !== '-f');
+  if (unknown) throw new Error(`Unknown option: ${unknown}`);
+  return args.includes('--force') || args.includes('-f');
 }
 
-async function main(options: BuildOptions): Promise<void> {
+async function main(force: boolean): Promise<void> {
   const fingerprint = await sourceFingerprint();
-  if (!options.force && databaseFingerprint() === fingerprint) {
+  if (!force && databaseFingerprint() === fingerprint) {
     console.log('The dictionary and its parser are unchanged. Skipping database rebuild.');
   } else {
     console.log('Reading source dictionary...');
@@ -178,7 +163,4 @@ async function main(options: BuildOptions): Promise<void> {
   db.close();
 }
 
-if (import.meta.main) {
-  const options = parseBuildOptions(Bun.argv.slice(2));
-  await main(options);
-}
+if (import.meta.main) await main(isForced(Bun.argv.slice(2)));
