@@ -84,4 +84,4 @@ Inline classes such as `.ets`, `.altname`, `.altnpluf`, `.member`, `.prod`, `.xe
 
 `bun test` checks normalization, source-text retention for representative dictionary entries, grouped headers, secondary definitions, nested senses, repeated content, attribution, and compound boundaries. Source-recovery tests also check the restored prefix entries and corrected extraction boundaries.
 
-`bun run build:db:force` regenerates the database. The parser version in `build-db.ts` is part of the build fingerprint and must change when stored parser semantics change.
+`bun run build:db:force` regenerates the database. The build fingerprint covers the code that parses the dictionary, so `bun run build:db` also rebuilds after the parser changes.
