@@ -17,6 +17,7 @@ export default defineConfig(({ isPreview }) => ({
       ASSETS: bindings.assets(),
       AI: bindings.ai(),
       FILES: bindings.r2({ name: 'noah' }),
+      TYPESAFE_API_KEY: !isPreview && bindings.secret(),
       BETTER_AUTH_SECRET: !isPreview && bindings.secret(),
       GOOGLE_CLIENT_ID: !isPreview && bindings.secret(),
       GOOGLE_CLIENT_SECRET: !isPreview && bindings.secret(),

@@ -36,6 +36,8 @@ interface Result extends FoundHeadword {
   found: FoundText;
   /** Its definition that is near in meaning to the search, if that is why it is listed. */
   near?: string;
+  /** Whether that definition fits the search, if this is known. */
+  fits?: boolean;
 }
 
 /** What a result shows of the text of its headword. */
@@ -152,7 +154,7 @@ export function TextSearch({
     const texts = await Promise.all(others.map(({ id }) => readHeadword(id, chunks)));
     if (sought.current !== text) return;
     setNearest(
-      others.map(({ id, word, partOfSpeech, definition }, i) => ({
+      others.map(({ id, word, partOfSpeech, definition, fits }, i) => ({
         slug: id,
         key: word,
         partOfSpeech: partOfSpeech ?? '',
@@ -162,6 +164,7 @@ export function TextSearch({
         text: texts[i],
         found,
         near: definition,
+        fits,
       }))
     );
   }
@@ -219,7 +222,12 @@ export function TextSearch({
         handle={field}
         search={search}
         filter={isListed}
-        also={{ label: 'Nearest in meaning', results: nearest }}
+        also={{
+          label: nearest.some(({ fits }) => fits === false)
+            ? 'Nearest in meaning, but none is close'
+            : 'Nearest in meaning',
+          results: nearest,
+        }}
         aside={
           <>
             {opened !== undefined && (

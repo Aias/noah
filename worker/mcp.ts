@@ -54,7 +54,7 @@ function serverFor(reader: string): McpServer {
     'search_meanings',
     {
       description:
-        'Finds the headwords whose definitions are nearest in meaning to a description or a word, such as “fear of heights” or “beekeeping”, even if they use other words. The best is first, with the definition that is near. It always finds some, so check that they fit.',
+        'Finds the headwords whose definitions fit a description or a word, such as “someone who talks too much” or “beekeeping”, even if they use other words. The best is first, with the definition that fits. When none fits, “fits” is false and the headwords are only the closest.',
       inputSchema: z.object({ text: Description, limit: NearestLimit }),
       ...readOnly,
     },
