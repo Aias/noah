@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import { database } from './database';
-import { findHeadword, readHeadwords } from './entries';
+import { findHeadword, readHeadwords, type ListParts } from './entries';
 
 const wordsTo = (change: string) =>
   z
@@ -15,12 +15,7 @@ export const BookmarkChanges = z.object({
   remove: wordsTo('remove from the bookmarks'),
 });
 
-export const BookmarkParts = z
-  .array(z.enum(['definition']))
-  .default([])
-  .describe('Use “definition” to add the start of each word’s meaning, in about 200 characters.');
-
-export async function listBookmarks(reader: string, include: z.output<typeof BookmarkParts>) {
+export async function listBookmarks(reader: string, include: z.output<typeof ListParts>) {
   const { results } = await database()
     .prepare('SELECT headword FROM bookmarks WHERE user_id = ? ORDER BY headword')
     .bind(reader)

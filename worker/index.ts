@@ -5,10 +5,10 @@ import { defineMiddleware } from 'hono/handler';
 import { HTTPException } from 'hono/http-exception';
 import * as z from 'zod';
 import { auth } from './auth';
-import { BookmarkChanges, BookmarkParts, changeBookmarks, listBookmarks } from './bookmarks';
-import { describe, lookUpWords, Parts, words, Words } from './entries';
+import { BookmarkChanges, changeBookmarks, listBookmarks } from './bookmarks';
+import { describe, ListParts, lookUpWords, Parts, words, Words } from './entries';
 import { handleMcp } from './mcp';
-import { findQuotations, Limit, searchPictures } from './search';
+import { findQuotations, Limit, searchPictures, searchText, TextPart } from './search';
 import { wordPages } from './word-page';
 
 /** The reader whose browser or API key sent the request. */
@@ -52,7 +52,7 @@ const app = new Hono()
   .use('/api/*', signedIn)
   .get(
     '/api/bookmarks',
-    zValidator('query', z.object({ include: listed(BookmarkParts) }), refuse),
+    zValidator('query', z.object({ include: listed(ListParts) }), refuse),
     async (context) => {
       const { include } = context.req.valid('query');
       const bookmarks = await listBookmarks(context.get('reader'), include);
@@ -93,6 +93,18 @@ const app = new Hono()
         .search(context.req.valid('query').q)
         .map((entry) => describe(entry))
     )
+  )
+  .get(
+    '/api/text',
+    zValidator(
+      'query',
+      z.object({ q: Query, part: TextPart, include: listed(ListParts), limit: Limit }),
+      refuse
+    ),
+    async (context) => {
+      const { q, part, include, limit } = context.req.valid('query');
+      return context.json(await searchText(q, part, include, limit));
+    }
   )
   .get(
     '/api/illustrations',

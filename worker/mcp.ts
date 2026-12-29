@@ -3,10 +3,10 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod';
 import { version } from '../package.json';
 import { auth, MCP_ADDRESS } from './auth';
-import { BookmarkChanges, BookmarkParts, changeBookmarks, listBookmarks } from './bookmarks';
+import { BookmarkChanges, changeBookmarks, listBookmarks } from './bookmarks';
 import { database } from './database';
-import { describe, lookUpWords, Parts, words, Words } from './entries';
-import { findQuotations, Limit, searchPictures } from './search';
+import { describe, ListParts, lookUpWords, Parts, words, Words } from './entries';
+import { findQuotations, Limit, searchPictures, searchText, TextPart } from './search';
 
 const answer = (value: unknown) => ({
   content: [{ type: 'text' as const, text: JSON.stringify(value) }],
@@ -40,6 +40,16 @@ function serverFor(reader: string): McpServer {
       )
   );
   server.registerTool(
+    'search_text',
+    {
+      description:
+        'Finds the headwords whose entries contain all of some words, in any form, the best first. It can find the words that come from Icelandic, or those that mention weaving. When no entry contains a word, “missing” is that word, “shown” is the one searched for in its place, and “similar” lists others to try. “common” is a text of words that are in too many entries to search for.',
+      inputSchema: z.object({ text: z.string(), part: TextPart, include: ListParts, limit: Limit }),
+      ...readOnly,
+    },
+    async ({ text, part, include, limit }) => answer(await searchText(text, part, include, limit))
+  );
+  server.registerTool(
     'search_illustrations',
     {
       description:
@@ -70,7 +80,7 @@ function serverFor(reader: string): McpServer {
     'list_bookmarks',
     {
       description: 'Lists the words that the reader has bookmarked.',
-      inputSchema: z.object({ include: BookmarkParts }),
+      inputSchema: z.object({ include: ListParts }),
       ...readOnly,
     },
     async ({ include }) => answer(await listBookmarks(reader, include))
