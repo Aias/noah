@@ -1,14 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import type { LexicalBlock } from '../app/lib/types.ts';
 import { readDictionarySource } from './dictionary-source';
 import { parseEntry } from './parse-entry';
 
-const source = readDictionarySource();
+export const source = readDictionarySource();
 
 export function entrySource(key: string): string {
   const html = source.get(key);
   if (html === undefined) throw new Error(`Missing dictionary entry: ${key}`);
   return html;
+}
+
+export function reportRows(file: string): unknown[] {
+  return readFileSync(join(import.meta.dir, '..', 'reports', file), 'utf8')
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
 }
 
 export function plain(html: string): string {

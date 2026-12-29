@@ -1,15 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import * as cheerio from 'cheerio';
-import { readDictionarySource, serializeDictionarySource, SOURCE_FILE } from './dictionary-source';
-
-const source = readDictionarySource();
-
-function entrySource(key: string): string {
-  const html = source.get(key);
-  if (html === undefined) throw new Error(`Missing dictionary entry: ${key}`);
-  return html;
-}
+import { serializeDictionarySource, SOURCE_FILE } from './dictionary-source';
+import { entrySource, source } from './test-fixtures';
 
 describe('dictionary source restoration', () => {
   test.each([

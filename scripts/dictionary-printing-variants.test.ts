@@ -1,8 +1,7 @@
 import { expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { load } from 'cheerio';
 import { readDictionarySource } from './dictionary-source';
+import { reportRows } from './test-fixtures';
 
 interface PrintingVariant {
   key: string;
@@ -29,14 +28,7 @@ const letters = (text: string) => text.normalize('NFKD').replace(/\s+/g, '');
 
 test('each printing variant follows one of its printings, whose text the record has', () => {
   const source = readDictionarySource();
-  const lines = readFileSync(
-    join(import.meta.dir, '..', 'reports', 'dictionary-printing-variants.jsonl'),
-    'utf8'
-  )
-    .split('\n')
-    .filter(Boolean);
-  const wrong = lines.filter((line) => {
-    const row: unknown = JSON.parse(line);
+  const wrong = reportRows('dictionary-printing-variants.jsonl').filter((row) => {
     if (!isPrintingVariant(row)) return true;
     const printed = row.printings[row.follows];
     const $ = load(source.get(row.key) ?? '');

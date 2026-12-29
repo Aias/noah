@@ -1,10 +1,8 @@
 import { expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { load } from 'cheerio';
 import { readDictionarySource } from './dictionary-source';
+import { reportRows } from './test-fixtures';
 
-const HOLDS = join(import.meta.dir, '..', 'reports', 'dictionary-audit-holds.jsonl');
 const SYMBOLS = [
   '[aeiou]\u0304\u030d?',
   'a[\u0302\u0306\u0308\u0307\u0324]',
@@ -37,18 +35,14 @@ function respellings(pronunciation: string): string[] {
 }
 
 function heldPronunciations(): string[] {
-  return readFileSync(HOLDS, 'utf8')
-    .split('\n')
-    .filter(Boolean)
-    .flatMap((line) => {
-      const hold: unknown = JSON.parse(line);
-      return hold !== null &&
-        typeof hold === 'object' &&
-        'pronunciations' in hold &&
-        Array.isArray(hold.pronunciations)
-        ? hold.pronunciations.map(String)
-        : [];
-    });
+  return reportRows('dictionary-audit-holds.jsonl').flatMap((hold) =>
+    hold !== null &&
+    typeof hold === 'object' &&
+    'pronunciations' in hold &&
+    Array.isArray(hold.pronunciations)
+      ? hold.pronunciations.map(String)
+      : []
+  );
 }
 
 test("every respelling uses the symbols of the book's own key", () => {

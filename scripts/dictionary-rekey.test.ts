@@ -1,14 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import * as cheerio from 'cheerio';
-import { readDictionarySource } from './dictionary-source';
-
-const source = readDictionarySource();
-
-function entrySource(key: string): string {
-  const html = source.get(key);
-  if (html === undefined) throw new Error(`Missing dictionary entry: ${key}`);
-  return html;
-}
+import { entrySource, source } from './test-fixtures';
 
 describe('dictionary headword keys', () => {
   test.each([
