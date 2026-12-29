@@ -11,8 +11,8 @@ These are the changes to Noah since the website became public. The website publi
 
 ### Changed
 
-- The pages of pictures after Z are called the illustrations, as in the book. Press I to go there instead of P. Their address is `#/illustrations`, so links to `#/pictures` no longer open them.
-- The API and the MCP server say "illustrations" too: `/api/illustrations`, `include=illustrations` and `search_illustrations`. The names with "pictures" no longer work.
+- The pages of pictures after Z are called the illustrations, as in the book. Press I to go there instead of P. Their address is `#/illustrations`, so links to `#/pictures` no longer open them ([#157](https://github.com/Aias/noah/pull/157)).
+- The API and the MCP server say "illustrations" too: `/api/illustrations`, `include=illustrations` and `search_illustrations`. The names with "pictures" no longer work ([#157](https://github.com/Aias/noah/pull/157)).
 
 ### Fixed
 
