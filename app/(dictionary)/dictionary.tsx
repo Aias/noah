@@ -167,10 +167,17 @@ export function Dictionary({
         role="document"
         aria-label="Dictionary"
         className="dictionary relative isolate col-start-2 row-start-1 min-h-0 min-w-0 snap-y snap-mandatory overflow-y-scroll outline-none [overflow-anchor:none] max-sm:col-start-1"
+        onMouseDown={(event) => {
+          // The second of two quick clicks would select the text of the headword.
+          if (event.detail > 1 && buttonAt(event.target)) event.preventDefault();
+        }}
         onClick={(event) => {
           const button = buttonAt(event.target);
           if (!button) void openWord(event);
-          else if (button.value) toggleBookmark(button.value);
+          // Without a pointer, the reader is on the bookmark itself.
+          else if (button.value && (!event.detail || button.matches(':has(~ [aria-current])')))
+            toggleBookmark(button.value);
+          else if (button.value) pages.current?.select(button);
           else if ((isBookmarks || isGallery || author) && isPhone()) setIsListed(true);
           else setIsSearching(true);
         }}
