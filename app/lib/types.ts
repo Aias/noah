@@ -74,6 +74,20 @@ export interface SearchResult {
   partsOfSpeech: string[];
 }
 
+/** A headword that a search of the full text found. */
+export interface FoundHeadword {
+  /** Its id, such as "shield/2". */
+  slug: string;
+  key: string;
+  partOfSpeech: string;
+  /** The letter that the book has it under. */
+  letter: string;
+  /** Whether it is a headword of what was typed. */
+  isOwn: boolean;
+  /** A bit for each of the `PARTS` of an entry that contain all the words. */
+  parts: number;
+}
+
 /**
  * Where a synonym comes from: the book's own list, the word's definition, the entry of the synonym,
  * the dictionaries of Soule (1871) and Ordway (1913), or a likeness between the two definitions.

@@ -32,6 +32,7 @@ import { Gallery, withPictures } from './gallery';
 import { entryQuotations, quotationAuthor } from './quotation-authors';
 import { leadingTo, linkAuthors, quotedAuthors } from './quoted-authors';
 import { Syllables } from './syllables';
+import { writeTextIndex } from './text-index';
 import { buildThesaurus } from './thesaurus';
 import { wordPage } from './word-page';
 
@@ -315,6 +316,7 @@ export function writeTextChunks(db: Database): number {
           characters,
           addFile(markSyllables(text, syllables))
         );
+    writeTextIndex(db, addFile);
   })();
   return id;
 }

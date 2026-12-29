@@ -6,7 +6,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
-import { isMac } from '~/lib/platform';
+import { commandKey } from '~/lib/platform';
 import { ACCOUNT_MENU } from './account-menu';
 import {
   BOOKMARK_PATH,
@@ -17,7 +17,7 @@ import {
   sortBookmarks,
   type Bookmark,
 } from './bookmarks';
-import { GALLERY, hrefOf } from './format';
+import { ALPHABET, GALLERY, hrefOf } from './format';
 import { Icon } from './svg-icon';
 import { HOVER_DELAY } from './words';
 
@@ -73,12 +73,16 @@ function HomeLink({ onOpen }: Controls) {
 const followNothing = () => () => {};
 
 function SearchButton({ isGallery, onSearch }: Controls) {
-  const hasCommandKey = useSyncExternalStore(followNothing, isMac, () => true);
+  const shortcut = useSyncExternalStore(
+    followNothing,
+    () => commandKey('K'),
+    () => '⌘K'
+  );
   return (
     <button type="button" aria-haspopup="dialog" aria-keyshortcuts="/" onClick={onSearch}>
       <NamedIcon
         label={isGallery ? 'Search the illustrations' : 'Look up a word'}
-        shortcut={hasCommandKey ? '⌘F' : 'Ctrl+F'}
+        shortcut={shortcut}
       >
         <circle cx="7" cy="7" r="4.25" />
         <path d="m10.25 10.25 3.25 3.25" />
@@ -188,8 +192,6 @@ function AccountButton() {
     </button>
   );
 }
-
-const ALPHABET = Array.from('abcdefghijklmnopqrstuvwxyz');
 
 /** The bookmarks in the order of the book, if the pages contain only those. */
 function useBookmarksInView(isBookmarks: boolean): Bookmark[] | undefined {

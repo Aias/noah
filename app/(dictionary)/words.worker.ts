@@ -1,37 +1,57 @@
 import { WordList } from '~/lib/lookup';
+import { readOnce } from '~/lib/read-once';
+import { TextIndex, type FoundText } from '~/lib/text-index';
+import type { SearchResult } from '~/lib/types';
+
+/** What each kind of question about a text finds. */
+export interface Answers {
+  search: SearchResult[];
+  lookup: SearchResult | undefined;
+  slugs: SearchResult[];
+  fullText: FoundText;
+}
 
 export interface Question {
-  kind: 'search' | 'lookup' | 'slugs';
+  kind: keyof Answers;
   text: string;
 }
 
-async function load(): Promise<WordList> {
-  const response = await fetch(new URL('../data/words.txt', import.meta.url));
-  return new WordList(await response.text());
+async function read(address: string | URL): Promise<string> {
+  const response = await fetch(address);
+  if (!response.ok) throw new Error(`${address} did not load`);
+  return response.text();
 }
 
-let loading: Promise<WordList> | undefined;
-
-/** Loads the list once. If that fails, the next question tries again. */
-function ready(): Promise<WordList> {
-  return (loading ??= load().catch((error: unknown) => {
-    loading = undefined;
-    throw error;
-  }));
+/** Loads something once. If that fails, the next question tries again. */
+function once<Result>(load: () => Promise<Result>): () => Promise<Result> {
+  const loaded = readOnce(load);
+  return () => loaded('');
 }
 
-void ready();
+const words = once(
+  async () => new WordList(await read(new URL('../data/words.txt', import.meta.url)))
+);
+const readFile = readOnce((file) => read(new URL(`/text/${file}`, location.origin)));
+const index = once(async () => {
+  const [list, { default: summary }] = await Promise.all([
+    words(),
+    import('~/data/text-index.json'),
+  ]);
+  return new TextIndex(summary, list, readFile);
+});
 
-const ANSWERS: Record<Question['kind'], (words: WordList, text: string) => unknown[]> = {
-  search: (words, text) => words.search(text),
-  lookup: (words, text) => [words.lookUp(text)].filter(Boolean),
-  slugs: (words, text) => text.split(' ').flatMap((slug) => words.bySlug.get(slug) ?? []),
+void words();
+
+const ANSWERS: { [Kind in keyof Answers]: (text: string) => Promise<Answers[Kind]> } = {
+  search: async (text) => (await words()).search(text),
+  lookup: async (text) => (await words()).lookUp(text),
+  slugs: async (text) => {
+    const { bySlug } = await words();
+    return text.split(' ').flatMap((slug) => bySlug.get(slug) ?? []);
+  },
+  fullText: async (text) => (await index()).search(text),
 };
 
-async function answer({ kind, text }: Question, port: MessagePort): Promise<void> {
-  port.postMessage(ANSWERS[kind](await ready(), text));
-}
-
-addEventListener('message', ({ data, ports }: MessageEvent<Question>) => {
-  void answer(data, ports[0]);
+addEventListener('message', ({ data: { kind, text }, ports }: MessageEvent<Question>) => {
+  void ANSWERS[kind](text).then((answer) => ports[0].postMessage(answer));
 });

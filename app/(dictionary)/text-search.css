@@ -1,0 +1,257 @@
+.text-search {
+  position: fixed;
+  inset: 1rem 1rem auto auto;
+  z-index: 3;
+  width: min(30rem, 100vw - 2rem);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--color-muted-foreground);
+
+  & form {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem - 6px);
+  }
+
+  & input {
+    font-size: 1rem;
+    color: var(--color-foreground);
+  }
+
+  & :is(output, button, .missing-words) {
+    flex: none;
+    font-family: var(--font-sans);
+  }
+
+  & button {
+    cursor: pointer;
+  }
+
+  & input ~ :is(button, output) {
+    padding: 0.75rem 0.3125rem;
+
+    &:last-child {
+      padding-inline: 0.75rem;
+    }
+
+    & svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  & li {
+    padding: 0.5rem 1rem;
+
+    & + li {
+      border-top: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent);
+    }
+
+    & > p {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+
+      &[aria-busy='true'] {
+        height: 2lh;
+      }
+    }
+  }
+
+  & :is(b, .font-bold) {
+    font-size: 0.88em;
+    color: var(--color-foreground);
+  }
+
+  & :is(.missing-words, .parts) {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 1rem 0.625rem;
+    margin-top: -0.125rem;
+  }
+
+  & .missing-words {
+    gap: 0.125rem 0.625rem;
+
+    & strong {
+      font-weight: 500;
+      color: var(--color-foreground);
+    }
+
+    & button {
+      margin-right: 0.875rem;
+      color: var(--color-foreground);
+    }
+  }
+
+  & .parts {
+    gap: 0.25rem 1.125rem;
+  }
+
+  & :is(.missing-words, .parts) {
+    & small {
+      font-size: inherit;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.75;
+    }
+
+    & button:hover:enabled:not([aria-pressed='true']) {
+      color: var(--color-foreground);
+    }
+
+    & button[aria-pressed='true'] {
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+  }
+
+  & .letters {
+    display: flex;
+    padding: 0.125rem 1rem 0.4375rem;
+
+    & button {
+      display: grid;
+      flex: 1;
+      gap: 0.25rem;
+      min-width: 0;
+      font: 0.59375rem / 1 var(--font-serif);
+
+      &:disabled {
+        opacity: 1;
+      }
+    }
+
+    /* A bar for all the results, and before it one for those in the chosen part. */
+    & span {
+      display: grid;
+      height: 1.625rem;
+      margin-right: 1px;
+
+      &::before,
+      &::after {
+        grid-area: 1 / 1;
+        align-self: end;
+        background: color-mix(in oklab, currentColor var(--ink, 45%), var(--color-background));
+        content: '';
+      }
+
+      &::before {
+        height: calc(var(--all) * 100%);
+        min-height: calc(min(var(--all) * 1000, 1) * 1.5px);
+      }
+
+      &::after {
+        --ink: 60%;
+        height: calc(var(--part) * 100%);
+        min-height: calc(min(var(--part) * 1000, 1) * 1.5px);
+      }
+    }
+
+    &:not([data-part]) span::after {
+      content: none;
+    }
+
+    &[data-part] span::before {
+      --ink: 18%;
+    }
+
+    & button:hover:enabled:not([aria-pressed='true']) {
+      color: var(--color-foreground);
+    }
+
+    & button[aria-pressed='true'] {
+      color: var(--color-accent);
+
+      & span {
+        --ink: 100%;
+
+        &::after {
+          --ink: 100%;
+        }
+      }
+    }
+  }
+
+  & mark {
+    padding-inline: 0.15em;
+    margin-inline: -0.15em;
+    border-radius: 2px;
+  }
+}
+
+/* The match that the reader opened. */
+.dictionary:has(~ .text-search) .outlined {
+  margin-inline: -0.15em;
+  padding-inline: 0.15em;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+/* On a phone the results fill the screen, and the field floats at the bottom of it. */
+@media (width < 40rem) {
+  .text-search {
+    top: var(--view-top, 0);
+    right: 0;
+    width: 100vw;
+    height: var(--view-height, 100dvh);
+    background: var(--color-background);
+
+    & form {
+      justify-content: flex-end;
+      height: 100%;
+      max-height: none;
+    }
+
+    & form > div {
+      display: flex;
+      flex: none;
+      flex-direction: column-reverse;
+      order: 1;
+      margin: 0 0.625rem 0.875rem;
+    }
+
+    & form > ul {
+      flex: 1;
+      padding-bottom: 3rem;
+      border: 0;
+      mask-image: linear-gradient(to top, transparent, #000 3rem);
+    }
+
+    & :is(.missing-words, .parts) {
+      margin: 0;
+      padding: 0.5625rem 0.75rem 0 1rem;
+    }
+
+    & .parts {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 0;
+      font-size: 0.6875rem;
+      white-space: nowrap;
+    }
+
+    & .letters,
+    &:has(input:focus) .parts {
+      display: none;
+    }
+
+    /* After the reader opens a result, only the field stays, above the bar. */
+    &[data-opened] {
+      height: auto;
+      top: auto;
+      bottom: 2.75rem;
+      background: none;
+
+      /* Leaves the letters at the edge free. */
+      & form > div {
+        margin-right: 1.125rem;
+      }
+
+      & :is(form > ul, .missing-words, .parts) {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,52 +1,121 @@
 import {
+  useEffect,
+  useId,
+  useImperativeHandle,
   useRef,
   useState,
   type ChangeEvent,
   type KeyboardEvent,
   type ReactNode,
+  type Ref,
   type SubmitEvent,
 } from 'react';
+import { flushSync } from 'react-dom';
 
 export type Open = (slug: string, isThesaurus?: boolean) => void;
+
+/** What the parts around a field can do with it. */
+export interface SearchFieldHandle {
+  /** Looks for another text in place of what was typed. */
+  find: (text: string) => void;
+  /** Makes one of the results the active one. */
+  select: (index: number) => void;
+}
+
+/** How many results are drawn at first, and each time that the reader comes to the end of them. */
+const DRAWN = 100;
 
 /** A search field with its results below it. The arrow keys move through them, in rows if they have columns. */
 export function SearchField<Result extends { slug: string }>({
   label,
   none,
-  listClassName,
+  start = '',
+  fieldClassName,
+  listClassName = '',
+  aside,
+  below,
+  more,
+  handle,
   search,
+  filter = () => true,
   children,
   onOpen,
 }: {
   label: string;
   /** Says that nothing was found. */
-  none: string;
-  listClassName: string;
+  none?: string;
+  /** The text to look for at first. */
+  start?: string;
+  /** For the field and what is below it. */
+  fieldClassName?: string;
+  listClassName?: string;
+  /** What stands after the text in the field. */
+  aside?: ReactNode;
+  /** What stands between the field and the results. */
+  below?: ReactNode;
+  /** Another search for the same text, below the results. */
+  more?: { label: (text: string) => ReactNode; onChoose: (text: string) => void };
+  handle?: Ref<SearchFieldHandle>;
   search: (text: string) => Promise<Result[]>;
+  /** Whether a result is in the list. */
+  filter?: (result: Result) => boolean;
   children: (result: Result) => ReactNode;
-  onOpen: Open;
+  onOpen: (slug: string, isThesaurus: boolean, index: number) => void;
 }) {
+  const id = useId();
+  const field = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   /** The results for what was typed last, so that a quick Enter opens the right one. */
   const latest = useRef<Promise<Result[]>>(Promise.resolve([]));
-  const [results, setResults] = useState<Result[]>();
+  const [found, setFound] = useState<{ text: string; results: Result[] }>();
   const [active, setActive] = useState(0);
+  const [drawn, setDrawn] = useState(DRAWN);
+  const results = found?.results.filter(filter);
 
-  function type({ target: { value } }: ChangeEvent<HTMLInputElement>) {
-    const isEmpty = !value.trim();
-    const found = isEmpty ? Promise.resolve([]) : search(value);
-    latest.current = found;
-    void found.then((results) => {
-      if (latest.current !== found) return;
+  function find(text: string) {
+    const isEmpty = !text.trim();
+    const results = search(text).then((results) => (isEmpty ? [] : results));
+    latest.current = results;
+    void results.then((all) => {
+      if (latest.current !== results) return;
       setActive(0);
-      setResults(isEmpty ? undefined : results);
+      setDrawn(DRAWN);
+      setFound(isEmpty ? undefined : { text, results: all });
+      list.current?.scrollTo(0, 0);
     });
+  }
+
+  function select(index: number) {
+    flushSync(() => {
+      setActive(index);
+      setDrawn(Math.max(drawn, index + 1));
+    });
+    list.current?.children[index]?.scrollIntoView({ block: 'nearest' });
+  }
+
+  useImperativeHandle(handle, () => ({
+    find(text) {
+      if (field.current) field.current.value = text;
+      find(text);
+    },
+    select,
+  }));
+
+  useEffect(() => {
+    field.current?.select();
+    if (start) find(start);
+  }, []);
+
+  function open(result: Result, index: number, isThesaurus = false) {
+    setActive(index);
+    onOpen(result.slug, isThesaurus, index);
   }
 
   async function submit(event: SubmitEvent | KeyboardEvent, isThesaurus = false) {
     event.preventDefault();
-    const found = await latest.current;
-    if (found.length) onOpen(found[active].slug, isThesaurus);
+    const results = (await latest.current).filter(filter);
+    if (results.length) open(results[active], active, isThesaurus);
+    else if (field.current?.value) more?.onChoose(field.current.value);
   }
 
   function press(event: KeyboardEvent) {
@@ -59,49 +128,69 @@ export function SearchField<Result extends { slug: string }>({
     ];
     if (!step) return;
     event.preventDefault();
-    const next = (active + step + results.length) % results.length;
-    setActive(next);
-    list.current.children[next].scrollIntoView({ block: 'nearest' });
+    select((active + step + results.length) % results.length);
   }
 
   return (
     <form onSubmit={(event) => void submit(event)}>
-      <input
-        onChange={type}
-        onKeyDown={press}
-        placeholder={`${label}…`}
-        aria-label={label}
-        aria-expanded={!!results}
-        aria-controls="search-results"
-        aria-activedescendant={results?.length ? `search-result-${active}` : undefined}
-        role="combobox"
-        autoComplete="off"
-        aria-autocomplete="list"
-        className="w-full px-4 py-2 font-sans outline-none"
-      />
-      {results && !results.length && (
+      <div className={fieldClassName}>
+        <div className="flex items-center">
+          <input
+            ref={field}
+            autoFocus
+            defaultValue={start}
+            onChange={({ target }: ChangeEvent<HTMLInputElement>) => find(target.value)}
+            onKeyDown={press}
+            placeholder={`${label}…`}
+            aria-label={label}
+            aria-expanded={!!results}
+            aria-controls={id}
+            aria-activedescendant={results?.length ? `${id}-${active}` : undefined}
+            role="combobox"
+            autoComplete="off"
+            aria-autocomplete="list"
+            className="min-w-0 flex-1 px-4 py-2 font-sans outline-none"
+          />
+          {aside}
+        </div>
+        {below}
+      </div>
+      {none && results && !results.length && (
         <p className="border-t border-border px-4 py-2.5 font-sans text-muted-foreground">{none}</p>
       )}
       {!!results?.length && (
         <ul
           ref={list}
-          id="search-results"
+          id={id}
           role="listbox"
           className={`overflow-y-auto overscroll-contain border-t border-border ${listClassName}`}
+          onScroll={({ currentTarget: { scrollTop, clientHeight, scrollHeight } }) => {
+            if (scrollTop + 2 * clientHeight > scrollHeight && drawn < results.length)
+              setDrawn(drawn + DRAWN);
+          }}
         >
-          {results.map((result, i) => (
+          {results.slice(0, drawn).map((result, i) => (
             <li
               key={result.slug}
-              id={`search-result-${i}`}
+              id={`${id}-${i}`}
               role="option"
               aria-selected={i === active}
               className="cursor-pointer text-foreground/80 hover:bg-muted/50 aria-selected:bg-muted aria-selected:text-foreground"
-              onClick={() => onOpen(result.slug)}
+              onClick={() => open(result, i)}
             >
               {children(result)}
             </li>
           ))}
         </ul>
+      )}
+      {more && found && (
+        <button
+          type="button"
+          onClick={() => more.onChoose(found.text)}
+          className="flex w-full cursor-pointer justify-between gap-4 border-t border-border px-4 py-2.5 text-start font-sans text-sm text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+        >
+          {more.label(found.text)}
+        </button>
       )}
     </form>
   );

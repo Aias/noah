@@ -1,8 +1,9 @@
 import { BOOKMARKS, isBookmark } from './bookmarks';
-import { meaningAt } from './chunk';
+import { meaningAt, paragraphAt, type Chunk } from './chunk';
 import { CONTENTS } from './contents';
 import type { Edition } from './edition';
 import { AUTHORS, chunkFor, filingKey, isInGallery, isSection } from './format';
+import { lettersOf, type FoundMatch } from './found-marks';
 import { layOutPage } from './layout-page';
 import { HEAD, type Grid } from './page-grid';
 import { startOfPageAround } from './page-starts';
@@ -15,6 +16,8 @@ import { pixelsPerRem } from './typesetter';
 export interface Opened extends Cursor {
   /** The address that it was opened at, such as "bottom/1/8". The thesaurus marks only the headword. */
   id: string;
+  /** Letters of its text to outline. */
+  outlined?: Chunk['outlined'];
 }
 
 /** Where to open an edition. */
@@ -49,12 +52,16 @@ export function startAt(
   return { start: cursorAt(place.chunk, 0, band), offset: above * pixelsPerRem() };
 }
 
-/** Loads the page for a headword, which stands near a line of the page in view if one is given. */
+/**
+ * Loads the page for a headword, which stands near a line of the page in view if one is given. A
+ * match in its entry is on the page too.
+ */
 export async function findPage(
   id: string,
   edition: Edition,
   track: Track,
-  line?: Element
+  line?: Element,
+  match?: FoundMatch
 ): Promise<Page> {
   if (!id || id === CONTENTS) {
     const start = cursorAt(-1, id ? 1 : 0);
@@ -70,7 +77,7 @@ export async function findPage(
   if (id.startsWith(BOOKMARKS)) {
     const word = id.slice(BOOKMARKS.length);
     const book = isBookmark(word) ? await edition.bookmarks() : edition;
-    return findPage(word, book, track, line);
+    return findPage(word, book, track, line, match);
   }
   const { index, chunks } = edition;
   const spot = line && !isInGallery(id) ? spotOf(line) : undefined;
@@ -91,19 +98,23 @@ export async function findPage(
     ? cursorAt(chunk + 1)
     : cursorAt(chunk, first < next ? first : text.entries[found]);
   const marked = meaning ? meaningAt(text, meaning, first, next) : undefined;
-  const opened = { ...place, word: marked ?? place.word, id };
+  const outlined = match && lettersOf(text, first, next, match);
+  const opened = { ...place, word: marked ?? place.word, id, outlined };
   if (isInGallery(id)) return { edition, place, opened, ...startAt(place, edition, track.grid) };
   const { grid } = track;
   const pages = { ...grid, isSmooth: false };
+  const last = cursorAt(chunk, outlined?.word ?? opened.word);
+  /** Where else the page can start, when it is too short to show the last place. */
+  const laterStarts = [opened, cursorAt(chunk, paragraphAt(text, last.word))];
   for (;;) {
     const start = spot && !grid.isSmooth ? startOfPageAround(chunks, place, spot, grid) : place;
     const { places, next } = layOutPage(chunks, start, pages);
     if (!chunks[next.chunk] && next.chunk < index.length) await edition.load(next.chunk);
-    else if (place === opened || isBefore(opened, next)) {
+    else if (!laterStarts.length || isBefore(last, next)) {
       const { top = 0 } = places.find((other) => isSamePlace(other, opened)) ?? {};
       const above = spot ? Math.min(spot.top, grid.columnHeight - top - 1) : 0;
       const offset = -Math.max(0, above) * pixelsPerRem();
       return { edition, start, offset, place, opened };
-    } else place = opened;
+    } else place = laterStarts.shift() ?? place;
   }
 }

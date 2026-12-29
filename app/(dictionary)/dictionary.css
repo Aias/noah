@@ -251,11 +251,6 @@
     display: inline-block;
     margin-inline: -0.15em;
     padding-inline: 0.15em;
-    background: light-dark(
-      color-mix(in oklab, var(--color-accent) 8%, var(--color-background)),
-      color-mix(in oklab, var(--color-accent) 18%, var(--color-background))
-    );
-    color: light-dark(oklch(24% 0.055 31), oklch(93% 0.03 33));
 
     &[data-first] {
       border-top-left-radius: 2px;
@@ -316,6 +311,17 @@
       border-bottom: 1px solid var(--color-border);
     }
   }
+}
+
+/* The quotations from the author in view, and what a search of the full text found. */
+.dictionary mark,
+.text-search mark,
+::highlight(found) {
+  background-color: light-dark(
+    color-mix(in oklab, var(--color-accent) 8%, transparent),
+    color-mix(in oklab, var(--color-accent) 18%, transparent)
+  );
+  color: light-dark(oklch(24% 0.055 31), oklch(93% 0.03 33));
 }
 
 :is(.dictionary, .thesaurus) {

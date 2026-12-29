@@ -1,8 +1,9 @@
 import type { MouseEvent } from 'react';
+import type { FoundText } from '~/lib/text-index';
 import type { SearchResult } from '~/lib/types';
 import { HEADWORD } from './bookmarks';
 import { hrefOf } from './format';
-import type { Question } from './words.worker';
+import type { Answers, Question } from './words.worker';
 
 // ─── Search and lookup ───────────────────────────────────
 
@@ -13,26 +14,31 @@ export function loadWords(): Worker {
   return (worker ??= new Worker(new URL('./words.worker.ts', import.meta.url)));
 }
 
-function ask(question: Question): Promise<SearchResult[]> {
+function ask<Kind extends Question['kind']>(kind: Kind, text: string): Promise<Answers[Kind]> {
   return new Promise((resolve) => {
     const { port1, port2 } = new MessageChannel();
-    port1.onmessage = ({ data }: MessageEvent<SearchResult[]>) => resolve(data);
+    port1.onmessage = ({ data }: MessageEvent<Answers[Kind]>) => resolve(data);
+    const question: Question = { kind, text };
     loadWords().postMessage(question, [port2]);
   });
 }
 
 export function searchWords(text: string): Promise<SearchResult[]> {
-  return ask({ kind: 'search', text });
+  return ask('search', text);
+}
+
+/** Finds the headwords whose entries contain some words. */
+export function searchText(text: string): Promise<FoundText> {
+  return ask('fullText', text);
 }
 
 export function findEntries(slugs: Iterable<string>): Promise<SearchResult[]> {
-  return ask({ kind: 'slugs', text: Array.from(slugs).join(' ') });
+  return ask('slugs', Array.from(slugs).join(' '));
 }
 
 /** The slug of the entry for a word in the text. */
 export async function lookupWord(text: string): Promise<string | undefined> {
-  const [entry] = await ask({ kind: 'lookup', text });
-  return entry?.slug;
+  return (await ask('lookup', text))?.slug;
 }
 
 // ─── Word detection ──────────────────────────────────────

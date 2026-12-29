@@ -1,13 +1,34 @@
+import { commandKey } from '~/lib/platform';
 import { SearchField, type Open } from './search-field';
 import { searchWords } from './words';
 
-export function WordSearch({ onOpen }: { onOpen: Open }) {
+export function WordSearch({
+  onOpen,
+  onSearchText,
+}: {
+  onOpen: Open;
+  /** Hears the text to look for in the full text instead. */
+  onSearchText?: (text: string) => void;
+}) {
   return (
     <SearchField
       label="Look up a word"
       none="No entries found"
       search={searchWords}
       listClassName="max-h-64 py-1"
+      more={
+        onSearchText && {
+          label: (text) => (
+            <>
+              <span className="min-w-0 truncate">
+                Search full text for “<span className="text-foreground">{text.trim()}</span>”
+              </span>
+              <kbd className="font-sans max-sm:hidden">{commandKey('F')}</kbd>
+            </>
+          ),
+          onChoose: onSearchText,
+        }
+      }
       onOpen={onOpen}
     >
       {({ key, partsOfSpeech: [partOfSpeech] }) => (

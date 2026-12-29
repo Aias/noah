@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { isTaken } from '~/lib/platform';
 import { SITE } from '~/lib/site';
 import { isBookmark, toggleBookmark } from './bookmarks';
-import { chunkFor, ENTRY, hrefOf, isSection, type DictionaryChunk } from './format';
+import { hrefOf, isSection, type DictionaryChunk } from './format';
 import { markdown } from './plain-text';
+import { readHeadword } from './read-headword';
 import { drawWord } from './word-picture';
 
 /** Milliseconds that the page says what a key did. */
@@ -30,15 +32,8 @@ export function WordKeys({
   const [message, setMessage] = useState({ text: '', isShown: false });
 
   useEffect(() => {
-    async function readHeadword(): Promise<string> {
-      const [slug, number = '1'] = id.split('/');
-      const chunk = chunks[chunkFor(slug, chunks)];
-      const response = await fetch(`/text/${(isThesaurus ? chunk.thesaurus : chunk).file}`);
-      const texts = (await response.text()).split(ENTRY);
-      return texts[texts.indexOf(slug) + 1].split('\n')[Number(number) - 1];
-    }
     async function copy(isPicture: boolean): Promise<string> {
-      const text = readHeadword();
+      const text = readHeadword(id, chunks, isThesaurus);
       // Safari lets a page copy only right after a key, so the clipboard waits for the content.
       const type = isPicture ? 'image/png' : 'text/plain';
       const content = isPicture
@@ -57,7 +52,7 @@ export function WordKeys({
       const { key, shiftKey, altKey, metaKey, ctrlKey, repeat } = event;
       const letter = key.toLowerCase();
       if ((letter !== 'c' && !(letter === 'b' && shiftKey)) || altKey || metaKey || ctrlKey) return;
-      if (repeat || !id || isSection(id) || document.querySelector('dialog[open]')) return;
+      if (repeat || !id || isSection(id) || isTaken(event)) return;
       const text = letter === 'b' ? switchBookmark() : await copy(shiftKey);
       setMessage({ text, isShown: true });
     }

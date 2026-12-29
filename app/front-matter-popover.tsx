@@ -1,7 +1,8 @@
 'use client';
 
 import './pronunciation/guide.css';
-import { HoverPopover, readOnce } from '~/lib/hover-popover';
+import { HoverPopover } from '~/lib/hover-popover';
+import { readOnce } from '~/lib/read-once';
 
 /** The address of a section of the guide to pronunciation, or of a numbered part of another one. */
 const PART = /^\/pronunciation#|^#\/[^/]+\/\d/;
