@@ -4,7 +4,7 @@ Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 
 
 Free electronic copies of this dictionary have circulated since the 1990s. Volunteers typed them by hand, and they left out most pronunciations and nearly all of the pictures. They also contain typing errors, damaged characters, and later rewrites mixed in with the printed text. Noah starts from those copies and corrects them against scans of the printed pages.
 
-Every word also has a page of its own, such as [_Isobar_](https://noah.barnsworthburning.net/entry/isobar), which search engines can find and a shared link can show with a picture. In Chrome, Edge, and Firefox on a computer, a button in the sidebar opens the word in view in a small window that floats over your other windows. Press / or ⌘K to look up a word, even if you aren't sure how to spell it, and ⌘F to search the full text of the entries (Ctrl instead of ⌘ outside of macOS). When few entries contain what you type, ⌘F also lists the words nearest in meaning, so that "beekeeping" finds _Beehouse_ and "someone who walks in their sleep" finds _Somnambulist_. Press C to copy the word in view as Markdown, or Shift+C to copy it as a picture. Press Shift+B to bookmark it.
+Every word also has a page of its own, such as [_Isobar_](https://noah.barnsworthburning.net/entry/isobar), which search engines can find and a shared link can show with a picture. In Chrome, Edge, and Firefox on a computer, a button in the sidebar opens the word in view in a small window that floats over your other windows. Press / or ⌘K to look up a word, even if you aren't sure how to spell it, and ⌘F to search the full text of the entries (Ctrl instead of ⌘ outside of macOS). When few entries contain what you type, ⌘F also lists the words nearest in meaning, so that "beekeeping" finds _Apiary_ and "someone who walks in their sleep" finds _Somnambulist_. Press C to copy the word in view as Markdown, or Shift+C to copy it as a picture. Press Shift+B to bookmark it.
 
 The [releases](https://github.com/Aias/noah/releases) have the macOS dictionary, the entries, and the database as downloads. The [changelog](CHANGELOG.md) says what is new in each version.
 
@@ -114,7 +114,7 @@ curl https://noah.barnsworthburning.net/api/bookmarks -H "Authorization: Bearer 
 | `GET /api/entries?words=`     | The headwords of up to 100 words with commas between them, and the words that the dictionary doesn't have                                          |
 | `GET /api/search?q=`          | The words that start with the text, or are spelled nearly like it                                                                                  |
 | `GET /api/text?q=`            | The headwords whose entries contain all of these words, with the best ones first                                                                   |
-| `GET /api/meanings?q=`        | The headwords with the definitions nearest in meaning to a description, such as "beekeeping"                                                       |
+| `GET /api/meanings?q=`        | The headwords that fit a description, such as "beekeeping", with the best ones first. If none fits, the closest three, with `fits` as `false`      |
 | `GET /api/illustrations?q=`   | The illustrations with these words in the headword, the caption, the description or the subject                                                    |
 | `GET /api/quotations?author=` | The definitions that quote an author, and with `&q=` only those that contain some words                                                            |
 
@@ -187,6 +187,7 @@ Anyone may use, change, and share this work.
 - Node.js 26 runs the Next.js build (`bun run` honors the `next` binary's `node` shebang)
 - Cloudflare Workers hosts the finished files and runs the API and the word pages ([`worker/`](worker)) with Hono
 - Cloudflare R2 stores the file for the nearest meanings, and Workers AI runs the model that reads what someone types
+- [Jev](https://docs.typesafe.ai) by TypeSafe decides which of the nearest meanings fit, and in what order
 - Takumi draws the picture for a shared link to a word
 - Better Auth signs readers in, and Cloudflare D1 stores their accounts and bookmarks
 - Bun for package management, `build:db`, and tests
@@ -204,6 +205,7 @@ The API reads its secrets from a file called `.dev.vars`, which Git ignores:
 
 ```sh
 ORIGIN=http://localhost:3000
+TYPESAFE_API_KEY=
 BETTER_AUTH_SECRET=   # openssl rand -base64 32
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
@@ -211,7 +213,7 @@ GITHUB_CLIENT_ID=
 GITHUB_CLIENT_SECRET=
 ```
 
-The Google values come from an [OAuth client](https://console.cloud.google.com/auth/clients) of the type "Web application", and the GitHub values come from an [OAuth app](https://github.com/settings/developers). Give them the redirect addresses `http://localhost:3000/api/auth/callback/google` and `http://localhost:3000/api/auth/callback/github`, and the same paths on the website for production. You only need the values to test signing in, so any text will do otherwise.
+The Google values come from an [OAuth client](https://console.cloud.google.com/auth/clients) of the type "Web application", and the GitHub values come from an [OAuth app](https://github.com/settings/developers). Give them the redirect addresses `http://localhost:3000/api/auth/callback/google` and `http://localhost:3000/api/auth/callback/github`, and the same paths on the website for production. You only need the values to test signing in, so any text will do otherwise. The TypeSafe key comes from their [console](https://console.typesafe.ai), and `bun run dev` doesn't use it.
 
 ## Development
 
@@ -302,6 +304,8 @@ bun run deploy:meanings
 ```
 
 It runs the model on your computer, in about five minutes on a Mac, and needs [`uv`](https://docs.astral.sh/uv/). A definition that changes afterward is still found by what it said before, so we only run it again for each release. The model that reads what someone types runs only on Cloudflare, so `bun run dev` leaves these results out, but a preview has them.
+
+A second model, Jev, then compares what the reader typed with the 50 nearest definitions. It gives each a score from 0 to 1, which puts them in order, and we leave out those under 0.5. We send TypeSafe what the reader typed, but nothing about the reader. If Jev takes more than two seconds or doesn't answer, the reader gets the nearest definitions in their first order. A preview doesn't have the key for Jev, so it shows that order too.
 
 The database needs a new file in [`migrations/`](migrations) for each change. Set each secret once with `bunx cf workers secrets update <NAME> --worker noah`, under the same names as in `.dev.vars`.
 

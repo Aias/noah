@@ -94,6 +94,8 @@ export interface NearHeadword {
   word: string;
   partOfSpeech: string | null;
   definition: string;
+  /** Whether it fits the text, unless the model that decides this didn't answer. */
+  fits?: boolean;
 }
 
 /**
