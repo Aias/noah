@@ -2,6 +2,12 @@
 
 These are the changes to Noah since the website became public. The website publishes each change as soon as it is merged, and changes that are not in a version yet are listed under "Unreleased". The README explains [what the version numbers mean](README.md#releases). Some versions have the Mac dictionary, the entries and the database as [downloads](https://github.com/Aias/noah/releases).
 
+## Unreleased
+
+### Development
+
+- `bun run release` takes about half as long. It only computes the nearest meanings for the definitions that changed since the last release, and it builds the Mac dictionary at the same time ([#169](https://github.com/Aias/noah/pull/169)).
+
 ## 1.7.0 (2026-12-29)
 
 ### Added

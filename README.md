@@ -303,7 +303,7 @@ To find the nearest meanings, we compare what a reader types with every definiti
 bun run deploy:meanings
 ```
 
-It runs the model on your computer, in about five minutes on a Mac, and needs [`uv`](https://docs.astral.sh/uv/). A definition that changes afterward is still found by what it said before, so we only run it again for each release. The model that reads what someone types runs only on Cloudflare, so `bun run dev` leaves these results out, but a preview has them.
+It runs the model on your computer and needs [`uv`](https://docs.astral.sh/uv/). It only computes the definitions that are not in the uploaded file yet. After a change to `meanings.py`, it computes all of them again, in about five minutes on a Mac. A definition that changes afterward is still found by what it said before, so we only run it again for each release. The model that reads what someone types runs only on Cloudflare, so `bun run dev` leaves these results out, but a preview has them.
 
 A second model, Jev, then compares what the reader typed with the 50 nearest definitions. It gives each a score from 0 to 1, which puts them in order, and we leave out those under 0.5. We send TypeSafe what the reader typed, but nothing about the reader. If Jev takes more than two seconds or doesn't answer, the reader gets the nearest definitions in their first order. A preview doesn't have the key for Jev, so it shows that order too.
 
