@@ -19,6 +19,10 @@ These are the changes to Noah since the website became public. The website publi
 - In the text that the API and the MCP server return, the list that explains the letters in a picture starts on a line of its own, as under _Bird_. It used to start with a character that can't be displayed ([#160](https://github.com/Aias/noah/pull/160)).
 - In 21 quotations, such as the last one of _Ghost_, the period is where the book has it. It used to be on a line of its own after the quotation. _Make_, _Despitous_, _Distasteful_ and _Jejune_ also lose a stray hyphen ([#160](https://github.com/Aias/noah/pull/160)).
 
+### Development
+
+- `scripts/parse-entry.ts` and `scripts/parse-content.ts` parse the dictionary, and `scripts/build-db.ts` only writes the database. The code of the website and the scripts is in files of under 400 lines ([#162](https://github.com/Aias/noah/pull/162)).
+
 ## 1.6.0 (2026-12-29)
 
 ### Added
