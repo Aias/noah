@@ -11,7 +11,7 @@ export type FrozenEdit = {
   source: FileProof;
 };
 
-export type NativeReading = {
+type NativeReading = {
   reviewer: string;
   certain: boolean;
   fragmentSha256: string;
@@ -30,7 +30,7 @@ export type Decision = Pick<FrozenEdit, 'id' | 'key' | 'owner' | 'oldSha256' | '
   adjudication?: { reviewer: string; reason: string; initialFragmentSha256: string };
 };
 
-export type DecisionCounts = {
+type DecisionCounts = {
   independentAgreement: number;
   sourceAdjudication: number;
   hold: number;
@@ -82,12 +82,12 @@ function frozenIdentity(value: unknown): boolean {
   );
 }
 
-export function parseFrozenEdits(value: unknown): FrozenEdit[] {
+function parseFrozenEdits(value: unknown): FrozenEdit[] {
   if (!Array.isArray(value) || !value.every(frozenEdit)) throw new Error('Invalid frozen edits');
   return value;
 }
 
-export function parseDecisions(value: unknown): Decision[] {
+function parseDecisions(value: unknown): Decision[] {
   if (!Array.isArray(value) || !value.every(decision)) throw new Error('Invalid decisions');
   return value;
 }

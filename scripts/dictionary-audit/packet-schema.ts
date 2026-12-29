@@ -1,14 +1,14 @@
 import { digest, isObject, named, offset, proof, type FileProof } from './file-proof';
 
-export type Receipt = { reviewer: string; trace: string };
-export type IdentityReceipt = Receipt & {
+type Receipt = { reviewer: string; trace: string };
+type IdentityReceipt = Receipt & {
   key: string;
   pageId: string;
   printedPage: string;
   runningHead: string;
   entryText: string;
 };
-export type Window = { start: number; end: number; sha256: string };
+type Window = { start: number; end: number; sha256: string };
 export type Rect = { x: number; y: number; width: number; height: number };
 export type TextField = 'raw' | 'decoded' | 'parsed' | 'browserText' | 'gcide' | 'gutenberg';
 export type TextEvidence = {
@@ -17,7 +17,7 @@ export type TextEvidence = {
   delivery: Window[];
   inspected?: Receipt;
 };
-export type ImagePiece = {
+type ImagePiece = {
   file: FileProof;
   rect: Rect;
   deliveredSha256?: string;
@@ -35,7 +35,7 @@ export type ImageEvidence = {
   pieces: ImagePiece[];
   entryIdentity?: IdentityReceipt;
 };
-export type Dossier = { key: string; text: TextEvidence[]; images: ImageEvidence[] };
+type Dossier = { key: string; text: TextEvidence[]; images: ImageEvidence[] };
 export type Packet = { assignedKeys: string[]; rules: FileProof; dossiers: Dossier[] };
 
 const positive = (value: unknown): value is number =>

@@ -3,15 +3,15 @@ import { proofReader, sha256 } from './file-proof';
 import { covers, inside, nativeSize, pngSize } from './image-geometry';
 import { parsePacket, type ImageEvidence, type Packet, type TextField } from './packet-schema';
 
-export type PacketPhase = 'prepare' | 'review';
-export type PacketRow = {
+type PacketPhase = 'prepare' | 'review';
+type PacketRow = {
   key: string;
   phase: PacketPhase;
   status: 'ready' | 'hold';
   reasons: string[];
 };
 export type FrozenKey = { key: string; sourceHash: string; codeHash: string };
-export type FieldHold = { field: string; reason: string };
+type FieldHold = { field: string; reason: string };
 export type EntryReview = {
   key: string;
   examined: boolean;

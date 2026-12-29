@@ -3,7 +3,7 @@ import { normalizeLookup } from '../app/lib/lookup';
 
 export const headwordMarks = /[′ˊˋˈˌ‵`*\u00ad‖]/g;
 
-export interface EntryAliases {
+interface EntryAliases {
   names: string[];
   deferred: string[];
   defined: string[];

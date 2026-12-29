@@ -1,6 +1,7 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { appendFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { SOURCE_FILE } from '../dictionary-source';
 
 export type ReviewItem = {
   id: string;
@@ -12,7 +13,7 @@ export type ReviewItem = {
   images: { label: string; file: string }[];
 };
 
-export type ReviewDecision = { id: string; new: string; decidedAt: string };
+type ReviewDecision = { id: string; new: string; decidedAt: string };
 
 export type ReviewReceipt = { id: string; key: string; oldSha256: string; newSha256: string };
 
@@ -22,7 +23,6 @@ export const REVIEW_IMAGES = join(DIRECTORY, 'images');
 const ITEMS = join(DIRECTORY, 'items.jsonl');
 const DECISIONS = join(DIRECTORY, 'decisions.jsonl');
 const RECEIPTS = join(DIRECTORY, 'applied.jsonl');
-const SOURCE = join(ROOT, 'src', 'dict.jsonl');
 
 function lines(file: string): string[] {
   return existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];
@@ -34,7 +34,7 @@ export function reviewItems(): ReviewItem[] {
 
 export function sourceHtml(key: string): string {
   const start = `{"key":${JSON.stringify(key)},"html":`;
-  const line = lines(SOURCE).find((candidate) => candidate.startsWith(start));
+  const line = lines(SOURCE_FILE).find((candidate) => candidate.startsWith(start));
   if (!line) return '';
   const record: { html: string } = JSON.parse(line);
   return record.html;

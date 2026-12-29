@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { closeSync, openSync, readFileSync, writeSync } from 'node:fs';
 import { createReadStream } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { SOURCE_FILE } from '../dictionary-source';
+import { isSourceEntry, SOURCE_FILE } from '../dictionary-source';
 import { createEntryReferences } from '../entry-references';
 import { parseEntry } from '../parse-entry';
 import {
@@ -24,10 +24,6 @@ interface Header {
 }
 
 type RecordLine = Header | EntrySnapshot | LookupSnapshot;
-
-function isSourceEntry(value: unknown): value is { key: string; html: string } {
-  return isObject(value) && typeof value.key === 'string' && typeof value.html === 'string';
-}
 
 function readSource(bytes: Uint8Array): Map<string, string> {
   const source = new Map<string, string>();

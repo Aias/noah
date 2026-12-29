@@ -7,12 +7,12 @@ import { parseEntry } from '../parse-entry';
 import { slugify } from '../slug';
 import { preprocess } from '../source-preprocessing';
 
-export interface TextPart {
+interface TextPart {
   owner: string;
   text: string;
 }
 
-export interface SemanticProjection {
+interface SemanticProjection {
   text: string;
   parts: TextPart[];
   structure: string[];
@@ -41,21 +41,21 @@ export interface LookupSnapshot {
   ambiguousClaims: Record<string, string[]>;
 }
 
-export interface EntryDifference {
+interface EntryDifference {
   key: string;
   text: boolean;
   structure: boolean;
   normalization: boolean;
 }
 
-export interface LookupDifference {
+interface LookupDifference {
   canonical: LookupChange[];
   aliases: LookupChange[];
   routes: LookupChange[];
   newAmbiguity: { name: string; before: string[]; after: string[] }[];
 }
 
-export interface LookupChange {
+interface LookupChange {
   name: string;
   before: string | undefined;
   after: string | undefined;

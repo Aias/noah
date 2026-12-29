@@ -3,7 +3,7 @@ import type { DictionaryEntry, LexicalBlock } from '../app/lib/types';
 import { entryAliases, headwordMarks, unambiguousAliases } from './entry-aliases';
 import { slugify } from './slug';
 
-export interface ReferenceTarget {
+interface ReferenceTarget {
   recorded?: string;
   sense?: string;
   subsense?: string;
