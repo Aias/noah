@@ -2,12 +2,9 @@ import { Database } from 'bun:sqlite';
 import { createHash } from 'node:crypto';
 import {
   BOLD,
-  definitionsFile,
+  type ChunkSummary,
+  type DictionaryChunk,
   ENTRY,
-  filingKey,
-  headwordId,
-  hrefOf,
-  isSection,
   ITALIC,
   LINK,
   MUTED,
@@ -17,11 +14,14 @@ import {
   SYNONYMS,
   TIE,
   VERSE,
+  definitionsFile,
+  escapeHtml,
+  filingKey,
+  headwordId,
+  hrefOf,
+  isSection,
   wordPagesFile,
-  type ChunkSummary,
-  type DictionaryChunk,
 } from '../app/(dictionary)/format';
-import { escapeHtml } from '../app/(dictionary)/format';
 import { groupSynonyms, wordsHtml } from '../app/(dictionary)/synonyms';
 import { normalizeLookup } from '../app/lib/lookup';
 import { readFrontMatter, type Block, type Section } from '../app/lib/printed-blocks';
