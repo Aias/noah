@@ -35,8 +35,8 @@ function wordAddress(slug: string, entryIds: ReadonlyMap<string, string>): strin
  * the bundle, so the contents page leaves them out, and the words that lead to them are plain.
  */
 function placeInBundle($: cheerio.CheerioAPI): void {
-  $('.contents dl > div:has(a[href^="#/pictures"])').remove();
-  $('a[href^="#/pictures"]').each((_, link) => void $(link).replaceWith($(link).contents()));
+  $('.contents dl > div:has(a[href^="#/illustrations"])').remove();
+  $('a[href^="#/illustrations"]').each((_, link) => void $(link).replaceWith($(link).contents()));
   $('a[href^="/pronunciation"], a[href^="#/"]').attr('href', (_, href) => {
     const page = href
       .replace('/pronunciation', 'guide')

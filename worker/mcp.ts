@@ -19,7 +19,7 @@ function serverFor(reader: string): McpServer {
     'look_up_words',
     {
       description:
-        'Looks up words in Webster’s Revised Unabridged Dictionary of 1913, for their definitions, pictures, synonyms and opposites. The answer has each headword of an entry, such as the noun and the verb, by itself. A headword that has no synonyms may have related words instead. “unknown” lists the words that the dictionary doesn’t have.',
+        'Looks up words in Webster’s Revised Unabridged Dictionary of 1913, for their definitions, illustrations, synonyms and opposites. The answer has each headword of an entry, such as the noun and the verb, by itself. A headword that has no synonyms may have related words instead. “unknown” lists the words that the dictionary doesn’t have.',
       inputSchema: z.object({ words: Words, include: Parts }),
       ...readOnly,
     },
@@ -40,10 +40,10 @@ function serverFor(reader: string): McpServer {
       )
   );
   server.registerTool(
-    'search_pictures',
+    'search_illustrations',
     {
       description:
-        'Finds the engravings of the dictionary by words in their headwords, captions, descriptions and subjects, such as “ships” or “deer antlers”.',
+        'Finds the illustrations of the dictionary by words in their headwords, captions, descriptions and subjects, such as “ships” or “deer antlers”.',
       inputSchema: z.object({ text: z.string(), limit: Limit }),
       ...readOnly,
     },

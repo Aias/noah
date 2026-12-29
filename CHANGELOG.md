@@ -9,6 +9,11 @@ These are the changes to Noah since the website became public. The website publi
 - You can change the size of the text with a slider in the menu at the bottom of the sidebar, under the themes. There are six sizes, from 85% to 160%. The lines also move slightly further apart as the text gets larger. Your browser remembers the size ([#154](https://github.com/Aias/noah/pull/154)).
 - Press F to open the word in view in the floating window, in browsers that have one ([#155](https://github.com/Aias/noah/pull/155)).
 
+### Changed
+
+- The pages of pictures after Z are called the illustrations, as in the book. Press I to go there instead of P. Their address is `#/illustrations`, so links to `#/pictures` no longer open them ([#157](https://github.com/Aias/noah/pull/157)).
+- The API and the MCP server say "illustrations" too: `/api/illustrations`, `include=illustrations` and `search_illustrations`. The names with "pictures" no longer work ([#157](https://github.com/Aias/noah/pull/157)).
+
 ### Fixed
 
 - On a phone, a link to _Type_ opens at the headword. It used to open far below it ([#154](https://github.com/Aias/noah/pull/154)).

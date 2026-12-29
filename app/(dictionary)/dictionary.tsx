@@ -199,7 +199,7 @@ export function Dictionary({
       <AccountMenu />
       {isSearching && (
         <SearchDialog
-          label={isGallery ? 'Search the pictures' : 'Look up a word'}
+          label={isGallery ? 'Search the illustrations' : 'Look up a word'}
           className={
             isGallery
               ? 'mt-[14vh] w-[min(44rem,100vw-2rem)]'

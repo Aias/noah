@@ -22,7 +22,7 @@ export async function searchPictures(text: string, limit: number) {
   const found = findPictures(subjects.flat(), text);
   return {
     total: found.length,
-    pictures: found.slice(0, limit).map(({ id, file, description, label, subject }) => ({
+    illustrations: found.slice(0, limit).map(({ id, file, description, label, subject }) => ({
       ...describePicture(file, description, label),
       subject,
       headword: findHeadword(id),
