@@ -1,29 +1,12 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { finalItems } from './apply.ts';
-import { PACKETS, loose, readJson } from './lib.ts';
+import { PACKETS, isWord, option, packetIds, property, readJson, words } from './lib.ts';
 import type { Item } from './validate.ts';
 
-const args = process.argv.slice(2);
-const option = (name: string): string | undefined =>
-  args.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
-const spec = option('packets') ?? '';
 const mode = option('mode') ?? 'review';
-const packets: string[] = [];
-for (const part of spec.split(',').filter(Boolean)) {
-  const range = /^p(\d{3})-p(\d{3})$/.exec(part);
-  if (range)
-    for (let n = Number(range[1]); n <= Number(range[2]); n++)
-      packets.push(`p${String(n).padStart(3, '0')}`);
-  else packets.push(part);
-}
+const packets = packetIds(option('packets') ?? '');
 
-const wordList = new Set(
-  readFileSync('/usr/share/dict/words', 'utf8')
-    .split('\n')
-    .map((line) => line.toLowerCase())
-);
-const words = (text: string): string[] => loose(text).split(' ').filter(Boolean);
 const STEMS: [RegExp, string][] = [
   [/s$/, ''],
   [/es$/, ''],
@@ -39,8 +22,8 @@ const STEMS: [RegExp, string][] = [
   [/ness$/, ''],
 ];
 const known = (word: string): boolean =>
-  wordList.has(word) ||
-  STEMS.some(([pattern, tail]) => pattern.test(word) && wordList.has(word.replace(pattern, tail)));
+  isWord(word) ||
+  STEMS.some(([pattern, tail]) => pattern.test(word) && isWord(word.replace(pattern, tail)));
 const changedWords = (from: string, to: string): string[] =>
   words(from).filter((word) => !words(to).includes(word));
 
@@ -72,9 +55,7 @@ for (const packet of packets) {
     continue;
   }
   totals.packets += 1;
-  const manifest = readJson(file);
-  const all: unknown =
-    typeof manifest === 'object' && manifest !== null && 'items' in manifest ? manifest.items : [];
+  const all = property(readJson(file), 'items');
   const items = finalItems(packet);
   const accepted = new Set(items.map((item) => item.id));
   if (Array.isArray(all))

@@ -1,5 +1,12 @@
-import { readFileSync } from 'node:fs';
-import { encodeText, levenshtein, loose, tokenAt, type Flat, type PacketEntry } from './lib.ts';
+import {
+  encodeText,
+  isWord,
+  levenshtein,
+  tokenAt,
+  words,
+  type Flat,
+  type PacketEntry,
+} from './lib.ts';
 
 const DENY = new Set([
   'hw',
@@ -106,17 +113,6 @@ interface Located {
   wordSwap: boolean;
   probeOld: string;
   probeNew: string;
-}
-
-const words = (text: string): string[] => loose(text).split(' ').filter(Boolean);
-let wordList: Set<string> | undefined;
-function isWord(word: string): boolean {
-  wordList ??= new Set(
-    readFileSync('/usr/share/dict/words', 'utf8')
-      .split('\n')
-      .map((line) => line.toLowerCase())
-  );
-  return wordList.has(word);
 }
 
 function wordInsertion(before: string, after: string): boolean {

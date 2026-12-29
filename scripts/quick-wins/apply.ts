@@ -1,14 +1,11 @@
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readDictionarySource, writeDictionarySource } from '../dictionary-source.ts';
-import { PACKETS, WORK, readJson, readPacketEntries, sha256 } from './lib.ts';
+import { PACKETS, WORK, option, property, readJson, readPacketEntries, sha256 } from './lib.ts';
 import { applyItems, isItem, type Item } from './validate.ts';
 
 const dryRun = process.argv.includes('--dry-run');
-const only = process.argv
-  .find((arg) => arg.startsWith('--packets='))
-  ?.slice('--packets='.length)
-  .split(',');
+const only = option('packets')?.split(',');
 
 interface Decision {
   id: string;
@@ -26,25 +23,21 @@ function isDecision(value: unknown): value is Decision {
   );
 }
 
-export function readDecisions(
+function readDecisions(
   packet: string,
   name: 'review.json' | 'integrator.json'
 ): Map<string, Decision> {
   const file = join(PACKETS, packet, name);
   const decisions = new Map<string, Decision>();
   if (!existsSync(file)) return decisions;
-  const parsed = readJson(file);
-  const list: unknown =
-    typeof parsed === 'object' && parsed !== null && 'decisions' in parsed ? parsed.decisions : [];
+  const list = property(readJson(file), 'decisions');
   if (Array.isArray(list))
     for (const entry of list) if (isDecision(entry)) decisions.set(entry.id, entry);
   return decisions;
 }
 
 export function finalItems(packet: string): Item[] {
-  const parsed = readJson(join(PACKETS, packet, 'manifest.json'));
-  const items: unknown =
-    typeof parsed === 'object' && parsed !== null && 'items' in parsed ? parsed.items : [];
+  const items = property(readJson(join(PACKETS, packet, 'manifest.json')), 'items');
   const vetoes = readDecisions(packet, 'review.json');
   const integrator = readDecisions(packet, 'integrator.json');
   return (Array.isArray(items) ? items.filter(isItem) : []).filter((item) => {

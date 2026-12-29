@@ -5,10 +5,28 @@ import { join } from 'node:path';
 export const ROOT = join(import.meta.dir, '..', '..');
 export const WORK = join(ROOT, '.cache', 'quick-wins');
 export const PACKETS = join(WORK, 'packets');
-export const GCIDE_DIR = join(WORK, 'reference', 'gcide_xml-0.53');
+const GCIDE_DIR = join(WORK, 'reference', 'gcide_xml-0.53');
 
 export const sha256 = (value: string): string =>
   createHash('sha256').update(value, 'utf8').digest('hex');
+
+export const option = (name: string): string | undefined =>
+  process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
+
+export const packetId = (number: number): string => `p${String(number).padStart(3, '0')}`;
+
+/** The packets that a list such as "p001-p020,p031" names. */
+export function packetIds(spec: string): string[] {
+  return spec
+    .split(',')
+    .filter(Boolean)
+    .flatMap((part) => {
+      const range = /^p(\d{3})-p(\d{3})$/.exec(part);
+      if (!range) return part;
+      const [first, last] = [Number(range[1]), Number(range[2])];
+      return Array.from({ length: Math.max(0, last - first + 1) }, (_, i) => packetId(first + i));
+    });
+}
 
 const stripMarks = (value: string): string =>
   value
@@ -22,6 +40,17 @@ export const loose = (value: string): string =>
   stripMarks(value)
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
+export const words = (text: string): string[] => loose(text).split(' ').filter(Boolean);
+
+let wordList: Set<string> | undefined;
+export function isWord(word: string): boolean {
+  wordList ??= new Set(
+    readFileSync('/usr/share/dict/words', 'utf8')
+      .split('\n')
+      .map((line) => line.toLowerCase())
+  );
+  return wordList.has(word);
+}
 
 const NAMED: Record<string, string> = {
   amp: '&',
@@ -42,13 +71,13 @@ function decodeEntity(body: string): string | undefined {
     : undefined;
 }
 
-export const decodeAll = (value: string): string =>
+const decodeAll = (value: string): string =>
   value.replace(
     new RegExp(ENTITY.source, 'g'),
     (whole, body: string) => decodeEntity(body) ?? whole
   );
 
-export const stripTags = (value: string): string =>
+const stripTags = (value: string): string =>
   value.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, ' ');
 
 export function encodeText(value: string): string {
@@ -66,7 +95,7 @@ export function encodeText(value: string): string {
   return out;
 }
 
-export type Token =
+type Token =
   | {
       kind: 'open';
       name: string;
@@ -80,7 +109,7 @@ export type Token =
 
 const VOID = new Set(['br', 'img', 'hr']);
 
-export function tokenize(html: string): Token[] {
+function tokenize(html: string): Token[] {
   const tokens: Token[] = [];
   let stack: string[] = [];
   let i = 0;
@@ -281,6 +310,13 @@ export function readPacketEntries(packet: string): Map<string, PacketEntry> {
     entries.set(parsed.key, parsed);
   }
   return entries;
+}
+
+/** The named property of a value read from JSON. */
+export function property(value: unknown, name: string): unknown {
+  return typeof value === 'object' && value !== null && name in value
+    ? Reflect.get(value, name)
+    : undefined;
 }
 
 export function readJson(file: string): unknown {

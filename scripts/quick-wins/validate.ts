@@ -104,13 +104,12 @@ export function applyItems(html: string, items: Item[]): { html: string; failed?
   return { html: result };
 }
 
-export function validatePacket(packet: string): {
+function validatePacket(packet: string): {
   items: Item[];
   newRawByKey: Record<string, { oldSha256: string; newRaw: string }>;
 } {
-  const dir = join(PACKETS, packet);
   const entries = readPacketEntries(packet);
-  const findings = readFindings(join(dir, 'findings.json'));
+  const findings = readFindings(join(PACKETS, packet, 'findings.json'));
   const seen = new Set<string>();
   const items: Item[] = findings.map((finding, index) => {
     const item: Item = {

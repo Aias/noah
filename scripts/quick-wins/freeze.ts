@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SOURCE_FILE, readDictionarySource } from '../dictionary-source.ts';
-import { PACKETS, ROOT, WORK, render, sha256 } from './lib.ts';
+import { PACKETS, ROOT, WORK, packetId, render, sha256 } from './lib.ts';
 
 const MAX_LINES = 1600;
 const MAX_CHARS = 80_000;
@@ -34,31 +34,25 @@ interface Packet {
   chars: number;
 }
 const packets: Packet[] = [];
-let rows: string[] = [];
+let rows: { key: string; sha256: string; html: string }[] = [];
 let texts: string[] = [];
 let lines = 0;
 let chars = 0;
 
 function flush(): void {
   if (!rows.length) return;
-  const id = `p${String(packets.length + 1).padStart(3, '0')}`;
+  const id = packetId(packets.length + 1);
   const dir = join(PACKETS, id);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'entries.jsonl'), `${rows.join('\n')}\n`);
+  writeFileSync(
+    join(dir, 'entries.jsonl'),
+    `${rows.map((row) => JSON.stringify(row)).join('\n')}\n`
+  );
   writeFileSync(join(dir, 'text.md'), `${texts.join('\n\n')}\n`);
-  const keysInPacket = rows.map((row) => {
-    const parsed: unknown = JSON.parse(row);
-    return typeof parsed === 'object' &&
-      parsed !== null &&
-      'key' in parsed &&
-      typeof parsed.key === 'string'
-      ? parsed.key
-      : '';
-  });
   packets.push({
     id,
-    first: keysInPacket[0],
-    last: keysInPacket[keysInPacket.length - 1],
+    first: rows[0].key,
+    last: rows[rows.length - 1].key,
     count: rows.length,
     lines,
     chars,
@@ -74,7 +68,7 @@ for (const key of selected) {
   const text = `### ${key}\n${render(html)}`;
   const textLines = text.split('\n').length + 1;
   if (rows.length && (lines + textLines > MAX_LINES || chars + text.length > MAX_CHARS)) flush();
-  rows.push(JSON.stringify({ key, sha256: sha256(html), html }));
+  rows.push({ key, sha256: sha256(html), html });
   texts.push(text);
   lines += textLines;
   chars += text.length;
