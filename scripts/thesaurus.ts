@@ -327,6 +327,8 @@ export function buildThesaurus(db: Database): Map<string, Synonyms> {
     const { speeches, word, isLater } = headword;
     const isWord = (text: string) => text.length > 1 && sharing(slugOf(text), speeches).length > 0;
     const [slug, place = '1'] = headword.key.split('/');
+    const meantBy = (text: string) =>
+      meant(sharing(slugs.get(normalizeLookup(text)), speeches), [word, ...headword.text]);
     let first: string | undefined;
     for (const { items, source, sense, label, subject } of statements(headword.content, isWord)) {
       first ??= sense;
@@ -336,16 +338,13 @@ export function buildThesaurus(db: Database): Map<string, Synonyms> {
         if (isNegated || apart.has(`${headword.key} ${item.text.toLowerCase()}`)) continue;
         const later = item.isLater || isLater || undefined;
         add(headword, 'synonyms', item.text, source, { sense, label, later });
-        const named = sharing(slugs.get(normalizeLookup(item.text)), speeches);
-        for (const other of meant(named, [word, ...headword.text]))
+        for (const other of meantBy(item.text))
           add(other, 'synonyms', word, 'entry', { label, subject, meaning, later });
       }
     }
     for (const opposite of opposites(headword.content)) {
       add(headword, 'opposites', opposite, 'definition');
-      const named = sharing(slugs.get(normalizeLookup(opposite)), speeches);
-      for (const other of meant(named, [word, ...headword.text]))
-        add(other, 'opposites', word, 'entry');
+      for (const other of meantBy(opposite)) add(other, 'opposites', word, 'entry');
     }
   }
 

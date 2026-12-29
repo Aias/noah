@@ -164,14 +164,12 @@ const qualifiedSource = new Map([
   ],
 ]);
 const qualifiedReferences = createEntryReferences(qualifiedSource, parseEntry);
+const linkQualified = (html: string) => preprocess(html, qualifiedReferences.resolve);
 
 describe('explicit grammatical reference targets', () => {
   test('uses the joint adjective heading while preserving unqualified and noun Magic', () => {
     expect(
-      preprocess(
-        'See <div class="er">Magic</div>, <div class="pos">adjective</div>.',
-        qualifiedReferences.resolve
-      )
+      linkQualified('See <div class="er">Magic</div>, <div class="pos">adjective</div>.')
     ).toBe(
       'See <a class="er" href="/entry/magical">Magic</a>, <span class="pos">adjective</span>.'
     );
@@ -180,17 +178,11 @@ describe('explicit grammatical reference targets', () => {
     expect(entryReferenceSlug('Magic. ', qualifiedReferences.resolve, 'adjective')).toBe('magical');
     expect(entryReferenceSlug('St.', qualifiedReferences.resolve, 'noun')).toBe('st.');
     expect(
-      preprocess(
-        '<div class="er">Magic. </div>, <div class="pos">adjective</div>',
-        qualifiedReferences.resolve
-      )
+      linkQualified('<div class="er">Magic. </div>, <div class="pos">adjective</div>')
     ).toContain('href="/entry/magical"');
-    expect(
-      preprocess(
-        '<div class="er">St.</div>, <div class="pos">noun</div>',
-        qualifiedReferences.resolve
-      )
-    ).toContain('href="/entry/st."');
+    expect(linkQualified('<div class="er">St.</div>, <div class="pos">noun</div>')).toContain(
+      'href="/entry/st."'
+    );
     expect(qualifiedReferences.resolve('magic')).toBe('Magic');
   });
 
@@ -207,10 +199,7 @@ describe('explicit grammatical reference targets', () => {
     expect(entryReferenceSlug('Metabola', qualifiedReferences.resolve)).toBeUndefined();
     expect(entryReferenceSlug('Metabola', qualifiedReferences.resolve, 'noun')).toBe('metabole');
     expect(
-      preprocess(
-        'See <div class="er">Metabola</div>, <div class="pos">plural noun</div>.',
-        qualifiedReferences.resolve
-      )
+      linkQualified('See <div class="er">Metabola</div>, <div class="pos">plural noun</div>.')
     ).toContain('href="/entry/metabolia"');
   });
 
@@ -231,44 +220,26 @@ describe('explicit grammatical reference targets', () => {
 
   test('requires an adjacent label and keeps printed punctuation', () => {
     expect(
-      preprocess(
-        '<div class="er">Magic</div>, prose <div class="pos">adjective</div>',
-        qualifiedReferences.resolve
-      )
+      linkQualified('<div class="er">Magic</div>, prose <div class="pos">adjective</div>')
     ).toContain('href="/entry/magic"');
     expect(
-      preprocess(
-        '<div class="er">Magic</div>. <div class="pos">adjective</div>',
-        qualifiedReferences.resolve
-      )
+      linkQualified('<div class="er">Magic</div>. <div class="pos">adjective</div>')
     ).toContain('href="/entry/magic"');
     expect(
-      preprocess(
-        '<div class="er">Magic</div>, <div class="pos">adjective</div>',
-        qualifiedReferences.resolve
-      )
+      linkQualified('<div class="er">Magic</div>, <div class="pos">adjective</div>')
     ).toContain('href="/entry/magical"');
   });
 
   test('uses a nested terminal label without changing its visible text', () => {
-    expect(
-      preprocess(
-        '<div class="er">Common, <div class="pos">noun</div></div>',
-        qualifiedReferences.resolve
-      )
-    ).toBe('<a class="er" href="/entry/common#2">Common, <span class="pos">noun</span></a>');
-    expect(
-      preprocess(
-        '<div class="er">Magic, <div class="pos">adjective</div> </div>',
-        qualifiedReferences.resolve
-      )
-    ).toBe('<a class="er" href="/entry/magical">Magic, <span class="pos">adjective</span></a> ');
-    expect(
-      preprocess(
-        '<div class="er">Magic, <div class="pos"> adjective </div></div>',
-        qualifiedReferences.resolve
-      )
-    ).toBe('<a class="er" href="/entry/magical">Magic,  <span class="pos">adjective</span></a> ');
+    expect(linkQualified('<div class="er">Common, <div class="pos">noun</div></div>')).toBe(
+      '<a class="er" href="/entry/common#2">Common, <span class="pos">noun</span></a>'
+    );
+    expect(linkQualified('<div class="er">Magic, <div class="pos">adjective</div> </div>')).toBe(
+      '<a class="er" href="/entry/magical">Magic, <span class="pos">adjective</span></a> '
+    );
+    expect(linkQualified('<div class="er">Magic, <div class="pos"> adjective </div></div>')).toBe(
+      '<a class="er" href="/entry/magical">Magic,  <span class="pos">adjective</span></a> '
+    );
   });
 });
 
