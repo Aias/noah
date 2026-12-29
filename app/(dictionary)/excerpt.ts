@@ -1,7 +1,16 @@
-import { matchesIn, type Sought } from '~/lib/text-index';
+import { matchesIn, termsIn, type Sought } from '~/lib/text-index';
 import type { FoundHeadword } from '~/lib/types';
-import { PARTS, partsOf, textOf, type EntryPart, type Part } from './entry-parts';
+import {
+  definitionsIn,
+  hasWord,
+  PARTS,
+  partsOf,
+  textOf,
+  type EntryPart,
+  type Part,
+} from './entry-parts';
 import { BOLD, escapeHtml, ITALIC, LANGUAGE, SMALL_CAPS } from './format';
+import type { FoundMatch } from './found-marks';
 import { attributes } from './styles';
 
 /** What a result shows of an entry, and what it leads to. */
@@ -9,8 +18,8 @@ export interface Excerpt {
   html: string;
   /** The number of the meaning that it is from, or an empty text. */
   meaning: string;
-  /** The place of its first match among those of the headword. */
-  match?: number;
+  /** What to outline of it on the page. */
+  match?: FoundMatch;
 }
 
 /** Characters that surely fit in two lines after a headword, and about how many are more than enough. */
@@ -27,6 +36,14 @@ const SHOWN_STYLES = ITALIC | BOLD | SMALL_CAPS | LANGUAGE;
 interface Searched extends EntryPart {
   text: string;
   matches: ReturnType<typeof matchesIn>;
+}
+
+/** The parts of a headword with the matches in each. */
+function searchedParts(text: string, sought: Sought): Searched[] {
+  return partsOf(text).map((part) => {
+    const text = textOf(part.runs);
+    return { ...part, text, matches: matchesIn(text, sought) };
+  });
 }
 
 /** Where the matches of a part start in the whole entry. */
@@ -91,6 +108,11 @@ function drawPieces(parts: ReadonlyArray<Searched>): string {
   return html + (isCut ? '…' : '');
 }
 
+/** The match at a place of an entry, counted from its start. */
+function matchAt(place: number, parts: ReadonlyArray<Searched>, sought: Sought): FoundMatch {
+  return { sought, match: parts.flatMap(placesOf).filter((other) => other < place).length };
+}
+
 /** Chooses the part of a headword that fits best what a reader looks for. */
 export function excerptOf(
   text: string,
@@ -98,13 +120,9 @@ export function excerptOf(
   sought: Sought,
   chosen?: Part
 ): Excerpt {
-  const parts = partsOf(text).map((part): Searched => {
-    const text = textOf(part.runs);
-    return { ...part, text, matches: matchesIn(text, sought) };
-  });
+  const parts = searchedParts(text, sought);
   const says = parts.filter(
-    ({ kind, text }) =>
-      kind !== 'headword' && /\p{L}{2}/u.test(text) && (!chosen || kind === chosen)
+    ({ kind, text }) => kind !== 'headword' && hasWord(text) && (!chosen || kind === chosen)
   );
   const first = says.find(({ kind }) => kind === 'definition') ?? says[0];
   const isStart = isOwn && !chosen;
@@ -124,6 +142,22 @@ export function excerptOf(
   return {
     html: best ? drawPart(best, sought, ROOM - key.length) : drawPieces(pieces),
     meaning: shown.meaning,
-    match: parts.flatMap(placesOf).filter((other) => other < place).length,
+    match: matchAt(place, parts, sought),
   };
+}
+
+/** Shows a definition of a headword from its start. The first word of one that has no number is outlined on the page. */
+export function excerptOfDefinition(text: string, definition: string): Excerpt {
+  const definitions = definitionsIn(text);
+  const at = definitions.findIndex(({ runs }) => textOf(runs).trim() === definition);
+  const { runs, meaning, kind } = definitions[Math.max(0, at)];
+  const said = textOf(runs);
+  const html = draw({ kind, meaning, runs, text: said, matches: [] }, 0, LENGTH);
+  const [first] = termsIn(said);
+  if (meaning || at <= 0) return { html, meaning };
+  const sought = { stems: first.stems, abbreviations: {} };
+  const parts = searchedParts(text, sought);
+  const shown = parts.find((part) => part.runs[0].at === runs[0].at);
+  const [place] = shown ? placesOf(shown) : [0];
+  return { html, meaning, match: matchAt(place, parts, sought) };
 }

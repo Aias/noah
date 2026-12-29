@@ -11,6 +11,16 @@
     display: flex;
     flex-direction: column;
     max-height: calc(100dvh - 2rem - 6px);
+
+    /* Puts the note between the field and the filters. */
+    & > div {
+      display: contents;
+    }
+  }
+
+  & :is(.parts, .letters),
+  & form > ul {
+    order: 1;
   }
 
   & input {
@@ -56,6 +66,16 @@
       &[aria-busy='true'] {
         height: 2lh;
       }
+    }
+  }
+
+  & li[role='presentation'] {
+    padding-bottom: 0.25rem;
+    font-family: var(--font-sans);
+
+    & + li {
+      scroll-margin-top: 2rem;
+      border-top: 0;
     }
   }
 
@@ -214,14 +234,20 @@
 
     & form > ul {
       flex: 1;
+      order: -1;
       padding-bottom: 3rem;
       border: 0;
       mask-image: linear-gradient(to top, transparent, #000 3rem);
     }
 
-    & :is(.missing-words, .parts) {
+    & .missing-words {
+      padding: 0.5rem calc(1.625rem + 3px) 0.625rem;
       margin: 0;
+    }
+
+    & .parts {
       padding: 0.5625rem 0.75rem 0 1rem;
+      margin: 0;
     }
 
     & .parts {

@@ -11,6 +11,7 @@ These are the changes to Noah since the website became public. The website publi
 - Press ⌘F, or Ctrl+F, to search the full text of the entries, so that you can find the words that come from Icelandic or those that mention weaving. The results show the part of each entry that contains your words, and the dictionary marks them on the page behind the panel. You can narrow the results to the definitions, the etymologies or the quotations, and to a letter. Press ⌘F again for the search of your browser. On a phone, look up a word and then choose "Search full text" below the results ([#164](https://github.com/Aias/noah/pull/164)).
 - When no entry contains a word, the search of the full text suggests some that are spelled like it. If the nearest one is only about one mistake away, you see its results right away ([#164](https://github.com/Aias/noah/pull/164)).
 - The API and the MCP server can search the full text too, with `/api/text` and `search_text` ([#164](https://github.com/Aias/noah/pull/164)).
+- When few entries contain what you search for with ⌘F, the words nearest in meaning are below them, so you can find a word by describing it. "Beekeeping", which no entry contains, lists _Beehouse_ and _Apiary_, and "someone who walks in their sleep" lists _Somnambulist_. The API and the MCP server can do this too, with `/api/meanings` and `search_meanings` ([#165](https://github.com/Aias/noah/pull/165)).
 
 ### Changed
 

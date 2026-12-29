@@ -4,7 +4,7 @@ Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 
 
 Free electronic copies of this dictionary have circulated since the 1990s. Volunteers typed them by hand, and they left out most pronunciations and nearly all of the pictures. They also contain typing errors, damaged characters, and later rewrites mixed in with the printed text. Noah starts from those copies and corrects them against scans of the printed pages.
 
-Every word also has a page of its own, such as [_Isobar_](https://noah.barnsworthburning.net/entry/isobar), which search engines can find and a shared link can show with a picture. In Chrome, Edge, and Firefox on a computer, a button in the sidebar opens the word in view in a small window that floats over your other windows. Press / or ⌘K to look up a word, even if you aren't sure how to spell it, and ⌘F to search the full text of the entries (Ctrl instead of ⌘ outside of macOS). Press C to copy the word in view as Markdown, or Shift+C to copy it as a picture. Press Shift+B to bookmark it.
+Every word also has a page of its own, such as [_Isobar_](https://noah.barnsworthburning.net/entry/isobar), which search engines can find and a shared link can show with a picture. In Chrome, Edge, and Firefox on a computer, a button in the sidebar opens the word in view in a small window that floats over your other windows. Press / or ⌘K to look up a word, even if you aren't sure how to spell it, and ⌘F to search the full text of the entries (Ctrl instead of ⌘ outside of macOS). When few entries contain what you type, ⌘F also lists the words nearest in meaning, so that "beekeeping" finds _Beehouse_ and "someone who walks in their sleep" finds _Somnambulist_. Press C to copy the word in view as Markdown, or Shift+C to copy it as a picture. Press Shift+B to bookmark it.
 
 The [releases](https://github.com/Aias/noah/releases) have the macOS dictionary, the entries, and the database as downloads. The [changelog](CHANGELOG.md) says what is new in each version.
 
@@ -114,6 +114,7 @@ curl https://noah.barnsworthburning.net/api/bookmarks -H "Authorization: Bearer 
 | `GET /api/entries?words=`     | The headwords of up to 100 words with commas between them, and the words that the dictionary doesn't have                                          |
 | `GET /api/search?q=`          | The words that start with the text, or are spelled nearly like it                                                                                  |
 | `GET /api/text?q=`            | The headwords whose entries contain all of these words, with the best ones first                                                                   |
+| `GET /api/meanings?q=`        | The headwords with the definitions nearest in meaning to a description, such as "beekeeping"                                                       |
 | `GET /api/illustrations?q=`   | The illustrations with these words in the headword, the caption, the description or the subject                                                    |
 | `GET /api/quotations?author=` | The definitions that quote an author, and with `&q=` only those that contain some words                                                            |
 
@@ -140,6 +141,8 @@ curl "https://noah.barnsworthburning.net/api/entries?words=azure,strand/3&includ
 
 A search of the text finds a word in any of its forms, and in the abbreviations of the book, so "icelandic" finds "Icel." too. Add `&part=` with `definition`, `etymology` or `quotation` to search only that part of the entries, and `&include=definition` to get a short definition of each headword. If no entry contains one of your words, it is in `missing`, and `similar` lists words that are spelled like it. When the nearest of those is only about one mistake away, you get the headwords for it, and `shown` says which word that is.
 
+The nearest meanings come with the best one first, and at most one headword from each entry. There is always an answer, even when no word fits, so read the `definition` that comes with each. The words that you typed yourself are left out. You get 10 unless you set another `limit`, up to 50. The website asks this for every reader, so it is the only request that works without a key.
+
 The text, the illustrations and the quotations come with their `total`, and you get the first 50 unless you set another `limit`. When several authors have the name that you ask for, you get the one who is quoted most, and `others` lists the rest.
 
 Each headword of an entry comes with its `synonyms`, its `opposites`, and `related` words for a headword that has no synonyms. This is one of the synonyms of the noun _Fool_:
@@ -159,7 +162,7 @@ When a request fails, the answer is `{ "error": "..." }` with the reason.
 
 ### MCP
 
-AI apps can do all of this too, from looking up lists of words and searching the text and the illustrations to changing your bookmarks, through the MCP server at `https://noah.barnsworthburning.net/mcp`. You don't need a key for it. The app opens a page of ours where you sign in and allow it. This works in apps that identify themselves with a [client ID metadata document](https://modelcontextprotocol.io/specification/draft/basic/authorization), such as Claude Code:
+AI apps can do all of this too, from looking up lists of words and searching the text, the nearest meanings and the illustrations to changing your bookmarks, through the MCP server at `https://noah.barnsworthburning.net/mcp`. You don't need a key for it. The app opens a page of ours where you sign in and allow it. This works in apps that identify themselves with a [client ID metadata document](https://modelcontextprotocol.io/specification/draft/basic/authorization), such as Claude Code:
 
 ```sh
 claude mcp add --transport http websters https://noah.barnsworthburning.net/mcp
@@ -183,6 +186,7 @@ Anyone may use, change, and share this work.
 - Tailwind CSS v4
 - Node.js 26 runs the Next.js build (`bun run` honors the `next` binary's `node` shebang)
 - Cloudflare Workers hosts the finished files and runs the API and the word pages ([`worker/`](worker)) with Hono
+- Cloudflare R2 stores the file for the nearest meanings, and Workers AI runs the model that reads what someone types
 - Takumi draws the picture for a shared link to a word
 - Better Auth signs readers in, and Cloudflare D1 stores their accounts and bookmarks
 - Bun for package management, `build:db`, and tests
@@ -263,7 +267,7 @@ To make a version, replace "Unreleased" in the changelog with the next number an
 DICTIONARY_DEVELOPMENT_KIT="/path/to/Dictionary Development Kit" bun run release
 ```
 
-`release` runs the checks and tests on the published `main` branch, builds the macOS dictionary, and drafts a GitHub release with a tag such as `v1.5.0`. It attaches the dictionary, the entries, and the database. The notes are the version's section of the changelog, followed by [`release-notes.md`](scripts/release-notes.md). Publish the draft on GitHub after trying the download. The command needs macOS and the [`gh`](https://cli.github.com) CLI.
+`release` runs the checks and tests on the published `main` branch, updates the [nearest meanings](#production), builds the macOS dictionary, and drafts a GitHub release with a tag such as `v1.5.0`. It attaches the dictionary, the entries, and the database. The notes are the version's section of the changelog, followed by [`release-notes.md`](scripts/release-notes.md). Publish the draft on GitHub after trying the download. The command needs macOS and the [`gh`](https://cli.github.com) CLI.
 
 ## Quality
 
@@ -290,6 +294,14 @@ bun run deploy
 Cloudflare runs the same command after each push. On a branch other than `main`, it only publishes a preview, which has the pages without the readers' database, so you can't sign in there.
 
 `bun run dev:api` serves the built pages on your computer.
+
+To find the nearest meanings, we compare what a reader types with every definition, as an embedding model (`bge-base-en-v1.5`) understands them. This command computes a file with 768 bits for each of the 188,000 definitions and uploads it to Cloudflare R2, where the Worker reads it:
+
+```sh
+bun run deploy:meanings
+```
+
+It runs the model on your computer, in about five minutes on a Mac, and needs [`uv`](https://docs.astral.sh/uv/). A definition that changes afterward is still found by what it said before, so we only run it again for each release. The model that reads what someone types runs only on Cloudflare, so `bun run dev` leaves these results out, but a preview has them.
 
 The database needs a new file in [`migrations/`](migrations) for each change. Set each secret once with `bunx cf workers secrets update <NAME> --worker noah`, under the same names as in `.dev.vars`.
 

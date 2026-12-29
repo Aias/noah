@@ -32,7 +32,7 @@ function abbreviations(): IndexSummary['abbreviations'] {
 }
 
 /** The text of every headword in the order of the list of words, which numbers them. */
-function* headwords(db: Database): Generator<{ key: string; text: string }> {
+export function* headwords(db: Database): Generator<{ id: string; key: string; text: string }> {
   const texts = new Map<string, string>();
   for (const { first, text } of db
     .query<{ first: string; text: string }, []>(
@@ -49,8 +49,10 @@ function* headwords(db: Database): Generator<{ key: string; text: string }> {
     "SELECT key, slug, json_array_length(data, '$.homographs') AS headwords FROM entries ORDER BY key"
   );
   for (const { key, slug, headwords } of entries.iterate())
-    for (let place = 0; place < headwords; place++)
-      yield { key, text: texts.get(headwordId(slug, place)) ?? '' };
+    for (let place = 0; place < headwords; place++) {
+      const id = headwordId(slug, place);
+      yield { id, key, text: texts.get(id) ?? '' };
+    }
 }
 
 /** The words of a headword and its other spellings, which are printed with hyphens between their syllables. */

@@ -30,7 +30,7 @@ export function MissingWords({
       )}
       {similar.length > 0 && (
         <span>
-          Similar terms:{' '}
+          Similar spelling:{' '}
           {similar.map(({ word, total }) => (
             <button
               key={word}

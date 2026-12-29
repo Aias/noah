@@ -54,6 +54,11 @@ export interface EntryPart {
   runs: Run[];
 }
 
+/** Whether some text has a word in it. */
+export function hasWord(text: string): boolean {
+  return /\p{L}{2}/u.test(text);
+}
+
 /** What starts after each mark. */
 const STARTED_BY: Readonly<Record<string, Kind>> = {
   [SENSE]: 'definition',
@@ -124,4 +129,9 @@ export function partsOf(text: string): EntryPart[] {
     part.runs.push(run);
   }
   return parts.filter(({ runs }) => runs.length);
+}
+
+/** The definitions in the text of a headword. */
+export function definitionsIn(text: string): EntryPart[] {
+  return partsOf(text).filter(({ kind, runs }) => kind === 'definition' && hasWord(textOf(runs)));
 }

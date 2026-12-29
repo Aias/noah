@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useEffect,
   useId,
   useImperativeHandle,
@@ -36,6 +37,8 @@ export function SearchField<Result extends { slug: string }>({
   listClassName = '',
   aside,
   below,
+  note,
+  also,
   more,
   handle,
   search,
@@ -53,8 +56,12 @@ export function SearchField<Result extends { slug: string }>({
   listClassName?: string;
   /** What stands after the text in the field. */
   aside?: ReactNode;
-  /** What stands between the field and the results. */
+  /** What stands below the field, in the same box. */
   below?: ReactNode;
+  /** What the reader should know about the results, between them and the box. */
+  note?: ReactNode;
+  /** Results of another kind for the same text, which come later and stand below the others. */
+  also?: { label: string; results: Result[] };
   /** Another search for the same text, below the results. */
   more?: { label: (text: string) => ReactNode; onChoose: (text: string) => void };
   handle?: Ref<SearchFieldHandle>;
@@ -72,7 +79,9 @@ export function SearchField<Result extends { slug: string }>({
   const [found, setFound] = useState<{ text: string; results: Result[] }>();
   const [active, setActive] = useState(0);
   const [drawn, setDrawn] = useState(DRAWN);
-  const results = found?.results.filter(filter);
+  const first = found?.results.filter(filter);
+  const others = also?.results.filter(filter) ?? [];
+  const results = first && [...first, ...others];
 
   function find(text: string) {
     const isEmpty = !text.trim();
@@ -92,7 +101,7 @@ export function SearchField<Result extends { slug: string }>({
       setActive(index);
       setDrawn(Math.max(drawn, index + 1));
     });
-    list.current?.children[index]?.scrollIntoView({ block: 'nearest' });
+    list.current?.querySelectorAll('[role=option]')[index]?.scrollIntoView({ block: 'nearest' });
   }
 
   useImperativeHandle(handle, () => ({
@@ -119,7 +128,7 @@ export function SearchField<Result extends { slug: string }>({
 
   async function submit(event: SubmitEvent | KeyboardEvent, isThesaurus = false) {
     event.preventDefault();
-    const results = (await latest.current).filter(filter);
+    const results = [...(await latest.current).filter(filter), ...others];
     if (results.length) open(results[active], active, isThesaurus);
     else if (field.current?.value) more?.onChoose(field.current.value);
   }
@@ -161,6 +170,7 @@ export function SearchField<Result extends { slug: string }>({
         </div>
         {below}
       </div>
+      {note}
       {none && results && !results.length && (
         <p className="border-t border-border px-4 py-2.5 font-sans text-muted-foreground">{none}</p>
       )}
@@ -176,16 +186,18 @@ export function SearchField<Result extends { slug: string }>({
           }}
         >
           {results.slice(0, drawn).map((result, i) => (
-            <li
-              key={result.slug}
-              id={`${id}-${i}`}
-              role="option"
-              aria-selected={i === active}
-              className="cursor-pointer text-foreground/80 hover:bg-muted/50 aria-selected:bg-muted aria-selected:text-foreground"
-              onClick={() => open(result, i)}
-            >
-              {children(result)}
-            </li>
+            <Fragment key={result.slug}>
+              {i === first?.length && <li role="presentation">{also?.label}</li>}
+              <li
+                id={`${id}-${i}`}
+                role="option"
+                aria-selected={i === active}
+                className="cursor-pointer text-foreground/80 hover:bg-muted/50 aria-selected:bg-muted aria-selected:text-foreground"
+                onClick={() => open(result, i)}
+              >
+                {children(result)}
+              </li>
+            </Fragment>
           ))}
         </ul>
       )}
