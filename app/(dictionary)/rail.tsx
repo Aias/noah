@@ -77,7 +77,7 @@ function SearchButton({ isGallery, onSearch }: Controls) {
   return (
     <button type="button" aria-haspopup="dialog" aria-keyshortcuts="/" onClick={onSearch}>
       <NamedIcon
-        label={isGallery ? 'Search the pictures' : 'Look up a word'}
+        label={isGallery ? 'Search the illustrations' : 'Look up a word'}
         shortcut={hasCommandKey ? '⌘F' : 'Ctrl+F'}
       >
         <circle cx="7" cy="7" r="4.25" />
@@ -92,10 +92,10 @@ function GalleryLink({ isGallery, onOpen }: Controls) {
     <a
       href={hrefOf(GALLERY)}
       aria-current={isGallery || undefined}
-      aria-keyshortcuts="P"
+      aria-keyshortcuts="I"
       onClick={onOpen}
     >
-      <NamedIcon label="Illustrations" shortcut="P">
+      <NamedIcon label="Illustrations" shortcut="I">
         <rect x="2.25" y="3" width="11.5" height="10" />
         <path d="m2.25 11 3.5-3.5 2.75 2.75 1.75-1.75 3.5 3.25" />
         <circle cx="10.75" cy="5.75" r=".75" />

@@ -95,7 +95,7 @@ const app = new Hono()
     )
   )
   .get(
-    '/api/pictures',
+    '/api/illustrations',
     zValidator('query', z.object({ q: Query, limit: Limit }), refuse),
     async (context) => {
       const { q, limit } = context.req.valid('query');

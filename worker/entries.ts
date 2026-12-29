@@ -137,14 +137,14 @@ const NO_SYNONYMS: Synonyms = { synonyms: [], opposites: [], related: [] };
 
 const withIds = (words: Synonym[]) => words.map(({ slug, ...word }) => ({ id: slug, ...word }));
 
-const Part = z.enum(['definition', 'text', 'pictures', 'synonyms']);
+const Part = z.enum(['definition', 'text', 'illustrations', 'synonyms']);
 type Part = z.output<typeof Part>;
 
 export const Parts = z
   .array(Part)
-  .default(['text', 'pictures', 'synonyms'])
+  .default(['text', 'illustrations', 'synonyms'])
   .describe(
-    'What to include of each headword: “definition” is the start of its meaning, in about 200 characters, “text” is everything that the entry says, “pictures” are their addresses and descriptions, and “synonyms” come with the opposites and related words. For many words, include only what you need.'
+    'What to include of each headword: “definition” is the start of its meaning, in about 200 characters, “text” is everything that the entry says, “illustrations” are their addresses and descriptions, and “synonyms” come with the opposites and related words. For many words, include only what you need.'
   );
 
 export const Words = z
@@ -167,7 +167,7 @@ export async function readHeadwords(
       const chunk = chunks[index];
       const [definitions, entries, thesaurus] = await Promise.all([
         wants('definition') ? readJson<string>(definitionsFile(chunk)) : undefined,
-        wants('text') || wants('pictures') ? readText(chunk.file) : undefined,
+        wants('text') || wants('illustrations') ? readText(chunk.file) : undefined,
         wants('synonyms') ? readJson<Synonyms>(chunk.synonyms) : undefined,
       ]);
       const texts = entries?.split(ENTRY);
@@ -180,7 +180,7 @@ export async function readHeadwords(
           ...headword,
           ...(definitions && { definition: definitions[id] }),
           ...(wants('text') && { text: plainText(text.replace(PICTURES, ' ')) }),
-          ...(wants('pictures') && { pictures: picturesOf(text) }),
+          ...(wants('illustrations') && { illustrations: picturesOf(text) }),
           ...(thesaurus && {
             synonyms: withIds(synonyms),
             opposites: withIds(opposites),

@@ -110,10 +110,10 @@ curl https://noah.barnsworthburning.net/api/bookmarks -H "Authorization: Bearer 
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GET /api/bookmarks`          | Your bookmarks. With `Accept: text/plain` you get just the words, with one on each line, and with `?include=definition` a short definition of each |
 | `PATCH /api/bookmarks`        | How many bookmarks were added and removed, and the words that the dictionary doesn't have                                                          |
-| `GET /api/entries/{word}`     | The headwords of an entry, such as the noun and the verb, with their text, pictures and synonyms                                                   |
+| `GET /api/entries/{word}`     | The headwords of an entry, such as the noun and the verb, with their text, illustrations and synonyms                                              |
 | `GET /api/entries?words=`     | The headwords of up to 100 words with commas between them, and the words that the dictionary doesn't have                                          |
 | `GET /api/search?q=`          | The words that start with the text, or are spelled nearly like it                                                                                  |
-| `GET /api/pictures?q=`        | The pictures with these words in the headword, the caption, the description or the subject                                                         |
+| `GET /api/illustrations?q=`   | The illustrations with these words in the headword, the caption, the description or the subject                                                    |
 | `GET /api/quotations?author=` | The definitions that quote an author, and with `&q=` only those that contain some words                                                            |
 
 You can add and remove any number of words in one request. A plural or a tense finds its entry, so "flies" bookmarks _Fly_:
@@ -130,14 +130,14 @@ curl -X PATCH https://noah.barnsworthburning.net/api/bookmarks \
 
 Some entries have several headwords, and each has its own bookmark. A word alone means the first one, so "dissemble" bookmarks the transitive verb at _Dissemble_ and "dissemble/2" bookmarks the intransitive verb. The `id` in the answers has this form, and you can look up a single headword by it.
 
-For entries, `include` chooses the parts that you get, in any combination: `text`, `pictures`, `synonyms`, and `definition`, which is the start of the meaning, in about 200 characters. Without it you get the first three. This gets only the short definitions and the synonyms, for all of _Azure_ and for the shore meaning of _Strand_:
+For entries, `include` chooses the parts that you get, in any combination: `text`, `illustrations`, `synonyms`, and `definition`, which is the start of the meaning, in about 200 characters. Without it you get the first three. This gets only the short definitions and the synonyms, for all of _Azure_ and for the shore meaning of _Strand_:
 
 ```sh
 curl "https://noah.barnsworthburning.net/api/entries?words=azure,strand/3&include=definition,synonyms" \
   -H "Authorization: Bearer $NOAH_KEY"
 ```
 
-Pictures and quotations come with their `total`, and you get the first 50 unless you set another `limit`. When several authors have the name that you ask for, you get the one who is quoted most, and `others` lists the rest.
+Illustrations and quotations come with their `total`, and you get the first 50 unless you set another `limit`. When several authors have the name that you ask for, you get the one who is quoted most, and `others` lists the rest.
 
 Each headword of an entry comes with its `synonyms`, its `opposites`, and `related` words for a headword that has no synonyms. This is one of the synonyms of the noun _Fool_:
 
@@ -156,7 +156,7 @@ When a request fails, the answer is `{ "error": "..." }` with the reason.
 
 ### MCP
 
-AI apps can do all of this too, from looking up lists of words and searching the pictures to changing your bookmarks, through the MCP server at `https://noah.barnsworthburning.net/mcp`. You don't need a key for it. The app opens a page of ours where you sign in and allow it. This works in apps that identify themselves with a [client ID metadata document](https://modelcontextprotocol.io/specification/draft/basic/authorization), such as Claude Code:
+AI apps can do all of this too, from looking up lists of words and searching the illustrations to changing your bookmarks, through the MCP server at `https://noah.barnsworthburning.net/mcp`. You don't need a key for it. The app opens a page of ours where you sign in and allow it. This works in apps that identify themselves with a [client ID metadata document](https://modelcontextprotocol.io/specification/draft/basic/authorization), such as Claude Code:
 
 ```sh
 claude mcp add --transport http websters https://noah.barnsworthburning.net/mcp

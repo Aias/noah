@@ -4,7 +4,7 @@ import type { Block, Section } from '../app/lib/printed-blocks';
 import type { DictionaryEntry, InlineHTML, LexicalBlock } from '../app/lib/types';
 import { pictureRows, type PictureRow } from './picture-rows';
 
-const ID = 'pictures';
+const ID = 'illustrations';
 const TITLE = 'A Classified Selection of Pictorial Illustrations';
 /** The subjects in groups, each with the picture that stands over its name. */
 const GROUPS: ReadonlyArray<ReadonlyArray<[name: string, ornament: string]>> = [
@@ -93,7 +93,7 @@ export function isInAppendix(file: string): boolean {
   return Boolean(pictureRows.get(file.replace('/illustrations/', ''))?.entry);
 }
 
-const TO_PICTURE = /<a href="#\/(pictures\/[^"]*)">/g;
+const TO_PICTURE = /<a href="#\/(illustrations\/[^"]*)">/g;
 
 /** Pictures as tall as a line, each of which leads to its place in the gallery. */
 function inLine(pictures: ReadonlyArray<PictureRow>): InlineHTML {

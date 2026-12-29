@@ -115,9 +115,9 @@ export function isSection(slug: string): boolean {
 }
 
 /** The section of the pictures by subject, which contains one for each subject. */
-export const GALLERY = '/pictures';
+export const GALLERY = '/illustrations';
 
-/** Whether a slug names a subject of the gallery, as "/pictures/birds" does, or a picture in it. */
+/** Whether a slug names a subject of the gallery, as "/illustrations/birds" does, or a picture in it. */
 export function isPlate(slug: string): boolean {
   return slug.startsWith(`${GALLERY}/`);
 }

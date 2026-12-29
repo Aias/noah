@@ -30,7 +30,7 @@ export function PlatePopover({ read }: { read: (plate: HTMLAnchorElement) => Pro
     <div
       ref={popover}
       popover="auto"
-      aria-label="From the pictures"
+      aria-label="From the illustrations"
       className="hover-popover plate-popover panel"
     />
   );
