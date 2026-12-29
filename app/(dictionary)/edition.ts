@@ -27,9 +27,9 @@ interface Selection {
 
 /** The sections and entries of a book, in chunks that load as the reader comes to them. */
 export class Edition {
-  /** Characters before each chunk, and in all of them. */
+  /** Characters before each chunk, and in all of them at the end of the text and after it. */
   readonly charactersBefore = [0];
-  /** The first chunk of the gallery, or the number of chunks if there is none. */
+  /** The first chunk of the gallery, or a place after the end of the text if there is none. */
   readonly gallery: number;
   readonly title?: string;
   readonly author?: string;
@@ -46,8 +46,9 @@ export class Edition {
   ) {
     for (const [i, { characters }] of index.entries())
       this.charactersBefore.push(this.charactersBefore[i] + characters);
+    this.charactersBefore.push(this.characters);
     const gallery = index.findIndex(({ first }) => isInGallery(first));
-    this.gallery = gallery < 0 ? index.length : gallery;
+    this.gallery = gallery < 0 ? index.length + 1 : gallery;
     this.title = title;
     this.author = author;
     this.whole = whole;
@@ -92,7 +93,7 @@ export class Edition {
   /** The slug of the entry or section that a place in the text belongs to. */
   private slugAt({ chunk, word }: Place, offset = 0): string {
     if (chunk < 0) return word ? CONTENTS : '';
-    const before = word + offset < 0;
+    const before = word + offset < 0 || chunk === this.index.length;
     const text = this.chunks[before ? chunk - 1 : chunk];
     if (!text) return '';
     const entry = before ? text.slugs.length - 1 : lastAtOrBefore(text.entries, word + offset);

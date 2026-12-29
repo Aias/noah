@@ -89,6 +89,11 @@ export interface Cursor extends Place {
   waiting: ReadonlyArray<Picture>;
 }
 
+/** Whether all of the chunks and their pictures are before a place. */
+export function isEnd({ chunk, waiting }: Cursor, chunks: ReadonlyArray<unknown>): boolean {
+  return chunk === chunks.length && !waiting.length;
+}
+
 export function isSamePlace(a: Place, b: Place): boolean {
   return a.chunk === b.chunk && a.word === b.word && a.offset === b.offset;
 }
@@ -421,7 +426,7 @@ export function layOutPage(
 
 /**
  * Lays out a whole text that is shorter than a page, in columns of about one height. They are as
- * few as leave room above and below them.
+ * few as leave room above and below them, and tall enough for each picture at its size.
  */
 export function layOutWhole(
   chunks: ReadonlyArray<Chunk | undefined>,
@@ -432,18 +437,21 @@ export function layOutWhole(
   const layOut = (columns: number, columnHeight: number) =>
     layOutPage(chunks, start, { ...grid, columns, columnHeight, isSmooth: false }, typesetter);
   const fits = (columns: number, columnHeight: number) =>
-    layOut(columns, columnHeight).next.chunk === chunks.length;
+    isEnd(layOut(columns, columnHeight).next, chunks);
+  const pictures = chunks.flatMap((text) => Array.from(text?.pictures.values() ?? []).flat());
+  const rows = pictures.map((picture) => placePicture(picture, typesetter, grid).rows + 1);
   let columns = 1;
   while (columns < grid.columns && !fits(columns, grid.columnHeight * TALLEST_SHARE)) columns++;
-  let low = LINE_HEIGHT;
+  let low = Math.min(grid.columnHeight, Math.max(1, ...rows) * (LINE_HEIGHT + grid.leading));
   let high = grid.columnHeight;
   while (high - low > LINE_HEIGHT / 8) {
     const middle = (low + high) / 2;
     if (fits(columns, middle)) high = middle;
     else low = middle;
   }
-  const { html } = layOut(columns, high);
-  return html.replace('columns"', `columns whole" style="--columns:${columns}"`);
+  const { html, height } = layOut(columns, high);
+  const style = `--columns:${columns};grid-auto-rows:${height}rem`;
+  return html.replace('columns"', `columns whole" style="${style}"`);
 }
 
 /** The starts of the lines before a place, up to a page of them, or of the chunk to load for them. */
