@@ -95,7 +95,7 @@ function GalleryLink({ isGallery, onOpen }: Controls) {
       aria-keyshortcuts="P"
       onClick={onOpen}
     >
-      <NamedIcon label="A Classified Selection of Pictorial Illustrations" shortcut="P">
+      <NamedIcon label="Illustrations" shortcut="P">
         <rect x="2.25" y="3" width="11.5" height="10" />
         <path d="m2.25 11 3.5-3.5 2.75 2.75 1.75-1.75 3.5 3.25" />
         <circle cx="10.75" cy="5.75" r=".75" />
