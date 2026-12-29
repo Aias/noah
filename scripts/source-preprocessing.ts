@@ -1,6 +1,6 @@
 import * as cheerio from 'cheerio';
 import type { AnyNode } from 'domhandler';
-import { escapeHtml } from '../app/(dictionary)/text';
+import { escapeHtml } from '../app/(dictionary)/format';
 import { entryReferenceSlug, type EntryResolver } from './entry-references';
 import { getOuterHtml, getText, hasClass, isElement, textNodes } from './source-dom';
 import { normalizeSourceTypography } from './source-typography';

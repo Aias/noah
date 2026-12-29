@@ -62,6 +62,12 @@ export const SYLLABLE = '\u00AD';
 /** A space where a line may not break. */
 export const TIE = '\u00A0';
 
+/**
+ * Stands before a foreign word in the book and in the text, and is drawn small and raised after it.
+ * The explanatory notes print the mark itself, with a space after it.
+ */
+export const FOREIGN = '‖';
+
 /** Ties the dots of an ellipsis to each other. */
 export function tieDots(text: string): string {
   return text.replace(/\. (?=\.)/g, `.${TIE}`);
@@ -70,6 +76,22 @@ export function tieDots(text: string): string {
 /** The styles of a picture: its ink, the outline of what it shows, and the notes of its scale, for the dark theme to color. */
 export function pictureMasks(file: string, scale = ''): string {
   return `--ink:url(${file});--outline:url(${file.replace('illustrations', 'outlines')});--scale:${scale}`;
+}
+
+export function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** A picture in the colors of the theme, with a size in CSS. */
+export function engraving(
+  { file, description, scale }: { file: string; description: string; scale: string },
+  size: string
+): string {
+  return `<img class="engraving" src="${file}" alt="${escapeHtml(description)}" style="${size};${pictureMasks(file, scale)}">`;
 }
 
 /** Puts a word joiner after the hyphen of a suffix, where a browser would end a line. */

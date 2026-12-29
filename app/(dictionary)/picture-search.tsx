@@ -1,7 +1,6 @@
-import type { ChunkSummary } from './format';
+import { engraving, type ChunkSummary } from './format';
 import { searchPictures } from './pictures';
 import { SearchField, type Open } from './search-field';
-import { engraving } from './text';
 
 /** The most pictures that the search shows. */
 const MOST_PICTURES = 200;

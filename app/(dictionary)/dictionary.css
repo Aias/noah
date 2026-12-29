@@ -214,22 +214,6 @@
     color: color-mix(in oklab, var(--color-muted-foreground) 50%, var(--color-background));
   }
 
-  & footer {
-    position: absolute;
-    inset-inline: 1rem;
-    bottom: 0;
-    font-size: 0.6875rem;
-    line-height: 1.75rem;
-    text-align: center;
-    white-space: pre;
-    color: var(--color-muted-foreground);
-
-    & b {
-      font-weight: 400;
-      color: var(--color-foreground);
-    }
-  }
-
   & figure {
     display: flex;
     flex-direction: column;

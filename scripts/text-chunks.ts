@@ -43,8 +43,8 @@ import {
   type ChunkSummary,
   type DictionaryChunk,
 } from '../app/(dictionary)/format';
+import { escapeHtml } from '../app/(dictionary)/format';
 import { groupSynonyms, wordsHtml } from '../app/(dictionary)/synonyms';
-import { escapeHtml } from '../app/(dictionary)/text';
 import { normalizeLookup } from '../app/lib/lookup';
 import { abbreviateSpeech } from '../app/lib/part-of-speech';
 import { readFrontMatter, type Block, type Section } from '../app/lib/printed-blocks';

@@ -6,7 +6,7 @@ import {
   tieSuffixes,
   TOUCHES_PUNCTUATION,
 } from '../app/(dictionary)/format';
-import { escapeHtml } from '../app/(dictionary)/text';
+import { escapeHtml } from '../app/(dictionary)/format';
 import {
   type CompoundForm,
   type DictionaryEntry,

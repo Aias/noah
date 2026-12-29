@@ -1,5 +1,5 @@
 import { headwordId } from '../app/(dictionary)/format';
-import { escapeHtml } from '../app/(dictionary)/text';
+import { escapeHtml } from '../app/(dictionary)/format';
 import type { Block, Section } from '../app/lib/printed-blocks';
 import type { DictionaryEntry, InlineHTML, LexicalBlock } from '../app/lib/types';
 import { pictureRows, type PictureRow } from './picture-rows';
