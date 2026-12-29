@@ -15,6 +15,7 @@ import { PictureSearch } from './picture-search';
 import { AppendixTooltip, PlatePopover } from './plate-popover';
 import { Bar, Edge, focusFloatingSearch, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
+import type { SearchFieldHandle } from './search-field';
 import { SubjectList } from './subject-list';
 import { Icon } from './svg-icon';
 import { SynonymsPopover } from './synonyms-popover';
@@ -57,6 +58,8 @@ export function Dictionary({
   const [isSearching, setIsSearching] = useState(false);
   /** The text that the search of the full text starts with, while it is open. */
   const [textSearch, setTextSearch] = useState<string>();
+  /** The field of that search, while it is open. */
+  const textField = useRef<SearchFieldHandle>(null);
   /** What the reader looked for last in the full text. */
   const sought = useRef('');
 
@@ -95,10 +98,12 @@ export function Dictionary({
 
   /** Searches the full text for some words, or for what the reader looked for last. */
   function searchText(text?: string) {
-    // An open panel starts again.
-    flushSync(() => setTextSearch(undefined));
-    setIsSearching(false);
-    setTextSearch(text || sought.current);
+    // While the dialog is open, the panel can't have the focus.
+    flushSync(() => setIsSearching(false));
+    const { current: field } = textField;
+    if (!field) setTextSearch(text || sought.current);
+    else if (text) field.find(text);
+    field?.focus();
   }
 
   function closeTextSearch() {
@@ -238,6 +243,7 @@ export function Dictionary({
         <TextSearch
           start={textSearch}
           sought={sought}
+          field={textField}
           chunks={chunks}
           onOpen={(isThesaurus, match) => {
             uncover();

@@ -233,7 +233,7 @@
     }
 
     & .letters,
-    &:has(input:focus) .parts {
+    &:has(input:focus) .parts:not([data-part]) {
       display: none;
     }
 

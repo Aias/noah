@@ -29,7 +29,7 @@ export function WordSearch({
           onChoose: onSearchText,
         }
       }
-      onOpen={onOpen}
+      onOpen={({ slug }, isThesaurus) => onOpen(slug, isThesaurus)}
     >
       {({ key, partsOfSpeech: [partOfSpeech] }) => (
         <div className="flex items-baseline gap-2 px-4 py-1.5">

@@ -58,14 +58,14 @@ export function Parts({
   onChoose: (part?: Part) => void;
 }) {
   return (
-    <div role="group" aria-label="Parts of the entry" className="parts">
+    <div role="group" aria-label="Parts of the entry" className="parts" data-part={chosen}>
       {[undefined, ...PARTS].map((part) => {
         const total = headwords.filter(isIn(part)).length;
         return (
           <button
             key={part ?? 'all'}
             type="button"
-            disabled={!total}
+            disabled={!total && part !== chosen}
             aria-pressed={part === chosen}
             onClick={() => onChoose(part)}
           >
@@ -104,7 +104,7 @@ export function Letters({
           <button
             key={letter}
             type="button"
-            disabled={!total}
+            disabled={!total && letter !== chosen}
             aria-pressed={letter === chosen}
             aria-label={`${letter.toUpperCase()}, ${total}`}
             onClick={() => onChoose(letter)}

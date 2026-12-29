@@ -20,6 +20,8 @@ export interface SearchFieldHandle {
   find: (text: string) => void;
   /** Makes one of the results the active one. */
   select: (index: number) => void;
+  /** Lets the reader type another text over what is there. */
+  focus: () => void;
 }
 
 /** How many results are drawn at first, and each time that the reader comes to the end of them. */
@@ -60,7 +62,7 @@ export function SearchField<Result extends { slug: string }>({
   /** Whether a result is in the list. */
   filter?: (result: Result) => boolean;
   children: (result: Result) => ReactNode;
-  onOpen: (slug: string, isThesaurus: boolean, index: number) => void;
+  onOpen: (result: Result, isThesaurus: boolean, index: number) => void;
 }) {
   const id = useId();
   const field = useRef<HTMLInputElement>(null);
@@ -99,6 +101,10 @@ export function SearchField<Result extends { slug: string }>({
       find(text);
     },
     select,
+    focus() {
+      field.current?.focus();
+      field.current?.select();
+    },
   }));
 
   useEffect(() => {
@@ -108,7 +114,7 @@ export function SearchField<Result extends { slug: string }>({
 
   function open(result: Result, index: number, isThesaurus = false) {
     setActive(index);
-    onOpen(result.slug, isThesaurus, index);
+    onOpen(result, isThesaurus, index);
   }
 
   async function submit(event: SubmitEvent | KeyboardEvent, isThesaurus = false) {

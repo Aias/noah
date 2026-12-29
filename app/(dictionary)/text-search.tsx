@@ -27,21 +27,16 @@ type Chunks = ReadonlyArray<DictionaryChunk>;
 
 interface Result extends FoundHeadword {
   text?: string;
+  /** The search that found it. */
+  found: FoundText;
 }
 
+/** Whether the panel offers other words in place of the parts and letters that narrow the results. */
+const offersOthers = ({ missing, similar }: FoundText) => !!missing && similar.length > 0;
+
 /** A headword and the part of its entry that fits best what the reader looks for. */
-function ResultRow({
-  result,
-  found,
-  part,
-  chunks,
-}: {
-  result: Result;
-  found?: FoundText;
-  part?: Part;
-  chunks: Chunks;
-}) {
-  const { slug, key, partOfSpeech } = result;
+function ResultRow({ result, part, chunks }: { result: Result; part?: Part; chunks: Chunks }) {
+  const { slug, key, partOfSpeech, found } = result;
   const row = useRef<HTMLParagraphElement>(null);
   const [text, setText] = useState(result.text);
 
@@ -62,7 +57,7 @@ function ResultRow({
   return (
     <p ref={row} aria-busy={text === undefined}>
       <b>{key}</b> <i>{abbreviateSpeech(partOfSpeech)}</i>{' '}
-      {text !== undefined && found && (
+      {text !== undefined && (
         <span
           dangerouslySetInnerHTML={{ __html: excerptOf(text, result, found.sought, part).html }}
         />
@@ -75,6 +70,7 @@ function ResultRow({
 export function TextSearch({
   start,
   sought,
+  field,
   chunks,
   onOpen,
   onClose,
@@ -83,12 +79,12 @@ export function TextSearch({
   start: string;
   /** Remembers what the reader looked for last. */
   sought: RefObject<string>;
+  field: RefObject<SearchFieldHandle | null>;
   chunks: Chunks;
   onOpen: (isThesaurus: boolean, match?: FoundMatch) => void;
   onClose: () => void;
 }) {
   const panel = useRef<HTMLElement>(null);
-  const field = useRef<SearchFieldHandle>(null);
   const [found, setFound] = useState<FoundText>();
   const [part, setPart] = useState<Part>();
   const [letter, setLetter] = useState<string>();
@@ -123,21 +119,27 @@ export function TextSearch({
     ]);
     if (sought.current === text) {
       setFound(text.trim() ? found : undefined);
-      setPart(undefined);
-      setLetter(undefined);
       showFound(found.sought);
     }
-    return headwords.map((headword, i) => ({ ...headword, text: texts[i] }));
+    return headwords.map((headword, i) => ({ ...headword, text: texts[i], found }));
   }
 
-  const isListed = (result: Result) => isIn(part)(result) && (!letter || result.letter === letter);
-  const listed = found?.headwords.filter(isListed) ?? [];
+  /** The part and the letter that the results of a search are narrowed to. */
+  const narrowedTo = (found: FoundText) => (offersOthers(found) ? {} : { part, letter });
 
-  async function open(id: string, isThesaurus: boolean, index: number) {
-    const headword = listed.find(({ slug }) => slug === id);
-    if (!headword || !found) return;
+  function isListed(result: Result): boolean {
+    const { part, letter } = narrowedTo(result.found);
+    return isIn(part)(result) && (!letter || result.letter === letter);
+  }
+
+  const listed =
+    found?.headwords.map((headword) => ({ ...headword, found })).filter(isListed) ?? [];
+
+  async function open(result: Result, isThesaurus: boolean, index: number) {
+    const { slug: id, found } = result;
     const { sought } = found;
-    const { meaning, match } = excerptOf(await readHeadword(id, chunks), headword, sought, part);
+    const { part } = narrowedTo(found);
+    const { meaning, match } = excerptOf(await readHeadword(id, chunks), result, sought, part);
     const [slug, number = '1'] = id.split('/');
     onOpen(isThesaurus, match === undefined ? undefined : { sought, match });
     location.assign(hrefOf(Number(meaning) > 1 ? `${slug}/${number}/${meaning}` : id));
@@ -149,7 +151,7 @@ export function TextSearch({
   function step(by: number) {
     const next = (opened ?? 0) + by;
     field.current?.select(next);
-    void open(listed[next].slug, false, next);
+    void open(listed[next], false, next);
   }
 
   return (
@@ -208,7 +210,7 @@ export function TextSearch({
           found && (
             <>
               <MissingWords found={found} onChoose={(word) => field.current?.find(word)} />
-              {found.headwords.length > 0 && !(found.missing && found.similar.length > 0) && (
+              {found.headwords.length > 0 && !offersOthers(found) && (
                 <>
                   <Parts
                     headwords={found.headwords}
@@ -232,9 +234,11 @@ export function TextSearch({
             </>
           )
         }
-        onOpen={(id, isThesaurus, index) => void open(id, isThesaurus, index)}
+        onOpen={(result, isThesaurus, index) => void open(result, isThesaurus, index)}
       >
-        {(result) => <ResultRow result={result} found={found} part={part} chunks={chunks} />}
+        {(result) => (
+          <ResultRow result={result} part={narrowedTo(result.found).part} chunks={chunks} />
+        )}
       </SearchField>
     </search>
   );
