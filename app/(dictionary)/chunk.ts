@@ -10,6 +10,8 @@ export interface Picture {
   description: string;
   /** The layers of the background that color the notes of its scale. */
   scale: string;
+  /** Its place in the gallery, if it has one. */
+  address?: string;
   /** Whether it is only in the Appendix. */
   isInAppendix: boolean;
   caption: Chunk;

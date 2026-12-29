@@ -185,7 +185,8 @@ export function parseContent($: cheerio.CheerioAPI, nodes: ReadonlyArray<AnyNode
         if (compound) compound.complete = true;
       }
       const previous = blocks[blocks.length - 1];
-      addHtml(previous?.kind === 'forms' ? 'forms' : 'text', getOuterHtml($, node));
+      const isForm = previous?.kind === 'forms' && !node.data.trimStart().startsWith('“');
+      addHtml(isForm ? 'forms' : 'text', getOuterHtml($, node));
       return;
     }
 

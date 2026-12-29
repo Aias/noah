@@ -8,8 +8,9 @@ interface QuotationOwner {
   label: string;
 }
 
+/** A verse of the Bible, unlike a scene of a play or a chapter of Pliny. */
 const SCRIPTURE =
-  /^(?:(?:[1-4I]\.?\s*)?[A-Z][a-z]+\.?\s*(?:[ivxlcdm]+|\d+)(?:[.:,]\s*|\s+)\d+|(?:[23]\.?\s*John|Jude|Obad|Ob|Philem|Phil)\.?\s+\d+)/;
+  /^(?!Coriolanus|Plin)(?:(?:[1-4I]\.?\s*)?[A-Z][a-z]+\.?\s*(?:[ivxlcdm]+|\d+)(?:[.:,]\s*|\s+)\d+|(?:[23]\.?\s*John|Jude|Obad|Ob|Philem|Phil)\.?\s+\d+)/;
 
 const AUTHOR_NAMES = new Map(Object.entries(authorNames));
 /** The printed forms that name different people in different entries. */
@@ -17,9 +18,25 @@ const SHARED_FORMS = new Set(
   [...AUTHOR_NAMES.keys()].flatMap((key) => (key.includes('@') ? key.split('@')[0] : []))
 );
 
-/** A name in running text, and the quotation that it follows. */
+/** The blocks whose text runs on from one to the next, so that one can name the author of words in another. */
+const RUNS_ON: ReadonlySet<string> = new Set(['definition', 'label', 'text']);
+/** Stand between two blocks that run on, and between others. */
+const JOINT = '\uE000';
+const WALL = '\uE001';
+
+/** A name in running text. */
 export const CITED_AUTHOR = /(<span class="au[^"]*">)(.*?)(<\/span>)/gs;
-const QUOTED = new RegExp(`“((?:(?!”).)*)”(?:\\s|</?[^>]*>)*${CITED_AUTHOR.source}`, 'gs');
+/** What can stand between a quotation and its author: a label such as "[Obs.]", or what the words mean. */
+const ASIDE = /(?:[\s.,\uE000]|<\/?[^>]*>|\[[^\]]*\]|\((?:i\. ?e\.|that is)[^)]*\))*[[(]?/;
+/** Words in quotation marks, which can quote others in turn, and the name of their author. */
+const QUOTED = new RegExp(
+  `“((?:[^“”\uE000\uE001]|“[^“”\uE000\uE001]*”)*)”${ASIDE.source}${CITED_AUTHOR.source}`,
+  'gs'
+);
+/** The headword where the book prints it in italics, in an example or a quotation. */
+const HEADWORD = /<(em|span) class="x?ex">.*?<\/\1>/gs;
+/** A definition that quotes this many words without the headword quotes a sentence. */
+const SENTENCE = 7;
 
 function terminate(attribution: string): string {
   return attribution.replace(/[\s.,;:]*$/, '.');
@@ -44,39 +61,52 @@ export function plainText(html: string): string {
   return html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&');
 }
 
-/** The quotations in a block: the block itself, or words in quotation marks that a name follows. */
-export function quotationsIn(block: LexicalBlock): Quotation[] {
-  if (block.kind === 'quotation') return [block];
-  if ('content' in block || block.kind === 'figure') return [];
-  return Array.from(block.html.matchAll(QUOTED), ([, html, , author]) => ({
-    kind: 'quotation',
-    html,
-    authors: [plainText(author)],
-  }));
+/** Whether a definition only puts a name in quotation marks, as in "the “best man”", which the author didn't write. */
+function isName(html: string, before: string): boolean {
+  const rest = html.replace(HEADWORD, '');
+  const isInContext = rest !== html && /\p{L}/u.test(plainText(rest));
+  const startsSentence = !/[^.\s]\s*$/.test(plainText(before));
+  return !isInContext && !startsSentence && html.split(/\s+/).length < SENTENCE;
 }
 
-/** A block with the quotations that are wanted inside `mark` elements. */
-export function markQuotations(
-  block: LexicalBlock,
-  isWanted: (quotation: Quotation) => boolean
-): LexicalBlock {
-  if ('content' in block || block.kind === 'figure') return block;
-  if (block.kind === 'quotation')
-    return isWanted(block) ? { ...block, html: `<mark>${block.html}</mark>` } : block;
-  const html = block.html.replace(QUOTED, (found, html: string, _start, author: string) =>
-    isWanted({ kind: 'quotation', html, authors: [plainText(author)] })
-      ? found.replace(`“${html}”`, '<mark>$&</mark>')
-      : found
+/** A quotation, with the places of the block that it stands in and of the one that names its author. */
+export interface PlacedQuotation extends Quotation {
+  from: number;
+  to: number;
+}
+
+/** The quotations among some blocks: whole blocks, or words in quotation marks that a name follows. */
+export function quotationsIn(blocks: ReadonlyArray<LexicalBlock>): PlacedQuotation[] {
+  let text = '';
+  const starts = blocks.map((block, i) => {
+    text += RUNS_ON.has(block.kind) && RUNS_ON.has(blocks[i - 1]?.kind) ? JOINT : WALL;
+    const start = text.length;
+    if ('html' in block && block.kind !== 'quotation' && block.kind !== 'figure')
+      text += block.html;
+    return start;
+  });
+  const placeOf = (offset: number) => starts.findLastIndex((start) => start <= offset);
+  const quoted = [...text.matchAll(QUOTED)].flatMap((match): PlacedQuotation[] => {
+    const [found, html, , author] = match;
+    const [from, to] = [placeOf(match.index), placeOf(match.index + found.length - 1)];
+    if (blocks[from].kind === 'definition' && isName(html, text.slice(starts[from], match.index)))
+      return [];
+    return [{ kind: 'quotation', html, authors: [plainText(author)], from, to }];
+  });
+  return blocks.flatMap((block, i) =>
+    block.kind === 'quotation'
+      ? [{ ...block, from: i, to: i }]
+      : quoted.filter(({ to }) => to === i)
   );
-  return { ...block, html };
 }
 
 function* quotations(
   content: ReadonlyArray<LexicalBlock>,
   owner: QuotationOwner | null
 ): Generator<Quotation & { owner: QuotationOwner | null }> {
-  for (const block of content) {
-    for (const quotation of quotationsIn(block)) yield { ...quotation, owner };
+  const quoted = quotationsIn(content);
+  for (const [i, block] of content.entries()) {
+    for (const quotation of quoted) if (quotation.to === i) yield { ...quotation, owner };
     if (block.kind === 'section') yield* quotations(block.content, owner);
     else if (block.kind === 'sense' || block.kind === 'compound') {
       const label =

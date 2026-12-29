@@ -8,35 +8,38 @@ import {
 } from '../app/(dictionary)/format';
 import type { LexicalBlock, Quotation } from '../app/lib/types';
 import authorFiling from './author-filing.json';
-import {
-  CITED_AUTHOR,
-  markQuotations,
-  plainText,
-  quotationAuthor,
-  quotationsIn,
-} from './quotation-authors';
+import { CITED_AUTHOR, plainText, quotationAuthor, quotationsIn } from './quotation-authors';
 
 /** What a quotation can illustrate, or stand after. */
 const LEADING = new Set(['definition', 'label', 'note', 'synonyms', 'text', 'usage']);
+
+/** Puts a quotation in a block inside a `mark` element. */
+function markQuotation(block: LexicalBlock, { html }: Quotation): LexicalBlock {
+  if ('content' in block || block.kind === 'figure') return block;
+  const words = block.kind === 'quotation' ? html : `“${html}”`;
+  return { ...block, html: block.html.replace(words, '<mark>$&</mark>') };
+}
 
 /** The blocks that contain some quotations, which it marks, or lead to them, without the others. */
 export function leadingTo(
   blocks: ReadonlyArray<LexicalBlock>,
   isWanted: (quotation: Quotation) => boolean
 ): LexicalBlock[] {
+  const wanted = quotationsIn(blocks).filter(isWanted);
   let leads = false;
-  return [...blocks]
+  return Array.from(blocks.entries())
     .reverse()
-    .flatMap((block): LexicalBlock[] => {
+    .flatMap(([i, block]): LexicalBlock[] => {
       if ('content' in block) {
         const content = leadingTo(block.content, isWanted);
         if (!content.length) return [];
         leads ||= block.kind === 'sense';
         return [{ ...block, content }];
       }
-      const isKept = quotationsIn(block).some(isWanted) || (leads && LEADING.has(block.kind));
+      const isKept = wanted.some(({ to }) => to === i) || (leads && LEADING.has(block.kind));
       leads ||= isKept;
-      return isKept ? [markQuotations(block, isWanted)] : [];
+      const quoted = wanted.filter(({ from }) => from === i);
+      return isKept ? [quoted.reduce(markQuotation, block)] : [];
     })
     .reverse();
 }
@@ -49,7 +52,8 @@ export function linkAuthors(
 ): LexicalBlock[] {
   const link = (html: string, { slug }: { slug: string }) =>
     hasPages(slug) ? `<a href="${hrefOf(AUTHORS + slug)}">${html}</a>` : html;
-  return blocks.map((block): LexicalBlock => {
+  const quotations = quotationsIn(blocks);
+  return blocks.map((block, i): LexicalBlock => {
     if ('content' in block)
       return { ...block, content: linkAuthors(block.content, entryKey, hasPages) };
     if (block.kind === 'quotation') {
@@ -58,7 +62,7 @@ export function linkAuthors(
       );
       return { ...block, authorsHtml };
     }
-    const quoted = quotationsIn(block).flatMap(({ authors }) => authors);
+    const quoted = quotations.flatMap(({ authors, to }) => (to === i ? authors : []));
     const html = block.html.replace(CITED_AUTHOR, (name, start, printed, end) => {
       const attribution = plainText(printed);
       const author = quotationAuthor(attribution, entryKey);

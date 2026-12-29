@@ -87,9 +87,10 @@ const ADDED = Map.groupBy(
   ({ entry }) => entry
 );
 
-/** Whether only the gallery shows a picture. */
-export function isInAppendix(file: string): boolean {
-  return Boolean(pictureRows.get(file.replace('/illustrations/', ''))?.entry);
+/** The address of a picture in the gallery, and whether only the gallery shows it. */
+export function placeInGallery(file: string): { address: string; isInAppendix: boolean } {
+  const row = pictureRows.get(file.replace('/illustrations/', ''));
+  return { address: row?.subject ? `/${addressOf(row)}` : '', isInAppendix: Boolean(row?.entry) };
 }
 
 const TO_PICTURE = /<a href="#\/(illustrations\/[^"]*)">/g;

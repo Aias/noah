@@ -80,6 +80,28 @@ describe('quotation authors', () => {
     ]);
   });
 
+  test('finds the author after a label or an explanation, and of words in a definition', () => {
+    const quoted = (html: string) =>
+      entryQuotations(parseEntry('Example', `<h2 class="hw">Example</h2>${html}`)).map(
+        ({ name, html }) => `${name}: ${html.replace(/<[^>]*>/g, '')}`
+      );
+    const author = '<div class="rj"><div class="au">Shak.</div></div>';
+    const word = '<i class="xex">example</i>';
+    for (const html of [
+      `<div class="def">First. </div>“An ${word}.” <div class="mark">[Obs.] </div>${author}`,
+      `<div class="def">First. </div>“An ${word}” [<i>i. e.</i>, a case]. ${author}`,
+      `<div class="def">First; <div class="as">as, “an ${word}.” </div></div>${author}`,
+      `<div class="wordforms"><div class="wf">Examples</div></div>“An ${word}.” ${author}`,
+    ])
+      expect(quoted(html)).toEqual([
+        expect.stringMatching(/^William Shakespeare: an example\.?$/i),
+      ]);
+    expect(quoted(`<div class="def">The “best man.” </div>${author}`)).toEqual([]);
+    expect(
+      quoted(`<div class="def">A “house.” </div><div class="mark">[Obs.]</div>${author}`)
+    ).toEqual([]);
+  });
+
   test('links names in running text to the people that they are certain to mean', () => {
     const html = '“Pale gray.” <span class="au">Gray.</span>';
     const link = (html: string, key: string) =>
