@@ -2,7 +2,7 @@
 
 These are the changes to Noah since the website became public. The website publishes each change as soon as it is merged, and changes that are not in a version yet are listed under "Unreleased". The README explains [what the version numbers mean](README.md#releases). Some versions have the Mac dictionary, the entries and the database as [downloads](https://github.com/Aias/noah/releases).
 
-## Unreleased
+## 1.7.0 (2026-12-29)
 
 ### Added
 
@@ -11,12 +11,11 @@ These are the changes to Noah since the website became public. The website publi
 - Press ⌘F, or Ctrl+F, to search the full text of the entries, so that you can find the words that come from Icelandic or those that mention weaving. The results show the part of each entry that contains your words, and the dictionary marks them on the page behind the panel. You can narrow the results to the definitions, the etymologies or the quotations, and to a letter. Press ⌘F again for the search of your browser. On a phone, look up a word and then choose "Search full text" below the results ([#164](https://github.com/Aias/noah/pull/164)).
 - When no entry contains a word, the search of the full text suggests some that are spelled like it. If the nearest one is only about one mistake away, you see its results right away ([#164](https://github.com/Aias/noah/pull/164)).
 - The API and the MCP server can search the full text too, with `/api/text` and `search_text` ([#164](https://github.com/Aias/noah/pull/164)).
-- When few entries contain what you search for with ⌘F, the words nearest in meaning are below them, so you can find a word by describing it. "Beekeeping", which no entry contains, lists _Apiary_ and _Beemaster_, and "someone who walks in their sleep" lists _Somnambulist_. The API and the MCP server can do this too, with `/api/meanings` and `search_meanings` ([#165](https://github.com/Aias/noah/pull/165)).
+- When few entries contain what you search for with ⌘F, the words that fit its meaning are below them, with the best ones first, so you can find a word by describing it. "Someone who talks too much" starts with _Chatterbox_, and "beekeeping", which no entry contains, lists _Apiary_ and _Beemaster_. When no word fits, the list says so and shows the closest three. The API and the MCP server can do this too, with `/api/meanings` and `search_meanings`, and `fits` tells you whether the words fit ([#165](https://github.com/Aias/noah/pull/165), [#167](https://github.com/Aias/noah/pull/167)).
 - Click a picture in an entry to see it among the illustrations of the same subject ([#166](https://github.com/Aias/noah/pull/166)).
 
 ### Changed
 
-- When you describe a word with ⌘F, the words that fit best come first, and those that don't fit are left out. "Someone who talks too much" starts with _Chatterbox_, and "the fleshy part of the thumb" lists only _Thenar_. When no word fits, the list says so and shows the closest three. The API and the MCP server do this too, and tell you in `fits` whether the words fit ([#167](https://github.com/Aias/noah/pull/167)).
 - Clicking a headword selects it, which turns it red. Click it again to bookmark it. The first click used to bookmark it, and nothing on the page became selected, so the keys that use the word in view could use a different one ([#161](https://github.com/Aias/noah/pull/161)).
 - When you look up a word, more kinds of spelling mistakes find it, and common words come before rare ones. The list of words is also a third smaller to download ([#164](https://github.com/Aias/noah/pull/164)).
 
