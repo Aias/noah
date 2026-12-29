@@ -32,7 +32,7 @@ const AUTHORS = new RegExp(` ?${between(AUTHOR)}`, 'g');
 const BREAKS = SENSE + COMPOUND + SYNONYMS + NOTE + QUOTATION + VERSE + END + LEGEND;
 
 /** Writes the signs in the text as words, and leaves out the addresses of its links. */
-function withoutSigns(text: string): string {
+export function withoutSigns(text: string): string {
   return text
     .replace(SIGNS, (_, sign: string) =>
       sign.startsWith('<') ? sign.replace(/<[^>]*>/g, '') : `[${sign.split('|')[3]}]`

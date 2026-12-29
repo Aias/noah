@@ -74,6 +74,8 @@ export interface Chunk {
   /** The lines already planned for columns of `width`. */
   lines: Map<string, Line[]>;
   width: number;
+  /** Some letters of a word with an outline: the match that the reader opened. */
+  outlined?: { word: number; start: number; end: number };
 }
 
 export interface Line {
@@ -101,10 +103,15 @@ export function startsLegend(chunk: Chunk, { word, offset }: Position): boolean 
   return !offset && chunk.paragraphs.get(word) === 'legend';
 }
 
-export function kindOf({ paragraphs }: Chunk, word: number): Kind | undefined {
+/** The first word of the paragraph around a word. */
+export function paragraphAt({ paragraphs }: Chunk, word: number): number {
   let first = word;
   while (first && !paragraphs.has(first)) first--;
-  return paragraphs.get(first);
+  return first;
+}
+
+export function kindOf(chunk: Chunk, word: number): Kind | undefined {
+  return chunk.paragraphs.get(paragraphAt(chunk, word));
 }
 
 /** Whether the whole paragraph around a place is set small. */

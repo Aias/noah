@@ -98,6 +98,12 @@ export const Parts = z
     'What to include of each headword: “definition” is the start of its meaning, in about 200 characters, “text” is everything that the entry says, “illustrations” are their addresses and descriptions, and “synonyms” come with the opposites and related words. For many words, include only what you need.'
   );
 
+/** What to include in a list of words that the reader didn't name. */
+export const ListParts = z
+  .array(z.enum(['definition']))
+  .default([])
+  .describe('Use “definition” to add the start of each word’s meaning, in about 200 characters.');
+
 export const Words = z
   .array(z.string())
   .min(1)

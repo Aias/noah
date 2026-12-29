@@ -1,35 +1,36 @@
-import { describe, expect, test } from 'bun:test';
-import { rankHeadwords } from './lookup.ts';
+import { expect, test } from 'bun:test';
+import { findNear } from './lookup.ts';
 
-describe('rankHeadwords', () => {
-  test('ranks completions ahead of corrections, nearest first', () => {
-    expect(rankHeadwords('rec', ['wreck', 'rack', 'recall', 'reck'], 10)).toEqual([
-      'reck',
-      'recall',
-      'rack',
-      'wreck',
-    ]);
-  });
+const nearest = (text: string, names: string[], commonness = 0) =>
+  findNear(
+    text,
+    names.toSorted().map((name) => ({ name, commonness }))
+  ).map(({ name }) => name);
 
-  test('corrects transposed, substituted, missing, and extra letters', () => {
-    const headwords = ['accommodate', 'pronunciation', 'receive', 'rhythm', 'separate'];
-    expect(rankHeadwords('recieve', headwords, 1)).toEqual(['receive']);
-    expect(rankHeadwords('seperate', headwords, 1)).toEqual(['separate']);
-    expect(rankHeadwords('accomodate', headwords, 1)).toEqual(['accommodate']);
-    expect(rankHeadwords('pronounciation', headwords, 1)).toEqual(['pronunciation']);
-    expect(rankHeadwords('rythm', headwords, 1)).toEqual(['rhythm']);
-  });
+test('corrects swapped, wrong, missing and extra letters', () => {
+  const names = ['accommodate', 'pronunciation', 'receive', 'rhythm', 'separate'];
+  for (const [typed, meant] of [
+    ['recieve', 'receive'],
+    ['seperate', 'separate'],
+    ['accomodate', 'accommodate'],
+    ['pronounciation', 'pronunciation'],
+    ['rythm', 'rhythm'],
+  ])
+    expect(nearest(typed, names)).toEqual([meant]);
+});
 
-  test('allows no edits below three letters, one through five, and two beyond', () => {
-    expect(rankHeadwords('ox', ['ax', 'ox', 'oxen'], 10)).toEqual(['ox', 'oxen']);
-    expect(rankHeadwords('oxen', ['ox', 'omen', 'open', 'oxen'], 10)).toEqual([
-      'oxen',
-      'omen',
-      'open',
-    ]);
-    expect(rankHeadwords('definately', ['definitely', 'delicately', 'definitive'], 10)).toEqual([
-      'definitely',
-      'delicately',
-    ]);
-  });
+test('allows more mistakes in a longer word, and none in two letters', () => {
+  expect(nearest('ox', ['ax', 'ox', 'oxen'])).toEqual(['ox', 'oxen']);
+  expect(nearest('oxen', ['often', 'omen', 'oxen'])).toEqual(['oxen', 'omen']);
+});
+
+test('puts the word itself first, then the more common of two others', () => {
+  const headwords = [
+    { name: 'weald', commonness: 2 },
+    { name: 'weird', commonness: 3 },
+    { name: 'wield', commonness: 5 },
+    { name: 'wild', commonness: 9 },
+  ];
+  expect(findNear('weald', headwords)[0].name).toBe('weald');
+  expect(findNear('weild', headwords)[0].name).toBe('wild');
 });

@@ -1,6 +1,7 @@
 import './synonyms.css';
 import { useCallback } from 'react';
-import { HoverPopover, readOnce } from '~/lib/hover-popover';
+import { HoverPopover } from '~/lib/hover-popover';
+import { readOnce } from '~/lib/read-once';
 import type { Synonyms } from '~/lib/types';
 import { HEADWORD } from './bookmarks';
 import { chunkFor, type DictionaryChunk } from './format';

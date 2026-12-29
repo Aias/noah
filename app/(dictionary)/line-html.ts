@@ -7,7 +7,7 @@ export const CAPTION_LINE_HEIGHT = 0.8125;
 
 /** Draws a line of a chunk. */
 export function lineHtml(chunk: Chunk, line: Line): string {
-  const { words, before, links } = chunk;
+  const { words, before, links, outlined } = chunk;
   const { start, end, authorGap } = line;
   const inherited = isSmall(chunk, start) ? SMALL : 0;
   let html = '';
@@ -24,8 +24,8 @@ export function lineHtml(chunk: Chunk, line: Line): string {
     run = '';
   };
   for (let index = start.word; index < end.word + (end.offset ? 1 : 0); index++) {
-    const { text: whole, style: sized, html: drawn } = words[index];
-    const style = drawn ? runStyle : sized & ~inherited;
+    const { text: whole, style: sized, html: sign } = words[index];
+    const style = sign ? runStyle : sized & ~inherited;
     const slug = links.get(index) ?? '';
     const divided = end.offset && index === end.word;
     const from = index === start.word ? start.offset : 0;
@@ -33,6 +33,8 @@ export function lineHtml(chunk: Chunk, line: Line): string {
       from || divided
         ? pieceOf(whole, index, from, divided ? end.offset : whole.length)
         : escapeHtml(whole);
+    const drawn =
+      outlined?.word === index ? outlinedHtml(whole, outlined, attributes[style], text) : sign;
     const spaced = before[index] === 'space' || before[index] === 'tie';
     let space = index > start.word && spaced ? ' ' : '';
     if ((style ^ runStyle) & (OVERLINE | ACCENT)) {
@@ -73,6 +75,20 @@ export function captionHtml(caption: Chunk, lines: ReadonlyArray<Line>): string 
         `<div style="word-spacing:${Math.min(0, line.spacing)}rem">${lineHtml(caption, line)}</div>`
     )
     .join('');
+}
+
+/** Draws a word with an outline around some of its letters, or around the part of it on this line. */
+function outlinedHtml(
+  word: string,
+  { start, end }: NonNullable<Chunk['outlined']>,
+  styled: string,
+  part: string
+): string {
+  const letters = part === escapeHtml(word) ? [0, start, end, word.length] : [];
+  const [before, inside, after] = letters.length
+    ? letters.slice(1).map((to, i) => escapeHtml(word.slice(letters[i], to)))
+    : ['', part, ''];
+  return `<span${styled}>${before}<span class="outlined">${inside}</span>${after}</span>`;
 }
 
 /** Closes the elements that contain runs of more than one style. */

@@ -18,7 +18,7 @@ export function PictureSearch({
       none="No illustrations found"
       search={async (text) => (await searchPictures(text, chunks)).slice(0, MOST_PICTURES)}
       listClassName="picture-results grid max-h-[60vh] grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1 p-2"
-      onOpen={onOpen}
+      onOpen={({ slug }, isThesaurus) => onOpen(slug, isThesaurus)}
     >
       {({ file, width, height, scale, label }) => (
         <figure className="p-2 text-center text-[0.6875rem] leading-[0.8125rem] [contain-intrinsic-height:8rem] [content-visibility:auto]">

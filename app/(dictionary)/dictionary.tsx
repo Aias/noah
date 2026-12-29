@@ -2,20 +2,24 @@
 
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { isPhone, isSearchShortcut } from '~/lib/platform';
+import { flushSync } from 'react-dom';
+import { isPhone, isSearchShortcut, isTaken } from '~/lib/platform';
 import { AccountMenu } from './account-menu';
 import { BookmarkList } from './bookmark-list';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
 import { CONTENTS } from './contents';
 import { filingKey, isInGallery, isSection, type DictionaryChunk } from './format';
+import { showFound } from './found-marks';
 import { Pages } from './pages';
 import { PictureSearch } from './picture-search';
 import { AppendixTooltip, PlatePopover } from './plate-popover';
 import { Bar, Edge, focusFloatingSearch, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
+import type { SearchFieldHandle } from './search-field';
 import { SubjectList } from './subject-list';
 import { Icon } from './svg-icon';
 import { SynonymsPopover } from './synonyms-popover';
+import { TextSearch } from './text-search';
 import { TITLE_PAGE } from './title-page';
 import { WordKeys } from './word-keys';
 import { WordSearch } from './word-search';
@@ -50,7 +54,14 @@ export function Dictionary({
   const [isThesaurus, setIsThesaurus] = useState(false);
   const pages = useRef<Pages>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  /** Whether the reader looks up a word, or searches the illustrations. */
   const [isSearching, setIsSearching] = useState(false);
+  /** The text that the search of the full text starts with, while it is open. */
+  const [textSearch, setTextSearch] = useState<string>();
+  /** The field of that search, while it is open. */
+  const textField = useRef<SearchFieldHandle>(null);
+  /** What the reader looked for last in the full text. */
+  const sought = useRef('');
 
   useEffect(() => {
     if (!scroller.current) return;
@@ -85,20 +96,48 @@ export function Dictionary({
     };
   }, [contents, chunks]);
 
+  /** Searches the full text for some words, or for what the reader looked for last. */
+  function searchText(text?: string) {
+    // While the dialog is open, the panel can't have the focus.
+    flushSync(() => setIsSearching(false));
+    const { current: field } = textField;
+    if (!field) setTextSearch(text || sought.current);
+    else if (text) field.find(text);
+    field?.focus();
+  }
+
+  function closeTextSearch() {
+    showFound();
+    setTextSearch(undefined);
+    scroller.current?.focus();
+  }
+
+  const isGallery = isInGallery(headword);
+
   useEffect(() => {
     function searchOnShortcut(event: KeyboardEvent) {
       if (!isSearchShortcut(event)) return;
-      if (document.querySelector('dialog[open]')) {
-        // A second press closes the search, and leaves the key to the browser's own.
-        document.querySelector('dialog[open] [role=combobox]')?.closest('dialog')?.close();
-        return;
+      const dialog = document.querySelector<HTMLDialogElement>('dialog[open]');
+      const field = dialog?.querySelector<HTMLInputElement>('[role=combobox]');
+      const isForText = event.key === 'f' && !isGallery;
+      // A second press closes the search, and leaves the key to the browser's own.
+      if (dialog && !isForText) {
+        if (field) dialog.close();
+      } else if (isForText && document.activeElement?.closest('search')) closeTextSearch();
+      else if (!dialog || field) {
+        event.preventDefault();
+        if (isForText) searchText(field?.value);
+        else if (!focusFloatingSearch()) setIsSearching(true);
       }
-      event.preventDefault();
-      if (!focusFloatingSearch()) setIsSearching(true);
     }
+    addEventListener('keydown', searchOnShortcut);
+    return () => removeEventListener('keydown', searchOnShortcut);
+  }, [isGallery]);
+
+  useEffect(() => {
     function pressButton(event: KeyboardEvent) {
       const { key, shiftKey, altKey, metaKey, ctrlKey, repeat } = event;
-      if (altKey || metaKey || ctrlKey || repeat || document.querySelector('dialog[open]')) return;
+      if (altKey || metaKey || ctrlKey || repeat || isTaken(event)) return;
       // Some keyboards have the slash on a key with Shift.
       if (shiftKey && key !== '/') return;
       const button = Array.from(document.querySelectorAll<HTMLElement>('button, a')).find(
@@ -108,10 +147,8 @@ export function Dictionary({
       event.preventDefault();
       if (key !== '/' || !focusFloatingSearch()) button.click();
     }
-    const stopped = new AbortController();
-    addEventListener('keydown', searchOnShortcut, stopped);
-    addEventListener('keydown', pressButton, stopped);
-    return () => stopped.abort();
+    addEventListener('keydown', pressButton);
+    return () => removeEventListener('keydown', pressButton);
   }, []);
 
   useEffect(() => {
@@ -133,7 +170,6 @@ export function Dictionary({
 
   /** The first two letters of the word in view, or an empty text before the first word. */
   const pair = filingKey(headword.split('/')[0]).slice(0, 2);
-  const isGallery = isInGallery(headword);
   const controls = {
     isGallery,
     isBookmarks,
@@ -203,6 +239,19 @@ export function Dictionary({
       <AppendixTooltip />
       <AccountMenu />
       <WordKeys id={headword} chunks={chunks} isThesaurus={isThesaurus} />
+      {textSearch !== undefined && (
+        <TextSearch
+          start={textSearch}
+          sought={sought}
+          field={textField}
+          chunks={chunks}
+          onOpen={(isThesaurus, match) => {
+            uncover();
+            pages.current?.openNextIn(isThesaurus, match);
+          }}
+          onClose={closeTextSearch}
+        />
+      )}
       {isSearching && (
         <SearchDialog
           label={isGallery ? 'Search the illustrations' : 'Look up a word'}
@@ -213,7 +262,7 @@ export function Dictionary({
           }
           onOpen={(isThesaurus) => {
             uncover();
-            if (isThesaurus && !isGallery) pages.current?.searchThesaurus();
+            if (isThesaurus && !isGallery) pages.current?.openNextIn(true);
           }}
           onClose={() => setIsSearching(false)}
         >
@@ -221,7 +270,7 @@ export function Dictionary({
             isGallery ? (
               <PictureSearch chunks={chunks} onOpen={open} />
             ) : (
-              <WordSearch onOpen={open} />
+              <WordSearch onOpen={open} onSearchText={searchText} />
             )
           }
         </SearchDialog>

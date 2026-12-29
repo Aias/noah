@@ -4,7 +4,7 @@ Noah is a digitization of _Webster's Revised Unabridged Dictionary_ in its 1913 
 
 Free electronic copies of this dictionary have circulated since the 1990s. Volunteers typed them by hand, and they left out most pronunciations and nearly all of the pictures. They also contain typing errors, damaged characters, and later rewrites mixed in with the printed text. Noah starts from those copies and corrects them against scans of the printed pages.
 
-Every word also has a page of its own, such as [_Isobar_](https://noah.barnsworthburning.net/entry/isobar), which search engines can find and a shared link can show with a picture. In Chrome, Edge, and Firefox on a computer, a button in the sidebar opens the word in view in a small window that floats over your other windows. Press C to copy the word in view as Markdown, or Shift+C to copy it as a picture. Press Shift+B to bookmark it.
+Every word also has a page of its own, such as [_Isobar_](https://noah.barnsworthburning.net/entry/isobar), which search engines can find and a shared link can show with a picture. In Chrome, Edge, and Firefox on a computer, a button in the sidebar opens the word in view in a small window that floats over your other windows. Press / or ⌘K to look up a word, even if you aren't sure how to spell it, and ⌘F to search the full text of the entries (Ctrl instead of ⌘ outside of macOS). Press C to copy the word in view as Markdown, or Shift+C to copy it as a picture. Press Shift+B to bookmark it.
 
 The [releases](https://github.com/Aias/noah/releases) have the macOS dictionary, the entries, and the database as downloads. The [changelog](CHANGELOG.md) says what is new in each version.
 
@@ -113,6 +113,7 @@ curl https://noah.barnsworthburning.net/api/bookmarks -H "Authorization: Bearer 
 | `GET /api/entries/{word}`     | The headwords of an entry, such as the noun and the verb, with their text, illustrations and synonyms                                              |
 | `GET /api/entries?words=`     | The headwords of up to 100 words with commas between them, and the words that the dictionary doesn't have                                          |
 | `GET /api/search?q=`          | The words that start with the text, or are spelled nearly like it                                                                                  |
+| `GET /api/text?q=`            | The headwords whose entries contain all of these words, with the best ones first                                                                   |
 | `GET /api/illustrations?q=`   | The illustrations with these words in the headword, the caption, the description or the subject                                                    |
 | `GET /api/quotations?author=` | The definitions that quote an author, and with `&q=` only those that contain some words                                                            |
 
@@ -137,7 +138,9 @@ curl "https://noah.barnsworthburning.net/api/entries?words=azure,strand/3&includ
   -H "Authorization: Bearer $NOAH_KEY"
 ```
 
-Illustrations and quotations come with their `total`, and you get the first 50 unless you set another `limit`. When several authors have the name that you ask for, you get the one who is quoted most, and `others` lists the rest.
+A search of the text finds a word in any of its forms, and in the abbreviations of the book, so "icelandic" finds "Icel." too. Add `&part=` with `definition`, `etymology` or `quotation` to search only that part of the entries, and `&include=definition` to get a short definition of each headword. If no entry contains one of your words, it is in `missing`, and `similar` lists words that are spelled like it. When the nearest of those is only about one mistake away, you get the headwords for it, and `shown` says which word that is.
+
+The text, the illustrations and the quotations come with their `total`, and you get the first 50 unless you set another `limit`. When several authors have the name that you ask for, you get the one who is quoted most, and `others` lists the rest.
 
 Each headword of an entry comes with its `synonyms`, its `opposites`, and `related` words for a headword that has no synonyms. This is one of the synonyms of the noun _Fool_:
 
@@ -156,7 +159,7 @@ When a request fails, the answer is `{ "error": "..." }` with the reason.
 
 ### MCP
 
-AI apps can do all of this too, from looking up lists of words and searching the illustrations to changing your bookmarks, through the MCP server at `https://noah.barnsworthburning.net/mcp`. You don't need a key for it. The app opens a page of ours where you sign in and allow it. This works in apps that identify themselves with a [client ID metadata document](https://modelcontextprotocol.io/specification/draft/basic/authorization), such as Claude Code:
+AI apps can do all of this too, from looking up lists of words and searching the text and the illustrations to changing your bookmarks, through the MCP server at `https://noah.barnsworthburning.net/mcp`. You don't need a key for it. The app opens a page of ours where you sign in and allow it. This works in apps that identify themselves with a [client ID metadata document](https://modelcontextprotocol.io/specification/draft/basic/authorization), such as Claude Code:
 
 ```sh
 claude mcp add --transport http websters https://noah.barnsworthburning.net/mcp
@@ -293,6 +296,7 @@ The database needs a new file in [`migrations/`](migrations) for each change. Se
 ## Data Notes
 
 - `next build` reads the database with Node's built-in `node:sqlite`.
-- The browser loads the text in pieces as the reader moves through the book. It searches a list of all the words (`scripts/word-list.ts`) in a worker.
+- The browser loads the text in pieces as the reader moves through the book. It looks up words in a list of all of them (`scripts/word-list.ts`) in a worker.
+- `scripts/text-index.ts` lists the headwords that contain each word, in about 270 files. A search of the full text loads only the files with the words that the reader looks for, which are about 22 KB each to download.
 - Database generation (`build:db`) uses Bun's built-in SQLite API.
 - The database is in `.next/cache/`, which Cloudflare's build cache saves between builds. It contains a fingerprint of the dictionary and of the code that parses it, and `build:db` skips the rebuild while both are the same.

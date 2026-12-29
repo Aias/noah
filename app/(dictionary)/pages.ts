@@ -3,6 +3,7 @@ import { startsEntry } from './chunk';
 import { Edition } from './edition';
 import { findPage, type Page } from './find-page';
 import { AUTHORS, chunkFor, hrefOf, type DictionaryChunk } from './format';
+import type { FoundMatch } from './found-marks';
 import { cursorAt, isBefore, isSamePlace, lastAtOrBefore, type Placed } from './place';
 import { noteHtml, plateHtml } from './plates';
 import { Track } from './track';
@@ -41,8 +42,8 @@ export class Pages {
   private opening: Promise<void>;
   /** The line that the reader clicked. */
   private clicked?: Element;
-  /** The book to open the next word in, if the reader chose it in the search. */
-  private searched?: Edition;
+  /** The book to open the next word in, and the match in its entry, if the reader chose it in a search. */
+  private searched?: { book: Edition; match?: FoundMatch };
   private hovered?: Hovered;
   private resting = 0;
   /** The page for the word under the pointer. */
@@ -202,7 +203,7 @@ export class Pages {
     const visited = isReplaced ? undefined : this.visited.get(entry);
     this.entry = entry;
     const { clicked, prepared, view } = this;
-    const book = this.searched ?? this.book;
+    const { book, match } = this.searched ?? { book: this.book };
     const slug = decodeURIComponent(location.hash.slice(1));
     const id = this.among(slug);
     this.clicked = this.prepared = this.searched = undefined;
@@ -213,9 +214,9 @@ export class Pages {
     }
     const isPrepared = prepared?.slug === slug && prepared.line === clicked;
     if (!isPrepared) await Promise.all(view.hiding.map(({ ready }) => ready));
-    const page = await (isPrepared ? prepared.page : findPage(id, book, view.track, clicked)).catch(
-      () => undefined
-    );
+    const page = await (
+      isPrepared ? prepared.page : findPage(id, book, view.track, clicked, match)
+    ).catch(() => undefined);
     if (entry === this.entry) view.show(page);
   }
 
@@ -243,7 +244,7 @@ export class Pages {
   showThesaurus(isShown: boolean): void {
     if (this.edition.author) {
       // Back returns to the author.
-      this.searchThesaurus();
+      this.openNextIn(true);
       location.assign(hrefOf(this.edition.headwordAt(this.view.place)));
     } else this.reopen(isShown ? this.thesaurus : this.dictionary, Boolean(this.edition.whole));
   }
@@ -272,8 +273,8 @@ export class Pages {
     return text ? plateHtml(text, slug) : '';
   }
 
-  /** Makes the next word open in the thesaurus. */
-  searchThesaurus(): void {
-    this.searched = this.thesaurus;
+  /** Makes the next word open in the thesaurus or in the dictionary, perhaps at a match in its entry. */
+  openNextIn(isThesaurus: boolean, match?: FoundMatch): void {
+    this.searched = { book: isThesaurus ? this.thesaurus : this.dictionary, match };
   }
 }

@@ -1,5 +1,6 @@
 import { markBookmarks } from './bookmarks';
 import { startAt, type Opened, type Page } from './find-page';
+import { markFound } from './found-marks';
 import { layOutPage, layOutWhole, markPlace } from './layout-page';
 import { startOfPageBefore } from './page-starts';
 import { cursorAt, FIRST, isEnd, lastAtOrBefore, TITLE, type Cursor, type Layout } from './place';
@@ -57,7 +58,9 @@ export class View {
   show(page?: Page): void {
     const { track } = this;
     if (page) {
+      this.outline(undefined);
       ({ edition: track.edition, place: this.place, opened: this.opened } = page);
+      this.outline(page.opened?.outlined);
       track.measure();
     }
     const { start, offset = 0 } = page ?? startAt(this.place, track.edition, track.grid);
@@ -73,6 +76,12 @@ export class View {
     const shift = track.scroller.scrollTop - scrollTop;
     for (const { style } of this.leaving) style.top = `${parseFloat(style.top) + shift}px`;
     this.draw();
+  }
+
+  /** Outlines some letters in the text that was opened. */
+  private outline(outlined: Opened['outlined']): void {
+    const text = this.opened && this.track.edition.chunks[this.opened.chunk];
+    if (text) text.outlined = outlined;
   }
 
   /** Marks a place as if it had been opened there, and leaves the pages as they are. */
@@ -136,6 +145,7 @@ export class View {
     if (!track.isSmooth(start.chunk) && !this.has(page.next.chunk)) return false;
     const element = track.add(index, start, page);
     markBookmarks(element);
+    markFound(element);
     if (this.opened) markPlace(element, this.opened);
     return true;
   }

@@ -1,10 +1,22 @@
 import * as z from 'zod';
+import { isIn, PARTS, type Part } from '../app/(dictionary)/entry-parts';
 import { ENTRY, isPlate } from '../app/(dictionary)/format';
 import { findPictures, matcher, picturesIn, searchable } from '../app/(dictionary)/pictures';
 import { plainText } from '../app/(dictionary)/plain-text';
 import authors from '../app/data/authors.json';
 import chunks from '../app/data/chunks.json';
-import { describe, describePicture, findEntry, findHeadword, readText } from './entries';
+import summary from '../app/data/text-index.json';
+import { TextIndex } from '../app/lib/text-index';
+import {
+  describe,
+  describePicture,
+  findEntry,
+  findHeadword,
+  readHeadwords,
+  readText,
+  words,
+  type ListParts,
+} from './entries';
 
 export const Limit = z.coerce
   .number()
@@ -12,6 +24,35 @@ export const Limit = z.coerce
   .min(1)
   .default(50)
   .describe('The most to list. “total” says how many there are.');
+
+export const TextPart = z
+  .enum(PARTS)
+  .optional()
+  .describe('The part of the entry that contains the words. Without it, any part does.');
+
+/** Finds the headwords whose entries contain some words. */
+export async function searchText(
+  text: string,
+  part: Part | undefined,
+  include: z.output<typeof ListParts>,
+  limit: number
+) {
+  const { headwords, missing, shown, common, similar } = await new TextIndex(
+    summary,
+    words(),
+    readText
+  ).search(text);
+  const found = headwords.filter(isIn(part));
+  const listed = found.slice(0, limit).flatMap(({ slug }) => findHeadword(slug) ?? []);
+  return {
+    total: found.length,
+    missing,
+    shown,
+    common,
+    similar,
+    headwords: include.length ? await readHeadwords(listed, include) : listed,
+  };
+}
 
 /** Finds pictures by their headwords, captions, descriptions and subjects. */
 export async function searchPictures(text: string, limit: number) {

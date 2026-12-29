@@ -15,6 +15,7 @@ import { parseEntry } from './parse-entry';
 import { entryQuotations } from './quotation-authors';
 import { authorList } from './quoted-authors';
 import { chunkList, writeTextChunks } from './text-chunks';
+import { indexSummary } from './text-index';
 import { wordList } from './word-list';
 
 const UNFINISHED_FILE = `${DATABASE_FILE}.unfinished`;
@@ -43,7 +44,8 @@ function writeDatabase(
       key TEXT PRIMARY KEY,
       normalized_key TEXT NOT NULL,
       slug TEXT NOT NULL UNIQUE,
-      data TEXT NOT NULL
+      data TEXT NOT NULL,
+      uses INTEGER NOT NULL DEFAULT 0
     )
   `);
   db.run('CREATE TABLE aliases (normalized_key TEXT PRIMARY KEY, key TEXT NOT NULL)');
@@ -158,6 +160,7 @@ async function main(force: boolean): Promise<void> {
   mkdirSync(LISTS, { recursive: true });
   writeFileSync(join(LISTS, 'words.txt'), wordList(db));
   writeFileSync(join(LISTS, 'chunks.json'), JSON.stringify(chunkList(db)));
+  writeFileSync(join(LISTS, 'text-index.json'), indexSummary(db));
   writeFileSync(join(LISTS, 'subjects.json'), JSON.stringify(subjects()));
   writeFileSync(join(LISTS, 'authors.json'), JSON.stringify(authorList(db)));
   db.close();

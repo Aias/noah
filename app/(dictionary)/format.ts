@@ -157,6 +157,8 @@ export function hrefOf(slug: string): string {
   return `#${encodeURIComponent(slug).replace(/%2F/g, '/')}`;
 }
 
+export const ALPHABET = Array.from('abcdefghijklmnopqrstuvwxyz');
+
 /** Alphabetical order as printed: letters only, so "-able" stands beside "Able". */
 export function filingKey(word: string): string {
   return word
