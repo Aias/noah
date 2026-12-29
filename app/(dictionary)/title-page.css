@@ -2,6 +2,12 @@
   container-type: size;
 }
 
+.wreath {
+  aspect-ratio: 1756 / 1620;
+  background: currentColor;
+  mask: url('./title-wreath.svg') center / contain no-repeat;
+}
+
 /* Set like the title page of the 1907 printing, in sizes that follow the window. */
 .title {
   --unit: min(1cqh, 0.98cqw);
@@ -62,10 +68,7 @@
 
   & .wreath {
     width: calc(11.5 * var(--unit));
-    aspect-ratio: 1756 / 1620;
     margin: auto;
-    background: currentColor;
-    mask: url('./title-wreath.svg') center / contain no-repeat;
   }
 
   @container (aspect-ratio < 1) {

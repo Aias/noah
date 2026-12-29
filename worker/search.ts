@@ -1,9 +1,10 @@
 import * as z from 'zod';
 import { ENTRY, isPlate } from '../app/(dictionary)/format';
 import { findPictures, matcher, picturesIn, searchable } from '../app/(dictionary)/pictures';
+import { plainText } from '../app/(dictionary)/plain-text';
 import authors from '../app/data/authors.json';
 import chunks from '../app/data/chunks.json';
-import { describe, describePicture, findEntry, findHeadword, plainText, readText } from './entries';
+import { describe, describePicture, findEntry, findHeadword, readText } from './entries';
 
 export const Limit = z.coerce
   .number()
