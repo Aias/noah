@@ -7,6 +7,7 @@ import { AccountMenu } from './account-menu';
 import { BookmarkList } from './bookmark-list';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
 import { CONTENTS } from './contents';
+import { CopyKeys } from './copy-keys';
 import { filingKey, isInGallery, isSection, type DictionaryChunk } from './format';
 import { Pages } from './pages';
 import { PictureSearch } from './picture-search';
@@ -197,6 +198,7 @@ export function Dictionary({
       <PlatePopover read={readPlate} />
       <AppendixTooltip />
       <AccountMenu />
+      <CopyKeys id={headword} chunks={chunks} isThesaurus={isThesaurus} />
       {isSearching && (
         <SearchDialog
           label={isGallery ? 'Search the illustrations' : 'Look up a word'}

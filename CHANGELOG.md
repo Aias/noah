@@ -2,6 +2,18 @@
 
 These are the changes to Noah since the website became public. The website publishes each change as soon as it is merged, and changes that are not in a version yet are listed under "Unreleased". The README explains [what the version numbers mean](README.md#releases). Some versions have the Mac dictionary, the entries and the database as [downloads](https://github.com/Aias/noah/releases).
 
+## Unreleased
+
+### Added
+
+- Press C to copy the word in view as Markdown, or Shift+C to copy it as a picture. The picture looks like the page, with its engravings, and in your theme and size of text. In the thesaurus, the keys copy the synonyms ([#160](https://github.com/Aias/noah/pull/160)).
+
+### Fixed
+
+- The bookmarks show every engraving. Those near the end of the list used to be missing, such as the one of a sextant when _Sextant_ was your only bookmark ([#160](https://github.com/Aias/noah/pull/160)).
+- In the text that the API and the MCP server return, the list that explains the letters in a picture starts on a line of its own, as under _Bird_. It used to start with a character that can't be displayed ([#160](https://github.com/Aias/noah/pull/160)).
+- In 21 quotations, such as the last one of _Ghost_, the period is where the book has it. It used to be on a line of its own after the quotation. _Make_, _Despitous_, _Distasteful_ and _Jejune_ also lose a stray hyphen ([#160](https://github.com/Aias/noah/pull/160)).
+
 ## 1.6.0 (2026-12-29)
 
 ### Added

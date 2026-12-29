@@ -18,6 +18,7 @@ import {
   HEAD,
   INDENT,
   isBefore,
+  isEnd,
   isSamePlace,
   lastAtOrBefore,
   layOutPage,
@@ -236,7 +237,7 @@ export class Pages {
   }
 
   private get endsAtLast(): boolean {
-    return this.starts[this.starts.length - 1].chunk === this.edition.index.length;
+    return isEnd(this.starts[this.starts.length - 1], this.edition.index);
   }
 
   /** The whole book that the next word opens in. */
@@ -530,7 +531,7 @@ export class Pages {
     const page = layOutPage(chunks, start, grid, typesetter, end);
     const { next } = page;
     const room = this.height - this.head;
-    const isWhole = title && !start.chunk && !start.word && next.chunk === index.length;
+    const isWhole = title && !start.chunk && !start.word && isEnd(next, index);
     if (this.isSmooth(start.chunk)) {
       const height = Math.round(page.height * pixelsPerRem());
       if (!isWhole || height > room) return { ...page, height };

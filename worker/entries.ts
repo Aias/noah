@@ -1,38 +1,17 @@
 import { env } from 'cloudflare:workers';
 import * as z from 'zod';
 import {
-  ADDED,
-  ADDED_END,
-  AUTHOR,
-  CELL,
   chunkFor,
-  COMPOUND,
   definitionsFile,
-  END,
   ENTRY,
   headwordId,
-  LINK,
-  NOTE,
-  PICTURE,
-  QUOTATION,
-  SENSE,
-  SIGN,
-  SYLLABLE,
-  SYNONYMS,
-  TIE,
-  VERSE,
   wordPagesFile,
 } from '../app/(dictionary)/format';
+import { PICTURES, plainText, SIGNS } from '../app/(dictionary)/plain-text';
 import chunks from '../app/data/chunks.json';
 import list from '../app/data/words.txt';
 import { WordList } from '../app/lib/lookup';
-import {
-  LATER_TITLE,
-  type SearchResult,
-  type Synonym,
-  type Synonyms,
-  type WordPage,
-} from '../app/lib/types';
+import type { SearchResult, Synonym, Synonyms, WordPage } from '../app/lib/types';
 
 let wordList: WordList | undefined;
 
@@ -66,34 +45,6 @@ function findHeadwords(text: string) {
 /** Finds a headword by its id, or the first one of the entry for a word. */
 export function findHeadword(text: string) {
   return findHeadwords(text).at(0);
-}
-
-const between = (mark: string) => `${mark}([^${mark}]*)${mark}`;
-const PICTURES = new RegExp(between(PICTURE) + `([^${PICTURE}]*)${PICTURE}`, 'g');
-const SIGNS = new RegExp(between(SIGN), 'g');
-const LINKS = new RegExp(between(LINK), 'g');
-const PARAGRAPHS = new RegExp(
-  `(?: *[${SENSE}${COMPOUND}${SYNONYMS}${NOTE}${QUOTATION}${VERSE}${END}])+ *`,
-  'g'
-);
-
-/** The text of a headword as plain text, with a line for each sense, compound and quotation. */
-export function plainText(text: string): string {
-  return text
-    .replace(/[\uE000-\uEFFF]/g, '')
-    .replaceAll(SYLLABLE, '')
-    .replaceAll(TIE, ' ')
-    .replace(SIGNS, (_, sign: string) =>
-      sign.startsWith('<') ? sign.replace(/<[^>]*>/g, '') : `[${sign.split('|')[3]}]`
-    )
-    .replace(LINKS, '')
-    .replaceAll(ADDED, `[${LATER_TITLE}: `)
-    .replaceAll(ADDED_END, ']')
-    .replaceAll(CELL, '\t')
-    .replace(new RegExp(` ?${between(AUTHOR)}`, 'g'), ' $1')
-    .replace(PARAGRAPHS, '\n')
-    .replace(/ {2,}/g, ' ')
-    .trim();
 }
 
 /** A picture as the API shows it. One that is made of letters has no address. */
