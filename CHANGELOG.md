@@ -15,7 +15,7 @@ These are the changes to Noah since the website became public. The website publi
 - _Type_, _Jewish calendar_ and _Perpetual calendar_ are red when you open them, like any other word ([#154](https://github.com/Aias/noah/pull/154)).
 - After a link such as "_Naut._ bottom, 8" in the thesaurus, switching to the dictionary opens _Bottom_ with the 8 in red. The dictionary also marks the same meaning again when you switch to the thesaurus and back ([#153](https://github.com/Aias/noah/pull/153)).
 - In the floating window, a link to a meaning, such as "_Naut._ bottom, 8" under _Ship_, opens the entry at that meaning. It used to show nothing. The window also opens at the word in view when that is a later entry for the same word, such as `#ship/2`, or when only your bookmarks are shown ([#153](https://github.com/Aias/noah/pull/153)).
-- The names of the buttons in the sidebar are in front of the lists of subjects, bookmarks and quotations. The lists used to cover them. The name of the button for the pictures is also shorter: "Illustrations".
+- The names of the buttons in the sidebar are in front of the lists of subjects, bookmarks and quotations. The lists used to cover them. The name of the button for the pictures is also shorter: "Illustrations" ([#156](https://github.com/Aias/noah/pull/156)).
 
 ## 1.5.0 (2026-12-28)
 
