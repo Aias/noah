@@ -1,5 +1,5 @@
 import type { Picture } from './chunk';
-import { engraving } from './format';
+import { engraving, hrefOf } from './format';
 import { CAPTION_LINE_HEIGHT, captionHtml } from './line-html';
 import { LINE_HEIGHT, type Grid } from './page-grid';
 import { FIRST } from './place';
@@ -56,9 +56,10 @@ export function placePicture(picture: Picture, grid: Grid): PlacedPicture {
   const height = (width * picture.height) / picture.width;
   const rows = Math.ceil((height + captionHeight + lineHeight / 2) / lineHeight);
   const size = `width:${width}rem;height:${height}rem`;
+  const image = picture.file ? engraving(picture, size) : letters(picture, size);
   return {
     html:
-      (picture.file ? engraving(picture, size) : letters(picture, size)) +
+      (picture.address ? `<a href="${hrefOf(picture.address)}">${image}</a>` : image) +
       (caption.length ? `<figcaption>${captionHtml(picture.caption, caption)}</figcaption>` : ''),
     width: captionWidth,
     rows,

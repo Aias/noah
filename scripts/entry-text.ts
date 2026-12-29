@@ -36,7 +36,7 @@ import {
 import { abbreviateSpeech } from '../app/lib/part-of-speech';
 import type { DictionaryEntry, HeaderPart, LexicalBlock } from '../app/lib/types';
 import { INSIDE_SENTENCE } from './entry-html';
-import { isInAppendix } from './gallery';
+import { placeInGallery } from './gallery';
 import { italicizeLetters, markLanguages } from './notation';
 import { scaleNotes } from './scale-notes';
 
@@ -212,8 +212,9 @@ export class EntryText {
 }
 
 /**
- * The file, width, height, description and scale notes of a picture, then the abbreviation for the
- * Appendix if it is only there. For a picture made of letters, its lines are the description.
+ * The file, width, height, description and scale notes of a picture, then its address in the gallery
+ * and the abbreviation for the Appendix if it is only there. For a picture made of letters, its lines
+ * are the description.
  */
 function pictureOf(html: string): string[] {
   const lines = html
@@ -232,8 +233,9 @@ function pictureOf(html: string): string[] {
   const description = new EntryText();
   description.addHtml(image[4], 0);
   const [, file, width, height] = image;
-  const appendix = isInAppendix(file) ? 'App.' : '';
-  return [file, width, height, description.text, scaleNotes(file), appendix];
+  const { address, isInAppendix } = placeInGallery(file);
+  const appendix = isInAppendix ? 'App.' : '';
+  return [file, width, height, description.text, scaleNotes(file), address, appendix];
 }
 
 function tagStyle(tag: string, classes: string[], outer: number): number {

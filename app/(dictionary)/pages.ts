@@ -132,8 +132,10 @@ export class Pages {
       return text && startsEntry(text, place);
     });
     const first = track.isSmooth(starts[index].chunk) ? track.placeAt(scrollTop) : starts[index];
+    // The pictures of the gallery stand out of the order of their text.
+    const inOrder = headwords.toSorted((a, b) => (isBefore(a, b) ? -1 : 1));
     const place = openedInView
-      ? (headwords.findLast((headword) => !isBefore(openedInView, headword)) ?? openedInView)
+      ? (inOrder.findLast((headword) => !isBefore(openedInView, headword)) ?? openedInView)
       : (headwords[0] ?? first);
     view.place = cursorAt(place.chunk, place.word, place.offset);
     const id = edition.headwordAt(place);

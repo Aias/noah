@@ -155,7 +155,7 @@ export function readChunk(text: string, typesetter: Typesetter): Chunk {
       headwords.push([words.length]);
     } else if (first === PICTURE) {
       const [, image, caption] = part.split(PICTURE);
-      const [file, width, height, description, scale, appendix] = image.split('|');
+      const [file, width, height, description, scale, address, appendix] = image.split('|');
       if (!typesetter.captions) continue;
       const after = Math.max(0, words.length - 1);
       pictures.set(after, [
@@ -166,6 +166,7 @@ export function readChunk(text: string, typesetter: Typesetter): Chunk {
           height: Number(height),
           description,
           scale,
+          address,
           isInAppendix: Boolean(appendix),
           caption: typesetter.captions.read(caption),
         },

@@ -12,6 +12,7 @@ These are the changes to Noah since the website became public. The website publi
 - When no entry contains a word, the search of the full text suggests some that are spelled like it. If the nearest one is only about one mistake away, you see its results right away ([#164](https://github.com/Aias/noah/pull/164)).
 - The API and the MCP server can search the full text too, with `/api/text` and `search_text` ([#164](https://github.com/Aias/noah/pull/164)).
 - When few entries contain what you search for with ⌘F, the words nearest in meaning are below them, so you can find a word by describing it. "Beekeeping", which no entry contains, lists _Beehouse_ and _Apiary_, and "someone who walks in their sleep" lists _Somnambulist_. The API and the MCP server can do this too, with `/api/meanings` and `search_meanings` ([#165](https://github.com/Aias/noah/pull/165)).
+- Click a picture in an entry to see it among the illustrations of the same subject ([#166](https://github.com/Aias/noah/pull/166)).
 
 ### Changed
 
@@ -26,6 +27,8 @@ These are the changes to Noah since the website became public. The website publi
 - An author's quotations include 108 more, such as "Thou haven of refut" from Chaucer under _Refut_ and "Hence, horrible shadow!" from Shakespeare under _Shadow_. They used to be missing when a label such as _[Obs.]_ or an explanation stood before the name, or when the quotation was part of the definition ([#166](https://github.com/Aias/noah/pull/166)).
 - The references to _Coriolanus_ under _Daw_ and _Conspectuity_ lead to Shakespeare. They used to lead to the Bible, as did the one to Pliny under _Bustard_ ([#166](https://github.com/Aias/noah/pull/166)).
 - Under _Rejoindure_, "(i.e., kisses)" is on the line of its quotation, as in the book ([#166](https://github.com/Aias/noah/pull/166)).
+- Nine pictures among the illustrations, such as _Gocart_, _Dumb-bell_ and _Armyworm_, open their entries. They used to lead to the title page ([#166](https://github.com/Aias/noah/pull/166)).
+- When you open a picture among the illustrations, the address stays the one of that picture. It used to change to the one of a picture beside it ([#166](https://github.com/Aias/noah/pull/166)).
 
 ### Development
 

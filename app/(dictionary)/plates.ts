@@ -134,7 +134,8 @@ function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): 
     word,
     offset: 0,
     picture,
-    href: hrefOf(text.links.get(word) ?? ''),
+    // The mark of a word added after 1913 stands before the link.
+    href: hrefOf(text.links.get(word) ?? text.links.get(word + 1) ?? ''),
     caption: captionHtml(caption, lines),
     width,
     height: picture.height * scale + CAPTION_GAP + lines.length * CAPTION_LINE_HEIGHT,

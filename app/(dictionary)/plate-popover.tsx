@@ -10,11 +10,11 @@ function markAt(target: EventTarget | null): HTMLElement | null {
   return target instanceof Element ? target.closest<HTMLElement>('.plates mark') : null;
 }
 
-/** The picture of the gallery at a place on the page, or a link to one. */
+/** The picture of the gallery at a place on the page, or a link in the text to one. */
 function plateAt(target: EventTarget | null): HTMLAnchorElement | null {
   if (!(target instanceof Element) || markAt(target)) return null;
   return target.closest<HTMLAnchorElement>(
-    `.plates > a, .dictionary a[href^="${hrefOf(GALLERY)}/"]`
+    `.plates > a, .dictionary a[href^="${hrefOf(GALLERY)}/"]:not(figure > a)`
   );
 }
 
