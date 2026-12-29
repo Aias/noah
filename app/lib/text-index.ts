@@ -83,6 +83,8 @@ export interface FoundText {
 const MOST_SIMILAR = 3;
 /** How far a correction is ahead of the next one when it is the only one worth showing. */
 const CLEAR_LEAD = 0.3;
+/** The most mistakes for a word to be offered. Those further away are other words, as "bookkeeping" is for "beekeeping". */
+const MOST_MISTAKES = 1.5;
 /** The most mistakes for a correction to be shown before the reader chooses it. */
 const FEW_MISTAKES = 1;
 /** The most common that a word can be, by the logarithm in the list of words, and still look like a mistake. */
@@ -146,9 +148,10 @@ export class TextIndex {
   /** Other words that are spelled like one, each with a stem of its own. */
   private near(word: string): ReturnType<WordList['near']> {
     const stems = new Set([porterStem(word)]);
-    return this.words.near(word).filter(({ name, commonness }) => {
+    return this.words.near(word).filter(({ name, commonness, mistakes }) => {
       const stem = porterStem(name);
-      if (!commonness || stems.has(stem) || this.isCommon(name)) return false;
+      const isFar = mistakes > MOST_MISTAKES;
+      if (isFar || !commonness || stems.has(stem) || this.isCommon(name)) return false;
       stems.add(stem);
       return true;
     });

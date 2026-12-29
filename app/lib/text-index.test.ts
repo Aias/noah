@@ -33,6 +33,7 @@ test('puts the entry of the word first in its own order, then the headwords that
 
 test('corrects a word that no entry contains, and completes one that the reader is typing', async () => {
   expect(await index.search('sheild')).toMatchObject({ missing: 'sheild', shown: 'shield' });
+  expect(await index.search('shelf')).toMatchObject({ missing: 'shelf', similar: [] });
   const { missing, headwords } = await index.search('shie');
   expect(missing).toBeUndefined();
   expect(headwords).toHaveLength(4);
