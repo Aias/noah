@@ -16,7 +16,7 @@ export const LATER_ADDITIONS_FILE = join(
 );
 export const PICTURES_FILE = join(import.meta.dir, '..', 'reports', 'dictionary-pictures.jsonl');
 
-function isEntry(value: unknown): value is { key: string; html: string } {
+export function isSourceEntry(value: unknown): value is { key: string; html: string } {
   return (
     value !== null &&
     typeof value === 'object' &&
@@ -32,7 +32,7 @@ export function readDictionarySource(): Map<string, string> {
   for (const line of readFileSync(SOURCE_FILE, 'utf8').split('\n')) {
     if (!line) continue;
     const entry: unknown = JSON.parse(line);
-    if (!isEntry(entry)) throw new Error(`Invalid dictionary line: ${line.slice(0, 80)}`);
+    if (!isSourceEntry(entry)) throw new Error(`Invalid dictionary line: ${line.slice(0, 80)}`);
     if (source.has(entry.key)) throw new Error(`Duplicate dictionary key: ${entry.key}`);
     source.set(entry.key, entry.html);
   }
@@ -51,7 +51,7 @@ export function writeDictionarySource(source: ReadonlyMap<string, string>): void
 }
 
 /** The two dictionaries of synonyms, and what a model made of the likeness between words. */
-export const THESAURUS_FILES = ['soule', 'ordway', 'judged'].map((name) =>
+const THESAURUS_FILES = ['soule', 'ordway', 'judged'].map((name) =>
   join(import.meta.dir, '..', 'src', `${name}.jsonl`)
 );
 

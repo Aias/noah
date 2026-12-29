@@ -1,17 +1,9 @@
 import authors from '~/data/authors.json';
 import { AUTHORS, hrefOf } from './format';
-import { SideList } from './side-list';
+import { SideList, type ListProps } from './side-list';
 
 /** The authors whom the entries quote by their last names, each with the number of their quotations. */
-export function AuthorList({
-  current,
-  isOpen,
-  onOpen,
-}: {
-  current: string;
-  isOpen: boolean;
-  onOpen: () => void;
-}) {
+export function AuthorList({ current, isOpen, onOpen }: ListProps) {
   return (
     <SideList
       title="Authors"

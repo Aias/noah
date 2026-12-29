@@ -1,10 +1,8 @@
 import { appendFileSync, existsSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { PACKETS, ROOT, WORK, readJson } from './lib.ts';
+import { PACKETS, ROOT, WORK, option, packetIds, property, readJson } from './lib.ts';
 
 const args = process.argv.slice(2);
-const option = (name: string): string | undefined =>
-  args.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
 const concurrency = Number(option('concurrency') ?? 4);
 const model = option('model') ?? 'opus';
 const effort = option('effort');
@@ -15,31 +13,19 @@ const dryRun = args.includes('--dry-run');
 const reverse = args.includes('--reverse');
 
 function selectPackets(): string[] {
-  const plan = readJson(join(WORK, 'plan.json'));
-  const all =
-    typeof plan === 'object' && plan !== null && 'packets' in plan && Array.isArray(plan.packets)
-      ? plan.packets.flatMap((p: unknown) =>
-          typeof p === 'object' && p !== null && 'id' in p && typeof p.id === 'string' ? [p.id] : []
-        )
-      : [];
+  const packets = property(readJson(join(WORK, 'plan.json')), 'packets');
+  const all = Array.isArray(packets)
+    ? packets.map((packet) => property(packet, 'id')).filter((id) => typeof id === 'string')
+    : [];
   const spec = option('packets');
   if (!spec) return all;
-  const wanted = new Set<string>();
-  for (const part of spec.split(',')) {
-    const range = /^p(\d{3})-p(\d{3})$/.exec(part);
-    if (range)
-      for (let n = Number(range[1]); n <= Number(range[2]); n++)
-        wanted.add(`p${String(n).padStart(3, '0')}`);
-    else wanted.add(part);
-  }
+  const wanted = new Set(packetIds(spec));
   return all.filter((id) => wanted.has(id));
 }
 
 function isDone(id: string): boolean {
   const file = join(PACKETS, id, 'run.json');
-  if (!existsSync(file)) return false;
-  const run = readJson(file);
-  return typeof run === 'object' && run !== null && 'ok' in run && run.ok === true;
+  return existsSync(file) && property(readJson(file), 'ok') === true;
 }
 
 async function runPacket(id: string): Promise<boolean> {
@@ -78,10 +64,7 @@ async function runPacket(id: string): Promise<boolean> {
   } catch {
     result = { parseError: true, stdout: stdout.slice(-4000) };
   }
-  const isError =
-    typeof result === 'object' && result !== null && 'is_error' in result
-      ? result.is_error !== false
-      : true;
+  const isError = property(result, 'is_error') !== false;
   const ok =
     exit === 0 &&
     !isError &&
@@ -89,10 +72,6 @@ async function runPacket(id: string): Promise<boolean> {
     existsSync(join(dir, 'manifest.json'));
   rmSync(lock, { force: true });
   const seconds = Math.round((Date.now() - started) / 1000);
-  const pick = (key: string): unknown =>
-    typeof result === 'object' && result !== null && key in result
-      ? Reflect.get(result, key)
-      : undefined;
   writeFileSync(
     join(dir, 'run.json'),
     `${JSON.stringify({ id, ok, exit, startedAt, seconds, model, effort: effort ?? null, safe, reviewed: existsSync(join(dir, 'review.json')), result, stderr: stderr.slice(-2000) }, null, 2)}\n`
@@ -101,9 +80,9 @@ async function runPacket(id: string): Promise<boolean> {
     id,
     ok,
     seconds,
-    turns: pick('num_turns'),
-    cost: pick('total_cost_usd'),
-    usage: pick('usage'),
+    turns: property(result, 'num_turns'),
+    cost: property(result, 'total_cost_usd'),
+    usage: property(result, 'usage'),
     reviewed: existsSync(join(dir, 'review.json')),
   };
   appendFileSync(join(WORK, 'runs.jsonl'), `${JSON.stringify(line)}\n`);

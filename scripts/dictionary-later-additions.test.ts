@@ -1,11 +1,10 @@
 import { test } from 'bun:test';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import * as cheerio from 'cheerio';
 import type { DictionaryEntry, LexicalBlock } from '../app/lib/types';
-import { parseEntry } from './build-db';
 import { readDictionarySource } from './dictionary-source';
 import { markLaterAdditions, readLaterAdditions } from './later-additions';
+import { parseEntry } from './parse-entry';
+import { reportRows } from './test-fixtures';
 
 const entities: Record<string, string> = {
   amp: '&',
@@ -31,12 +30,6 @@ function normalize(text: string): string {
     .match(/[\p{L}\p{N}]+/gu);
   return ` ${(words ?? []).join(' ')} `;
 }
-
-const reportRows = (file: string) =>
-  readFileSync(join(import.meta.dir, '..', 'reports', file), 'utf8')
-    .split('\n')
-    .filter(Boolean)
-    .map((line): unknown => JSON.parse(line));
 
 function heldOwners(): Set<string> {
   const held = new Set<string>();

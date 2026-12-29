@@ -1,14 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { parseEntry } from './build-db.ts';
-import { readDictionarySource } from './dictionary-source';
-
-const source = readDictionarySource();
-
-function entrySource(key: string): string {
-  const html = source.get(key);
-  if (html === undefined) throw new Error(`Missing dictionary entry: ${key}`);
-  return html;
-}
+import { parseEntry } from './parse-entry';
+import { entrySource } from './test-fixtures';
 
 describe('dictionary extraction recovery', () => {
   test.each([

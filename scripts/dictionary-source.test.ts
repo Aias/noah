@@ -1,15 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import * as cheerio from 'cheerio';
-import { readDictionarySource, serializeDictionarySource, SOURCE_FILE } from './dictionary-source';
-
-const source = readDictionarySource();
-
-function entrySource(key: string): string {
-  const html = source.get(key);
-  if (html === undefined) throw new Error(`Missing dictionary entry: ${key}`);
-  return html;
-}
+import { serializeDictionarySource, SOURCE_FILE } from './dictionary-source';
+import { entrySource, source } from './test-fixtures';
 
 describe('dictionary source restoration', () => {
   test.each([
@@ -157,4 +150,12 @@ test('only codes, proportions and an open date have a space inside their marks',
 
 test('stores each entry on its own line in key order', () => {
   expect(readFileSync(SOURCE_FILE, 'utf8')).toBe(serializeDictionarySource(source));
+});
+
+test('holds no unknown character or unfilled mark', () => {
+  const printed = 'Armgaunt Dig Drug Flannel Glamour Step Tall Taxeopoda'.split(' ');
+  const mark = /\uFFFD|&#xFFFD;|\(#|##|\?\?|\(\?(?: or |[;,])|[a-z]\?[a-z]/i;
+  const words = [...source].map(([key, html]) => [key, html.replace(/<[^>]*>/g, '')] as const);
+  expect(words.filter(([, html]) => mark.test(html)).map(([key]) => key)).toEqual([]);
+  expect(words.filter(([, html]) => html.includes('(?)')).map(([key]) => key)).toEqual(printed);
 });

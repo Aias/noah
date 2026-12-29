@@ -2,11 +2,11 @@ import * as cheerio from 'cheerio';
 import type { AnyNode, Text } from 'domhandler';
 import {
   LONGEST_AUTHOR,
+  TOUCHES_PUNCTUATION,
+  escapeHtml,
   tieDots,
   tieSuffixes,
-  TOUCHES_PUNCTUATION,
 } from '../app/(dictionary)/format';
-import { escapeHtml } from '../app/(dictionary)/text';
 import {
   type CompoundForm,
   type DictionaryEntry,

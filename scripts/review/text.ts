@@ -85,7 +85,7 @@ function plainText(fragment: string): string {
   return decodeFragment(fragment.replace(/<[^>]*>/g, ''));
 }
 
-export type Change = { prefix: string; removed: string; added: string; suffix: string };
+type Change = { prefix: string; removed: string; added: string; suffix: string };
 
 export function changeBetween(ours: string, theirs: string): Change {
   const before = Array.from(plainText(ours));
@@ -99,7 +99,7 @@ export function changeBetween(ours: string, theirs: string): Change {
   };
 }
 
-export type Passage = { before: string; after: string };
+type Passage = { before: string; after: string };
 
 const PASSAGE_REACH = 200;
 

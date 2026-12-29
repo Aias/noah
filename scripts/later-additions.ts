@@ -17,7 +17,7 @@ export interface Occurrence {
   after: string;
 }
 
-export interface LaterAddition {
+interface LaterAddition {
   scope: 'entry' | 'span';
   text: string | null;
   owner: string | null;

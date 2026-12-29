@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { parseEntry } from './build-db';
+import { parseEntry } from './parse-entry';
 import { wordPage } from './word-page';
 
 test('opens the dictionary at the entry that a reference or a synonym means', () => {

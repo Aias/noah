@@ -1,6 +1,6 @@
 # Dictionary HTML parsing
 
-`scripts/build-db.ts` converts `src/dict.jsonl` into the SQLite dictionary. `app/lib/types.ts` defines the stored shape. `scripts/text-chunks.ts` turns the entries into the text of the website, `scripts/word-list.ts` lists the names that its search looks through, and `scripts/build-macos-dictionary.ts` turns them into the macOS dictionary.
+`scripts/build-db.ts` converts `src/dict.jsonl` into the SQLite dictionary. `scripts/parse-entry.ts` and `scripts/parse-content.ts` turn the HTML of each record into the stored shape, which `app/lib/types.ts` defines. `scripts/text-chunks.ts` turns the entries into the text of the website, `scripts/word-list.ts` lists the names that its search looks through, and `scripts/build-macos-dictionary.ts` turns them into the macOS dictionary.
 
 The source is stored as JSON Lines, one `{"key", "html"}` object per line, sorted by key in code-point order. `scripts/dictionary-source.ts` reads and writes the file, and a test checks that it stays in that form, so edits to different entries merge without conflicts.
 
@@ -84,4 +84,4 @@ Inline classes such as `.ets`, `.altname`, `.altnpluf`, `.member`, `.prod`, `.xe
 
 `bun test` checks normalization, source-text retention for representative dictionary entries, grouped headers, secondary definitions, nested senses, repeated content, attribution, and compound boundaries. Source-recovery tests also check the restored prefix entries and corrected extraction boundaries.
 
-`bun run build:db:force` regenerates the database. The parser version in `build-db.ts` is part of the build fingerprint and must change when stored parser semantics change.
+`bun run build:db:force` regenerates the database. The build fingerprint covers the code that parses the dictionary, so `bun run build:db` also rebuilds after the parser changes.

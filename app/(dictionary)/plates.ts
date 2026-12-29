@@ -1,15 +1,17 @@
-import { ACCENT, hrefOf, isPlate, ITALIC, STYLE_BASE } from './format';
-import type { Cursor, Grid, Layout, Place, Placed } from './layout-page';
+import { startsParagraph, type Chunk, type Line, type Picture } from './chunk';
+import { ACCENT, engraving, hrefOf, isPlate, ITALIC, STYLE_BASE } from './format';
+import { CAPTION_LINE_HEIGHT, captionHtml, lineHtml } from './line-html';
+import type { Grid } from './page-grid';
 import {
-  engraving,
-  PICTURE_SCALE,
-  startsParagraph,
-  type Chunk,
-  type Line,
-  type Picture,
+  cursorAt,
+  FIRST,
+  type Cursor,
+  type Layout,
+  type Place,
+  type Placed,
   type Position,
-  type Typesetter,
-} from './text';
+} from './place';
+import { PICTURE_SCALE, type Typesetter } from './typesetter';
 
 /** Sizes in rems. */
 const NARROW_PAGE = 34;
@@ -18,7 +20,6 @@ const SCALE = 0.6 / 16;
 const NARROW_SCALE = 0.5 / 16;
 const NARROWEST_CAPTION = 5.25;
 const NARROWEST_CAPTION_ON_NARROW_PAGE = 4.375;
-const CAPTION_LINE_HEIGHT = 0.8125;
 const CAPTION_GAP = 0.1875;
 const COLUMN_GAP = 1.125;
 const ROW_GAP = 1;
@@ -66,9 +67,9 @@ function imageHtml(picture: Picture, width: number): string {
 }
 
 /** The words from one place to another without line breaks. */
-function run(typesetter: Typesetter, text: Chunk, from: number, to: number): string {
+function run(text: Chunk, from: number, to: number): string {
   const line = { spacing: 0, indent: 0, authorGap: 0, height: 0 };
-  return typesetter.html(text, {
+  return lineHtml(text, {
     ...line,
     start: { word: from, offset: 0 },
     end: { word: to, offset: 0 },
@@ -88,7 +89,7 @@ function longestWord({ words, before }: Chunk): number {
 
 /** The lines of a caption, made as even as they can be without adding one, like `text-wrap: balance`. */
 function balancedLines(captions: Typesetter, caption: Chunk, widest: number): Line[] {
-  const linesIn = (width: number) => captions.lines(caption, { word: 0, offset: 0 }, width);
+  const linesIn = (width: number) => captions.lines(caption, FIRST, width);
   let lines = linesIn(widest);
   let low = lines.length > 1 ? longestWord(caption) : widest;
   let high = widest;
@@ -134,12 +135,7 @@ function measure(text: Chunk, entry: number, page: Grid, captions: Typesetter): 
     offset: 0,
     picture,
     href: hrefOf(text.links.get(word) ?? ''),
-    caption: lines
-      .map(
-        (line) =>
-          `<div style="word-spacing:${Math.min(0, line.spacing)}rem">${captions.html(caption, line)}</div>`
-      )
-      .join(''),
+    caption: captionHtml(caption, lines),
     width,
     height: picture.height * scale + CAPTION_GAP + lines.length * CAPTION_LINE_HEIGHT,
     imageWidth,
@@ -225,9 +221,9 @@ function spread(plates: PlacedPlate[], width: number): PlacedPlate[] {
   return plates;
 }
 
-function subjectHtml(typesetter: Typesetter, text: Chunk, chunk: number): string {
+function subjectHtml(text: Chunk, chunk: number): string {
   const [picture] = text.pictures.get(text.entries[1] - 1) ?? [];
-  const name = run(typesetter, text, 0, text.entries[1]);
+  const name = run(text, 0, text.entries[1]);
   const scale = Math.min(ORNAMENT_WIDTH / picture.width, ORNAMENT_HEIGHT / picture.height);
   const ornament = `<div aria-hidden="true">${imageHtml(picture, picture.width * scale)}</div>`;
   return `<h2 data-start="${chunk}-0">${ornament}<span>${name}</span></h2>`;
@@ -244,11 +240,11 @@ interface Subject {
 const subjects = new WeakMap<Chunk, Subject>();
 
 /** Sets the pictures of a subject once for each size of the window. */
-function subjectAt(text: Chunk, chunk: number, page: Grid, typesetter: Typesetter): Subject {
+function subjectAt(text: Chunk, chunk: number, page: Grid): Subject {
   const known = subjects.get(text);
   if (known?.page === page) return known;
   const { platesWidth } = page;
-  const { captions } = typesetter;
+  const { captions } = page.typesetter;
   let plates: Subject['plates'] = [];
   let height = TITLE_HEIGHTS[platesWidth < ONE_LINE_TITLE ? 1 : 0];
   if (captions && isPlate(text.slugs[0])) {
@@ -265,48 +261,41 @@ function subjectAt(text: Chunk, chunk: number, page: Grid, typesetter: Typesette
 }
 
 /** Sets a band of a subject, whose number is the offset of the cursor. */
-export function layOutPlates(
-  text: Chunk,
-  { chunk, offset: band }: Cursor,
-  page: Grid,
-  typesetter: Typesetter
-): Layout {
-  const { plates, height } = subjectAt(text, chunk, page, typesetter);
+export function layOutPlates(text: Chunk, { chunk, offset: band }: Cursor, page: Grid): Layout {
+  const { plates, height } = subjectAt(text, chunk, page);
   const above = band * BAND;
   const isLast = above + BAND >= height;
   const places = plates
     .filter(({ top }) => top >= above && (isLast || top < above + BAND))
     .map((plate) => ({ ...plate, top: plate.top - above }));
   const title = isPlate(text.slugs[0])
-    ? subjectHtml(typesetter, text, chunk)
-    : `<h1 data-start="${chunk}-0">${run(typesetter, text, 0, text.words.length)}</h1>`;
+    ? subjectHtml(text, chunk)
+    : `<h1 data-start="${chunk}-0">${run(text, 0, text.words.length)}</h1>`;
   const pictures = places.map(
     ({ href, word, x, top, width, picture, imageWidth, caption }) =>
       `<a href="${href}" data-start="${chunk}-${word}" style="left:${x}rem;top:${top}rem;width:${width}rem">` +
       `<figure>${imageHtml(picture, imageWidth)}<figcaption>${caption}</figcaption></figure></a>`
   );
-  const next = isLast ? { chunk: chunk + 1, offset: 0 } : { chunk, offset: band + 1 };
   return {
     html: `<article class="plates">${band ? '' : title}${pictures.join('')}</article>`,
-    places: band ? places : [{ chunk, word: 0, offset: 0, column: 0, top: 0 }, ...places],
+    places: band ? places : [{ ...cursorAt(chunk), column: 0, top: 0 }, ...places],
     height: isLast ? height - above : BAND,
-    next: { ...next, word: 0, waiting: [] },
+    next: isLast ? cursorAt(chunk + 1) : cursorAt(chunk, 0, band + 1),
   };
 }
 
 /** The number of the last band of a subject. */
-export function lastBand(text: Chunk, chunk: number, page: Grid, typesetter: Typesetter): number {
-  return Math.ceil(subjectAt(text, chunk, page, typesetter).height / BAND) - 1;
+export function lastBand(text: Chunk, chunk: number, page: Grid): number {
+  return Math.ceil(subjectAt(text, chunk, page).height / BAND) - 1;
 }
 
 /** The band to start with for a picture to stand in the middle of the window, and rems of it above that. */
 export function bandAround(
   text: Chunk,
   { chunk, word }: Place,
-  page: Grid,
-  typesetter: Typesetter
+  page: Grid
 ): { band: number; above: number } {
-  const { plates } = subjectAt(text, chunk, page, typesetter);
+  const { plates } = subjectAt(text, chunk, page);
   const { top = 0, height = 0 } = plates.find((plate) => plate.word === word) ?? {};
   const above = word ? Math.max(0, top + (height - page.columnHeight) / 2) : 0;
   const band = Math.floor(above / BAND);
@@ -323,23 +312,22 @@ function paragraphsAt(text: Chunk, word: number): Array<[start: number, end: num
 }
 
 /** What stands beside a picture of the gallery. */
-export function noteHtml(typesetter: Typesetter, text: Chunk, word: number): string {
+export function noteHtml(text: Chunk, word: number): string {
   return paragraphsAt(text, word)
-    .map(([start, end]) => `<p>${run(typesetter, text, start, end)}</p>`)
+    .map(([start, end]) => `<p>${run(text, start, end)}</p>`)
     .join('');
 }
 
 /** A picture with its whole caption, as a link to its place in the gallery. */
-export function plateHtml(typesetter: Typesetter, text: Chunk, slug: string): string {
+export function plateHtml(text: Chunk, slug: string): string {
   const paragraphs = paragraphsAt(text, text.entries[text.slugs.indexOf(slug)]);
   const [, caption] = paragraphs;
   const [, end] = paragraphs[paragraphs.length - 1];
   const [picture] = text.pictures.get(end - 1) ?? [];
-  const { captions } = typesetter;
-  if (!picture || !captions) return '';
+  if (!picture) return '';
   const words = caption
-    ? run(typesetter, text, ...caption)
-    : run(captions, picture.caption, 0, picture.caption.words.length);
+    ? run(text, ...caption)
+    : run(picture.caption, 0, picture.caption.words.length);
   return (
     `<a href="${hrefOf(slug)}"><figure>` +
     imageHtml(picture, picture.width * PICTURE_SCALE) +

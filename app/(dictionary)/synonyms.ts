@@ -1,6 +1,5 @@
 import type { Synonym, Synonyms } from '~/lib/types';
-import { hrefOf, TIE } from './format';
-import { escapeHtml } from './text';
+import { escapeHtml, hrefOf, TIE } from './format';
 
 /** Synonyms that stand together: those of one sense, with one label, or from one source. */
 interface Group {

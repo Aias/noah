@@ -1,6 +1,11 @@
 import type { Database } from 'bun:sqlite';
-import { AUTHORS, filingKey, hrefOf, type ChunkSummary } from '../app/(dictionary)/format';
-import { escapeHtml } from '../app/(dictionary)/text';
+import {
+  AUTHORS,
+  type ChunkSummary,
+  escapeHtml,
+  filingKey,
+  hrefOf,
+} from '../app/(dictionary)/format';
 import type { LexicalBlock, Quotation } from '../app/lib/types';
 import authorFiling from './author-filing.json';
 import {

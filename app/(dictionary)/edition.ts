@@ -1,4 +1,5 @@
 import { readBookmarks } from './bookmarks';
+import { headwordAt, type Chunk } from './chunk';
 import { CONTENTS } from './contents';
 import {
   chunkFor,
@@ -10,8 +11,8 @@ import {
   SIGN,
   type ChunkSummary,
 } from './format';
-import { headwordAt, lastAtOrBefore, type Place } from './layout-page';
-import type { Chunk, Typesetter } from './text';
+import { lastAtOrBefore, type Place } from './place';
+import type { Typesetter } from './typesetter';
 
 const ENTRY_TEXT = new RegExp(`${ENTRY}([^${ENTRY}]*)${ENTRY}([^${ENTRY}]*)`, 'g');
 

@@ -4,7 +4,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { validateDecisions, type Decision, type FrozenEdit } from './decisions';
-import type { FileProof } from './packet';
+import type { FileProof } from './file-proof';
 
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const textHash = (value: string) => hash(new TextEncoder().encode(value));

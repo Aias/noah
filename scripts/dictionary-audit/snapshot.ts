@@ -1,10 +1,9 @@
 import { createHash } from 'node:crypto';
-import { closeSync, openSync, readFileSync, writeSync } from 'node:fs';
-import { createReadStream } from 'node:fs';
+import { closeSync, createReadStream, openSync, readFileSync, writeSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { parseEntry } from '../build-db';
-import { SOURCE_FILE } from '../dictionary-source';
+import { isSourceEntry, SOURCE_FILE } from '../dictionary-source';
 import { createEntryReferences } from '../entry-references';
+import { parseEntry } from '../parse-entry';
 import {
   compareEntry,
   compareLookup,
@@ -14,6 +13,7 @@ import {
   type LookupSnapshot,
   type TextCandidate,
 } from './conservation';
+import { isObject } from './file-proof';
 
 interface Header {
   type: 'header';
@@ -23,14 +23,6 @@ interface Header {
 }
 
 type RecordLine = Header | EntrySnapshot | LookupSnapshot;
-
-function isObject(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-}
-
-function isSourceEntry(value: unknown): value is { key: string; html: string } {
-  return isObject(value) && typeof value.key === 'string' && typeof value.html === 'string';
-}
 
 function readSource(bytes: Uint8Array): Map<string, string> {
   const source = new Map<string, string>();

@@ -1,6 +1,7 @@
 import { ENTRY } from './format';
-import { CAPTION_SIZE, FONT_SIZE, INDENT, layOutWhole, pageGrid } from './layout-page';
-import { pixelsPerRem, Typesetter } from './text';
+import { layOutWhole } from './layout-page';
+import { pageGrid } from './page-grid';
+import { dictionaryTypesetter, INDENT, pixelsPerRem } from './typesetter';
 
 /** Rems of a window for one column, which is a little wider than the narrowest on a page. */
 const WIDTH = 24;
@@ -43,17 +44,14 @@ let styles: Promise<string> | undefined;
 /** Draws a headword as it stands on the page, in the reader's theme and size of text. */
 export async function drawWord(text: string): Promise<Blob> {
   const { documentElement: root, body } = document;
-  const { fontFamily } = getComputedStyle(body);
-  const captions = new Typesetter(fontFamily, CAPTION_SIZE);
-  const typesetter = new Typesetter(fontFamily, FONT_SIZE, INDENT, captions);
-  const column = pageGrid(WIDTH, HEIGHT, pixelsPerRem(), 0);
-  const grid = { ...column, columns: Infinity };
+  const typesetter = dictionaryTypesetter(getComputedStyle(body).fontFamily);
+  const grid = { ...pageGrid(WIDTH, HEIGHT, typesetter), columns: Infinity };
   const word = typesetter.read(ENTRY + ENTRY + text);
   const card = document.createElement('div');
   card.className = `${body.className} w-max px-7 pt-6 pb-4.5`;
   card.innerHTML =
-    `<div class="dictionary" style="--column-width:${column.columnWidth}rem;--indent:${INDENT}rem">` +
-    `${layOutWhole([word], grid, typesetter)}</div>` +
+    `<div class="dictionary" style="--column-width:${grid.columnWidth}rem;--indent:${INDENT}rem">` +
+    `${layOutWhole([word], grid)}</div>` +
     '<div class="mt-4.5 flex items-center justify-center gap-2 border-t border-border pt-3 text-[0.625rem] leading-none tracking-[0.18em] text-muted-foreground uppercase">' +
     '<div class="wreath w-5.5 text-foreground"></div>Webster’s 1913 Dictionary</div>';
   body.append(card);

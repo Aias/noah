@@ -1,18 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 import * as cheerio from 'cheerio';
-import { readDictionarySource } from './dictionary-source';
+import { entrySource } from './test-fixtures';
 
-const source = readDictionarySource();
-
-function entrySource(key: string): cheerio.CheerioAPI {
-  const html = source.get(key);
-  if (html === undefined) throw new Error(`Missing dictionary entry: ${key}`);
-  return cheerio.load(html);
-}
+const entryDocument = (key: string) => cheerio.load(entrySource(key));
 
 describe('historical sense numbering', () => {
   test('retains all three A priori senses', () => {
-    const $ = entrySource('A priori');
+    const $ = entryDocument('A priori');
     expect(
       $('.sn')
         .map((_, element) => $(element).text().trim())
@@ -24,14 +18,14 @@ describe('historical sense numbering', () => {
   test.each(['Menu', 'Cocoanut', 'Starchy', 'Coverage'])(
     '%s keeps its original unnumbered definitions',
     (key) => {
-      const $ = entrySource(key);
+      const $ = entryDocument(key);
       expect($('.sn')).toHaveLength(0);
       expect($('.def').length).toBeGreaterThan(0);
     }
   );
 
   test('uses Parameter original mathematics and crystallography sense numbers', () => {
-    const $ = entrySource('Parameter');
+    const $ = entryDocument('Parameter');
     expect(
       $('.sn')
         .map((_, element) => $(element).text().trim())
@@ -40,7 +34,7 @@ describe('historical sense numbering', () => {
   });
 
   test('keeps the shell and toy labels under the Noah’s ark compound', () => {
-    const $ = entrySource('Noah');
+    const $ = entryDocument('Noah');
     expect(
       $('.cs .sd')
         .map((_, element) => $(element).text().trim())
@@ -49,7 +43,7 @@ describe('historical sense numbering', () => {
   });
 
   test('restores Mannite original first sense without renumbering the second', () => {
-    const $ = entrySource('Mannite');
+    const $ = entryDocument('Mannite');
     expect(
       $('.sn')
         .map((_, element) => $(element).text().trim())
@@ -60,7 +54,7 @@ describe('historical sense numbering', () => {
   });
 
   test('restores both original lettered Moor fowl meanings', () => {
-    const $ = entrySource('Moor fowl');
+    const $ = entryDocument('Moor fowl');
     expect(
       $('.sd')
         .map((_, element) => $(element).text().trim())
