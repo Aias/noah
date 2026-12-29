@@ -7,7 +7,6 @@ import { AccountMenu } from './account-menu';
 import { BookmarkList } from './bookmark-list';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
 import { CONTENTS } from './contents';
-import { CopyKeys } from './copy-keys';
 import { filingKey, isInGallery, isSection, type DictionaryChunk } from './format';
 import { Pages } from './pages';
 import { PictureSearch } from './picture-search';
@@ -18,6 +17,7 @@ import { SubjectList } from './subject-list';
 import { Icon } from './svg-icon';
 import { SynonymsPopover } from './synonyms-popover';
 import { TITLE_PAGE } from './title-page';
+import { WordKeys } from './word-keys';
 import { WordSearch } from './word-search';
 import { linkWords, loadWords, openWord } from './words';
 
@@ -102,8 +102,10 @@ export function Dictionary({
 
   useEffect(() => {
     function pressButton(event: KeyboardEvent) {
-      const { key, altKey, metaKey, ctrlKey, repeat } = event;
+      const { key, shiftKey, altKey, metaKey, ctrlKey, repeat } = event;
       if (altKey || metaKey || ctrlKey || repeat || document.querySelector('dialog[open]')) return;
+      // Some keyboards have the slash on a key with Shift.
+      if (shiftKey && key !== '/') return;
       const button = Array.from(document.querySelectorAll<HTMLElement>('button, a')).find(
         ({ ariaKeyShortcuts }) => ariaKeyShortcuts === key.toUpperCase()
       );
@@ -205,7 +207,7 @@ export function Dictionary({
       <PlatePopover read={readPlate} />
       <AppendixTooltip />
       <AccountMenu />
-      <CopyKeys id={headword} chunks={chunks} isThesaurus={isThesaurus} />
+      <WordKeys id={headword} chunks={chunks} isThesaurus={isThesaurus} />
       {isSearching && (
         <SearchDialog
           label={isGallery ? 'Search the illustrations' : 'Look up a word'}
