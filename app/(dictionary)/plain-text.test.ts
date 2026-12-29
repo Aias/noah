@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
+import { entryText } from '../../scripts/entry-text';
 import { parseEntry } from '../../scripts/parse-entry';
-import { entryText } from '../../scripts/text-chunks';
 import { ENTRY } from './format';
 import { markdown } from './plain-text';
 
