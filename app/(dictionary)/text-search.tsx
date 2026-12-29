@@ -5,21 +5,26 @@ import { isPhone } from '~/lib/platform';
 import type { FoundText } from '~/lib/text-index';
 import type { FoundHeadword } from '~/lib/types';
 import { isIn, type Part } from './entry-parts';
-import { excerptOf } from './excerpt';
+import { excerptOf, excerptOfDefinition, type Excerpt } from './excerpt';
 import { hrefOf, type DictionaryChunk } from './format';
 import { showFound, type FoundMatch } from './found-marks';
 import { readHeadword } from './read-headword';
 import { SearchField, type SearchFieldHandle } from './search-field';
 import { Icon } from './svg-icon';
 import { Letters, MissingWords, Parts } from './text-search-filters';
-import { searchText } from './words';
+import { searchMeanings, searchText } from './words';
 
 /** Milliseconds without typing before the texts of the first results load. */
 const REST = 100;
-/** How many results are complete when they appear. The others load when they come near the view. */
+/** About how many results fill the panel. They are complete when they appear, and the others load when they come near the view. If there are fewer, the nearest meanings follow them. */
 const FIRST_RESULTS = 14;
 /** The most milliseconds that the list waits for them on a slow connection. */
 const LONGEST_WAIT = 700;
+
+/** Milliseconds more without typing before the search for the nearest meanings, which goes to the server. */
+const LONG_REST = 300;
+/** The most headwords to list by their meaning. */
+const NEAREST = 10;
 
 const wait = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
@@ -29,6 +34,15 @@ interface Result extends FoundHeadword {
   text?: string;
   /** The search that found it. */
   found: FoundText;
+  /** Its definition that is near in meaning to the search, if that is why it is listed. */
+  near?: string;
+}
+
+/** What a result shows of the text of its headword. */
+function shownOf(result: Result, text: string, part?: Part): Excerpt {
+  return result.near === undefined
+    ? excerptOf(text, result, result.found.sought, part)
+    : excerptOfDefinition(text, result.near);
 }
 
 /** Whether the panel offers other words in place of the parts and letters that narrow the results. */
@@ -36,7 +50,7 @@ const offersOthers = ({ missing, similar }: FoundText) => !!missing && similar.l
 
 /** A headword and the part of its entry that fits best what the reader looks for. */
 function ResultRow({ result, part, chunks }: { result: Result; part?: Part; chunks: Chunks }) {
-  const { slug, key, partOfSpeech, found } = result;
+  const { slug, key, partOfSpeech } = result;
   const row = useRef<HTMLParagraphElement>(null);
   const [text, setText] = useState(result.text);
 
@@ -58,9 +72,7 @@ function ResultRow({ result, part, chunks }: { result: Result; part?: Part; chun
     <p ref={row} aria-busy={text === undefined}>
       <b>{key}</b> <i>{abbreviateSpeech(partOfSpeech)}</i>{' '}
       {text !== undefined && (
-        <span
-          dangerouslySetInnerHTML={{ __html: excerptOf(text, result, found.sought, part).html }}
-        />
+        <span dangerouslySetInnerHTML={{ __html: shownOf(result, text, part).html }} />
       )}
     </p>
   );
@@ -86,6 +98,7 @@ export function TextSearch({
 }) {
   const panel = useRef<HTMLElement>(null);
   const [found, setFound] = useState<FoundText>();
+  const [nearest, setNearest] = useState<Result[]>([]);
   const [part, setPart] = useState<Part>();
   const [letter, setLetter] = useState<string>();
   /** The number of the result that a phone shows in place of the list. */
@@ -109,6 +122,7 @@ export function TextSearch({
 
   async function search(text: string): Promise<Result[]> {
     sought.current = text;
+    setNearest([]);
     const found = await searchText(text);
     await wait(REST);
     if (sought.current !== text) return [];
@@ -120,8 +134,36 @@ export function TextSearch({
     if (sought.current === text) {
       setFound(text.trim() ? found : undefined);
       showFound(found.sought);
+      if (text.trim() && headwords.length < FIRST_RESULTS && !found.shown)
+        // The other results are enough if the server doesn't answer.
+        void findNearest(text, found).catch(() => undefined);
     }
     return headwords.map((headword, i) => ({ ...headword, text: texts[i], found }));
+  }
+
+  /** Lists the headwords nearest in meaning below the entries that contain the words. */
+  async function findNearest(text: string, found: FoundText) {
+    await wait(LONG_REST);
+    if (sought.current !== text) return;
+    const entries = new Set(found.headwords.map(({ slug }) => slug.split('/')[0]));
+    const others = (await searchMeanings(text, NEAREST + entries.size))
+      .filter(({ id }) => !entries.has(id.split('/')[0]))
+      .slice(0, NEAREST);
+    const texts = await Promise.all(others.map(({ id }) => readHeadword(id, chunks)));
+    if (sought.current !== text) return;
+    setNearest(
+      others.map(({ id, word, partOfSpeech, definition }, i) => ({
+        slug: id,
+        key: word,
+        partOfSpeech: partOfSpeech ?? '',
+        letter: '',
+        isOwn: false,
+        parts: 0,
+        text: texts[i],
+        found,
+        near: definition,
+      }))
+    );
   }
 
   /** The part and the letter that the results of a search are narrowed to. */
@@ -132,16 +174,17 @@ export function TextSearch({
     return isIn(part)(result) && (!letter || result.letter === letter);
   }
 
-  const listed =
-    found?.headwords.map((headword) => ({ ...headword, found })).filter(isListed) ?? [];
+  const listed = [
+    ...(found?.headwords.map((headword): Result => ({ ...headword, found })) ?? []),
+    ...nearest,
+  ].filter(isListed);
 
   async function open(result: Result, isThesaurus: boolean, index: number) {
     const { slug: id, found } = result;
-    const { sought } = found;
     const { part } = narrowedTo(found);
-    const { meaning, match } = excerptOf(await readHeadword(id, chunks), result, sought, part);
+    const { meaning, match } = shownOf(result, await readHeadword(id, chunks), part);
     const [slug, number = '1'] = id.split('/');
-    onOpen(isThesaurus, match === undefined ? undefined : { sought, match });
+    onOpen(isThesaurus, match);
     location.assign(hrefOf(Number(meaning) > 1 ? `${slug}/${number}/${meaning}` : id));
     if (!isPhone()) return;
     setOpened(index);
@@ -176,6 +219,7 @@ export function TextSearch({
         handle={field}
         search={search}
         filter={isListed}
+        also={{ label: 'Nearest in meaning', results: nearest }}
         aside={
           <>
             {opened !== undefined && (
@@ -207,32 +251,32 @@ export function TextSearch({
           </>
         }
         below={
-          found && (
+          found &&
+          found.headwords.length > 0 &&
+          !offersOthers(found) && (
             <>
-              <MissingWords found={found} onChoose={(word) => field.current?.find(word)} />
-              {found.headwords.length > 0 && !offersOthers(found) && (
-                <>
-                  <Parts
-                    headwords={found.headwords}
-                    chosen={part}
-                    onChoose={(part) => {
-                      setPart(part);
-                      field.current?.select(0);
-                    }}
-                  />
-                  <Letters
-                    headwords={found.headwords}
-                    part={part}
-                    chosen={letter}
-                    onChoose={(chosen) => {
-                      setLetter(chosen === letter ? undefined : chosen);
-                      field.current?.select(0);
-                    }}
-                  />
-                </>
-              )}
+              <Parts
+                headwords={found.headwords}
+                chosen={part}
+                onChoose={(part) => {
+                  setPart(part);
+                  field.current?.select(0);
+                }}
+              />
+              <Letters
+                headwords={found.headwords}
+                part={part}
+                chosen={letter}
+                onChoose={(chosen) => {
+                  setLetter(chosen === letter ? undefined : chosen);
+                  field.current?.select(0);
+                }}
+              />
             </>
           )
+        }
+        note={
+          found && <MissingWords found={found} onChoose={(word) => field.current?.find(word)} />
         }
         onOpen={(result, isThesaurus, index) => void open(result, isThesaurus, index)}
       >

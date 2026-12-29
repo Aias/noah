@@ -6,6 +6,7 @@ import { auth, MCP_ADDRESS } from './auth';
 import { BookmarkChanges, changeBookmarks, listBookmarks } from './bookmarks';
 import { database } from './database';
 import { describe, ListParts, lookUpWords, Parts, words, Words } from './entries';
+import { Description, NearestLimit, searchMeanings } from './meanings';
 import { findQuotations, Limit, searchPictures, searchText, TextPart } from './search';
 
 const answer = (value: unknown) => ({
@@ -48,6 +49,16 @@ function serverFor(reader: string): McpServer {
       ...readOnly,
     },
     async ({ text, part, include, limit }) => answer(await searchText(text, part, include, limit))
+  );
+  server.registerTool(
+    'search_meanings',
+    {
+      description:
+        'Finds the headwords whose definitions are nearest in meaning to a description or a word, such as “fear of heights” or “beekeeping”, even if they use other words. The best is first, with the definition that is near. It always finds some, so check that they fit.',
+      inputSchema: z.object({ text: Description, limit: NearestLimit }),
+      ...readOnly,
+    },
+    async ({ text, limit }) => answer(await searchMeanings(text, limit))
   );
   server.registerTool(
     'search_illustrations',

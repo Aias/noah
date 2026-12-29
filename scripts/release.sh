@@ -19,6 +19,7 @@ bun run build:db
 bun run lint:check
 bun run type-check
 bun run format:check
+bun run deploy:meanings
 rm -rf build
 bun run build:macos
 bun test

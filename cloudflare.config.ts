@@ -15,6 +15,8 @@ export default defineConfig(({ isPreview }) => ({
     env: {
       ORIGIN: bindings.text('https://noah.barnsworthburning.net'),
       ASSETS: bindings.assets(),
+      AI: bindings.ai(),
+      FILES: bindings.r2({ name: 'noah' }),
       BETTER_AUTH_SECRET: !isPreview && bindings.secret(),
       GOOGLE_CLIENT_ID: !isPreview && bindings.secret(),
       GOOGLE_CLIENT_SECRET: !isPreview && bindings.secret(),

@@ -88,6 +88,14 @@ export interface FoundHeadword {
   parts: number;
 }
 
+/** A headword as the API gives it, with its definition that is near in meaning to a text. */
+export interface NearHeadword {
+  id: string;
+  word: string;
+  partOfSpeech: string | null;
+  definition: string;
+}
+
 /**
  * Where a synonym comes from: the book's own list, the word's definition, the entry of the synonym,
  * the dictionaries of Soule (1871) and Ordway (1913), or a likeness between the two definitions.

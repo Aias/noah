@@ -8,6 +8,7 @@ import { auth } from './auth';
 import { BookmarkChanges, changeBookmarks, listBookmarks } from './bookmarks';
 import { describe, ListParts, lookUpWords, Parts, words, Words } from './entries';
 import { handleMcp } from './mcp';
+import { Description, NearestLimit, searchMeanings } from './meanings';
 import { findQuotations, Limit, searchPictures, searchText, TextPart } from './search';
 import { wordPages } from './word-page';
 
@@ -49,6 +50,15 @@ const app = new Hono()
   .get('/.well-known/*', ({ req }) => auth.handler(req.raw))
   .all('/mcp', ({ req }) => handleMcp(req.raw))
   .route('/entry', wordPages)
+  // The website asks this for readers without an account.
+  .get(
+    '/api/meanings',
+    zValidator('query', z.object({ q: Description, limit: NearestLimit }), refuse),
+    async (context) => {
+      const { q, limit } = context.req.valid('query');
+      return context.json(await searchMeanings(q, limit));
+    }
+  )
   .use('/api/*', signedIn)
   .get(
     '/api/bookmarks',

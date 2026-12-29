@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
 import type { FoundText } from '~/lib/text-index';
-import type { SearchResult } from '~/lib/types';
+import type { NearHeadword, SearchResult } from '~/lib/types';
 import { HEADWORD } from './bookmarks';
 import { hrefOf } from './format';
 import type { Answers, Question } from './words.worker';
@@ -30,6 +30,15 @@ export function searchWords(text: string): Promise<SearchResult[]> {
 /** Finds the headwords whose entries contain some words. */
 export function searchText(text: string): Promise<FoundText> {
   return ask('fullText', text);
+}
+
+/** Finds the headwords nearest in meaning to a text, which only the server can. */
+export async function searchMeanings(text: string, limit: number): Promise<NearHeadword[]> {
+  const response = await fetch(
+    `/api/meanings?${new URLSearchParams({ q: text, limit: String(limit) })}`
+  );
+  if (!response.ok) throw new Error('The server found no meanings');
+  return response.json();
 }
 
 export function findEntries(slugs: Iterable<string>): Promise<SearchResult[]> {
