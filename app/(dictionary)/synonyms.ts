@@ -48,7 +48,7 @@ export function wordsHtml(words: ReadonlyArray<Synonym>, page = ''): string {
     .map(({ word, slug, meaning, later }, i) => {
       const text = escapeHtml(word);
       const link = slug ? `<a href="${page}${hrefOf(meaning ?? slug)}">${text}</a>` : text;
-      const number = meaning ? `,${TIE}${meaning.split('/')[2]}` : '';
+      const number = meaning ? `${TIE}<small>(${meaning.split('/')[2]})</small>` : '';
       const start =
         later && !words[i - 1]?.later ? '<span class="later"><i class="added"></i>' : '';
       const end = later && !words[i + 1]?.later ? '<i class="added-end"></i></span>' : '';

@@ -250,6 +250,7 @@ function tagStyle(tag: string, classes: string[], outer: number): number {
   if (classes.includes('language')) style |= LANGUAGE;
   if (/^(?:em|i)$/.test(tag) || classes.some((name) => ITALIC_CLASSES.has(name))) style |= ITALIC;
   if (/^(?:strong|b)$/.test(tag) || classes.some((name) => BOLD_CLASSES.has(name))) style |= BOLD;
+  if (tag === 'small') style |= SMALL | MUTED;
   if (tag === 'sup') style |= SUPERSCRIPT;
   if (tag === 'sub') style |= SUBSCRIPT;
   if (classes.includes('vinc')) style |= OVERLINE;
