@@ -2,6 +2,16 @@
 
 These are the changes to Noah since the website became public. The website publishes each change as soon as it is merged, and changes that are not in a version yet are listed under "Unreleased". The README explains [what the version numbers mean](README.md#releases). Some versions have the Mac dictionary, the entries and the database as [downloads](https://github.com/Aias/noah/releases).
 
+## Unreleased
+
+### Added
+
+- Click the small A or the large A beside the slider for the size of the text to make the text one size smaller or larger ([#182](https://github.com/Aias/noah/pull/182)).
+
+### Fixed
+
+- The menu with this slider no longer moves while you change the size of the text, and its double border no longer turns into a single line ([#182](https://github.com/Aias/noah/pull/182)).
+
 ## 1.8.0 (2026-12-30)
 
 ### Added
