@@ -53,7 +53,7 @@ export async function drawWord(text: string): Promise<Blob> {
     `<div class="dictionary" style="--column-width:${grid.columnWidth}rem;--indent:${INDENT}rem">` +
     `${layOutWhole([word], grid)}</div>` +
     '<div class="mt-4.5 flex items-center justify-center gap-2 border-t border-border pt-3 text-[0.625rem] leading-none tracking-[0.18em] text-muted-foreground uppercase">' +
-    '<div class="wreath w-5.5 text-foreground"></div>Webster’s 1913 Dictionary</div>';
+    '<div class="wreath w-5.5 text-foreground"></div><span class="[text-box:trim-both_cap_alphabetic]">Webster’s 1913 Dictionary</span></div>';
   body.append(card);
   const { width, height } = card.getBoundingClientRect();
   card.remove();
