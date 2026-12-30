@@ -105,7 +105,7 @@ export function readChunk(text: string, typesetter: Typesetter): Chunk {
     author = -1;
   };
   for (const { 0: part, index } of text.matchAll(
-    /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE3FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|[\uF00E-\uF010]|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF010]+/gu
+    /\n| +|\u00A0|\uF002[^\uF002]*\uF002[^\uF002]*\uF002|[\uE000-\uE7FF]|\uF000[^\uF000]*\uF000|\uF001[^\uF001]*\uF001|[\uF003-\uF00C]|\uF00D[^\uF00D]*\uF00D|[\uF00E-\uF010]|‖(?=\p{L})|[^ \n\u00A0\uE000-\uF010]+/gu
   )) {
     const first = part[0];
     if (isForeign && /[\n\uE000-\uF010]/.test(first)) {
@@ -171,7 +171,7 @@ export function readChunk(text: string, typesetter: Typesetter): Chunk {
           caption: typesetter.captions.read(caption),
         },
       ]);
-    } else if (first >= '\uE000' && first <= '\uE3FF') style = first.charCodeAt(0) - STYLE_BASE;
+    } else if (first >= '\uE000' && first <= '\uE7FF') style = first.charCodeAt(0) - STYLE_BASE;
     else {
       if (!inAuthor && before !== 'paragraph') author = -1;
       const small = isInset(paragraph.kind) ? SMALL : 0;

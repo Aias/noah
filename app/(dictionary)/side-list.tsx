@@ -1,15 +1,19 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { hrefOf } from './format';
 
 interface Row {
-  key: string;
+  /** The address that it opens. */
+  address: string;
+  name: ReactNode;
+  /** What stands at the end of the row, after the dots: a number, or parts of speech. */
+  end: ReactNode;
   /** Whether the row stands apart from the one before it. */
   startsGroup: boolean;
-  content: ReactNode;
 }
 
 /** What a list beside the page shows and hears. */
 export interface ListProps {
-  /** The id of the headword or section in view, or the slug of the author. */
+  /** The id of the headword or section in view, or the address of the author or label. */
   current: string;
   /** Whether a phone shows it. */
   isOpen: boolean;
@@ -17,16 +21,33 @@ export interface ListProps {
   onOpen: () => void;
 }
 
+export function ListLink({
+  address,
+  isCurrent,
+  onOpen,
+  children,
+}: Pick<ListProps, 'onOpen'> & { address: string; isCurrent: boolean; children: ReactNode }) {
+  return (
+    <a href={hrefOf(address)} aria-current={isCurrent || undefined} onClick={onOpen}>
+      {children}
+    </a>
+  );
+}
+
 /** A list beside the page, which scrolls to the row nearest to what the reader sees. */
 export function SideList({
   title,
   rows,
-  nearest,
+  current,
+  nearest = current,
   isOpen,
-}: Pick<ListProps, 'isOpen'> & {
+  onOpen,
+}: Omit<ListProps, 'current'> & {
   title: string;
   rows: ReadonlyArray<Row>;
-  /** The key of that row. */
+  /** The address of the row that the reader sees the page of. */
+  current?: string;
+  /** The address of the row nearest to it, if the page has none. */
   nearest?: string;
 }) {
   const row = useRef<HTMLLIElement>(null);
@@ -47,13 +68,16 @@ export function SideList({
     >
       <h2>{title}</h2>
       <ol>
-        {rows.map(({ key, startsGroup, content }, i) => (
+        {rows.map(({ address, name, end, startsGroup }, i) => (
           <li
-            key={key}
-            ref={key === nearest ? row : undefined}
+            key={address}
+            ref={address === nearest ? row : undefined}
             className={i && startsGroup ? 'mt-4' : undefined}
           >
-            {content}
+            <ListLink address={address} isCurrent={address === current} onOpen={onOpen}>
+              {name}
+            </ListLink>
+            {typeof end === 'number' ? <small>{end.toLocaleString('en')}</small> : <i>{end}</i>}
           </li>
         ))}
       </ol>

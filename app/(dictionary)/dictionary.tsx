@@ -4,15 +4,16 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { isPhone, isSearchShortcut, isTaken } from '~/lib/platform';
+import { AbbreviationTooltip } from './abbreviation-tooltip';
 import { AccountMenu } from './account-menu';
 import { BookmarkList } from './bookmark-list';
 import { HEADWORD, syncBookmarks, toggleBookmark } from './bookmarks';
 import { CONTENTS } from './contents';
-import { filingKey, isInGallery, isSection, type DictionaryChunk } from './format';
+import { AUTHORS, filingKey, isInGallery, isSection, LABELS, type DictionaryChunk } from './format';
 import { showFound } from './found-marks';
 import { Pages } from './pages';
 import { PictureSearch } from './picture-search';
-import { AppendixTooltip, PlatePopover } from './plate-popover';
+import { PlatePopover } from './plate-popover';
 import { Bar, Edge, focusFloatingSearch, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
 import type { SearchFieldHandle } from './search-field';
@@ -26,6 +27,7 @@ import { WordSearch } from './word-search';
 import { linkWords, loadWords, openWord } from './words';
 
 const AuthorList = dynamic(() => import('./author-list').then(({ AuthorList }) => AuthorList));
+const LabelList = dynamic(() => import('./label-list').then(({ LabelList }) => LabelList));
 
 /** The button that a click presses, either itself or by the headword beside it. */
 function buttonAt(target: EventTarget): HTMLButtonElement | null | undefined {
@@ -45,8 +47,8 @@ export function Dictionary({
 }) {
   /** The id of the headword in view, or the slug of the section. */
   const [headword, setHeadword] = useState('');
-  /** The author whose quotations are in view. */
-  const [author, setAuthor] = useState<string>();
+  /** The address of the author or label whose meanings are in view. */
+  const [selection, setSelection] = useState<string>();
   /** Whether the pages contain only the bookmarks. */
   const [isBookmarks, setIsBookmarks] = useState(false);
   /** Whether a phone shows the list of what is in the pages. */
@@ -78,11 +80,11 @@ export function Dictionary({
         current,
         contents,
         chunks,
-        (id, isThesaurus, isBookmarks, author) => {
+        (id, isThesaurus, isBookmarks, selection) => {
           setHeadword(id);
           setIsThesaurus(isThesaurus);
           setIsBookmarks(isBookmarks);
-          setAuthor(author);
+          setSelection(selection);
         }
       );
       loadWords();
@@ -193,7 +195,12 @@ export function Dictionary({
       <Rail pair={pair} pairs={pairs} {...controls} />
       {isBookmarks && <BookmarkList current={headword} isOpen={isListed} onOpen={uncover} />}
       {isGallery && <SubjectList current={headword} isOpen={isListed} onOpen={uncover} />}
-      {author && <AuthorList current={author} isOpen={isListed} onOpen={uncover} />}
+      {selection?.startsWith(AUTHORS) && (
+        <AuthorList current={selection} isOpen={isListed} onOpen={uncover} />
+      )}
+      {selection?.startsWith(LABELS) && (
+        <LabelList current={selection} isOpen={isListed} onOpen={uncover} />
+      )}
       <div
         ref={scroller}
         tabIndex={0}
@@ -211,7 +218,7 @@ export function Dictionary({
           else if (button.value && (!event.detail || button.matches(':has(~ [aria-current])')))
             toggleBookmark(button.value);
           else if (button.value) pages.current?.select(button);
-          else if ((isBookmarks || isGallery || author) && isPhone()) setIsListed(true);
+          else if ((isBookmarks || isGallery || selection) && isPhone()) setIsListed(true);
           else setIsSearching(true);
         }}
       >
@@ -236,7 +243,7 @@ export function Dictionary({
       <Bar {...controls} />
       {!isThesaurus && <SynonymsPopover chunks={chunks} />}
       <PlatePopover read={readPlate} />
-      <AppendixTooltip />
+      <AbbreviationTooltip />
       <AccountMenu />
       <WordKeys id={headword} chunks={chunks} isThesaurus={isThesaurus} />
       {textSearch !== undefined && (

@@ -5,6 +5,7 @@ import {
   MUTED,
   SMALL,
   SMALL_CAPS,
+  SMALLER,
   STYLE_COUNT,
   SUBSCRIPT,
   SUPERSCRIPT,
@@ -31,6 +32,7 @@ export const scales = Array.from(
   { length: STYLE_COUNT },
   (_, style) =>
     (style & SMALL ? SMALL_SCALE : 1) *
+    (style & SMALLER ? SMALL_SCALE : 1) *
     (style & (SUPERSCRIPT | SUBSCRIPT) ? SCRIPT_SCALE : 1) *
     ((style & (BOLD | ITALIC)) === BOLD ? BOLD_SCALE : 1)
 );

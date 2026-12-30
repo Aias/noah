@@ -2,13 +2,14 @@ import { Fragment, useEffect, useState, useSyncExternalStore } from 'react';
 import { abbreviateSpeech } from '~/lib/part-of-speech';
 import type { SearchResult } from '~/lib/types';
 import { BOOKMARKS, followStorage, readBookmarks } from './bookmarks';
-import { filingKey, headwordId, hrefOf } from './format';
-import { SideList, type ListProps } from './side-list';
+import { filingKey, headwordId } from './format';
+import { ListLink, SideList, type ListProps } from './side-list';
 import { findEntries } from './words';
 
 /** An entry with the headwords in it that are bookmarks. */
 interface Row {
-  slug: string;
+  /** The address of the first of them. */
+  address: string;
   word: string;
   filing: string;
   headwords: Array<{ id: string; partOfSpeech: string }>;
@@ -18,7 +19,6 @@ interface Row {
 function rowsOf(entries: ReadonlyArray<SearchResult>, ids: ReadonlySet<string>): Row[] {
   return entries
     .map(({ key, slug, partsOfSpeech }) => ({
-      slug,
       word: key,
       filing: filingKey(slug),
       headwords: partsOfSpeech
@@ -29,6 +29,7 @@ function rowsOf(entries: ReadonlyArray<SearchResult>, ids: ReadonlySet<string>):
         .filter(({ id }) => ids.has(id)),
     }))
     .filter(({ headwords }) => headwords.length)
+    .map((row) => ({ ...row, address: BOOKMARKS + row.headwords[0].id }))
     .sort((a, b) => a.filing.localeCompare(b.filing));
 }
 
@@ -45,42 +46,28 @@ export function BookmarkList({ current, isOpen, onOpen }: ListProps) {
     void findEntries(slugs).then(setEntries);
   }, [stored]);
 
-  const linkTo = (id: string, isCurrent = id === current) => ({
-    href: hrefOf(BOOKMARKS + id),
-    'aria-current': isCurrent || undefined,
-    onClick: onOpen,
-  });
-
   return (
     <SideList
       title="Bookmarks"
-      nearest={near?.slug}
+      current={rows.find((row) => row.headwords.some(({ id }) => id === current))?.address}
+      nearest={near?.address}
       isOpen={isOpen}
-      rows={rows.map(({ slug, word, filing: [letter], headwords }, i) => ({
-        key: slug,
+      onOpen={onOpen}
+      rows={rows.map(({ address, word, filing: [letter], headwords }, i) => ({
+        address,
+        name: word,
+        end:
+          headwords.length === 1
+            ? headwords[0].partOfSpeech
+            : headwords.map(({ id, partOfSpeech }, place) => (
+                <Fragment key={id}>
+                  {place > 0 && ', '}
+                  <ListLink address={BOOKMARKS + id} isCurrent={id === current} onOpen={onOpen}>
+                    {partOfSpeech || '—'}
+                  </ListLink>
+                </Fragment>
+              )),
         startsGroup: letter !== rows[i - 1]?.filing[0],
-        content: (
-          <>
-            <a
-              {...linkTo(
-                headwords[0].id,
-                headwords.some(({ id }) => id === current)
-              )}
-            >
-              {word}
-            </a>
-            <i>
-              {headwords.length === 1
-                ? headwords[0].partOfSpeech
-                : headwords.map(({ id, partOfSpeech }, place) => (
-                    <Fragment key={id}>
-                      {place > 0 && ', '}
-                      <a {...linkTo(id)}>{partOfSpeech || '—'}</a>
-                    </Fragment>
-                  ))}
-            </i>
-          </>
-        ),
       }))}
     />
   );

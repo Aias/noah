@@ -156,7 +156,7 @@ interface Item {
   among: ReadonlyArray<LexicalBlock>;
 }
 
-const FIELD = /^<span class="fld">[^<]*<\/span>\s*$/;
+const FIELD = /^<span class="fld">(?:(?!<\/span>).)*<\/span>\s*$/;
 const SPEECH = /^<span class="pos">/;
 /** An item of a list, such as the grasses under Grass. */
 const LISTED = /^\s*(<span(?=.*"stypec").*<\/span>)[.,]?\s*$/;

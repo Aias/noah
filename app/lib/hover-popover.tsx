@@ -100,6 +100,8 @@ function followPointer<Source extends HTMLElement>(
           void fill(next);
         }
       } else if (press.touch && (next || press.beside)) {
+        // A tooltip has nothing to tap in it, so a second tap follows the link that it explains.
+        if (popover.role === 'tooltip' && next === press.beside && next?.matches('a')) return;
         event.preventDefault();
         event.stopPropagation();
         if (next && next !== press.beside) void show(next);

@@ -1,29 +1,21 @@
 import subjects from '~/data/subjects.json';
-import { hrefOf } from './format';
 import { SideList, type ListProps } from './side-list';
 
 /** The subjects of the gallery, each with the number of its pictures. */
-export function SubjectList({ current, isOpen, onOpen }: ListProps) {
+export function SubjectList({ current, ...props }: ListProps) {
   const [first] = subjects;
-  const { slug: nearest } =
-    subjects.find(({ slug }) => `${current}/`.startsWith(`${slug}/`)) ?? first;
+  const { slug } = subjects.find(({ slug }) => `${current}/`.startsWith(`${slug}/`)) ?? first;
   return (
     <SideList
       title="Subjects"
-      nearest={nearest}
-      isOpen={isOpen}
+      current={slug}
       rows={subjects.map(({ slug, name, pictures, startsGroup }) => ({
-        key: slug,
+        address: slug,
+        name,
+        end: pictures,
         startsGroup,
-        content: (
-          <>
-            <a href={hrefOf(slug)} aria-current={slug === nearest || undefined} onClick={onOpen}>
-              {name}
-            </a>
-            <i className="not-italic">{pictures}</i>
-          </>
-        ),
       }))}
+      {...props}
     />
   );
 }

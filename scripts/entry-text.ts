@@ -23,6 +23,7 @@ import {
   SIGN,
   SMALL,
   SMALL_CAPS,
+  SMALLER,
   STYLE_BASE,
   STYLE_COUNT,
   SUBSCRIPT,
@@ -189,6 +190,8 @@ export class EntryText {
           isSpeech: isSpeech || classes.includes('pos'),
           spanned: Number(attributes.match(/colspan="(\d+)"/)?.[1] ?? 1) - 1,
         });
+        const id = attributes.match(/ id="([^"]*)"/)?.[1];
+        if (id) this.text += `${ENTRY}/${id}${ENTRY}`;
         const href = attributes.match(/href="(?:(?:\/entry\/|#)([^"#]*)|(\/pronunciation[^"]*))/);
         if (href) this.text += LINK + decodeURIComponent(href[1] ?? href[2]) + LINK;
         const author = attributes.match(/data-author="([^"]*)"/)?.[1];
@@ -250,7 +253,7 @@ function tagStyle(tag: string, classes: string[], outer: number): number {
   if (classes.includes('language')) style |= LANGUAGE;
   if (/^(?:em|i)$/.test(tag) || classes.some((name) => ITALIC_CLASSES.has(name))) style |= ITALIC;
   if (/^(?:strong|b)$/.test(tag) || classes.some((name) => BOLD_CLASSES.has(name))) style |= BOLD;
-  if (tag === 'small') style |= SMALL | MUTED;
+  if (tag === 'small') style |= SMALLER | MUTED;
   if (tag === 'sup') style |= SUPERSCRIPT;
   if (tag === 'sub') style |= SUBSCRIPT;
   if (classes.includes('vinc')) style |= OVERLINE;
@@ -360,7 +363,7 @@ export function tidy(text: string): string {
   return tieDots(text)
     .replace(/☞ /g, `☞${TIE}`)
     .replace(/ (?=[\uE000-\uF000]* )/g, '')
-    .replace(/ (?=[\uE000-\uE3FF\uF00B\uF00C]*[,;][\uE000-\uE3FF]* )/g, '');
+    .replace(/ (?=[\uE000-\uE7FF\uF00B\uF00C]*[,;][\uE000-\uE7FF]* )/g, '');
 }
 
 export function entryText(entry: DictionaryEntry): string {

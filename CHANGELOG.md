@@ -4,8 +4,13 @@ These are the changes to Noah since the website became public. The website publi
 
 ## Unreleased
 
+- Point at the abbreviation in a label, such as _(Naut.)_ or _[Obs.]_, to see the whole word. Click it for its row in the list of abbreviations that the book prints before A. Some labels used to lead to an unrelated word, such as "Obs." to _Obe_ ([#173](https://github.com/Aias/noah/pull/173)).
+- See only the words of one field or usage, such as the 1,449 nautical ones or the 389 of heraldry. In the list of abbreviations, a number shows how many headwords have each label, and a click on the row shows their meanings, with a list of the other labels beside them ([#173](https://github.com/Aias/noah/pull/173)).
 - On a tablet or in a narrow window, the list of subjects stays beside the first illustrations while you scroll. It used to disappear until you lifted your finger, and the sidebar marked "Ze" as if you were still among the words ([#171](https://github.com/Aias/noah/pull/171)).
 - In the thesaurus, the number of a meaning in another entry is small, gray and in parentheses, such as "decoct (2)" under _Digest_. It used to look like the number of one of the entry's own meanings, as in "decoct, 2. **3.** comprehend" ([#172](https://github.com/Aias/noah/pull/172)).
+- The words at the top of a page, such as the first and last headwords, have as much space below them as above ([#173](https://github.com/Aias/noah/pull/173)).
+- In the list of authors beside the page, a row of dots leads from each name to its number, as in the lists of bookmarks and subjects. The numbers in all of these lists are smaller, so that they don't stand out more than the names ([#173](https://github.com/Aias/noah/pull/173)).
+- In the list of bookmarks, only the part of speech that you are reading is red. The one after it used to be red too ([#173](https://github.com/Aias/noah/pull/173)).
 
 ### Development
 
