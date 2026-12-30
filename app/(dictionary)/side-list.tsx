@@ -90,7 +90,7 @@ export function SelectionList({
             >
               {name}
             </a>
-            <span>{count.toLocaleString('en')}</span>
+            <i className="not-italic">{count.toLocaleString('en')}</i>
           </>
         ),
       }))}

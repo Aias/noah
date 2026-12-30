@@ -85,7 +85,7 @@
     }
   }
 
-  & :is(i, li > span) {
+  & i {
     padding-left: 0.375rem;
     background: var(--color-background);
     color: var(--color-muted-foreground);

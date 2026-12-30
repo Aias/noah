@@ -9,7 +9,7 @@ export function LabelList(props: ListProps) {
       title="Labels"
       rows={labels.map(({ slug, name, headwords, startsGroup }) => ({
         address: LABELS + slug,
-        name: <span>{name}</span>,
+        name,
         count: headwords,
         startsGroup,
       }))}
