@@ -285,6 +285,8 @@ bun run type-check
 bun run format:check
 ```
 
+GitHub runs these three and the tests (`bun test`) on every pull request, and again after each merge.
+
 ## Production
 
 The dictionary and the guide are finished files, and one Worker answers the requests for the API and fills in the page of each word. The words are too many for files of their own, because Cloudflare publishes at most 100,000 files. After a build, this command updates the readers' database and publishes both to [noah.barnsworthburning.net](https://noah.barnsworthburning.net):
