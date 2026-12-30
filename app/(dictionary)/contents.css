@@ -93,7 +93,6 @@
 
   /* The last line runs on in dots, which the text hides below itself. */
   & :is(dt, dd) > div {
-    --dots: color-mix(in oklab, var(--color-muted-foreground) 50%, var(--color-background));
     flex: 1;
     padding-left: 1.25rem;
     text-indent: -1.25rem;
