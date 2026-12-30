@@ -6,7 +6,7 @@ const MIN_COLUMN = 19.5;
 const COLUMN_GAP = 2.25;
 const MARGIN = 1;
 /** The line of words over the text. */
-export const HEAD = 1.5;
+export const HEAD = 1.75;
 /** What each line gains in height when the text is twice as large as a browser usually sets it. */
 const LEADING_GROWTH = 0.15;
 const USUAL_REM = 16;

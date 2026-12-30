@@ -17,7 +17,7 @@
   line-height: 1.5rem;
 
   .dictionary & {
-    height: calc(100% - 1.5rem);
+    height: calc(100% - 1.75rem);
     padding: clamp(1rem, 16cqh - 5.5rem, 4rem) 0 1rem;
   }
 
