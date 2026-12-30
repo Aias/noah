@@ -302,11 +302,7 @@ export class Track {
     const { starts, tops, edition } = this;
     const marks = [
       { top: 0, character: 0 },
-      { top: tops[0], character: edition.characterAt(starts[0]) },
-      {
-        top: tops[tops.length - 1],
-        character: edition.characterAt(starts[starts.length - 1]),
-      },
+      ...starts.map((start, i) => ({ top: tops[i], character: edition.characterAt(start) })),
       { top: this.total, character: edition.characters },
     ];
     if (!this.grid.isSmooth)
