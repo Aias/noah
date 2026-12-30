@@ -77,9 +77,7 @@ export function SideList({
             <ListLink address={address} isCurrent={address === current} onOpen={onOpen}>
               {name}
             </ListLink>
-            <span className={typeof end === 'number' ? undefined : 'italic'}>
-              {typeof end === 'number' ? end.toLocaleString('en') : end}
-            </span>
+            {typeof end === 'number' ? <small>{end.toLocaleString('en')}</small> : <i>{end}</i>}
           </li>
         ))}
       </ol>
