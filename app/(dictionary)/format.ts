@@ -13,8 +13,10 @@ export const LANGUAGE = 128;
 export const OVERLINE = 256;
 /** Words that stand out: the quotations from the author whose pages these are, or "[App.]" in the gallery. */
 export const ACCENT = 512;
+/** A number that is smaller than the text around it, whatever its size. */
+export const SMALLER = 1024;
 export const STYLE_BASE = 0xe000;
-export const STYLE_COUNT = 1024;
+export const STYLE_COUNT = 2048;
 
 /**
  * Surrounds the slug that the following text links to, or the address of a section of the guide.
@@ -46,7 +48,7 @@ export const ADDED = '\uF00B';
 export const ADDED_END = '\uF00C';
 /** Punctuation right after a mark of added words, which leaves no space there to draw the mark in. */
 export const TOUCHES_PUNCTUATION =
-  /^(?:[\uE000-\uE3FF]|\uF000[^\uF000]*\uF000)*[.,;:?!\p{Pe}\p{Pf}]/u;
+  /^(?:[\uE000-\uE7FF]|\uF000[^\uF000]*\uF000)*[.,;:?!\p{Pe}\p{Pf}]/u;
 /** Surrounds a type sample, or the file, size and description of a picture, that stands in a line like a word. */
 export const SIGN = '\uF00D';
 /** Starts a cell in a row of a table. */
@@ -151,6 +153,12 @@ export function isInGallery(slug: string): boolean {
 
 /** Starts the slug of an author whose quotations have pages, as in "/authors/john_dryden". */
 export const AUTHORS = '/authors/';
+
+/** Starts the slug of a label whose meanings have pages, as in "/labels/nautical". */
+export const LABELS = '/labels/';
+
+/** Starts the slug of a label in the list of abbreviations. */
+export const ABBREVIATIONS = '/abbreviations/';
 
 /** The address of an entry or a section. */
 export function hrefOf(slug: string): string {

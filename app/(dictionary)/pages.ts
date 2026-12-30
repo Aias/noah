@@ -2,7 +2,7 @@ import { BOOKMARKS, bookmarkNear, isBookmark, markBookmarks } from './bookmarks'
 import { startsEntry } from './chunk';
 import { Edition } from './edition';
 import { findPage, type Page } from './find-page';
-import { AUTHORS, chunkFor, hrefOf, type DictionaryChunk } from './format';
+import { chunkFor, hrefOf, type DictionaryChunk } from './format';
 import type { FoundMatch } from './found-marks';
 import { cursorAt, isBefore, isSamePlace, lastAtOrBefore, type Placed } from './place';
 import { noteHtml, plateHtml } from './plates';
@@ -62,7 +62,8 @@ export class Pages {
       id: string,
       isThesaurus: boolean,
       isBookmarks: boolean,
-      author?: string
+      /** The address of the author or label whose meanings are in view. */
+      selection?: string
     ) => void
   ) {
     const { signal } = this.stopped;
@@ -116,8 +117,8 @@ export class Pages {
   }
 
   private report(id: string): void {
-    const { author, whole } = this.edition;
-    this.onMove(id, this.book === this.thesaurus, Boolean(whole), author);
+    const { address, whole } = this.edition;
+    this.onMove(id, this.book === this.thesaurus, Boolean(whole), address);
   }
 
   /** Puts the opened word in the address, or the first word in view if it isn't there. */
@@ -140,7 +141,7 @@ export class Pages {
     view.place = cursorAt(place.chunk, place.word, place.offset);
     const id = edition.headwordAt(place);
     let address = id;
-    if (edition.author) address = AUTHORS + edition.author;
+    if (edition.address) address = edition.address;
     else if (edition.whole) address = BOOKMARKS + id;
     if (decodeURIComponent(location.hash.slice(1)) !== address)
       history.replaceState(history.state, '', address ? hrefOf(address) : '/');
@@ -244,8 +245,8 @@ export class Pages {
 
   /** Shows the thesaurus or the dictionary, open at the same word. */
   showThesaurus(isShown: boolean): void {
-    if (this.edition.author) {
-      // Back returns to the author.
+    if (this.edition.address) {
+      // Back returns to the author or the label.
       this.openNextIn(true);
       location.assign(hrefOf(this.edition.headwordAt(this.view.place)));
     } else this.reopen(isShown ? this.thesaurus : this.dictionary, Boolean(this.edition.whole));

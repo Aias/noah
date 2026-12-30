@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { hrefOf } from './format';
 
 interface Row {
   key: string;
@@ -9,7 +10,7 @@ interface Row {
 
 /** What a list beside the page shows and hears. */
 export interface ListProps {
-  /** The id of the headword or section in view, or the slug of the author. */
+  /** The id of the headword or section in view, or the address of the author or label. */
   current: string;
   /** Whether a phone shows it. */
   isOpen: boolean;
@@ -58,5 +59,41 @@ export function SideList({
         ))}
       </ol>
     </nav>
+  );
+}
+
+/** The authors or the labels, whose pages contain only the meanings that belong to one. */
+export function SelectionList({
+  title,
+  rows,
+  current,
+  isOpen,
+  onOpen,
+}: ListProps & {
+  title: string;
+  rows: ReadonlyArray<{ address: string; name: ReactNode; count: number; startsGroup: boolean }>;
+}) {
+  return (
+    <SideList
+      title={title}
+      nearest={current}
+      isOpen={isOpen}
+      rows={rows.map(({ address, name, count, startsGroup }) => ({
+        key: address,
+        startsGroup,
+        content: (
+          <>
+            <a
+              href={hrefOf(address)}
+              aria-current={address === current || undefined}
+              onClick={onOpen}
+            >
+              {name}
+            </a>
+            <span>{count.toLocaleString('en')}</span>
+          </>
+        ),
+      }))}
+    />
   );
 }

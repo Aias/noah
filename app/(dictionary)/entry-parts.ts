@@ -70,14 +70,14 @@ const STARTED_BY: Readonly<Record<string, Kind>> = {
   [LEGEND]: 'note',
 };
 const PIECES = new RegExp(
-  `[${Object.keys(STARTED_BY).join('')}]|[\\uE000-\\uE3FF]|[^\\uE000-\\uF010]+`,
+  `[${Object.keys(STARTED_BY).join('')}]|[\\uE000-\\uE7FF]|[^\\uE000-\\uF010]+`,
   'g'
 );
 const NOT_SEEN = new RegExp(`[${SYLLABLE}${ADDED}${ADDED_END}]`, 'g');
 const SPACES = new RegExp(`[${TIE}${CELL}${VERSE}${AUTHOR}]`, 'g');
 /** The forms of a word stand in brackets like its etymology. */
 const FORMS =
-  /^\[[\uE000-\uE3FF]*(?:imp|p|pl|compar|superl|obs|pres|pr|sing|fem|written|spelt|formerly)\b/i;
+  /^\[[\uE000-\uE7FF]*(?:imp|p|pl|compar|superl|obs|pres|pr|sing|fem|written|spelt|formerly)\b/i;
 
 /** Whether the words after a headword begin to say what it means. */
 function isMeaning({ text, style }: Run): boolean {
@@ -105,7 +105,7 @@ export function partsOf(text: string): EntryPart[] {
       start(STARTED_BY[piece], piece === COMPOUND || piece === SYNONYMS ? '' : undefined);
       continue;
     }
-    if (piece >= '\uE000' && piece <= '\uE3FF') {
+    if (piece >= '\uE000' && piece <= '\uE7FF') {
       style = piece.charCodeAt(0) - STYLE_BASE;
       continue;
     }

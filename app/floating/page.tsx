@@ -1,4 +1,5 @@
 import '../(dictionary)/synonyms.css';
+import '../(dictionary)/tooltip.css';
 import '../entry/entry.css';
 import './floating.css';
 import type { Metadata } from 'next';

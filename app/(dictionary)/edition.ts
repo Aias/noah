@@ -2,12 +2,14 @@ import { readBookmarks } from './bookmarks';
 import { headwordAt, type Chunk } from './chunk';
 import { CONTENTS } from './contents';
 import {
+  AUTHORS,
   chunkFor,
   ENTRY,
   filingKey,
   headwordId,
   isInGallery,
   isSection,
+  LABELS,
   SIGN,
   type ChunkSummary,
 } from './format';
@@ -20,8 +22,8 @@ const ENTRY_TEXT = new RegExp(`${ENTRY}([^${ENTRY}]*)${ENTRY}([^${ENTRY}]*)`, 'g
 interface Selection {
   /** What stands over every page. */
   title?: string;
-  /** The slug of the author, if it contains only the definitions that quote one. */
-  author?: string;
+  /** The address, such as "/authors/john_dryden", if it contains only the meanings of one author or label. */
+  address?: string;
   /** The book that the reader's bookmarks were taken from, if it contains only those. */
   whole?: Edition;
 }
@@ -33,7 +35,7 @@ export class Edition {
   /** The first chunk of the gallery, or a place after the end of the text if there is none. */
   readonly gallery: number;
   readonly title?: string;
-  readonly author?: string;
+  readonly address?: string;
   readonly whole?: Edition;
   private loading = new Map<number, Promise<void>>();
 
@@ -42,7 +44,7 @@ export class Edition {
     private typesetter: Typesetter,
     /** Stops the chunks that are loading. */
     private signal: AbortSignal,
-    { title, author, whole }: Selection = {},
+    { title, address, whole }: Selection = {},
     readonly chunks: Array<Chunk | undefined> = []
   ) {
     for (const [i, { characters }] of index.entries())
@@ -51,7 +53,7 @@ export class Edition {
     const gallery = index.findIndex(({ first }) => isInGallery(first));
     this.gallery = gallery < 0 ? index.length + 1 : gallery;
     this.title = title;
-    this.author = author;
+    this.address = address;
     this.whole = whole;
   }
 
@@ -124,13 +126,15 @@ export class Edition {
     return this.charactersBefore[chunk] + (text ? share * this.index[chunk].characters : 0);
   }
 
-  /** The definitions that quote an author, or nothing if the list of authors has no such slug. */
-  async quotationsFrom(slug: string): Promise<Edition | undefined> {
-    const { default: authors } = await import('~/data/authors.json');
-    const author = authors.find((other) => other.slug === slug);
-    if (!author) return undefined;
-    const { name: title, chunks } = author;
-    return new Edition(chunks, this.typesetter, this.signal, { title, author: slug });
+  /** The meanings that quote the author or have the label at an address, or nothing if there is none. */
+  async selection(address: string): Promise<Edition | undefined> {
+    let list: ReadonlyArray<{ slug: string; name: string; chunks: ChunkSummary[] }> = [];
+    if (address.startsWith(AUTHORS)) ({ default: list } = await import('~/data/authors.json'));
+    if (address.startsWith(LABELS)) ({ default: list } = await import('~/data/labels.json'));
+    const selected = list.find(({ slug }) => address.endsWith(`/${slug}`));
+    if (!selected) return undefined;
+    const { name: title, chunks } = selected;
+    return new Edition(chunks, this.typesetter, this.signal, { title, address });
   }
 
   /** The reader's bookmarks in this book, with a chunk for each entry. */

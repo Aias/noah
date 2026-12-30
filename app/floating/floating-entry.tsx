@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { AbbreviationTooltip } from '~/(dictionary)/abbreviation-tooltip';
 import {
   chunkFor,
   GALLERY,
@@ -141,6 +142,7 @@ export function FloatingEntry({ chunks }: { chunks: ReadonlyArray<DictionaryChun
           void openWord(event);
         }}
       />
+      <AbbreviationTooltip />
     </div>
   );
 }

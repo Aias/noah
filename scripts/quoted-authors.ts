@@ -10,8 +10,15 @@ import type { LexicalBlock, Quotation } from '../app/lib/types';
 import authorFiling from './author-filing.json';
 import { CITED_AUTHOR, plainText, quotationAuthor, quotationsIn } from './quotation-authors';
 
-/** What a quotation can illustrate, or stand after. */
-const LEADING = new Set(['definition', 'label', 'note', 'synonyms', 'text', 'usage']);
+/** What a quotation or a meaning can stand after. */
+export const LEADING: ReadonlySet<string> = new Set([
+  'definition',
+  'label',
+  'note',
+  'synonyms',
+  'text',
+  'usage',
+]);
 
 /** Puts a quotation in a block inside a `mark` element. */
 function markQuotation(block: LexicalBlock, { html }: Quotation): LexicalBlock {
@@ -102,28 +109,41 @@ interface AuthorRow {
   quotations: number;
 }
 
-/** The authors whom an entry quotes, in alphabetical order. */
-export function quotedAuthors(db: Database) {
+/** The rows of a list in alphabetical order, with those that start a letter. */
+export function inGroups<Row>(rows: ReadonlyArray<Row>, orderOf: (row: Row) => string) {
   let letter = '';
-  return db
-    .query<AuthorRow, []>('SELECT slug, name, quotation_count AS quotations FROM authors')
-    .all()
-    .map((author) => {
-      const filed = filedName(author.name);
-      return { ...author, filed, order: filed.split(', ').map(filingKey).join(' ') };
-    })
+  return rows
+    .map((row) => ({ row, order: orderOf(row) }))
     .sort((a, b) => (a.order < b.order ? -1 : 1))
-    .map(({ order, ...author }) => {
+    .map(({ row, order }) => {
       const startsGroup = !order.startsWith(letter);
       letter = order[0];
-      return { ...author, startsGroup };
+      return { ...row, startsGroup };
     });
+}
+
+/** The chunks of the pages at an address such as "/authors/john_dryden". */
+export function chunksOf(db: Database, address: string): ChunkSummary[] {
+  return db
+    .query<ChunkSummary, [string]>(
+      'SELECT first, headword, characters, file FROM selection_chunks WHERE address = ? ORDER BY id'
+    )
+    .all(address);
+}
+
+/** The authors whom an entry quotes, in alphabetical order. */
+export function quotedAuthors(db: Database) {
+  const authors = db
+    .query<AuthorRow, []>('SELECT slug, name, quotation_count AS quotations FROM authors')
+    .all()
+    .map((author) => ({ ...author, filed: filedName(author.name) }));
+  return inGroups(authors, ({ filed }) => filed.split(', ').map(filingKey).join(' '));
 }
 
 /** The authors with the chunks of the definitions that quote each. */
 export function authorList(db: Database) {
-  const read = db.query<ChunkSummary, [string]>(
-    'SELECT first, headword, characters, file FROM author_chunks WHERE author = ? ORDER BY id'
-  );
-  return quotedAuthors(db).map((author) => ({ ...author, chunks: read.all(author.slug) }));
+  return quotedAuthors(db).map((author) => ({
+    ...author,
+    chunks: chunksOf(db, AUTHORS + author.slug),
+  }));
 }

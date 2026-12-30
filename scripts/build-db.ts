@@ -10,6 +10,7 @@ import {
 } from './dictionary-source';
 import { createEntryReferences, decodeEntryKey } from './entry-references';
 import { subjects } from './gallery';
+import { labelList } from './labels';
 import { markLaterAdditions, readLaterAdditions } from './later-additions';
 import { parseEntry } from './parse-entry';
 import { entryQuotations } from './quotation-authors';
@@ -163,6 +164,7 @@ async function main(force: boolean): Promise<void> {
   writeFileSync(join(LISTS, 'text-index.json'), indexSummary(db));
   writeFileSync(join(LISTS, 'subjects.json'), JSON.stringify(subjects()));
   writeFileSync(join(LISTS, 'authors.json'), JSON.stringify(authorList(db)));
+  writeFileSync(join(LISTS, 'labels.json'), JSON.stringify(labelList(db)));
   db.close();
 }
 

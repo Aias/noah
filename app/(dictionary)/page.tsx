@@ -5,6 +5,7 @@ import './rail.css';
 import './side-list.css';
 import './text-size-slider.css';
 import './title-page.css';
+import './tooltip.css';
 import chunks from '~/data/chunks.json';
 import { getPairs } from '~/lib/db.server';
 import { readFrontMatter } from '~/lib/printed-blocks';

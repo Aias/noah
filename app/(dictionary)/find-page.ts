@@ -2,7 +2,7 @@ import { BOOKMARKS, isBookmark } from './bookmarks';
 import { meaningAt, paragraphAt, type Chunk } from './chunk';
 import { CONTENTS } from './contents';
 import type { Edition } from './edition';
-import { AUTHORS, chunkFor, filingKey, isInGallery, isSection } from './format';
+import { chunkFor, filingKey, isInGallery, isSection } from './format';
 import { lettersOf, type FoundMatch } from './found-marks';
 import { layOutPage } from './layout-page';
 import { HEAD, type Grid } from './page-grid';
@@ -67,12 +67,10 @@ export async function findPage(
     const start = cursorAt(-1, id ? 1 : 0);
     return { edition, start, place: start };
   }
-  if (id.startsWith(AUTHORS)) {
-    const quotations = await edition.quotationsFrom(id.slice(AUTHORS.length));
-    if (quotations) {
-      await quotations.load(0);
-      return { edition: quotations, start: FIRST, place: FIRST };
-    }
+  const selection = await edition.selection(id);
+  if (selection) {
+    await selection.load(0);
+    return { edition: selection, start: FIRST, place: FIRST };
   }
   if (id.startsWith(BOOKMARKS)) {
     const word = id.slice(BOOKMARKS.length);

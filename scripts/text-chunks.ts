@@ -1,6 +1,7 @@
 import { Database } from 'bun:sqlite';
 import { createHash } from 'node:crypto';
 import {
+  AUTHORS,
   BOLD,
   type ChunkSummary,
   type DictionaryChunk,
@@ -20,15 +21,24 @@ import {
   headwordId,
   hrefOf,
   isSection,
+  LABELS,
   wordPagesFile,
 } from '../app/(dictionary)/format';
 import { groupSynonyms, wordsHtml } from '../app/(dictionary)/synonyms';
 import { normalizeLookup } from '../app/lib/lookup';
 import { readFrontMatter, type Block, type Section } from '../app/lib/printed-blocks';
-import type { DictionaryEntry, Homograph, Quotation, Synonyms, WordPage } from '../app/lib/types';
+import type {
+  DictionaryEntry,
+  Homograph,
+  LexicalBlock,
+  Quotation,
+  Synonyms,
+  WordPage,
+} from '../app/lib/types';
 import { DATABASE_FILE } from './dictionary-source';
 import { addContent, addHeader, EntryText, entryText, LATER, tidy } from './entry-text';
 import { Gallery, withPictures } from './gallery';
+import { countLabels, labeledWith, labelsIn, linkLabel, linkLabels, writeLabels } from './labels';
 import { entryQuotations, quotationAuthor } from './quotation-authors';
 import { leadingTo, linkAuthors, quotedAuthors } from './quoted-authors';
 import { Syllables } from './syllables';
@@ -86,7 +96,8 @@ function thesaurusText(entry: DictionaryEntry, thesaurus: ReadonlyMap<string, Sy
           text.add(name, SMALL_CAPS | MUTED);
           text.add(' — ', 0);
         } else if (name) {
-          text.add(name, SMALL | (kind === 'label' ? ITALIC : BOLD));
+          if (kind === 'label') text.addHtml(linkLabel(escapeHtml(name)), SMALL | ITALIC);
+          else text.add(name, SMALL | BOLD);
           text.add(TIE, 0);
         }
         text.addHtml(`${wordsHtml(words)}. `, 0);
@@ -95,8 +106,11 @@ function thesaurusText(entry: DictionaryEntry, thesaurus: ReadonlyMap<string, Sy
   );
 }
 
-/** The definitions of an entry that quote an author, without the quotations from others. */
-function quotationsText(entry: DictionaryEntry, author: string): string {
+/** Some of the meanings of an entry, below headwords that link to it. */
+function selectedText(
+  entry: DictionaryEntry,
+  select: (content: Homograph['content']) => LexicalBlock[]
+): string {
   const homographs = entry.homographs.map((homograph, place) => ({
     ...homograph,
     header: homograph.header.map((part) =>
@@ -108,10 +122,8 @@ function quotationsText(entry: DictionaryEntry, author: string): string {
         : part
     ),
   }));
-  const isTheirs = ({ authors }: Quotation) =>
-    authors.some((name) => quotationAuthor(name, entry.key).slug === author);
   const find = ({ content }: Homograph) => {
-    const found = leadingTo(content, isTheirs);
+    const found = select(content);
     return found.length ? found : undefined;
   };
   return tidy(headwordsText({ ...entry, homographs }, find, addContent));
@@ -145,9 +157,13 @@ function resolveLinks(text: string, db: Database): string {
   });
 }
 
-/** Leaves out the addresses of authors, which take no room on a page. */
+/** Leaves out the addresses of sections, which take no room on a page. */
 const countCharacters = (text: string) =>
-  text.replace(/\uF000\/authors\/[^\uF000]*|[\uE000-\uF8FF]/g, '').length;
+  text.replace(/\uF000\/[^\uF000]*|[\uE000-\uF8FF]/g, '').length;
+
+/** Reads an entry, whose labels it links. */
+const readEntry = (data: string): DictionaryEntry =>
+  JSON.parse(data, (key, value) => (key === 'html' ? linkLabels(value) : value));
 
 interface ChunkRow extends ChunkSummary {
   synonyms: string;
@@ -173,15 +189,15 @@ export function writeTextChunks(db: Database): number {
   db.run(
     'CREATE TABLE text_chunks (id INTEGER PRIMARY KEY, first TEXT NOT NULL, headword TEXT NOT NULL, characters INTEGER NOT NULL, file TEXT NOT NULL, synonyms TEXT NOT NULL, thesaurus_characters INTEGER NOT NULL, thesaurus TEXT NOT NULL)'
   );
-  db.run('DROP TABLE IF EXISTS author_chunks');
+  db.run('DROP TABLE IF EXISTS selection_chunks');
   db.run(
-    'CREATE TABLE author_chunks (id INTEGER PRIMARY KEY, author TEXT NOT NULL, first TEXT NOT NULL, headword TEXT NOT NULL, characters INTEGER NOT NULL, file TEXT NOT NULL)'
+    'CREATE TABLE selection_chunks (id INTEGER PRIMARY KEY, address TEXT NOT NULL, first TEXT NOT NULL, headword TEXT NOT NULL, characters INTEGER NOT NULL, file TEXT NOT NULL)'
   );
   db.run('DROP TABLE IF EXISTS text_files');
   db.run('CREATE TABLE text_files (file TEXT PRIMARY KEY, text TEXT NOT NULL)');
   const insert = db.prepare('INSERT INTO text_chunks VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-  const insertQuoted = db.prepare(
-    'INSERT INTO author_chunks (author, first, headword, characters, file) VALUES (?, ?, ?, ?, ?)'
+  const insertSelected = db.prepare(
+    'INSERT INTO selection_chunks (address, first, headword, characters, file) VALUES (?, ?, ?, ?, ?)'
   );
   const insertFile = db.prepare('INSERT OR IGNORE INTO text_files VALUES (?, ?)');
   /** The name changes with the text, so that a browser never has to ask whether its copy is current. */
@@ -204,16 +220,18 @@ export function writeTextChunks(db: Database): number {
   };
   const read = db.query<{ data: string }, [string]>('SELECT data FROM entries WHERE key = ?');
   const syllables = new Syllables();
+  /** How many headwords have each label. */
+  const labeled = new Map<string, number>();
   for (const { data } of db.query<{ data: string }, []>('SELECT data FROM entries').iterate()) {
-    const entry: DictionaryEntry = JSON.parse(data);
+    const entry = readEntry(data);
     syllables.add(entry);
+    for (const { content } of entry.homographs)
+      for (const label of labelsIn(content)) labeled.set(label, (labeled.get(label) ?? 0) + 1);
   }
-  const quoted = new Map(
-    quotedAuthors(db).map(({ slug }) => [
-      slug,
-      new Array<Omit<ChunkSummary, 'file'> & { text: string }>(),
-    ])
-  );
+  writeLabels(db, labeled);
+  const quoted = new Set(quotedAuthors(db).map(({ slug }) => slug));
+  /** The pages of each author and each label, by address. */
+  const selections = new Map<string, Array<Omit<ChunkSummary, 'file'> & { text: string }>>();
   let id = 0;
   const addSection = ({ id: name, title, blocks }: Section) => {
     const html = blocks.map((block) => block.html).join('');
@@ -224,7 +242,7 @@ export function writeTextChunks(db: Database): number {
     const file = addFile(markSyllables(text, syllables));
     insert.run(id++, `/${name}`, title, characters, file, addFile('{}'), characters, file);
   };
-  readFrontMatter().slice(1).forEach(addSection);
+  for (const section of readFrontMatter().slice(1)) addSection(countLabels(section, labeled));
   const gallery = new Gallery();
   let first = order[0];
   let previous = first;
@@ -262,7 +280,7 @@ export function writeTextChunks(db: Database): number {
       }
       const row = read.get(entry.key);
       if (!row) continue;
-      const data: DictionaryEntry = JSON.parse(row.data);
+      const data = readEntry(row.data);
       gallery.add(data);
       const linked = {
         ...data,
@@ -279,18 +297,33 @@ export function writeTextChunks(db: Database): number {
       text += added;
       characters += countCharacters(added);
       thesaurusPart += thesaurusText(data, thesaurus);
-      for (const author of new Set(entryQuotations(data).map(({ slug }) => slug))) {
-        const parts = quoted.get(author);
-        if (!parts) continue;
+      const select = (address: string, selected: string) => {
+        const parts = selections.get(address) ?? [];
+        selections.set(address, parts);
         let part = parts.at(-1);
         if (!part || part.characters >= CHUNK_CHARACTERS) {
           part = { first: entry.filing, headword: entry.key, characters: 0, text: '' };
           parts.push(part);
         }
-        const text = resolveLinks(quotationsText(data, author), db);
+        const text = resolveLinks(selected, db);
         part.text += text;
         part.characters += countCharacters(text);
+      };
+      for (const author of quoted.intersection(
+        new Set(entryQuotations(data).map(({ slug }) => slug))
+      )) {
+        const isTheirs = ({ authors }: Quotation) =>
+          authors.some((name) => quotationAuthor(name, data.key).slug === author);
+        select(
+          AUTHORS + author,
+          selectedText(data, (content) => leadingTo(content, isTheirs))
+        );
       }
+      for (const label of labelsIn(data.homographs.flatMap(({ content }) => content)))
+        select(
+          LABELS + label,
+          selectedText(linked, (content) => labeledWith(content, label))
+        );
       const shown = wordPage(linked, thesaurus, (slug) => findSlug(slug, db));
       for (const place of data.homographs.keys()) {
         const key = headwordId(data.slug, place);
@@ -307,10 +340,10 @@ export function writeTextChunks(db: Database): number {
     }
     finish();
     gallery.sections().forEach(addSection);
-    for (const [author, parts] of quoted)
+    for (const [address, parts] of selections)
       for (const { first, headword, characters, text } of parts)
-        insertQuoted.run(
-          author,
+        insertSelected.run(
+          address,
           first,
           headword,
           characters,
