@@ -21,6 +21,7 @@ interface SearchedPicture extends FoundPicture {
 
 const LINKED = new RegExp(`${LINK}([^${LINK}]*)${LINK}([^${LINK}]*)`);
 const MARKS = /[\uE000-\uF8FF]/g;
+const HYPHENS = /[-\u2010\u2011]/g;
 
 /** Words for a search to compare, each after a space. One with a hyphen also counts as two. */
 export function searchable(text: string): string {
@@ -29,14 +30,32 @@ export function searchable(text: string): string {
     .replaceAll(SYLLABLE, '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[\p{M}′ˊ’']/gu, '');
-  return ` ${letters.replace(/-/g, '')} ${letters}`.replace(/[^a-z0-9]+/g, ' ');
+    .replace(/[\p{M}′ˊ’']/gu, '')
+    .replaceAll('æ', 'ae')
+    .replaceAll('œ', 'oe');
+  return ` ${letters.replace(HYPHENS, '')} ${letters}`.replace(/[^a-z0-9]+/g, ' ');
+}
+
+function queryWords(text: string) {
+  // Index both "dumbbell" and "dumb bell", but let "dumb-bell" ask
+  // only for the joined form. A solid spelling has no separate "bell".
+  return Array.from(new Set(searchable(text.replace(HYPHENS, '')).trim().split(' ')));
 }
 
 /** Tells whether every word of a text starts a word of a `searchable` one. */
 export function matcher(text: string): (searched: string) => boolean {
-  const words = searchable(text).trim().split(' ');
+  const words = queryWords(text);
   return (searched) => words.every((word) => searched.includes(` ${word}`));
+}
+
+// Try common plurals only when the usual prefix search finds no pictures.
+// Match a whole singular word so "cats" cannot bring back a cathedral.
+function singularForms(word: string): string[] {
+  if (word.length < 4 || !word.endsWith('s') || /(?:ss|is|us)$/.test(word)) return [];
+  const forms = [word.slice(0, -1)];
+  if (/[^aeiou]ies$/.test(word)) forms.push(word.slice(0, -3) + 'y');
+  if (/(?:ss|sh|ch|x|z)es$/.test(word)) forms.push(word.slice(0, -2));
+  return forms;
 }
 
 /** Reads the pictures in the text of a subject. */
@@ -70,10 +89,22 @@ export function findPictures(
   pictures: ReadonlyArray<SearchedPicture>,
   text: string
 ): FoundPicture[] {
-  const matches = matcher(text);
-  const named = pictures.filter(({ texts: [name] }) => matches(name));
-  const others = pictures.filter(({ texts }) => !matches(texts[0]) && matches(texts.join('')));
-  return [...named, ...others];
+  function collect(matches: (searched: string) => boolean) {
+    const named = pictures.filter(({ texts: [name] }) => matches(name));
+    const others = pictures.filter(({ texts }) => !matches(texts[0]) && matches(texts.join('')));
+    return [...named, ...others];
+  }
+  const found = collect(matcher(text));
+  if (found.length) return found;
+  const terms = queryWords(text).map((word) => ({ word, forms: singularForms(word) }));
+  if (!terms.some(({ forms }) => forms.length)) return found;
+  return collect((searched) =>
+    terms.every(
+      ({ word, forms }) =>
+        searched.includes(` ${word}`) ||
+        forms.some((form) => (searched + ' ').includes(` ${form} `))
+    )
+  );
 }
 
 async function readSubject({ file, headword }: ChunkSummary): Promise<SearchedPicture[]> {
