@@ -277,6 +277,29 @@
     }
   }
 
+  /* A row of the abbreviations, which leads to the meanings with that label. */
+  & :has(> .text-muted-foreground[href^='#/labels/']) {
+    position: relative;
+
+    /* Extends the link over the row. */
+    & > a:first-of-type::after {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      content: '';
+    }
+
+    @media (hover: hover) {
+      & > .text-muted-foreground {
+        transition: opacity 0.15s ease-out;
+      }
+
+      &:not(:hover, :focus-within) > .text-muted-foreground {
+        opacity: 0.5;
+      }
+    }
+  }
+
   /* Leads from the text before the entries to the first one, at the foot of each of its pages. */
   & .to-entries {
     position: sticky;
