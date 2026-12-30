@@ -74,6 +74,12 @@ export interface SearchResult {
   partsOfSpeech: string[];
 }
 
+/** An entry that a reader may be looking up. */
+export interface FoundEntry extends SearchResult {
+  /** Whether it is only spelled like what was typed. */
+  isSimilar: boolean;
+}
+
 /** A headword that a search of the full text found. */
 export interface FoundHeadword {
   /** Its id, such as "shield/2". */

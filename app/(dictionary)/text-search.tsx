@@ -223,11 +223,10 @@ export function TextSearch({
         handle={field}
         search={search}
         filter={isListed}
-        also={{
-          label: nearest.some(({ fits }) => fits === false)
-            ? 'Nearest in meaning, but none is close'
-            : 'Nearest in meaning',
-          results: nearest,
+        also={nearest}
+        heading={({ near, fits }) => {
+          if (near === undefined) return undefined;
+          return fits === false ? 'Nearest in meaning, but none is close' : 'Nearest in meaning';
         }}
         aside={
           <>

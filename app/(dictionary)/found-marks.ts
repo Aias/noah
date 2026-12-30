@@ -32,8 +32,16 @@ export function markFound(pages: Element): void {
     if (last?.index === index) last?.pieces.push(piece);
     else for (const term of termsIn(divided)) terms.push({ ...term, index, pieces: [piece] });
   }
-  for (const { pieces } of matchesAmong(terms, sought))
-    for (const piece of pieces) marked.add(new StaticRange(piece));
+  for (const { words } of matchesAmong(terms, sought)) {
+    const pieces = words.flatMap(({ pieces }) => pieces);
+    const lines = Map.groupBy(pieces, ({ startContainer }) =>
+      startContainer.parentElement?.closest('div')
+    );
+    for (const [first, ...others] of lines.values()) {
+      const { endContainer, endOffset } = others.at(-1) ?? first;
+      marked.add(new StaticRange({ ...first, endContainer, endOffset }));
+    }
+  }
 }
 
 /** Marks what the reader looks for on the pages in view and those drawn after them, or nothing. */
@@ -45,13 +53,13 @@ export function showFound(found?: Sought): void {
   if (pages) markFound(pages);
 }
 
-/** One of the matches in a headword, counted from its start. */
+/** One of the words in a headword that a search looked for, counted from its start. */
 export interface FoundMatch {
   sought: Sought;
   match: number;
 }
 
-/** Finds the letters of a match between the first word of a headword and that of the next one. */
+/** Finds the letters of a match, and of those in a row with it, between the first word of a headword and that of the next one. */
 export function lettersOf(
   { words }: Chunk,
   headword: number,
@@ -64,6 +72,9 @@ export function lettersOf(
       at: headword + i,
     }))
   );
-  const found = matchesAmong(terms, sought).at(match);
-  return found && { word: found.at, start: found.start, end: found.end };
+  let count = 0;
+  const found = matchesAmong(terms, sought).find(({ words }) => (count += words.length) > match);
+  if (!found) return undefined;
+  const { first, last } = found;
+  return { word: first.at, start: first.start, last: last.at, end: last.end };
 }

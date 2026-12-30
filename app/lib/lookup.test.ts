@@ -58,6 +58,9 @@ test('finds the word that a text is another form or spelling of', () => {
   expect(words.lookUp('attendent')).toBeUndefined();
   expect(words.lookUp('"eyes"')).toBeUndefined();
   expect(words.search('geese').map(({ key }) => key)).toEqual(['Geese', 'Goose']);
+  const isSimilar = (text: string) => words.search(text).map((found) => found.isSimilar);
+  expect(isSimilar('seah')).toEqual([false]);
+  expect(isSimilar('eya')).toEqual([true, true]);
   expect(words.formsOf('fire fly')).toContain('Firefly');
   expect(words.formsOf('bee moth')).not.toContain('Bee');
   expect(words.formsOf('"eyes"')).toEqual(['"eyes"']);

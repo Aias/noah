@@ -90,11 +90,18 @@ export interface Sought {
   abbreviations: Abbreviations;
 }
 
-/** The words among those of a text that a search looked for, each with what it is a match for. */
+/** Some words in a row that a search looked for, each with what it is a match for. */
+interface Match<Word> {
+  words: Word[];
+  first: Word;
+  last: Word;
+}
+
+/** Finds what a search looked for among the words of a text. */
 export function matchesAmong<Word extends Pick<Term, 'word' | 'stems'>>(
   terms: ReadonlyArray<Word>,
   { stems }: Sought
-): Word[] {
+): Array<Match<Word>> {
   const found = terms.map((term) => term.stems.filter((stem) => stems.includes(stem)));
   for (const exact of stems.filter(isExact)) {
     const words = wordsIn(exact);
@@ -102,11 +109,20 @@ export function matchesAmong<Word extends Pick<Term, 'word' | 'stems'>>(
       if (words.every((word, i) => terms.at(start + i)?.word === word))
         for (const i of words.keys()) found[start + i].push(exact);
   }
-  return terms.flatMap((term, i) => (found[i].length ? { ...term, stems: found[i] } : []));
+  const matches: Array<Match<Word>> = [];
+  for (const [i, term] of terms.entries()) {
+    if (!found[i].length) continue;
+    const word = { ...term, stems: found[i] };
+    const before = found[i - 1]?.length ? matches.at(-1) : undefined;
+    before?.words.push(word);
+    if (before) before.last = word;
+    else matches.push({ words: [word], first: word, last: word });
+  }
+  return matches;
 }
 
-/** The words of a text that a search looked for. */
-export function matchesIn(text: string, sought: Sought): Term[] {
+/** Finds what a search looked for in a text. */
+export function matchesIn(text: string, sought: Sought): Array<Match<Term>> {
   return matchesAmong(Array.from(termsIn(text, sought.abbreviations)), sought);
 }
 

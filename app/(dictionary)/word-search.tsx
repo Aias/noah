@@ -16,6 +16,7 @@ export function WordSearch({
       none="No entries found"
       search={searchWords}
       listClassName="max-h-64 py-1"
+      heading={({ isSimilar }) => (isSimilar ? 'Similar spelling' : undefined)}
       more={
         onSearchText && {
           label: (text) => (

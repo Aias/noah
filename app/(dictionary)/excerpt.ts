@@ -1,4 +1,4 @@
-import { matchesIn, termsIn, type Sought } from '~/lib/text-index';
+import { matchesIn, termsIn, type Sought, type Term } from '~/lib/text-index';
 import type { FoundHeadword } from '~/lib/types';
 import {
   definitionsIn,
@@ -35,14 +35,19 @@ const SHOWN_STYLES = ITALIC | BOLD | SMALL_CAPS | LANGUAGE;
 
 interface Searched extends EntryPart {
   text: string;
-  matches: ReturnType<typeof matchesIn>;
+  /** The words that a search looked for. */
+  matches: Term[];
+  /** What to mark: the matches, with those in a row as one. */
+  marks: Array<Record<'start' | 'end', number>>;
 }
 
 /** The parts of a headword with the matches in each. */
 function searchedParts(text: string, sought: Sought): Searched[] {
   return partsOf(text).map((part) => {
     const text = textOf(part.runs);
-    return { ...part, text, matches: matchesIn(text, sought) };
+    const found = matchesIn(text, sought);
+    const marks = found.map(({ first, last }) => ({ start: first.start, end: last.end }));
+    return { ...part, text, matches: found.flatMap(({ words }) => words), marks };
   });
 }
 
@@ -55,26 +60,28 @@ function placesOf({ runs, matches }: Searched): number[] {
   });
 }
 
-/** The characters of a part from one place to another, with its matches marked. */
-function draw({ runs, matches }: Searched, from: number, to: number): string {
+/** The characters of a part from one place to another. */
+function draw({ runs, marks }: Pick<Searched, 'runs' | 'marks'>, from: number, to: number): string {
   let html = '';
+  let isMarked = false;
   let at = 0;
   for (const { text, style } of runs) {
     const end = at + text.length;
-    const edges = matches.flatMap(({ start, end }) => [start, end]);
+    const edges = marks.flatMap(({ start, end }) => [start, end]);
     const cuts = [at, from, to, ...edges, end].filter((cut) => cut >= at && cut <= end);
     cuts.sort((a, b) => a - b);
     for (const [i, start] of cuts.slice(0, -1).entries()) {
       if (start < from || start >= to || start === cuts[i + 1]) continue;
       const words = escapeHtml(text.slice(start - at, cuts[i + 1] - at));
       const styled = attributes[style & SHOWN_STYLES];
-      const drawn = styled ? `<span${styled}>${words}</span>` : words;
-      const isMatch = matches.some((match) => match.start <= start && match.end > start);
-      html += isMatch ? `<mark>${drawn}</mark>` : drawn;
+      const isMatch = marks.some((mark) => mark.start <= start && mark.end > start);
+      if (isMatch !== isMarked) html += isMatch ? '<mark>' : '</mark>';
+      isMarked = isMatch;
+      html += styled ? `<span${styled}>${words}</span>` : words;
     }
     at = end;
   }
-  return html;
+  return html + (isMarked ? '</mark>' : '');
 }
 
 /** The start of the word that a character is in. */
@@ -98,7 +105,7 @@ function drawPieces(parts: ReadonlyArray<Searched>): string {
   let html = '';
   let isCut = false;
   for (const part of parts) {
-    const [{ start, end }] = part.matches;
+    const [{ start, end }] = part.marks;
     const from = wordAt(part.text, start - PIECE_BEFORE);
     const to = wordAt(part.text, end + PIECE_AFTER);
     if (html || from) html += LEFT_OUT;
@@ -127,7 +134,7 @@ export function excerptOf(
   const first = says.find(({ kind }) => kind === 'definition') ?? says[0];
   const isStart = isOwn && !chosen;
   if (first && (isStart || !says.some(({ matches }) => matches.length)))
-    return { html: draw({ ...first, matches: [] }, 0, LENGTH), meaning: '' };
+    return { html: draw({ ...first, marks: [] }, 0, LENGTH), meaning: '' };
   const has = (stem: string) => (part: Searched) =>
     part.matches.some(({ stems }) => stems.includes(stem));
   const whole = says.filter((part) => sought.stems.every((stem) => has(stem)(part)));
@@ -150,9 +157,9 @@ export function excerptOf(
 export function excerptOfDefinition(text: string, definition: string): Excerpt {
   const definitions = definitionsIn(text);
   const at = definitions.findIndex(({ runs }) => textOf(runs).trim() === definition);
-  const { runs, meaning, kind } = definitions[Math.max(0, at)];
+  const { runs, meaning } = definitions[Math.max(0, at)];
   const said = textOf(runs);
-  const html = draw({ kind, meaning, runs, text: said, matches: [] }, 0, LENGTH);
+  const html = draw({ runs, marks: [] }, 0, LENGTH);
   const [first] = termsIn(said);
   if (meaning || at <= 0) return { html, meaning };
   const sought = { stems: first.stems, abbreviations: {} };

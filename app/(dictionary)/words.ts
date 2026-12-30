@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
 import type { FoundText } from '~/lib/text-index';
-import type { NearHeadword, SearchResult } from '~/lib/types';
+import type { FoundEntry, NearHeadword, SearchResult } from '~/lib/types';
 import { HEADWORD } from './bookmarks';
 import { hrefOf } from './format';
 import type { FoundPicture } from './pictures';
@@ -24,7 +24,7 @@ function ask<Kind extends Question['kind']>(kind: Kind, text: string): Promise<A
   });
 }
 
-export function searchWords(text: string): Promise<SearchResult[]> {
+export function searchWords(text: string): Promise<FoundEntry[]> {
   return ask('search', text);
 }
 

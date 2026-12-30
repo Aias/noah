@@ -76,8 +76,8 @@ export interface Chunk {
   /** The lines already planned for columns of `width`. */
   lines: Map<string, Line[]>;
   width: number;
-  /** Some letters of a word with an outline: the match that the reader opened. */
-  outlined?: { word: number; start: number; end: number };
+  /** The match that the reader opened, which has an outline: its first word, the letter that it starts at, its last word, and the letter after it. */
+  outlined?: { word: number; start: number; last: number; end: number };
 }
 
 export interface Line {

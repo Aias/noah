@@ -1,7 +1,7 @@
 import { WordList } from '~/lib/lookup';
 import { readOnce } from '~/lib/read-once';
 import { TextIndex, type FoundText } from '~/lib/text-index';
-import type { SearchResult } from '~/lib/types';
+import type { FoundEntry, SearchResult } from '~/lib/types';
 import { findPictures, readPictures, type FoundPicture } from './pictures';
 
 /** The most pictures that a search finds. */
@@ -9,7 +9,7 @@ const MOST_PICTURES = 200;
 
 /** What each kind of question about a text finds. */
 export interface Answers {
-  search: SearchResult[];
+  search: FoundEntry[];
   lookup: SearchResult | undefined;
   slugs: SearchResult[];
   pictures: FoundPicture[];

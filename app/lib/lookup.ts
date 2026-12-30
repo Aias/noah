@@ -1,7 +1,7 @@
 import { headwordId } from '~/(dictionary)/format';
 import { porterStem } from './stemmer';
 import { isExact, lettersOf, piecesOf, wordsIn } from './text-index';
-import type { SearchResult } from './types';
+import type { FoundEntry, SearchResult } from './types';
 
 export function normalizeLookup(value: string): string {
   return value
@@ -14,6 +14,7 @@ export function normalizeLookup(value: string): string {
 
 /** A headword that a reader may be typing. */
 export interface Headword {
+  /** Its letters. */
   name: string;
   /** The logarithm of the number of entries that use the word. */
   commonness: number;
@@ -114,7 +115,7 @@ function withoutEnding(word: string): string[] {
 
 /** Finds entries by the names in the list that `scripts/word-list.ts` writes. */
 export class WordList {
-  private headwords: Array<Headword & { letters: string; entry: SearchResult }> = [];
+  private headwords: Array<Headword & { entry: SearchResult }> = [];
   /** The entry for each name. */
   private entries = new Map<string, SearchResult>();
   /** The entry for the letters of each headword. */
@@ -133,7 +134,7 @@ export class WordList {
       this.bySlug.set(slug, entry);
       const headword = normalizeLookup(key);
       const letters = lettersOf(key);
-      this.headwords.push({ name: headword, letters, commonness: Number(commonness), entry });
+      this.headwords.push({ name: letters, commonness: Number(commonness), entry });
       if (!this.entries.has(headword)) this.entries.set(headword, entry);
       for (const name of names) this.entries.set(name, entry);
       this.byLetters.set(letters, entry);
@@ -142,23 +143,37 @@ export class WordList {
 
   /** The words that a text may be a form of, a mistake for, or the start of. */
   near(text: string) {
-    const form = normalizeLookup(this.lookUp(text)?.key ?? '');
-    return findNear(normalizeLookup(text), this.headwords, form);
+    const letters = lettersOf(text);
+    return letters
+      ? findNear(letters, this.headwords, lettersOf(this.lookUp(text)?.key ?? ''))
+      : [];
   }
 
-  /** Ranks the entries that a reader may be typing, or those with the words in quotation marks. */
-  search(text: string): SearchResult[] {
-    const found = piecesOf(text).some(isExact) ? this.containing(text) : this.near(text);
-    return found.slice(0, LONGEST_LIST).map(({ entry }) => entry);
+  /** Ranks the entries that a reader may be typing, those only spelled like it last, or finds those with the words in quotation marks. */
+  search(text: string): FoundEntry[] {
+    if (piecesOf(text).some(isExact)) return this.containing(text).slice(0, LONGEST_LIST);
+    const typed = normalizeLookup(text);
+    const {
+      same = [],
+      sure = [],
+      similar = [],
+    } = Object.groupBy(this.near(text), ({ entry, mistakes, score }) => {
+      if (mistakes > UNFINISHED) return 'similar';
+      return score === -Infinity && normalizeLookup(entry.key) === typed ? 'same' : 'sure';
+    });
+    return [...same, ...sure, ...similar]
+      .slice(0, LONGEST_LIST)
+      .map(({ entry, mistakes }) => ({ ...entry, isSimilar: mistakes > UNFINISHED }));
   }
 
-  /** The headwords that contain the words of a text as they are, the shortest first. */
-  private containing(text: string) {
+  /** The entries whose headwords contain the words of a text as they are, the shortest first. */
+  private containing(text: string): FoundEntry[] {
     const spaced = (text: string) => ` ${wordsIn(text).join(' ')} `;
     const [typed, sought] = [lettersOf(text), spaced(text)];
     return this.headwords
-      .filter(({ letters, entry }) => letters.includes(typed) && spaced(entry.key).includes(sought))
-      .sort((a, b) => a.name.length - b.name.length);
+      .filter(({ name, entry }) => name.includes(typed) && spaced(entry.key).includes(sought))
+      .sort((a, b) => a.name.length - b.name.length)
+      .map(({ entry }) => ({ ...entry, isSimilar: false }));
   }
 
   /** Finds the one entry for a word in the text, or only the one with that name for a word in quotation marks. */

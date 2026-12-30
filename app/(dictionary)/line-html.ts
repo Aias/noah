@@ -15,12 +15,7 @@ export function lineHtml(chunk: Chunk, line: Line): string {
   let runStyle = 0;
   let runSlug = '';
   const finish = () => {
-    if (!run) return;
-    const styled = attributes[runStyle];
-    if (runSlug) {
-      const href = runSlug.startsWith('/pronunciation') ? runSlug : hrefOf(runSlug);
-      html += `<a href="${href}"${styled}>${run}</a>`;
-    } else html += styled ? `<span${styled}>${run}</span>` : run;
+    html += styledHtml(run, runStyle, runSlug);
     run = '';
   };
   for (let index = start.word; index < end.word + (end.offset ? 1 : 0); index++) {
@@ -33,8 +28,7 @@ export function lineHtml(chunk: Chunk, line: Line): string {
       from || divided
         ? pieceOf(whole, index, from, divided ? end.offset : whole.length)
         : escapeHtml(whole);
-    const drawn =
-      outlined?.word === index ? outlinedHtml(whole, outlined, attributes[style], text) : sign;
+    const isOutlined = !sign && outlined && index >= outlined.word && index <= outlined.last;
     const spaced = before[index] === 'space' || before[index] === 'tie';
     let space = index > start.word && spaced ? ' ' : '';
     if ((style ^ runStyle) & (OVERLINE | ACCENT)) {
@@ -51,9 +45,17 @@ export function lineHtml(chunk: Chunk, line: Line): string {
       finish();
       html += `<span class="inline-block" style="width:${authorGap}rem"> </span>`;
     }
-    if (drawn) {
+    if (isOutlined) {
       finish();
-      html += space + (slug ? `<a href="${hrefOf(slug)}">${drawn}</a>` : drawn);
+      const isLast = index === end.word - (end.offset ? 0 : 1);
+      const letters = {
+        start: index === outlined.word ? outlined.start : index === start.word ? 0 : undefined,
+        end: index === outlined.last ? outlined.end : isLast ? whole.length : undefined,
+      };
+      html += space + outlinedHtml(whole, text, letters, (text) => styledHtml(text, style, slug));
+    } else if (sign) {
+      finish();
+      html += space + styledHtml(sign, 0, slug);
     } else if (style === runStyle && slug === runSlug) run += space + text;
     else {
       finish();
@@ -77,18 +79,29 @@ export function captionHtml(caption: Chunk, lines: ReadonlyArray<Line>): string 
     .join('');
 }
 
-/** Draws a word with an outline around some of its letters, or around the part of it on this line. */
+/** Draws text in its style, with its link. */
+function styledHtml(text: string, style: number, slug: string): string {
+  if (!text) return '';
+  const styled = attributes[style];
+  if (!slug) return styled ? `<span${styled}>${text}</span>` : text;
+  const href = slug.startsWith('/pronunciation') ? slug : hrefOf(slug);
+  return `<a href="${href}"${styled}>${text}</a>`;
+}
+
+/** Draws a word of the match with an outline, or the part of it on this line, and the letters around the match. The outline starts or ends here if there is a letter for that. */
 function outlinedHtml(
   word: string,
-  { start, end }: NonNullable<Chunk['outlined']>,
-  styled: string,
-  part: string
+  part: string,
+  { start, end }: { start?: number; end?: number },
+  draw: (text: string) => string
 ): string {
-  const letters = part === escapeHtml(word) ? [0, start, end, word.length] : [];
-  const [before, inside, after] = letters.length
-    ? letters.slice(1).map((to, i) => escapeHtml(word.slice(letters[i], to)))
-    : ['', part, ''];
-  return `<span${styled}>${before}<span class="outlined">${inside}</span>${after}</span>`;
+  const isWhole = part === escapeHtml(word);
+  const cut = (from: number, to?: number) => draw(isWhole ? escapeHtml(word.slice(from, to)) : '');
+  return (
+    (start === undefined ? '' : `${cut(0, start)}<span class="outlined">`) +
+    (isWhole ? cut(start ?? 0, end) : draw(part)) +
+    (end === undefined ? '' : `</span>${cut(end)}`)
+  );
 }
 
 /** Closes the elements that contain runs of more than one style. */

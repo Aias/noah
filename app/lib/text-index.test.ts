@@ -50,5 +50,5 @@ test('finds what is in quotation marks only as it is', async () => {
   expect(await index.search('"sheild"')).toMatchObject({ missing: '"sheild"', similar: [] });
   const { sought } = await index.search('"covered shield"');
   const matches = matchesIn('Shields that covered a shield; a covered shield.', sought);
-  expect(matches.map(({ start }) => start)).toEqual([33, 41]);
+  expect(matches.map(({ first, last }) => [first.start, last.end])).toEqual([[33, 47]]);
 });
