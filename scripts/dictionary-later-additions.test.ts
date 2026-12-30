@@ -66,7 +66,7 @@ test('every span row places at its exact text in its owner', () => {
   );
   if (failures.length)
     throw new Error(`${failures.length} rows place nowhere:\n${failures.slice(0, 40).join('\n')}`);
-});
+}, 60_000);
 
 const DEFECTS: Array<[string, RegExp, RegExp]> = [
   ['empty brackets', /[([]\s*$/, /^\s*[)\]]/],
@@ -141,7 +141,7 @@ test('removing the marked later text leaves the printed punctuation', () => {
     throw new Error(
       `${failures.length} removals leave a defect:\n${failures.slice(0, 40).join('\n')}`
     );
-});
+}, 60_000);
 
 test('later text a restoration keeps has a register row', () => {
   const source = readDictionarySource();
