@@ -12,25 +12,62 @@ interface Label {
   name: string;
   /** All of them, as printed. */
   meaning: string;
+  /** Whether the list of abbreviations explains it. */
+  isListed: boolean;
 }
 
 const SECTION = ABBREVIATIONS.slice(1, -1);
 /** A row of the list of abbreviations. */
 const ROW = /<tr>(<td>(.*?)<\/td>)<td>(.*?)<\/td><\/tr>/g;
-const LINKED = new RegExp(`${hrefOf(ABBREVIATIONS)}([^"\\\\]*)`, 'g');
+const LINKED = new RegExp(`(?:${hrefOf(ABBREVIATIONS)}|${hrefOf(LABELS)})([^"\\\\]*)`, 'g');
 const PRINTED = /(<span class="(?:fld|mark)">)(.*?)(<\/span>)/gs;
 /**
  * Abbreviations that stand for something else in a label, as "Phil." does in "[Phil. Islands]", or
  * for a language that only etymologies abbreviate.
  */
 const OTHERS = new Set(
-  'Ar. Armor. Cant. Celt. Cf. Chin. Corn. D. E. Ir. Is. Jap. Jas. Lit. M. N. Num. OE. Per. Phil. Russ. lit. p. p.p. pron. sing. v. v.i.'.split(
+  'Ar. Armor. Cant. Celt. Cf. Chin. Corn. D. E. Ir. Is. Jap. Jas. Lit. M. N. Num. OE. OF. OIr. Per. Phil. Russ. lit. p. p.p. pron. sing. v. v.i.'.split(
     ' '
   )
 );
+/**
+ * The fields and usages with at least five headwords that the list of abbreviations leaves out, and
+ * forms that it leaves out of those that it explains. The name comes first in each.
+ */
+const UNLISTED = `
+  Aëronautics; Alaska; Alchemy, Alchem.; Angling; Anthropology, Anthropol.; Archæology, Archæol.;
+  Archaic; Archery; Armor; Art; Australia; Bacteriology, Bacteriol.; Baseball; Billiards;
+  Biogeography; Bookbinding; Bookkeeping; Brewing; Brickmaking, Brick Making; Building; Canada;
+  Canals, Canal; Cant; Card Playing; Ceramics; Chess; China; Coinage; Contemptuous; Cookery;
+  Coopering; Costume; Cricket; Croquet; Curling; Dancing; Dentistry; Dialing; Diplomacy; Drama;
+  Drawing; Dressmaking; Dyeing; East Indies; Ecclesiastical, Eccles.; Electronics; Engineering,
+  Hydraul. Eng., Locomotive Eng., Steam Eng.; Engraving; Equity; Ethics; Falconry; Familiar;
+  Fencing; Figurative, Figuratively; Finance; Fine Arts; Firearms; Fishing; Football; Forestry;
+  Founding; France; Gallicism; Gardening; Gearing; Geodesy, Geod.; Glass Making, Glassmaking;
+  Golf; Great Britain, Brit., British; Hindoo; Hinduism; Humorous; Hunting; India; Insurance;
+  Ireland, Irish; Iron; Jewelry; Jewish; Jocose; Jocular; Kinematics; Knitting; Latinism; Law;
+  Leather; Legislation; Literature, Lit.; Local; Locomotives, Locomotive; Logging; Logic; Low;
+  Magnetism; Masonry; Metal Working; Meteorology, Meteorol.; Metric System; Mexico; Milling;
+  Mining; Modern; Navy, Naval; Needlework; New England, New Eng.; Ordnance; Paper Making;
+  Parliamentary Practice; Philippine Islands, Phil. Islands; Plastering; Plumbing; Poetry, Poetic;
+  Poker; Politics; Pottery; Pronunciation, Pron.; Psychology, Psychol.; Pyrotechny, Pyrotech.,
+  Pyrotechnics; Racing, Horse Racing; Railroads, Railroad, Railway, Railways; Recent; Rope Making;
+  Saddlery; Scotland, Scotch; Scots Law; Sewing; Shipbuilding; Shoemaking; Slang; South Africa;
+  Southern; Southwestern; Spinning; Sportive; Sports, Sport, Sporting; Steam Boilers, Steam
+  Boiler; Steam Engine, Steam Engines; Steel; Stock Breeding; Stock Exchange; Sugar; Tennis, Lawn
+  Tennis; Texas; Textiles, Textile; Theater, Theat., Theaters, Theatrical; Thermodynamics; Turkey;
+  University, Universities; Vulgar; Weaving; West Indies; Western; Whist; Wrestling
+`
+  .trim()
+  .replace(/\s+/g, ' ')
+  .split('; ');
 
-/** A form as the entries write it, but without spaces, since they print both "U. S." and "U.S.". */
-const formOf = (printed: string) => printed.normalize('NFD').replace(/<[^>]*>|\s/g, '');
+/** A form as the entries write it, but without spaces after periods, since they print both "U. S." and "U.S.". */
+const formOf = (printed: string) =>
+  printed
+    .normalize('NFD')
+    .replace(/<[^>]*>|(?<=\.)\s+/g, '')
+    .trim();
 const formsIn = (printed: string) => printed.split(',').map(formOf).filter(Boolean);
 const meaningOf = (printed: string) => printed.replace(/\.$/, '');
 
@@ -45,10 +82,23 @@ function readLabels(): Map<string, Label> {
     if (!forms.length || labels.has(forms[0])) continue;
     // Some labels print the name of a field or a usage in full.
     if (/^\p{Lu}/u.test(name)) forms.push(formOf(name));
-    for (const form of forms) labels.set(form, { slug: slugify(name), name, meaning });
+    for (const form of forms)
+      labels.set(form, { slug: slugify(name), name, meaning, isListed: true });
+  }
+  for (const printed of UNLISTED) {
+    const [name] = printed.split(', ');
+    const forms = formsIn(printed);
+    const label = labels.get(forms[0]) ?? {
+      slug: slugify(name),
+      name,
+      meaning: name,
+      isListed: false,
+    };
+    for (const form of forms) labels.set(form, label);
   }
   for (const [form, label] of [...labels])
-    if (!labels.has(form.toLowerCase())) labels.set(form.toLowerCase(), label);
+    if (!labels.has(form.toLowerCase()) && !OTHERS.has(form.toLowerCase()))
+      labels.set(form.toLowerCase(), label);
   return labels;
 }
 
@@ -66,11 +116,15 @@ const FORM = new RegExp(
   'gu'
 );
 
-/** Links each abbreviation in a label to its row in the list of abbreviations. */
+/**
+ * Links each abbreviation in a label to its row in the list of abbreviations. A field or a usage that
+ * is printed in full, or that the list leaves out, leads to its meanings.
+ */
 export function linkLabel(html: string): string {
   return html.replace(FORM, (form) => {
-    const { slug = '' } = BY_FORM.get(formOf(form)) ?? {};
-    return `<a href="${hrefOf(ABBREVIATIONS + slug)}">${form}</a>`;
+    const { slug = '', isListed } = BY_FORM.get(formOf(form)) ?? {};
+    const address = isListed && form.includes('.') ? ABBREVIATIONS : LABELS;
+    return `<a href="${hrefOf(address + slug)}">${form}</a>`;
   });
 }
 
@@ -90,8 +144,10 @@ export function labelsIn(blocks: ReadonlyArray<LexicalBlock>): Set<string> {
 
 /** The meanings that have a label, and what leads to them, without the others. */
 export function labeledWith(blocks: ReadonlyArray<LexicalBlock>, slug: string): LexicalBlock[] {
-  const link = `"${hrefOf(ABBREVIATIONS + slug)}"`;
-  const isLabeled = blocks.some((block) => 'html' in block && block.html.includes(link));
+  const links = [ABBREVIATIONS, LABELS].map((address) => `"${hrefOf(address + slug)}"`);
+  const isLabeled = blocks.some(
+    (block) => 'html' in block && links.some((link) => block.html.includes(link))
+  );
   let leads = isLabeled;
   return blocks
     .toReversed()
@@ -145,7 +201,9 @@ export function writeLabels(db: Database, headwords: ReadonlyMap<string, number>
 /** The labels in alphabetical order, with the number of their headwords and the chunks of their meanings. */
 export function labelList(db: Database) {
   const labels = db
-    .query<Label & { headwords: number }, []>('SELECT slug, name, meaning, headwords FROM labels')
+    .query<Omit<Label, 'isListed'> & { headwords: number }, []>(
+      'SELECT slug, name, meaning, headwords FROM labels'
+    )
     .all();
   return inGroups(labels, ({ name }) => filingKey(name)).map((label) => ({
     ...label,

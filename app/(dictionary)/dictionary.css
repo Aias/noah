@@ -278,7 +278,7 @@
   }
 
   /* A row of the abbreviations, which leads to the meanings with that label. */
-  & :has(> .text-muted-foreground[href^='#/labels/']) {
+  & .section-small:has(> a[href^='#/labels/']) {
     position: relative;
 
     /* Extends the link over the row. */
