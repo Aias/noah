@@ -24,7 +24,7 @@ const PRINTED = /(<span class="(?:fld|mark)">)(.*?)(<\/span>)/gs;
  * for a language that only etymologies abbreviate.
  */
 const OTHERS = new Set(
-  'Ar. Armor. Cant. Celt. Cf. Chin. Corn. D. E. Ir. Is. Jap. Jas. Lit. M. N. Num. OE. Per. Phil. Russ. lit. pron. sing. v. v.i.'.split(
+  'Ar. Armor. Cant. Celt. Cf. Chin. Corn. D. E. Ir. Is. Jap. Jas. Lit. M. N. Num. OE. Per. Phil. Russ. lit. p. p.p. pron. sing. v. v.i.'.split(
     ' '
   )
 );
