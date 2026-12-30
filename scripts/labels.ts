@@ -31,100 +31,36 @@ const OTHERS = new Set(
   )
 );
 /**
- * The fields and usages with at least ten headwords that the list of abbreviations leaves out, and
+ * The fields and usages with at least five headwords that the list of abbreviations leaves out, and
  * forms that it leaves out of those that it explains. The name comes first in each.
  */
-const UNLISTED = [
-  'Aëronautics',
-  'Alchemy, Alchem.',
-  'Anthropology, Anthropol.',
-  'Archaic',
-  'Archæology, Archæol.',
-  'Armor',
-  'Art',
-  'Australia',
-  'Baseball',
-  'Billiards',
-  'Bookbinding',
-  'Bookkeeping',
-  'Brewing',
-  'Building',
-  'Canada',
-  'Cant',
-  'Card Playing',
-  'Ceramics',
-  'Chess',
-  'Cookery',
-  'Cricket',
-  'Dialing',
-  'Dyeing',
-  'East Indies',
-  'Ecclesiastical, Eccles.',
-  'Engineering, Hydraul. Eng., Locomotive Eng., Steam Eng.',
-  'Engraving',
-  'Falconry',
-  'Fencing',
-  'Finance',
-  'Fine Arts',
-  'Firearms',
-  'Fishing',
-  'Football',
-  'Forestry',
-  'Founding',
-  'Gallicism',
-  'Glass Making, Glassmaking',
-  'Golf',
-  'Hindoo',
-  'Humorous',
-  'Hunting',
-  'India',
-  'Ireland, Irish',
-  'Jewish',
-  'Jocose',
-  'Jocular',
-  'Latinism',
-  'Law',
-  'Local',
-  'Logic',
-  'Low',
-  'Magnetism',
-  'Masonry',
-  'Metal Working',
-  'Meteorology, Meteorol.',
-  'Milling',
-  'Mining',
-  'Modern',
-  'Navy, Naval',
-  'New England, New Eng.',
-  'Ordnance',
-  'Poetry, Poetic',
-  'Politics',
-  'Pottery',
-  'Racing, Horse Racing',
-  'Railroads, Railroad, Railway, Railways',
-  'Recent',
-  'Rope Making',
-  'Scotland, Scotch',
-  'Scots Law',
-  'Shipbuilding',
-  'Slang',
-  'South Africa',
-  'Southern',
-  'Southwestern',
-  'Spinning',
-  'Sports, Sport, Sporting',
-  'Steam Boilers, Steam Boiler',
-  'Steam Engine, Steam Engines',
-  'Stock Breeding',
-  'Stock Exchange',
-  'Tennis, Lawn Tennis',
-  'Thermodynamics',
-  'University, Universities',
-  'Vulgar',
-  'Weaving',
-  'Western',
-  'Whist',
-];
+const UNLISTED = `
+  Aëronautics; Alaska; Alchemy, Alchem.; Angling; Anthropology, Anthropol.; Archæology, Archæol.;
+  Archaic; Archery; Armor; Art; Australia; Bacteriology, Bacteriol.; Baseball; Billiards;
+  Biogeography; Bookbinding; Bookkeeping; Brewing; Brickmaking, Brick Making; Building; Canada;
+  Canals, Canal; Cant; Card Playing; Ceramics; Chess; China; Coinage; Contemptuous; Cookery;
+  Coopering; Costume; Cricket; Croquet; Curling; Dancing; Dentistry; Dialing; Diplomacy; Drama;
+  Drawing; Dressmaking; Dyeing; East Indies; Ecclesiastical, Eccles.; Electronics; Engineering,
+  Hydraul. Eng., Locomotive Eng., Steam Eng.; Engraving; Equity; Ethics; Falconry; Familiar;
+  Fencing; Figurative, Figuratively; Finance; Fine Arts; Firearms; Fishing; Football; Forestry;
+  Founding; France; Gallicism; Gardening; Gearing; Geodesy, Geod.; Glass Making, Glassmaking;
+  Golf; Great Britain, Brit., British; Hindoo; Hinduism; Humorous; Hunting; India; Insurance;
+  Ireland, Irish; Iron; Jewelry; Jewish; Jocose; Jocular; Kinematics; Knitting; Latinism; Law;
+  Leather; Legislation; Literature, Lit.; Local; Locomotives, Locomotive; Logging; Logic; Low;
+  Magnetism; Masonry; Metal Working; Meteorology, Meteorol.; Metric System; Mexico; Milling;
+  Mining; Modern; Navy, Naval; Needlework; New England, New Eng.; Ordnance; Paper Making;
+  Parliamentary Practice; Philippine Islands, Phil. Islands; Plastering; Plumbing; Poetry, Poetic;
+  Poker; Politics; Pottery; Pronunciation, Pron.; Psychology, Psychol.; Pyrotechny, Pyrotech.,
+  Pyrotechnics; Racing, Horse Racing; Railroads, Railroad, Railway, Railways; Recent; Rope Making;
+  Saddlery; Scotland, Scotch; Scots Law; Sewing; Shipbuilding; Shoemaking; Slang; South Africa;
+  Southern; Southwestern; Spinning; Sportive; Sports, Sport, Sporting; Steam Boilers, Steam
+  Boiler; Steam Engine, Steam Engines; Steel; Stock Breeding; Stock Exchange; Sugar; Tennis, Lawn
+  Tennis; Texas; Textiles, Textile; Theater, Theat., Theaters, Theatrical; Thermodynamics; Turkey;
+  University, Universities; Vulgar; Weaving; West Indies; Western; Whist; Wrestling
+`
+  .trim()
+  .replace(/\s+/g, ' ')
+  .split('; ');
 
 /** A form as the entries write it, but without spaces after periods, since they print both "U. S." and "U.S.". */
 const formOf = (printed: string) =>
@@ -161,7 +97,8 @@ function readLabels(): Map<string, Label> {
     for (const form of forms) labels.set(form, label);
   }
   for (const [form, label] of [...labels])
-    if (!labels.has(form.toLowerCase())) labels.set(form.toLowerCase(), label);
+    if (!labels.has(form.toLowerCase()) && !OTHERS.has(form.toLowerCase()))
+      labels.set(form.toLowerCase(), label);
   return labels;
 }
 
