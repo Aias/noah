@@ -112,10 +112,10 @@ curl https://noah.barnsworthburning.net/api/bookmarks -H "Authorization: Bearer 
 | `PATCH /api/bookmarks`        | How many bookmarks were added and removed, and the words that the dictionary doesn't have                                                          |
 | `GET /api/entries/{word}`     | The headwords of an entry, such as the noun and the verb, with their text, illustrations and synonyms                                              |
 | `GET /api/entries?words=`     | The headwords of up to 100 words with commas between them, and the words that the dictionary doesn't have                                          |
-| `GET /api/search?q=`          | The words that start with the text, or are spelled nearly like it                                                                                  |
+| `GET /api/search?q=`          | The word that the text is a form of, and those that start with it or are spelled nearly like it                                                    |
 | `GET /api/text?q=`            | The headwords whose entries contain all of these words, with the best ones first                                                                   |
 | `GET /api/meanings?q=`        | The headwords that fit a description, such as "beekeeping", with the best ones first. If none fits, the closest three, with `fits` as `false`      |
-| `GET /api/illustrations?q=`   | The illustrations with these words in the headword, the caption, the description or the subject                                                    |
+| `GET /api/illustrations?q=`   | The illustrations with these words, in any form, in the headword, the caption, the description or the subject, the best first                      |
 | `GET /api/quotations?author=` | The definitions that quote an author, and with `&q=` only those that contain some words                                                            |
 
 You can add and remove any number of words in one request. A plural or a tense finds its entry, so "flies" bookmarks _Fly_:
@@ -143,7 +143,7 @@ A search of the text finds a word in any of its forms, and in the abbreviations 
 
 The nearest meanings come with the best one first, and at most one headword from each entry. There is always an answer, even when no word fits, so read the `definition` that comes with each. The words that you typed yourself are left out. You get 10 unless you set another `limit`, up to 50. The website asks this for every reader, so it is the only request that works without a key.
 
-The text, the illustrations and the quotations come with their `total`, and you get the first 50 unless you set another `limit`. When several authors have the name that you ask for, you get the one who is quoted most, and `others` lists the rest.
+The text, the illustrations and the quotations come with their `total`, and you get the first 50 unless you set another `limit`. When several authors have the name that you ask for, you get the one who is quoted most, and `others` lists the rest. An exact name comes before a longer one, so "King" is William King and not Charles Kingsley.
 
 Each headword of an entry comes with its `synonyms`, its `opposites`, and `related` words for a headword that has no synonyms. This is one of the synonyms of the noun _Fool_:
 

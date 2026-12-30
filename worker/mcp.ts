@@ -64,7 +64,7 @@ function serverFor(reader: string): McpServer {
     'search_illustrations',
     {
       description:
-        'Finds the illustrations of the dictionary by words in their headwords, captions, descriptions and subjects, such as “ships” or “deer antlers”.',
+        'Finds the illustrations of the dictionary by words in their headwords, captions, descriptions and subjects, in any form, the best first, such as “ships” or “deer antlers”.',
       inputSchema: z.object({ text: z.string(), limit: Limit }),
       ...readOnly,
     },

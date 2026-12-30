@@ -1,5 +1,6 @@
 import { headwordId } from '~/(dictionary)/format';
 import { porterStem } from './stemmer';
+import { lettersOf } from './text-index';
 import type { SearchResult } from './types';
 
 export function normalizeLookup(value: string): string {
@@ -18,7 +19,7 @@ export interface Headword {
   commonness: number;
 }
 
-interface NearHeadword extends Headword {
+interface Nearness {
   mistakes: number;
   /** Lower for a likelier headword. */
   score: number;
@@ -29,15 +30,19 @@ const VOWEL = 0.6;
 const SWAPPED = 0.7;
 /** What it costs to begin with another letter. */
 const FIRST = 0.3;
-/** What it costs to be only the start of the headword. */
+/** What it costs to be only the start of the headword, or a form of it. */
 const UNFINISHED = 0.45;
 /** What twice as many entries that use the headword make up for. */
 const COMMON = 0.08;
 
 const mostMistakes = (length: number) => (length < 3 ? 0 : length < 5 ? 1 : length < 9 ? 2 : 3);
 
-/** Finds the headwords that a text is nearly spelled like, or nearly starts, the likeliest first. */
-export function findNear(text: string, headwords: ReadonlyArray<Headword>): NearHeadword[] {
+/** Finds the headwords that a text is a form of, is nearly spelled like, or nearly starts, the likeliest first. */
+export function findNear<Word extends Headword>(
+  text: string,
+  headwords: ReadonlyArray<Word>,
+  form?: string
+): Array<Word & Nearness> {
   const most = mostMistakes(text.length);
   const stride = text.length + 1;
   const longest = text.length + 2 * most;
@@ -46,7 +51,7 @@ export function findNear(text: string, headwords: ReadonlyArray<Headword>): Near
   const costs = Float64Array.from({ length: stride * (longest + 1) }, (_, at) => at % stride);
   /** The least cost of the whole text, for the start of a headword up to each letter. */
   const least = new Float64Array(longest + 1).fill(text.length);
-  const found: NearHeadword[] = [];
+  const found: Array<Word & Nearness> = [];
   let previous = '';
   let rows = 0;
   let isFar = false;
@@ -54,7 +59,8 @@ export function findNear(text: string, headwords: ReadonlyArray<Headword>): Near
     const { name, commonness } = headword;
     let same = 0;
     while (same < rows && name[same] === previous[same]) same++;
-    if (isFar && same === rows) continue;
+    const isForm = name === form;
+    if (isFar && same === rows && !isForm) continue;
     previous = name;
     rows = same;
     isFar = false;
@@ -82,11 +88,11 @@ export function findNear(text: string, headwords: ReadonlyArray<Headword>): Near
       least[rows] = Math.min(least[rows - 1], costs[row + text.length]);
       isFar = lowest > most;
     }
-    if (least[rows] > most) continue;
+    if (least[rows] > most && !isForm) continue;
     const isWhole = !isFar && rows === name.length;
-    const mistakes =
-      Math.min(least[rows] + UNFINISHED, isWhole ? costs[rows * stride + text.length] : Infinity) +
-      (name[0] === text[0] ? 0 : FIRST);
+    const whole = isWhole ? costs[rows * stride + text.length] : Infinity;
+    const first = name[0] === text[0] ? 0 : FIRST;
+    const mistakes = isForm ? UNFINISHED : Math.min(least[rows] + UNFINISHED, whole) + first;
     const score = name === text ? -Infinity : mistakes - COMMON * commonness;
     found.push({ ...headword, mistakes, score });
   }
@@ -96,29 +102,23 @@ export function findNear(text: string, headwords: ReadonlyArray<Headword>): Near
 /** The most entries that a search finds. */
 const LONGEST_LIST = 20;
 
-/** Names that a word in the text may stand under: itself, then its stem, so that plurals and tenses find their headword. */
-function closestNames(word: string): string[] {
-  const name = normalizeLookup(word);
-  const stem = porterStem(name);
-  const stems = [
-    stem,
-    `${stem}e`, // Porter strips silent -e (besiege → besieg, derive → deriv)
-    stem.replace(/i$/, 'y'), // Porter converts -y → -i (fly → fli, apply → appli)
-  ];
-  return [name, ...(stem === name ? [] : stems)].flatMap((candidate) => [
-    candidate,
-    candidate
-      .normalize('NFD')
-      .replace(/\u0308/g, '')
-      .normalize('NFC'),
-  ]);
+/** What a word may be without the ending of a plural or a tense, the likeliest first. */
+function withoutEnding(word: string): string[] {
+  if (word.length < 4) return [];
+  const plurals = [/(?<=ss|[cs]h|[xz])es$/, /s$/, /es$/].map((ending) => word.replace(ending, ''));
+  if (!/(?:ies|ed|ing)$/.test(word)) return plurals;
+  const stem = porterStem(word);
+  // Porter's stems leave out a silent -e and write -y as -i.
+  return [...plurals, stem, `${stem}e`, stem.replace(/i$/, 'y')];
 }
 
 /** Finds entries by the names in the list that `scripts/word-list.ts` writes. */
 export class WordList {
-  private headwords: Headword[] = [];
+  private headwords: Array<Headword & { entry: SearchResult }> = [];
   /** The entry for each name. */
-  readonly entries = new Map<string, SearchResult>();
+  private entries = new Map<string, SearchResult>();
+  /** The entry for the letters of each headword. */
+  private byLetters = new Map<string, SearchResult>();
   readonly bySlug = new Map<string, SearchResult>();
   /** The headwords of every entry in the order of the list, by whose numbers the index of the text knows them. */
   readonly numbered: Array<{ slug: string; key: string; partOfSpeech: string }> = [];
@@ -132,26 +132,36 @@ export class WordList {
         this.numbered.push({ slug: headwordId(slug, place), key, partOfSpeech });
       this.bySlug.set(slug, entry);
       const headword = normalizeLookup(key);
-      this.headwords.push({ name: headword, commonness: Number(commonness) });
-      for (const name of [headword, ...names]) this.entries.set(name, entry);
+      this.headwords.push({ name: headword, commonness: Number(commonness), entry });
+      if (!this.entries.has(headword)) this.entries.set(headword, entry);
+      for (const name of names) this.entries.set(name, entry);
+      this.byLetters.set(lettersOf(key), entry);
     }
   }
 
-  /** The words that a text may be a mistake for, or the start of. */
-  near(text: string): ReturnType<typeof findNear> {
-    return findNear(normalizeLookup(text), this.headwords);
+  /** The words that a text may be a form of, a mistake for, or the start of. */
+  near(text: string) {
+    const form = normalizeLookup(this.lookUp(text)?.key ?? '');
+    return findNear(normalizeLookup(text), this.headwords, form);
   }
 
   /** Ranks the entries that a reader may be typing. */
   search(text: string): SearchResult[] {
-    return this.near(text)
-      .slice(0, LONGEST_LIST)
-      .flatMap(({ name }) => this.entries.get(name) ?? []);
+    const near = this.near(text).slice(0, LONGEST_LIST);
+    return near.map(({ entry }) => entry);
   }
 
   /** Finds the one entry for a word in the text. */
   lookUp(text: string): SearchResult | undefined {
-    const name = closestNames(text).find((name) => this.entries.has(name));
-    return name === undefined ? undefined : this.entries.get(name);
+    const letters = lettersOf(text);
+    return [normalizeLookup(text), letters, ...withoutEnding(letters)]
+      .flatMap((name) => this.entries.get(name) ?? this.byLetters.get(name) ?? [])
+      .at(0);
+  }
+
+  /** A text as it is, then as the dictionary writes its words, and as it writes the whole as one. */
+  formsOf(text: string): string[] {
+    const written = (text: string) => this.lookUp(lettersOf(text))?.key ?? text;
+    return Array.from(new Set([text, text.split(/\s+/).map(written).join(' '), written(text)]));
   }
 }

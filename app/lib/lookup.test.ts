@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { findNear } from './lookup.ts';
+import { findNear, WordList } from './lookup.ts';
 
 const nearest = (text: string, names: string[], commonness = 0) =>
   findNear(
@@ -33,4 +33,30 @@ test('puts the word itself first, then the more common of two others', () => {
   ];
   expect(findNear('weald', headwords)[0].name).toBe('weald');
   expect(findNear('weild', headwords)[0].name).toBe('wild');
+});
+
+test('finds the word that a text is another form or spelling of', () => {
+  const words = new WordList(
+    [
+      'Attend\t\tverb\t8',
+      'Bee\t\tnoun\t6\tbee moth',
+      'Ey\t\tnoun\t0',
+      'Eye\t\tnoun\t9',
+      'Firefly\t\tnoun\t3',
+      'Geese\t\tnoun\t5',
+      'Goose\t\tnoun\t7\tgeese',
+      'Sea horse\t\tnoun\t0',
+    ].join('\n')
+  );
+  for (const [typed, meant] of [
+    ['eyes', 'Eye'],
+    ['geese', 'Goose'],
+    ['fire-flies', 'Firefly'],
+    ['seahorse', 'Sea horse'],
+  ])
+    expect(words.lookUp(typed)?.key).toBe(meant);
+  expect(words.lookUp('attendent')).toBeUndefined();
+  expect(words.search('geese').map(({ key }) => key)).toEqual(['Geese', 'Goose']);
+  expect(words.formsOf('fire fly')).toContain('Firefly');
+  expect(words.formsOf('bee moth')).not.toContain('Bee');
 });

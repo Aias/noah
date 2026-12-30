@@ -2,12 +2,17 @@ import { WordList } from '~/lib/lookup';
 import { readOnce } from '~/lib/read-once';
 import { TextIndex, type FoundText } from '~/lib/text-index';
 import type { SearchResult } from '~/lib/types';
+import { findPictures, readPictures, type FoundPicture } from './pictures';
+
+/** The most pictures that a search finds. */
+const MOST_PICTURES = 200;
 
 /** What each kind of question about a text finds. */
 export interface Answers {
   search: SearchResult[];
   lookup: SearchResult | undefined;
   slugs: SearchResult[];
+  pictures: FoundPicture[];
   fullText: FoundText;
 }
 
@@ -39,6 +44,10 @@ const index = once(async () => {
   ]);
   return new TextIndex(summary, list, readFile);
 });
+const pictures = once(async () => {
+  const { default: chunks } = await import('~/data/chunks.json');
+  return readPictures(chunks, readFile);
+});
 
 void words();
 
@@ -49,6 +58,8 @@ const ANSWERS: { [Kind in keyof Answers]: (text: string) => Promise<Answers[Kind
     const { bySlug } = await words();
     return text.split(' ').flatMap((slug) => bySlug.get(slug) ?? []);
   },
+  pictures: async (text) =>
+    findPictures(await pictures(), (await words()).formsOf(text)).slice(0, MOST_PICTURES),
   fullText: async (text) => (await index()).search(text),
 };
 

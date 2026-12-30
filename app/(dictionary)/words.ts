@@ -3,6 +3,7 @@ import type { FoundText } from '~/lib/text-index';
 import type { NearHeadword, SearchResult } from '~/lib/types';
 import { HEADWORD } from './bookmarks';
 import { hrefOf } from './format';
+import type { FoundPicture } from './pictures';
 import type { Answers, Question } from './words.worker';
 
 // ─── Search and lookup ───────────────────────────────────
@@ -25,6 +26,10 @@ function ask<Kind extends Question['kind']>(kind: Kind, text: string): Promise<A
 
 export function searchWords(text: string): Promise<SearchResult[]> {
   return ask('search', text);
+}
+
+export function searchPictures(text: string): Promise<FoundPicture[]> {
+  return ask('pictures', text);
 }
 
 /** Finds the headwords whose entries contain some words. */

@@ -34,12 +34,21 @@ function withoutAccents(text: string): string {
   return text.replace(/[^\0-\x7F]/g, (letter) => letter.normalize('NFD')[0]);
 }
 
+/** The letters and numbers of a text, by which searches compare it. */
+export function lettersOf(text: string): string {
+  return withoutAccents(text)
+    .replace(/[^\p{L}\p{N}]/gu, '')
+    .toLowerCase()
+    .replaceAll('æ', 'ae')
+    .replaceAll('œ', 'oe');
+}
+
 /** The words of a text. */
 export function* termsIn(text: string, abbreviations: Abbreviations = {}): Generator<Term> {
   for (const { 0: written, index: start } of withoutAccents(text).matchAll(WORDS)) {
     const end = start + written.length;
     const letters = written.replace(MARKS, '');
-    const word = letters.toLowerCase().replaceAll('æ', 'ae').replaceAll('œ', 'oe');
+    const word = lettersOf(letters);
     const stands = text[end] === '.' && Object.hasOwn(abbreviations, letters);
     const stems = [word, ...(stands ? abbreviations[letters] : [])].map(porterStem);
     yield { word, stems, start, end };
@@ -95,6 +104,9 @@ const COMMONER = 2;
 /** The most that a word can count in a headword. */
 export const HEAVIEST = 35;
 
+/** The weight of the entry of a text itself, which is more than any other. */
+const OWN = Number.MAX_VALUE;
+
 /** The headwords that contain a word: how much they say about it, and a bit for each part with it. */
 type Postings = Map<number, { weight: number; parts: number }>;
 
@@ -117,7 +129,7 @@ export class TextIndex {
   async search(text: string): Promise<FoundText> {
     const all = Array.from(termsIn(text), ({ word }) => word);
     const typed = Array.from(new Set(all)).filter((word) => !this.isCommon(word));
-    const found = await this.find(typed);
+    const found = await this.find(text);
     if (!typed.length) return { ...found, common: all.length ? text.trim() : undefined };
     if (found.headwords.length)
       return { ...found, similar: typed.length > 1 ? [] : await this.commonerThan(typed[0]) };
@@ -134,7 +146,7 @@ export class TextIndex {
       return { ...found, missing, similar };
     const [{ word: shown }] = similar;
     return {
-      ...(await this.find(typed.with(at, shown))),
+      ...(await this.find(typed.with(at, shown).join(' '))),
       missing: isUnfinished ? undefined : missing,
       shown,
       similar: isClear ? [] : similar,
@@ -142,12 +154,12 @@ export class TextIndex {
   }
 
   private isCommon(word: string): boolean {
-    return this.summary.common.includes(porterStem(word));
+    return this.summary.common.includes(porterStem(lettersOf(word)));
   }
 
   /** Other words that are spelled like one, each with a stem of its own. */
   private near(word: string): ReturnType<WordList['near']> {
-    const stems = new Set([porterStem(word)]);
+    const stems = new Set(this.words.formsOf(word).map((form) => porterStem(lettersOf(form))));
     return this.words.near(word).filter(({ name, commonness, mistakes }) => {
       const stem = porterStem(name);
       const isFar = mistakes > MOST_MISTAKES;
@@ -173,29 +185,34 @@ export class TextIndex {
     const similar = this.near(typed[at])
       .slice(0, most)
       .map(async ({ name: word }) => {
-        const { headwords } = await this.find(typed.with(at, word));
+        const { headwords } = await this.find(typed.with(at, word).join(' '));
         return { word, total: headwords.length };
       });
     return (await Promise.all(similar)).filter(({ total }) => total);
   }
 
-  /** The headwords that contain some words. The entry of the words themselves comes first. */
-  private async find(words: ReadonlyArray<string>): Promise<FoundText> {
+  /** The headwords that contain all the words of a text, in any of its forms. Its own entry comes first. */
+  private async find(text: string): Promise<FoundText> {
     const { numbered } = this.words;
-    const [first, ...others] = await Promise.all(words.map((word) => this.postingsOf(word)));
-    const own = this.words.lookUp(words.join(' '))?.slug;
-    const scored = Array.from(first ?? [], ([number, posting]) => {
-      const postings = [posting, ...others.flatMap((other) => other.get(number) ?? [])];
-      const [slug] = numbered[number].slug.split('/');
-      return {
-        number,
-        isWhole: postings.length === words.length,
-        isOwn: slug === own,
-        score: postings.reduce((sum, { weight }) => sum + weight, 0),
-        parts: postings.reduce((shared, { parts }) => shared & parts, posting.parts),
-      };
-    });
-    const stems = words.map(porterStem);
+    const isSought = (word: string) => !this.isCommon(word);
+    const sought = text.split(/\s+/).filter(isSought).join(' ');
+    const own = this.words.lookUp(sought)?.slug;
+    const forms = this.words
+      .formsOf(sought)
+      .map((form) => Array.from(termsIn(form), ({ word }) => word).filter(isSought));
+    const found: Postings = new Map();
+    for (const words of forms) {
+      const [first, ...others] = await Promise.all(words.map((word) => this.postingsOf(word)));
+      for (const [number, posting] of first ?? []) {
+        const postings = [posting, ...others.flatMap((other) => other.get(number) ?? [])];
+        const isOwn = numbered[number].slug.split('/')[0] === own;
+        const weight = isOwn ? OWN : postings.reduce((sum, { weight }) => sum + weight, 0);
+        if (postings.length < words.length || weight < (found.get(number)?.weight ?? 0)) continue;
+        const parts = postings.reduce((shared, { parts }) => shared & parts, posting.parts);
+        found.set(number, { weight, parts });
+      }
+    }
+    const stems = forms.flat().map(porterStem);
     const { abbreviations } = this.summary;
     return {
       sought: {
@@ -206,17 +223,12 @@ export class TextIndex {
           )
         ),
       },
-      headwords: scored
-        .filter(({ isWhole }) => isWhole)
-        .sort(
-          (a, b) =>
-            Number(b.isOwn) - Number(a.isOwn) ||
-            (a.isOwn ? 0 : b.score - a.score) ||
-            a.number - b.number
-        )
-        .map(({ number, isOwn, parts }) => {
+      headwords: Array.from(found)
+        .sort(([a, x], [b, y]) => y.weight - x.weight || a - b)
+        .map(([number, { weight, parts }]) => {
           const headword = numbered[number];
-          return { ...headword, letter: filingKey(headword.key)[0] ?? '', isOwn, parts };
+          const letter = filingKey(headword.key)[0] ?? '';
+          return { ...headword, letter, isOwn: weight === OWN, parts };
         }),
       similar: [],
     };

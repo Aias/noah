@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import { isIn, PARTS, type Part } from '../app/(dictionary)/entry-parts';
-import { ENTRY, isPlate } from '../app/(dictionary)/format';
-import { findPictures, matcher, picturesIn, searchable } from '../app/(dictionary)/pictures';
+import { ENTRY } from '../app/(dictionary)/format';
+import { findPictures, matcher, readPictures, searchable } from '../app/(dictionary)/pictures';
 import { plainText } from '../app/(dictionary)/plain-text';
 import authors from '../app/data/authors.json';
 import chunks from '../app/data/chunks.json';
@@ -56,12 +56,7 @@ export async function searchText(
 
 /** Finds pictures by their headwords, captions, descriptions and subjects. */
 export async function searchPictures(text: string, limit: number) {
-  const subjects = await Promise.all(
-    chunks
-      .filter(({ first }) => isPlate(first))
-      .map(async ({ file, headword }) => picturesIn(await readText(file), headword))
-  );
-  const found = findPictures(subjects.flat(), text);
+  const found = findPictures(await readPictures(chunks, readText), words().formsOf(text));
   return {
     total: found.length,
     illustrations: found.slice(0, limit).map(({ id, file, description, label, subject }) => ({
@@ -84,16 +79,17 @@ function headwordsIn(text: string) {
   });
 }
 
-/** Finds the definitions that quote an author and contain some words. Of several authors with a name, it takes the one quoted most. */
+/** Finds the definitions that quote an author and contain some words. Of several authors with a name, it takes the one quoted most, and those whose names only start with it come last. */
 export async function findQuotations(name: string, text: string, limit: number) {
-  const isNamed = matcher(name);
+  const fitOf = matcher([name]);
   const [author, ...others] = authors
-    .filter(({ name }) => isNamed(searchable(name)))
-    .sort((a, b) => b.quotations - a.quotations);
+    .map((author) => ({ ...author, fit: Math.floor(fitOf([searchable(author.name)])) }))
+    .filter(({ fit }) => fit)
+    .sort((a, b) => b.fit - a.fit || b.quotations - a.quotations);
   if (!author) return undefined;
-  const matches = matcher(text);
+  const matches = matcher(words().formsOf(text));
   const pieces = await Promise.all(author.chunks.map(({ file }) => readText(file)));
-  const found = pieces.flatMap(headwordsIn).filter(({ text }) => matches(searchable(text)));
+  const found = pieces.flatMap(headwordsIn).filter(({ text }) => matches([searchable(text)]));
   return {
     author: author.name,
     others: others.map(({ name }) => name),
