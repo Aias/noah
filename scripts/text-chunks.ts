@@ -19,7 +19,6 @@ import {
   escapeHtml,
   filingKey,
   headwordId,
-  hrefOf,
   isSection,
   LABELS,
   wordPagesFile,
@@ -106,27 +105,16 @@ function thesaurusText(entry: DictionaryEntry, thesaurus: ReadonlyMap<string, Sy
   );
 }
 
-/** Some of the meanings of an entry, below headwords that link to it. */
+/** Some of the meanings of an entry, below their headwords. */
 function selectedText(
   entry: DictionaryEntry,
   select: (content: Homograph['content']) => LexicalBlock[]
 ): string {
-  const homographs = entry.homographs.map((homograph, place) => ({
-    ...homograph,
-    header: homograph.header.map((part) =>
-      part.kind === 'headword'
-        ? {
-            ...part,
-            html: `<a href="${hrefOf(headwordId(entry.slug, place))}">${part.html ?? escapeHtml(part.text)}</a>`,
-          }
-        : part
-    ),
-  }));
   const find = ({ content }: Homograph) => {
     const found = select(content);
     return found.length ? found : undefined;
   };
-  return tidy(headwordsText({ ...entry, homographs }, find, addContent));
+  return tidy(headwordsText(entry, find, addContent));
 }
 
 function markSyllables(text: string, syllables: Syllables): string {
