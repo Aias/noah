@@ -12,8 +12,8 @@ These are the changes to Noah since the website became public. The website publi
 - The words at the top of a page, such as the first and last headwords, have as much space below them as above ([#173](https://github.com/Aias/noah/pull/173)).
 - In the list of authors beside the page, a row of dots leads from each name to its number, as in the lists of bookmarks and subjects. The numbers in all of these lists are smaller, so that they don't stand out more than the names ([#173](https://github.com/Aias/noah/pull/173)).
 - In the list of bookmarks, only the part of speech that you are reading is red. The one after it used to be red too ([#173](https://github.com/Aias/noah/pull/173)).
-- The icon in a browser tab and on the home screen of a phone is the whole seal on a square, with amber leaves. In the tab, it is cream or dark to match your browser. Safari always shows the cream one.
-- In a word that you copy as a picture, the words "Webster’s 1913 Dictionary" are level with the middle of the seal beside them. They used to be slightly too high.
+- The icon in a browser tab and on the home screen of a phone is the whole seal on a square, with amber leaves. In the tab, it is cream or dark to match your browser. Safari always shows the cream one ([#179](https://github.com/Aias/noah/pull/179)).
+- In a word that you copy as a picture, the words "Webster’s 1913 Dictionary" are level with the middle of the seal beside them. They used to be slightly too high ([#179](https://github.com/Aias/noah/pull/179)).
 
 ### Development
 
