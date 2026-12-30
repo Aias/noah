@@ -21,6 +21,9 @@ describe('labels', () => {
     ['[obs. <span class="plain">or', ['obsolete']],
     ['(Physics)', ['physics']],
     ['[Phil. Islands]', []],
+    ['(Crim. Law)', ['criminal_law']],
+    ['(O. Eng. &amp; Scots Law)', ['old', 'england', 'scots_law']],
+    ['[New Eng.]', ['new_england']],
   ])('links the abbreviations in %s', (html, slugs) => {
     expect(Array.from(labelsIn([label(html)]))).toEqual(slugs);
   });
