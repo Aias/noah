@@ -16,6 +16,7 @@ These are the changes to Noah since the website became public. The website publi
 ### Development
 
 - `bun run release` takes about half as long. It only computes the nearest meanings for the definitions that changed since the last release, and it builds the Mac dictionary at the same time ([#169](https://github.com/Aias/noah/pull/169)).
+- GitHub runs the checks and the tests on every pull request ([#177](https://github.com/Aias/noah/pull/177)).
 
 ## 1.7.0 (2026-12-29)
 
