@@ -1,6 +1,6 @@
 import { headwordId } from '~/(dictionary)/format';
 import { porterStem } from './stemmer';
-import { lettersOf } from './text-index';
+import { isExact, lettersOf, piecesOf, wordsIn } from './text-index';
 import type { SearchResult } from './types';
 
 export function normalizeLookup(value: string): string {
@@ -114,7 +114,7 @@ function withoutEnding(word: string): string[] {
 
 /** Finds entries by the names in the list that `scripts/word-list.ts` writes. */
 export class WordList {
-  private headwords: Array<Headword & { entry: SearchResult }> = [];
+  private headwords: Array<Headword & { letters: string; entry: SearchResult }> = [];
   /** The entry for each name. */
   private entries = new Map<string, SearchResult>();
   /** The entry for the letters of each headword. */
@@ -132,10 +132,11 @@ export class WordList {
         this.numbered.push({ slug: headwordId(slug, place), key, partOfSpeech });
       this.bySlug.set(slug, entry);
       const headword = normalizeLookup(key);
-      this.headwords.push({ name: headword, commonness: Number(commonness), entry });
+      const letters = lettersOf(key);
+      this.headwords.push({ name: headword, letters, commonness: Number(commonness), entry });
       if (!this.entries.has(headword)) this.entries.set(headword, entry);
       for (const name of names) this.entries.set(name, entry);
-      this.byLetters.set(lettersOf(key), entry);
+      this.byLetters.set(letters, entry);
     }
   }
 
@@ -145,23 +146,37 @@ export class WordList {
     return findNear(normalizeLookup(text), this.headwords, form);
   }
 
-  /** Ranks the entries that a reader may be typing. */
+  /** Ranks the entries that a reader may be typing, or those with the words in quotation marks. */
   search(text: string): SearchResult[] {
-    const near = this.near(text).slice(0, LONGEST_LIST);
-    return near.map(({ entry }) => entry);
+    const found = piecesOf(text).some(isExact) ? this.containing(text) : this.near(text);
+    return found.slice(0, LONGEST_LIST).map(({ entry }) => entry);
   }
 
-  /** Finds the one entry for a word in the text. */
+  /** The headwords that contain the words of a text as they are, the shortest first. */
+  private containing(text: string) {
+    const spaced = (text: string) => ` ${wordsIn(text).join(' ')} `;
+    const [typed, sought] = [lettersOf(text), spaced(text)];
+    return this.headwords
+      .filter(({ letters, entry }) => letters.includes(typed) && spaced(entry.key).includes(sought))
+      .sort((a, b) => a.name.length - b.name.length);
+  }
+
+  /** Finds the one entry for a word in the text, or only the one with that name for a word in quotation marks. */
   lookUp(text: string): SearchResult | undefined {
     const letters = lettersOf(text);
+    if (isExact(text)) return this.byLetters.get(letters);
     return [normalizeLookup(text), letters, ...withoutEnding(letters)]
       .flatMap((name) => this.entries.get(name) ?? this.byLetters.get(name) ?? [])
       .at(0);
   }
 
-  /** A text as it is, then as the dictionary writes its words, and as it writes the whole as one. */
+  /** A text as it is, then as the dictionary writes its words, and as it writes the whole as one, each with what is in quotation marks. */
   formsOf(text: string): string[] {
     const written = (text: string) => this.lookUp(lettersOf(text))?.key ?? text;
-    return Array.from(new Set([text, text.split(/\s+/).map(written).join(' '), written(text)]));
+    const pieces = piecesOf(text);
+    const words = pieces.filter((piece) => !isExact(piece));
+    const typed = words.join(' ');
+    const forms = new Set([typed, words.map(written).join(' '), written(typed)]);
+    return Array.from(forms, (form) => [form, ...pieces.filter(isExact)].join(' ').trim());
   }
 }

@@ -1,4 +1,5 @@
-import { termsIn } from '~/lib/text-index';
+import { porterStem } from '~/lib/stemmer';
+import { isExact, soughtIn, termsIn } from '~/lib/text-index';
 import { ENTRY, isPlate, LINK, PICTURE, type ChunkSummary } from './format';
 
 /** A picture of the gallery as the search shows it. */
@@ -23,22 +24,26 @@ interface SearchedPicture extends FoundPicture {
 const LINKED = new RegExp(`${LINK}([^${LINK}]*)`);
 const MARKS = /[\uE000-\uF8FF]/g;
 
-/** The words of a text for `matcher`, each with its stem. Those with a hyphen are also there as one. */
+/** The words of a text for `matcher`, each with its stem, and then those with a hyphen as one. */
 export function searchable(text: string): string {
-  const joined = text
-    .replace(MARKS, '')
-    .replace(/\S+-\S+/g, (word) => `${word} ${word.replaceAll('-', '')}`);
-  return Array.from(termsIn(joined), ({ word, stems: [stem] }) => ` ${word} =${stem} `).join('');
+  const plain = text.replace(MARKS, '');
+  const joined = plain.match(/\S+-\S+/g)?.map((word) => word.replaceAll('-', '')) ?? [];
+  const terms = Array.from(termsIn([plain, ...joined].join(' ')));
+  return terms.map(({ word, stems: [stem] }) => ` ${word} =${stem} `).join('');
 }
 
 /**
  * Tells how well some texts, the most telling first, fit one of the forms of what a reader typed. The
  * word that fits worst decides. It fits best as it is, then with another ending, then as the start of
- * a longer word, and better the shorter the text is.
+ * a longer word, and better the shorter the text is. What is in quotation marks fits only as it is.
  */
 export function matcher(forms: ReadonlyArray<string>): (searched: string[]) => number {
   const sought = forms.map((form) =>
-    Array.from(termsIn(form), ({ word, stems: [stem] }) => [` ${word}`, `=${stem} `, ` ${word} `])
+    soughtIn(form).map((word) =>
+      isExact(word)
+        ? Array<string>(3).fill(searchable(word))
+        : [` ${word}`, `=${porterStem(word)} `, ` ${word} `]
+    )
   );
   return (searched) => {
     const fitOf = (ways: string[]) =>
@@ -81,7 +86,10 @@ export function picturesIn(text: string, subject: string): SearchedPicture[] {
       label: caption.replace(MARKS, ''),
       description,
       subject,
-      texts: [`${id} ${caption}`, `${description} ${subject}`].map(searchable),
+      texts: [
+        [id, caption],
+        [description, subject],
+      ].map((texts) => texts.map(searchable).join('\n')),
     };
   });
 }

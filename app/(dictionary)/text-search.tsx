@@ -2,7 +2,7 @@ import './text-search.css';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { abbreviateSpeech } from '~/lib/part-of-speech';
 import { isPhone } from '~/lib/platform';
-import type { FoundText } from '~/lib/text-index';
+import { isExact, type FoundText } from '~/lib/text-index';
 import type { FoundHeadword } from '~/lib/types';
 import { isIn, type Part } from './entry-parts';
 import { excerptOf, excerptOfDefinition, type Excerpt } from './excerpt';
@@ -136,7 +136,8 @@ export function TextSearch({
     if (sought.current === text) {
       setFound(text.trim() ? found : undefined);
       showFound(found.sought);
-      if (text.trim() && headwords.length < FIRST_RESULTS && !found.shown)
+      const isQuoted = found.sought.stems.some(isExact);
+      if (text.trim() && headwords.length < FIRST_RESULTS && !found.shown && !isQuoted)
         // The other results are enough if the server doesn't answer.
         void findNearest(text, found).catch(() => undefined);
     }

@@ -15,7 +15,7 @@ export interface IndexSummary {
 
 type Abbreviations = Record<string, string[]>;
 
-interface Term {
+export interface Term {
   /** The word without its marks and accents. */
   word: string;
   /** The stems of the word and of what it may stand for. */
@@ -55,18 +55,59 @@ export function* termsIn(text: string, abbreviations: Abbreviations = {}): Gener
   }
 }
 
-/** The words that a search looked for. */
+export function wordsIn(text: string): string[] {
+  return Array.from(termsIn(text), ({ word }) => word);
+}
+
+const PIECES = /["“”][^"“”]+["“”]|[^\s"“”]+/g;
+
+/** Whether a piece of what a reader typed is in quotation marks, to be found only as it is. */
+export function isExact(piece: string): boolean {
+  return /^["“”]/.test(piece);
+}
+
+/** The words that a reader typed, with those in quotation marks as one piece. */
+export function piecesOf(text: string): string[] {
+  return (text.match(PIECES) ?? []).flatMap((piece) => {
+    if (!isExact(piece)) return piece;
+    const words = wordsIn(piece);
+    return words.length ? `"${words.join(' ')}"` : [];
+  });
+}
+
+/** What to look for: each word of a text, and what is in quotation marks. */
+export function soughtIn(text: string): string[] {
+  return piecesOf(text).flatMap((piece) => (isExact(piece) ? piece : wordsIn(piece)));
+}
+
+const stemOf = (sought: string) => (isExact(sought) ? sought : porterStem(sought));
+
+/** What a search looked for. */
 export interface Sought {
+  /** The stems of words, and what was in quotation marks. */
   stems: string[];
   /** The abbreviations that stand for them. */
   abbreviations: Abbreviations;
 }
 
+/** The words among those of a text that a search looked for, each with what it is a match for. */
+export function matchesAmong<Word extends Pick<Term, 'word' | 'stems'>>(
+  terms: ReadonlyArray<Word>,
+  { stems }: Sought
+): Word[] {
+  const found = terms.map((term) => term.stems.filter((stem) => stems.includes(stem)));
+  for (const exact of stems.filter(isExact)) {
+    const words = wordsIn(exact);
+    for (const start of terms.keys())
+      if (words.every((word, i) => terms.at(start + i)?.word === word))
+        for (const i of words.keys()) found[start + i].push(exact);
+  }
+  return terms.flatMap((term, i) => (found[i].length ? { ...term, stems: found[i] } : []));
+}
+
 /** The words of a text that a search looked for. */
-export function matchesIn(text: string, { stems, abbreviations }: Sought): Term[] {
-  return Array.from(termsIn(text, abbreviations)).filter((term) =>
-    term.stems.some((stem) => stems.includes(stem))
-  );
+export function matchesIn(text: string, sought: Sought): Term[] {
+  return matchesAmong(Array.from(termsIn(text, sought.abbreviations)), sought);
 }
 
 /** Another word to look for, and how many headwords that would find. */
@@ -101,20 +142,40 @@ const RARE = 4;
 /** How much more common the word is that it looks like a mistake for. */
 const COMMONER = 2;
 
-/** The most that a word can count in a headword. */
-export const HEAVIEST = 35;
+/** What a word weighs less than in every headword. */
+export const HEAVIEST = 36;
 
 /** The weight of the entry of a text itself, which is more than any other. */
 const OWN = Number.MAX_VALUE;
 
-/** The headwords that contain a word: how much they say about it, and a bit for each part with it. */
-type Postings = Map<number, { weight: number; parts: number }>;
+/** The headwords that contain a word: how much they say about it, a bit for each part with it, and its places as they are written. */
+type Postings = Map<number, { weight: number; parts: number; places?: string }>;
 
-const POSTING = /([0-9a-z]+)([A-H])([0-9a-z])/g;
+const POSTING = /([0-9a-z]+)([A-P])([0-9a-z])([^,]+),/g;
 
-/** Writes a headword in the line of a stem: the step from the one before it, its parts as a letter, and its weight. */
-export function writePosting(step: number, parts: number, weight: number): string {
-  return step.toString(36) + String.fromCharCode(65 + parts) + weight.toString(36);
+/** From the place of a word to that of the next one. The numbers between them tell the part that the word is in. */
+export const PLACE = 4;
+
+/** Writes a headword in the line of a word: the step from the one before it, its parts as a letter, its weight, and the steps between the places of the word. */
+export function writePosting(
+  step: number,
+  parts: number,
+  weight: number,
+  places: number[]
+): string {
+  const steps = places.map((place, i) => (place - (places[i - 1] ?? 0)).toString(36));
+  return `${step.toString(36)}${String.fromCharCode(65 + parts)}${weight.toString(36)}${steps.join('.')},`;
+}
+
+function readPlaces(places = ''): number[] {
+  let place = 0;
+  return places.split('.').map((step) => (place += parseInt(step, 36)));
+}
+
+/** What a word weighs in two of its forms together, by the formula that `scripts/text-index.ts` weighs each with. */
+function together(a: number, b: number): number {
+  const counts = a / (HEAVIEST - a) + b / (HEAVIEST - b);
+  return (HEAVIEST * counts) / (counts + 1);
 }
 
 /** Finds headwords by the words of their entries, in files that `scripts/text-index.ts` writes. */
@@ -127,7 +188,7 @@ export class TextIndex {
 
   /** Finds the headwords that contain all the words of a text, or words that it may be a mistake for. */
   async search(text: string): Promise<FoundText> {
-    const all = Array.from(termsIn(text), ({ word }) => word);
+    const all = soughtIn(text);
     const typed = Array.from(new Set(all)).filter((word) => !this.isCommon(word));
     const found = await this.find(text);
     if (!typed.length) return { ...found, common: all.length ? text.trim() : undefined };
@@ -154,11 +215,12 @@ export class TextIndex {
   }
 
   private isCommon(word: string): boolean {
-    return this.summary.common.includes(porterStem(lettersOf(word)));
+    return !isExact(word) && this.summary.common.includes(porterStem(lettersOf(word)));
   }
 
   /** Other words that are spelled like one, each with a stem of its own. */
   private near(word: string): ReturnType<WordList['near']> {
+    if (isExact(word)) return [];
     const stems = new Set(this.words.formsOf(word).map((form) => porterStem(lettersOf(form))));
     return this.words.near(word).filter(({ name, commonness, mistakes }) => {
       const stem = porterStem(name);
@@ -195,11 +257,9 @@ export class TextIndex {
   private async find(text: string): Promise<FoundText> {
     const { numbered } = this.words;
     const isSought = (word: string) => !this.isCommon(word);
-    const sought = text.split(/\s+/).filter(isSought).join(' ');
+    const sought = piecesOf(text).filter(isSought).join(' ');
     const own = this.words.lookUp(sought)?.slug;
-    const forms = this.words
-      .formsOf(sought)
-      .map((form) => Array.from(termsIn(form), ({ word }) => word).filter(isSought));
+    const forms = this.words.formsOf(sought).map((form) => soughtIn(form).filter(isSought));
     const found: Postings = new Map();
     for (const words of forms) {
       const [first, ...others] = await Promise.all(words.map((word) => this.postingsOf(word)));
@@ -212,7 +272,7 @@ export class TextIndex {
         found.set(number, { weight, parts });
       }
     }
-    const stems = forms.flat().map(porterStem);
+    const stems = forms.flat().map(stemOf);
     const { abbreviations } = this.summary;
     return {
       sought: {
@@ -234,31 +294,51 @@ export class TextIndex {
     };
   }
 
-  /** The headwords with a word. They weigh more when fewer of them have it. */
-  private async postingsOf(word: string): Promise<Postings> {
-    const stem = porterStem(word);
+  /** The headwords with a word in any form, or with what is in quotation marks. */
+  private async postingsOf(sought: string): Promise<Postings> {
+    if (!isExact(sought)) return this.readStem(porterStem(sought));
+    const [first, ...others] = await Promise.all(
+      wordsIn(sought).map((word) => this.readStem(porterStem(word), word))
+    );
+    const found: Postings = new Map();
+    for (const [number, posting] of first) {
+      const next = others.flatMap((other) => other.get(number) ?? []);
+      if (next.length < others.length) continue;
+      const following = next.map(({ places }) => new Set(readPlaces(places)));
+      const starts = readPlaces(posting.places).filter((place) =>
+        following.every((places, i) => places.has(place + PLACE * (i + 1)))
+      );
+      if (!starts.length) continue;
+      const weight = next.reduce((sum, { weight }) => sum + weight, posting.weight);
+      const parts = starts.reduce((parts, place) => parts | (1 << (place % PLACE)), 0);
+      found.set(number, { ...posting, weight, parts });
+    }
+    return found;
+  }
+
+  /** The headwords with the words of a stem, or with only one of them. They weigh more when fewer have it. */
+  private async readStem(stem: string, word = String.raw`\S+`): Promise<Postings> {
     const { files } = this.summary;
-    const text = `\n${await this.read(
-      files[
-        Math.max(
-          0,
-          files.findLastIndex(({ first }) => first <= stem)
-        )
-      ].file
-    )}`;
-    const start = text.indexOf(`\n${stem} `) + 1;
-    if (!start) return new Map();
-    const line = text.slice(start + stem.length + 1, text.indexOf('\n', start));
-    const written = Array.from(line.matchAll(POSTING));
-    const rarity = Math.log(
-      1 + (this.words.numbered.length - written.length + 0.5) / (written.length + 0.5)
-    );
-    let number = 0;
-    return new Map(
-      written.map(([, step, parts, weight]) => {
+    const at = files.findLastIndex(({ first }) => first <= stem);
+    const text = await this.read(files[Math.max(0, at)].file);
+    const found: Postings = new Map();
+    for (const [, line] of text.matchAll(new RegExp(`^${stem} ${word} (.+)$`, 'gm'))) {
+      let number = 0;
+      for (const [, step, letter, written, places] of line.matchAll(POSTING)) {
         number += parseInt(step, 36);
-        return [number, { weight: parseInt(weight, 36) * rarity, parts: parts.charCodeAt(0) - 65 }];
-      })
-    );
+        const weight = parseInt(written, 36);
+        const parts = letter.charCodeAt(0) - 65;
+        const other = found.get(number);
+        found.set(number, {
+          weight: other ? together(weight, other.weight) : weight,
+          parts: other ? parts | other.parts : parts,
+          places,
+        });
+      }
+    }
+    const { length } = this.words.numbered;
+    const rarity = Math.log(1 + (length - found.size + 0.5) / (found.size + 0.5));
+    for (const posting of found.values()) posting.weight *= rarity;
+    return found;
   }
 }

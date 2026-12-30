@@ -21,7 +21,8 @@ export function WordSearch({
           label: (text) => (
             <>
               <span className="min-w-0 truncate">
-                Search full text for “<span className="text-foreground">{text.trim()}</span>”
+                Search full text for “
+                <span className="text-foreground">{text.replace(/["“”]/g, '').trim()}</span>”
               </span>
               <kbd className="font-sans max-sm:hidden">{commandKey('F')}</kbd>
             </>

@@ -33,3 +33,9 @@ test('finds words that are typed with a hyphen or without a ligature', () => {
   expect(found('fire-flies', 'Firefly')).toEqual(['Firefly']);
   expect(found('phoeniceus')).toEqual(['Redwing']);
 });
+
+test('finds what is in quotation marks only as it is', () => {
+  expect(found('"bricks"')).toEqual(['Bond', 'Kiln']);
+  expect(found('"molded brick"')).toEqual(['Brick']);
+  expect(found('"brick molded"')).toEqual([]);
+});
