@@ -4,7 +4,7 @@ These are the changes to Noah since the website became public. The website publi
 
 ## Unreleased
 
-- On a tablet or in a narrow window, the list of subjects stays beside the first illustrations while you scroll. It used to disappear until you lifted your finger, and the sidebar marked "Ze" as if you were still among the words.
+- On a tablet or in a narrow window, the list of subjects stays beside the first illustrations while you scroll. It used to disappear until you lifted your finger, and the sidebar marked "Ze" as if you were still among the words ([#171](https://github.com/Aias/noah/pull/171)).
 
 ### Development
 
