@@ -1,0 +1,23 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Lint, format, tests and types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bun run lint:check
+      - run: bun run format:check
+      - run: bun test
+      # The type check needs the JSON files in app/data that this writes.
+      - run: bun run build:db
+      - run: bun run type-check
