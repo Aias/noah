@@ -66,15 +66,20 @@
       &[aria-busy='true'] {
         height: 2lh;
       }
+
+      /* Bold and small text would otherwise make its line taller than the others. */
+      & * {
+        line-height: 0;
+      }
     }
   }
 
   & li[role='presentation'] {
+    margin-top: 0;
     padding-bottom: 0.25rem;
-    font-family: var(--font-sans);
+    font-size: inherit;
 
     & + li {
-      scroll-margin-top: 2rem;
       border-top: 0;
     }
   }

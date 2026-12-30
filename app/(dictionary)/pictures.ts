@@ -1,4 +1,6 @@
-import { ENTRY, isPlate, LINK, PICTURE, SYLLABLE, type ChunkSummary } from './format';
+import { porterStem } from '~/lib/stemmer';
+import { isExact, soughtIn, termsIn } from '~/lib/text-index';
+import { ENTRY, isPlate, LINK, PICTURE, type ChunkSummary } from './format';
 
 /** A picture of the gallery as the search shows it. */
 export interface FoundPicture {
@@ -15,28 +17,55 @@ export interface FoundPicture {
 }
 
 interface SearchedPicture extends FoundPicture {
-  /** Its headword and its caption, then its description and its subject. */
-  texts: [string, string];
+  /** Its headword and its caption, then its description and its subject, as `searchable` writes them. */
+  texts: string[];
 }
 
-const LINKED = new RegExp(`${LINK}([^${LINK}]*)${LINK}([^${LINK}]*)`);
+const LINKED = new RegExp(`${LINK}([^${LINK}]*)`);
 const MARKS = /[\uE000-\uF8FF]/g;
 
-/** Words for a search to compare, each after a space. One with a hyphen also counts as two. */
+/** The words of a text for `matcher`, each with its stem, and then those with a hyphen as one. */
 export function searchable(text: string): string {
-  const letters = text
-    .replace(MARKS, '')
-    .replaceAll(SYLLABLE, '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\p{M}′ˊ’']/gu, '');
-  return ` ${letters.replace(/-/g, '')} ${letters}`.replace(/[^a-z0-9]+/g, ' ');
+  const plain = text.replace(MARKS, '');
+  const joined = plain.match(/\S+-\S+/g)?.map((word) => word.replaceAll('-', '')) ?? [];
+  const terms = Array.from(termsIn([plain, ...joined].join(' ')));
+  return terms.map(({ word, stems: [stem] }) => ` ${word} =${stem} `).join('');
 }
 
-/** Tells whether every word of a text starts a word of a `searchable` one. */
-export function matcher(text: string): (searched: string) => boolean {
-  const words = searchable(text).trim().split(' ');
-  return (searched) => words.every((word) => searched.includes(` ${word}`));
+/**
+ * Tells how well some texts, the most telling first, fit one of the forms of what a reader typed. The
+ * word that fits worst decides. It fits best as it is, then with another ending, then as the start of
+ * a longer word, and better the shorter the text is. What is in quotation marks fits only as it is.
+ */
+export function matcher(forms: ReadonlyArray<string>): (searched: string[]) => number {
+  const sought = forms.map((form) =>
+    soughtIn(form).map((word) =>
+      isExact(word)
+        ? Array<string>(3).fill(searchable(word))
+        : [` ${word}`, `=${porterStem(word)} `, ` ${word} `]
+    )
+  );
+  return (searched) => {
+    const fitOf = (ways: string[]) =>
+      Math.max(
+        ...searched.map((text, i) => {
+          const fit = ways.findLastIndex((way) => text.includes(way)) + 1;
+          return fit && fit * searched.length - i + 1 / text.length;
+        })
+      );
+    return Math.max(...sought.map((words) => Math.min(...words.map(fitOf))));
+  };
+}
+
+/** Reads the pictures of every subject. */
+export async function readPictures(
+  chunks: ReadonlyArray<ChunkSummary>,
+  read: (file: string) => Promise<string>
+): Promise<SearchedPicture[]> {
+  const subjects = chunks
+    .filter(({ first }) => isPlate(first))
+    .map(async ({ file, headword }) => picturesIn(await read(file), headword));
+  return (await Promise.all(subjects)).flat();
 }
 
 /** Reads the pictures in the text of a subject. */
@@ -46,7 +75,7 @@ export function picturesIn(text: string, subject: string): SearchedPicture[] {
     if (i % 2) return [];
     const [note, image, caption] = parts[i + 1].split(PICTURE);
     const [file, width, height, description, scale] = image.split('|');
-    const [, id = '', word = ''] = note.match(LINKED) ?? [];
+    const [, id = ''] = note.match(LINKED) ?? [];
     return {
       slug,
       id,
@@ -57,41 +86,23 @@ export function picturesIn(text: string, subject: string): SearchedPicture[] {
       label: caption.replace(MARKS, ''),
       description,
       subject,
-      texts: [searchable(`${word} ${caption}`), searchable(`${description} ${subject}`)],
+      texts: [
+        [id, caption],
+        [description, subject],
+      ].map((texts) => texts.map(searchable).join('\n')),
     };
   });
 }
 
-/**
- * Finds the pictures that every word of a text starts a word of, those with all of them in the
- * headword or the caption first.
- */
+/** Finds the pictures that fit one of the forms of a text, the best first. */
 export function findPictures(
   pictures: ReadonlyArray<SearchedPicture>,
-  text: string
+  forms: ReadonlyArray<string>
 ): FoundPicture[] {
-  const matches = matcher(text);
-  const named = pictures.filter(({ texts: [name] }) => matches(name));
-  const others = pictures.filter(({ texts }) => !matches(texts[0]) && matches(texts.join('')));
-  return [...named, ...others];
-}
-
-async function readSubject({ file, headword }: ChunkSummary): Promise<SearchedPicture[]> {
-  const response = await fetch(`/text/${file}`);
-  if (!response.ok) throw new Error(`The pictures of ${headword} did not load`);
-  return picturesIn(await response.text(), headword);
-}
-
-let reading: Promise<SearchedPicture[]> | undefined;
-
-/** Finds pictures among those that the browser loads for the first search. */
-export async function searchPictures(
-  text: string,
-  index: ReadonlyArray<ChunkSummary>
-): Promise<FoundPicture[]> {
-  reading ??= Promise.all(index.filter(({ first }) => isPlate(first)).map(readSubject)).then(
-    (subjects) => subjects.flat()
-  );
-  reading.catch(() => (reading = undefined));
-  return findPictures(await reading, text);
+  const fitOf = matcher(forms);
+  return pictures
+    .map((picture) => ({ picture, fit: fitOf(picture.texts) }))
+    .filter(({ fit }) => fit)
+    .sort((a, b) => b.fit - a.fit)
+    .map(({ picture }) => picture);
 }

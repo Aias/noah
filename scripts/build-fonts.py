@@ -50,6 +50,8 @@ SAMPLES = {
     'extended': ('RobotoSerif-Extended', 'robotoserif/RobotoSerif%5BGRAD,opsz,wdth,wght%5D.ttf', {'GRAD': 0, 'opsz': 14, 'wdth': 150, 'wght': 300}),
     'ionic': ('Besley-Regular', 'besley/Besley%5Bwght%5D.ttf', {'wght': 400}),
 }
+# The size of the bold beside that of the text, which `app/(dictionary)/styles.ts` gives it.
+BOLD_SCALE = 0.88
 APP = Path(__file__).resolve().parents[1] / 'app'
 OUT = APP / 'fonts'
 # Latin letters and punctuation, for the text of the site itself.
@@ -316,6 +318,14 @@ def patch_besley(font, donor):
     marks.BaseArray.BaseCount = len(bases)
 
 
+def match_height(font, other):
+    """Makes a line of the bold as tall as one of the text around it, so that the marks behind both are level."""
+    scale = font['head'].unitsPerEm / other['head'].unitsPerEm / BOLD_SCALE
+    for table, names in {'hhea': ('ascent', 'descent'), 'OS/2': ('sTypoAscender', 'sTypoDescender', 'usWinAscent', 'usWinDescent')}.items():
+        for name in names:
+            setattr(font[table], name, round(getattr(other[table], name) * scale))
+
+
 def save(font, name, characters):
     # macOS draws the edges of bold letters differently when their glyphs have no names.
     options = subset.Options(layout_features=['*'], name_IDs=['*'], notdef_outline=True, glyph_names=True)
@@ -351,6 +361,7 @@ for style, font in faces.items():
 variable = fetch(BESLEY)
 besley = instantiateVariableFont(TTFont(io.BytesIO(variable)), {'wght': 800})
 patch_besley(besley, faces['Bold'])
+match_height(besley, faces['Regular'])
 for style in ('Regular', 'Italic', 'BoldItalic'):
     save_complete(faces[style], f'OldStandard-{style}')
 save_complete(besley, 'Besley-ExtraBold')

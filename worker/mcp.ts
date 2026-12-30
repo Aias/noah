@@ -29,7 +29,8 @@ function serverFor(reader: string): McpServer {
   server.registerTool(
     'search_words',
     {
-      description: 'Finds the words in the dictionary that start with a text, or nearly do.',
+      description:
+        'Finds the words in the dictionary that start with a text, or nearly do. For a text in quotation marks, it finds those that contain it as it is.',
       inputSchema: z.object({ text: z.string() }),
       ...readOnly,
     },
@@ -44,7 +45,7 @@ function serverFor(reader: string): McpServer {
     'search_text',
     {
       description:
-        'Finds the headwords whose entries contain all of some words, in any form, the best first. It can find the words that come from Icelandic, or those that mention weaving. When no entry contains a word, “missing” is that word, “shown” is the one searched for in its place, and “similar” lists others to try. “common” is a text of words that are in too many entries to search for.',
+        'Finds the headwords whose entries contain all of some words, in any form, the best first. Words in quotation marks are only found as they are and in their order. It can find the words that come from Icelandic, or those that mention weaving. When no entry contains a word, “missing” is that word, “shown” is the one searched for in its place, and “similar” lists others to try. “common” is a text of words that are in too many entries to search for.',
       inputSchema: z.object({ text: z.string(), part: TextPart, include: ListParts, limit: Limit }),
       ...readOnly,
     },
@@ -64,7 +65,7 @@ function serverFor(reader: string): McpServer {
     'search_illustrations',
     {
       description:
-        'Finds the illustrations of the dictionary by words in their headwords, captions, descriptions and subjects, such as “ships” or “deer antlers”.',
+        'Finds the illustrations of the dictionary by words in their headwords, captions, descriptions and subjects, in any form, the best first, such as “ships” or “deer antlers”. Words in quotation marks are only found as they are and in their order.',
       inputSchema: z.object({ text: z.string(), limit: Limit }),
       ...readOnly,
     },

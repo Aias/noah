@@ -1,22 +1,13 @@
-import { engraving, type ChunkSummary } from './format';
-import { searchPictures } from './pictures';
+import { engraving } from './format';
 import { SearchField, type Open } from './search-field';
+import { searchPictures } from './words';
 
-/** The most pictures that the search shows. */
-const MOST_PICTURES = 200;
-
-export function PictureSearch({
-  chunks,
-  onOpen,
-}: {
-  chunks: ReadonlyArray<ChunkSummary>;
-  onOpen: Open;
-}) {
+export function PictureSearch({ onOpen }: { onOpen: Open }) {
   return (
     <SearchField
       label="Search the illustrations"
       none="No illustrations found"
-      search={async (text) => (await searchPictures(text, chunks)).slice(0, MOST_PICTURES)}
+      search={searchPictures}
       listClassName="picture-results grid max-h-[60vh] grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1 p-2"
       onOpen={({ slug }, isThesaurus) => onOpen(slug, isThesaurus)}
     >

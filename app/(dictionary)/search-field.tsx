@@ -38,7 +38,8 @@ export function SearchField<Result extends { slug: string }>({
   aside,
   below,
   note,
-  also,
+  also = [],
+  heading,
   more,
   handle,
   search,
@@ -61,7 +62,9 @@ export function SearchField<Result extends { slug: string }>({
   /** What the reader should know about the results, between them and the box. */
   note?: ReactNode;
   /** Results of another kind for the same text, which come later and stand below the others. */
-  also?: { label: string; results: Result[] };
+  also?: Result[];
+  /** What stands above a result and those after it that have the same. */
+  heading?: (result: Result) => string | undefined;
   /** Another search for the same text, below the results. */
   more?: { label: (text: string) => ReactNode; onChoose: (text: string) => void };
   handle?: Ref<SearchFieldHandle>;
@@ -80,7 +83,7 @@ export function SearchField<Result extends { slug: string }>({
   const [active, setActive] = useState(0);
   const [drawn, setDrawn] = useState(DRAWN);
   const first = found?.results.filter(filter);
-  const others = also?.results.filter(filter) ?? [];
+  const others = also.filter(filter);
   const results = first && [...first, ...others];
 
   function find(text: string) {
@@ -187,7 +190,14 @@ export function SearchField<Result extends { slug: string }>({
         >
           {results.slice(0, drawn).map((result, i) => (
             <Fragment key={result.slug}>
-              {i === first?.length && <li role="presentation">{also?.label}</li>}
+              {heading?.(result) && (!i || heading(results[i - 1]) !== heading(result)) && (
+                <li
+                  role="presentation"
+                  className="border-border px-4 pt-2 pb-0.5 font-sans text-sm text-muted-foreground not-first:mt-1 not-first:border-t not-first:pt-2.5 [&+li]:scroll-mt-10"
+                >
+                  {heading(result)}
+                </li>
+              )}
               <li
                 id={`${id}-${i}`}
                 role="option"

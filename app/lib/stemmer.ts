@@ -1,6 +1,8 @@
 /**
  * Porter stemming algorithm for English.
  * M.F. Porter, "An algorithm for suffix stripping", Program 14(3), 1980, pp. 130–137.
+ * Its rules for -ies, -ied and -y are those of his later stemmer, which give "fly" and "flies" one
+ * stem: https://snowballstem.org/algorithms/english/stemmer.html
  *
  * Expects lowercase ASCII input. Returns the stemmed form.
  */
@@ -60,8 +62,8 @@ export function porterStem(word: string): string {
 
   if (w.endsWith('sses')) {
     w = w.slice(0, -2);
-  } else if (w.endsWith('ies')) {
-    w = w.slice(0, -2);
+  } else if (w.endsWith('ies') || w.endsWith('ied')) {
+    w = w.slice(0, w.length > 4 ? -2 : -1);
   } else if (!w.endsWith('ss') && w.endsWith('s')) {
     w = w.slice(0, -1);
   }
@@ -99,7 +101,8 @@ export function porterStem(word: string): string {
 
   // ── Step 1c: y → i ──
 
-  if (w.endsWith('y') && hasVowel(w.slice(0, -1))) {
+  // "This" becomes "thi" above.
+  if (/.(?:[^aeiou]|qu)y$/.test(w) && w !== 'thy') {
     w = w.slice(0, -1) + 'i';
   }
 

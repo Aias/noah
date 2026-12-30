@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { WordList } from './lookup.ts';
-import { TextIndex, writePosting } from './text-index.ts';
+import { matchesIn, PLACE, TextIndex, writePosting } from './text-index.ts';
 
 const [definition, etymology] = [1, 2];
 const words = new WordList(
@@ -17,8 +17,10 @@ const index = new TextIndex(
   () =>
     Promise.resolve(
       [
-        `cover ${writePosting(1, definition, 9)}${writePosting(3, definition, 30)}`,
-        `shield ${writePosting(0, definition, 30)}${writePosting(1, etymology, 5)}${writePosting(2, definition, 8)}${writePosting(1, definition, 9)}`,
+        `cover cover ${writePosting(1, definition, 9, [PLACE])}`,
+        `cover covered ${writePosting(4, definition, 30, [PLACE, 9 * PLACE])}`,
+        `shield shield ${writePosting(0, definition, 30, [PLACE])}${writePosting(1, etymology, 5, [2 * PLACE + 1])}${writePosting(3, definition, 9, [2 * PLACE])}`,
+        `shield shields ${writePosting(3, definition, 8, [PLACE])}`,
         '',
       ].join('\n')
     )
@@ -38,4 +40,15 @@ test('corrects a word that no entry contains, and completes one that the reader 
   expect(missing).toBeUndefined();
   expect(headwords).toHaveLength(4);
   expect(await index.search('the')).toMatchObject({ common: 'the', headwords: [] });
+});
+
+test('finds what is in quotation marks only as it is', async () => {
+  expect(await slugsFor('"shields"')).toEqual(['shield']);
+  expect(await slugsFor('“covered shield”')).toEqual(['shield/2']);
+  expect(await slugsFor('"shield covered"')).toEqual([]);
+  expect(await slugsFor('"covered" shields')).toEqual(['shield/2']);
+  expect(await index.search('"sheild"')).toMatchObject({ missing: '"sheild"', similar: [] });
+  const { sought } = await index.search('"covered shield"');
+  const matches = matchesIn('Shields that covered a shield; a covered shield.', sought);
+  expect(matches.map(({ first, last }) => [first.start, last.end])).toEqual([[33, 47]]);
 });

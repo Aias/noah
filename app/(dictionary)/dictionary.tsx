@@ -275,7 +275,7 @@ export function Dictionary({
         >
           {(open) =>
             isGallery ? (
-              <PictureSearch chunks={chunks} onOpen={open} />
+              <PictureSearch onOpen={open} />
             ) : (
               <WordSearch onOpen={open} onSearchText={searchText} />
             )

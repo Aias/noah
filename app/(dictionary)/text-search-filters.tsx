@@ -21,7 +21,7 @@ export function MissingWords({
   if (!missing && !common && !similar.length) return null;
   return (
     <p className="missing-words">
-      {missing && <span>No entry contains “{missing}”.</span>}
+      {missing && <span>No entry contains “{missing.replace(/["“”]/g, '')}”.</span>}
       {common && <span>Too many entries contain “{common}”.</span>}
       {missing && shown && !similar.length && (
         <span>

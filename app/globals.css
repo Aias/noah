@@ -26,11 +26,14 @@
 
 /* A picture in black ink. On a screen, the dark theme fills what it shows with color, behind the ink. `data-pictures` on the root element shows only the lines in color, or the negative. */
 @utility engraving {
-  /* Hides the notes of the scale. */
+  /* What to cut out of the picture: nothing, or the notes of its scale. */
+  --cut: linear-gradient(transparent 0 0);
+
   :where(.plates, .picture-results) & {
-    --color-scale: var(--color-background);
-    mask: var(--scale) linear-gradient(black 0 0);
-    mask-composite: exclude;
+    --cut: var(--scale) linear-gradient(transparent 0 0);
+    mask:
+      linear-gradient(black 0 0) subtract,
+      var(--cut);
   }
 
   @variant dark {
@@ -38,13 +41,16 @@
       background: var(--scale) var(--color-engraving);
       object-position: -100vmax;
       mask:
-        var(--ink) 0 0 / 100% 100% exclude,
-        var(--outline) 0 0 / 100% 100%;
+        var(--outline) 0 0 / 100% 100% exclude,
+        var(--ink) 0 0 / 100% 100% subtract,
+        var(--cut);
       /* A high-contrast theme replaces the colors of a background, which here are the picture. */
       forced-color-adjust: none;
 
       :root[data-pictures='lines'] & {
-        mask: var(--ink) 0 0 / 100% 100%;
+        mask:
+          var(--ink) 0 0 / 100% 100% subtract,
+          var(--cut);
       }
 
       :root[data-pictures='negative'] & {
@@ -52,7 +58,9 @@
         object-position: 0;
         opacity: 0.85;
         filter: invert(1);
-        mask: none;
+        mask:
+          linear-gradient(black 0 0) subtract,
+          var(--cut);
       }
     }
   }
