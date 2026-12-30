@@ -18,6 +18,8 @@ function chooseSize(percent: number): void {
     const { left, top } = menu.getBoundingClientRect();
     const zoom = ((parseFloat(menu.style.zoom) || 1) * readSize()) / percent;
     menu.style.zoom = String(zoom);
+    // Browsers draw a double border as one line when it is thinner than 3 pixels.
+    menu.style.borderWidth = `${3 / zoom}px`;
     menu.style.positionArea = 'none';
     menu.style.margin = '0';
     menu.style.left = `${left / zoom}px`;
