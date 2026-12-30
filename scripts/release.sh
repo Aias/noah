@@ -19,13 +19,14 @@ bun run build:db
 bun run lint:check
 bun run type-check
 bun run format:check
-bun run deploy:meanings
-rm -rf build
-bun run build:macos
 bun test
-mkdir build/release
-ditto -c -k --norsrc --noextattr --keepParent build/macos/objects/Webster1913.dictionary build/release/Webster1913.dictionary.zip
+rm -rf build
+mkdir -p build/release
+bun run build:macos &
+bun run deploy:meanings
 gzip -9c src/dict.jsonl > build/release/dict.jsonl.gz
 gzip -9c .next/cache/dictionary.db > build/release/dictionary.db.gz
+wait $!
+ditto -c -k --norsrc --noextattr --keepParent build/macos/objects/Webster1913.dictionary build/release/Webster1913.dictionary.zip
 awk '/^## / { section++; next } section == 1' CHANGELOG.md | cat - scripts/release-notes.md |
   gh release create "v$version" build/release/* --draft --target "$(git rev-parse HEAD)" --title "$version" --notes-file -
