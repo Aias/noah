@@ -6,6 +6,7 @@ These are the changes to Noah since the website became public. The website publi
 
 ### Added
 
+- Press R to open a random entry. Among your bookmarks, the illustrations, the quotations of an author or the words of one field or usage, it opens another one of those. In the thesaurus, it stays there ([#183](https://github.com/Aias/noah/pull/183)).
 - Turn on Purist mode in the account menu to read only the text of 1913. It hides every word, phrase and entry that was added later, on the pages, in the thesaurus, in the lists and in every search, so _Stooge_ is gone and _Adipsia_ is _Adipsy_ again. The thesaurus of this mode leaves out the words under "Nearest" and "Cf.", which we added ([#184](https://github.com/Aias/noah/pull/184)).
 - Click the small A or the large A beside the slider for the size of the text to make the text one size smaller or larger ([#182](https://github.com/Aias/noah/pull/182)).
 
