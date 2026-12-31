@@ -15,7 +15,7 @@ export const BOOKMARK_PATH = 'M4.25 2.5h7.5v11L8 10.6l-3.75 2.9z';
 export const HEADWORD = '[data-start] > :nth-child(1 of .font-bold)';
 
 /** What the browser stores under a name, or nothing if storage is blocked. */
-function read(name: string): string {
+export function read(name: string): string {
   try {
     return localStorage.getItem(name) ?? '';
   } catch {
@@ -27,7 +27,7 @@ function readIds(name: string): Set<string> {
   return new Set(read(name).split(' ').filter(Boolean));
 }
 
-function write(name: string, value: string | Iterable<string>): void {
+export function write(name: string, value: string | Iterable<string>): void {
   localStorage.setItem(name, typeof value === 'string' ? value : Array.from(value).join(' '));
   // The browser tells only the other tabs.
   dispatchEvent(new Event('storage'));

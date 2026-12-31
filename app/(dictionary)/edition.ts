@@ -14,6 +14,7 @@ import {
   type ChunkSummary,
 } from './format';
 import { lastAtOrBefore, type Place } from './place';
+import { isPurist, readAuthors, readLabels } from './purist';
 import type { Typesetter } from './typesetter';
 
 const ENTRY_TEXT = new RegExp(`${ENTRY}([^${ENTRY}]*)${ENTRY}([^${ENTRY}]*)`, 'g');
@@ -129,8 +130,8 @@ export class Edition {
   /** The meanings that quote the author or have the label at an address, or nothing if there is none. */
   async selection(address: string): Promise<Edition | undefined> {
     let list: ReadonlyArray<{ slug: string; name: string; chunks: ChunkSummary[] }> = [];
-    if (address.startsWith(AUTHORS)) ({ default: list } = await import('~/data/authors.json'));
-    if (address.startsWith(LABELS)) ({ default: list } = await import('~/data/labels.json'));
+    if (address.startsWith(AUTHORS)) list = await readAuthors(isPurist());
+    if (address.startsWith(LABELS)) list = await readLabels(isPurist());
     const selected = list.find(({ slug }) => address.endsWith(`/${slug}`));
     if (!selected) return undefined;
     const { name: title, chunks } = selected;

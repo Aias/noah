@@ -2,8 +2,10 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { authClient } from '~/lib/auth-client';
 import { AccountDialog } from './account-dialog';
 import { followStorage, leaveAccount, readAccount } from './bookmarks';
+import { setPurist, usePurist } from './purist';
 import { SignInDialog } from './sign-in-dialog';
 import { Icon } from './svg-icon';
+import { Switch } from './switch';
 import { TextSizeSlider } from './text-size-slider';
 import { HOVER_DELAY } from './words';
 
@@ -97,6 +99,7 @@ export function AccountMenu() {
   const menu = useRef<HTMLDivElement>(null);
   const account = useSyncExternalStore(followStorage, readAccount, () => '');
   const current = useSyncExternalStore(followStorage, readTheme, () => 'auto');
+  const isPurist = usePurist();
   const [dialog, setDialog] = useState<'access' | 'sign-in'>();
   useEffect(() => (menu.current ? followPointer(menu.current) : undefined), []);
 
@@ -114,7 +117,7 @@ export function AccountMenu() {
         className="inset-auto m-1 min-w-44 panel py-1 font-sans text-[0.8125rem] [position-area:right_span-top] max-sm:[position-area:top_span-left]"
         onClick={() => menu.current?.hidePopover()}
       >
-        <div role="group" aria-label="Theme" className="flex gap-1 px-3 pb-1">
+        <div role="group" aria-label="Theme" className="flex gap-1 px-3 pt-2 pb-1">
           {THEMES.map(({ theme, label, drawing }) => (
             <button
               key={theme}
@@ -133,6 +136,14 @@ export function AccountMenu() {
           ))}
         </div>
         <TextSizeSlider />
+        <div className="pb-2" onClick={(event) => event.stopPropagation()}>
+          <Switch isOn={isPurist} onChange={setPurist}>
+            Purist mode
+            <small className="block text-[0.6875rem] leading-[1.3] text-muted-foreground">
+              1913 text only
+            </small>
+          </Switch>
+        </div>
         <div className="border-t border-border pt-1">
           {account ? (
             <>

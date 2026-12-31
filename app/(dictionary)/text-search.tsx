@@ -4,7 +4,7 @@ import { abbreviateSpeech } from '~/lib/part-of-speech';
 import { isPhone } from '~/lib/platform';
 import { isExact, type FoundText } from '~/lib/text-index';
 import type { FoundHeadword } from '~/lib/types';
-import { isIn, type Part } from './entry-parts';
+import { hasDefinition, isIn, type Part } from './entry-parts';
 import { excerptOf, excerptOfDefinition, type Excerpt } from './excerpt';
 import { hrefOf, type DictionaryChunk } from './format';
 import { showFound, type FoundMatch } from './found-marks';
@@ -12,7 +12,7 @@ import { readHeadword } from './read-headword';
 import { SearchField, type SearchFieldHandle } from './search-field';
 import { Icon } from './svg-icon';
 import { Letters, MissingWords, Parts } from './text-search-filters';
-import { searchMeanings, searchText } from './words';
+import { findEntries, searchMeanings, searchText } from './words';
 
 /** Milliseconds without typing before the texts of the first results load. */
 const REST = 100;
@@ -89,9 +89,9 @@ export function TextSearch({
   onOpen,
   onClose,
 }: {
-  /** The text to look for at first. */
+  /** What the field contains at first. */
   start: string;
-  /** Remembers what the reader looked for last. */
+  /** What the reader looks for, or looked for last. */
   sought: RefObject<string>;
   field: RefObject<SearchFieldHandle | null>;
   chunks: Chunks;
@@ -121,6 +121,9 @@ export function TextSearch({
       visualViewport.addEventListener(change, fit, { signal: stopped.signal });
     return () => stopped.abort();
   }, []);
+
+  // Looks for the same text again when the reader changes the edition.
+  useEffect(() => field.current?.find(sought.current), [chunks]);
 
   async function search(text: string): Promise<Result[]> {
     sought.current = text;
@@ -152,21 +155,28 @@ export function TextSearch({
     const others = (await searchMeanings(text, NEAREST + entries.size))
       .filter(({ id }) => !entries.has(id.split('/')[0]))
       .slice(0, NEAREST);
-    const texts = await Promise.all(others.map(({ id }) => readHeadword(id, chunks)));
+    const [texts, known] = await Promise.all([
+      Promise.all(others.map(({ id }) => readHeadword(id, chunks))),
+      findEntries(others.map(({ id }) => id.split('/')[0])),
+    ]);
+    const names = new Map(known.map(({ slug, key }) => [slug, key]));
     if (sought.current !== text) return;
     setNearest(
-      others.map(({ id, word, partOfSpeech, definition, fits }, i) => ({
-        slug: id,
-        key: word,
-        partOfSpeech: partOfSpeech ?? '',
-        letter: '',
-        isOwn: false,
-        parts: 0,
-        text: texts[i],
-        found,
-        near: definition,
-        fits,
-      }))
+      others
+        .map(({ id, word, partOfSpeech, definition, fits }, i) => ({
+          slug: id,
+          key: names.get(id.split('/')[0]) ?? word,
+          partOfSpeech: partOfSpeech ?? '',
+          letter: '',
+          isOwn: false,
+          parts: 0,
+          text: texts[i],
+          found,
+          near: definition,
+          fits,
+        }))
+        // The server also finds the later additions, which the reader may have hidden.
+        .filter(({ text, near }) => hasDefinition(text, near))
     );
   }
 

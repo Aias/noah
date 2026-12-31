@@ -222,9 +222,9 @@ export function buildThesaurus(db: Database): Map<string, Synonyms> {
     const headword = headwords.get(slug)?.[Number(place) - 1];
     if (!headword) continue;
     if ((found.get(key)?.synonyms.size ?? 0) < FEW)
-      for (const word of nearest) add(headword, 'synonyms', word, 'nearest');
+      for (const word of nearest.filter(slugOf)) add(headword, 'synonyms', word, 'nearest');
     if (!found.get(key)?.synonyms.size)
-      for (const word of related) add(headword, 'related', word, 'nearest');
+      for (const word of related.filter(slugOf)) add(headword, 'related', word, 'nearest');
   }
 
   const weight = ({ sources, label }: Synonym) =>

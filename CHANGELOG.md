@@ -6,6 +6,7 @@ These are the changes to Noah since the website became public. The website publi
 
 ### Added
 
+- Turn on Purist mode in the account menu to read only the text of 1913. It hides every word, phrase and entry that was added later, on the pages, in the thesaurus, in the lists and in every search, so _Stooge_ is gone and _Adipsia_ is _Adipsy_ again.
 - Click the small A or the large A beside the slider for the size of the text to make the text one size smaller or larger ([#182](https://github.com/Aias/noah/pull/182)).
 
 ### Fixed

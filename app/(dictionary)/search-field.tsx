@@ -121,7 +121,6 @@ export function SearchField<Result extends { slug: string }>({
 
   useEffect(() => {
     field.current?.select();
-    if (start) find(start);
   }, []);
 
   function open(result: Result, index: number, isThesaurus = false) {

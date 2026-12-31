@@ -74,7 +74,8 @@ export async function findPage(
   }
   if (id.startsWith(BOOKMARKS)) {
     const word = id.slice(BOOKMARKS.length);
-    const book = isBookmark(word) ? await edition.bookmarks() : edition;
+    const bookmarks = isBookmark(word) ? await edition.bookmarks() : undefined;
+    const book = bookmarks?.index.length ? bookmarks : edition;
     return findPage(word, book, track, line, match);
   }
   const { index, chunks } = edition;

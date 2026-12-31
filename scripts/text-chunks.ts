@@ -34,10 +34,10 @@ import type {
   Synonyms,
   WordPage,
 } from '../app/lib/types';
-import { DATABASE_FILE } from './dictionary-source';
 import { addContent, addHeader, EntryText, entryText, LATER, tidy } from './entry-text';
 import { Gallery, withPictures } from './gallery';
 import { countLabels, labeledWith, labelsIn, linkLabel, linkLabels, writeLabels } from './labels';
+import { printedHtml } from './later-additions';
 import { entryQuotations, quotationAuthor } from './quotation-authors';
 import { leadingTo, linkAuthors, quotedAuthors } from './quoted-authors';
 import { Syllables } from './syllables';
@@ -138,10 +138,14 @@ function findSlug(slug: string, db: Database): string | undefined {
     .get(slug, normalizeLookup(slug.replace(/_/g, ' ')))?.slug;
 }
 
+/** Links the entries that a text names, and leaves the names of those that are missing as plain text. */
 function resolveLinks(text: string, db: Database): string {
+  const open: boolean[] = [];
   return text.replace(/\uF000([^\uF000]*)\uF000/g, (link, slug: string) => {
-    const found = slug && !isSection(slug) && findSlug(slug, db);
-    return found ? LINK + found + LINK : link;
+    if (!slug) return (open.pop() ?? true) ? link : '';
+    const found = isSection(slug) ? slug : findSlug(slug, db);
+    open.push(found !== undefined);
+    return found ? LINK + found + LINK : '';
   });
 }
 
@@ -172,7 +176,7 @@ export function chunkList(db: Database): DictionaryChunk[] {
     }));
 }
 
-export function writeTextChunks(db: Database): number {
+function writeTextChunks(db: Database, isPrinted: boolean): number {
   db.run('DROP TABLE IF EXISTS text_chunks');
   db.run(
     'CREATE TABLE text_chunks (id INTEGER PRIMARY KEY, first TEXT NOT NULL, headword TEXT NOT NULL, characters INTEGER NOT NULL, file TEXT NOT NULL, synonyms TEXT NOT NULL, thesaurus_characters INTEGER NOT NULL, thesaurus TEXT NOT NULL)'
@@ -221,7 +225,10 @@ export function writeTextChunks(db: Database): number {
   /** The pages of each author and each label, by address. */
   const selections = new Map<string, Array<Omit<ChunkSummary, 'file'> & { text: string }>>();
   let id = 0;
-  const addSection = ({ id: name, title, blocks }: Section) => {
+  const addSection = ({ id: name, title, blocks: all }: Section) => {
+    const blocks = isPrinted
+      ? all.map(({ html, ...block }) => ({ ...block, html: printedHtml(html) }))
+      : all;
     const html = blocks.map((block) => block.html).join('');
     for (const [, author] of html.matchAll(/data-author="([^"]*)"/g))
       if (!quoted.has(author)) throw new Error(`No entry quotes "${author}", as a row says.`);
@@ -243,7 +250,8 @@ export function writeTextChunks(db: Database): number {
   const finish = () => {
     const file = addFile(markSyllables(text, syllables));
     insertFile.run(wordPagesFile({ file }), JSON.stringify(pages));
-    insertFile.run(definitionsFile({ file }), JSON.stringify(definitions));
+    // Only the API has definitions, and it answers with the later additions.
+    if (!isPrinted) insertFile.run(definitionsFile({ file }), JSON.stringify(definitions));
     insert.run(
       id++,
       first.filing,
@@ -343,7 +351,8 @@ export function writeTextChunks(db: Database): number {
 }
 
 if (import.meta.main) {
-  const db = new Database(DATABASE_FILE);
-  console.log(`${writeTextChunks(db)} text chunks written`);
+  const [file, ...options] = Bun.argv.slice(2);
+  const db = new Database(file, { readwrite: true });
+  console.log(`${writeTextChunks(db, options.includes('--printed'))} text chunks written`);
   db.close();
 }

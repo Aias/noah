@@ -43,7 +43,7 @@ export function TextSizeSlider() {
   const style: CSSProperties & Record<'--stops', number> = { '--stops': STOPS.length - 1 };
   return (
     <div
-      className="flex gap-0.5 px-2 pt-0.5 pb-1.5 font-serif leading-none text-muted-foreground"
+      className="flex gap-0.5 px-2 pt-1.5 pb-0.5 font-serif leading-none text-muted-foreground"
       onClick={(event) => event.stopPropagation()}
     >
       <button

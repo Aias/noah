@@ -4,25 +4,25 @@ import type { FoundEntry, NearHeadword, SearchResult } from '~/lib/types';
 import { HEADWORD } from './bookmarks';
 import { hrefOf } from './format';
 import type { FoundPicture } from './pictures';
+import { isPurist } from './purist';
 import type { Answers, Question } from './words.worker';
 
 // ─── Search and lookup ───────────────────────────────────
 
 let worker: Worker | undefined;
 
-/** Starts to load the list of words, which the first search or lookup does otherwise. */
-export function loadWords(): Worker {
-  return (worker ??= new Worker(new URL('./words.worker.ts', import.meta.url)));
-}
-
 function ask<Kind extends Question['kind']>(kind: Kind, text: string): Promise<Answers[Kind]> {
   return new Promise((resolve) => {
     const { port1, port2 } = new MessageChannel();
     port1.onmessage = ({ data }: MessageEvent<Answers[Kind]>) => resolve(data);
-    const question: Question = { kind, text };
-    loadWords().postMessage(question, [port2]);
+    const question: Question = { kind, text, isPurist: isPurist() };
+    worker ??= new Worker(new URL('./words.worker.ts', import.meta.url));
+    worker.postMessage(question, [port2]);
   });
 }
+
+/** Starts to load the list of words, which the first search or lookup does otherwise. */
+export const loadWords = () => void ask('slugs', '');
 
 export function searchWords(text: string): Promise<FoundEntry[]> {
   return ask('search', text);

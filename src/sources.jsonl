@@ -920,7 +920,7 @@
 {"key":"Acetal","text":["1913 text"],"readIn":{"1907":[14]},"pronunciations":[{"readIn":{"1898":[14],"1907":[14]},"rows":["pronunciation-2/Acetal#1"]}],"corrections":[{"readIn":{"1898":[14],"1907":[14]},"rows":["headword/Acetal#1"]}]}
 {"key":"Acetaldehyde","text":["1913 text"],"readIn":{"1907":[14]},"pronunciations":[{"readIn":{"1898":[14],"1907":[14]},"rows":["pronunciation-2/Acetaldehyde#1"]}]}
 {"key":"Acetamide","text":["1913 text"],"readIn":{"1907":[14]},"pronunciations":[{"readIn":{"1898":[14],"1907":[14]},"rows":["pronunciation-2/Acetamide#1"]}]}
-{"key":"Acetanilide","text":["1913 text","GCIDE"],"readIn":{"1907":[14]},"pronunciations":[{"readIn":{"1907":[14]},"rows":["pronunciation-existing/Acetanilide#1"]},{"readIn":{"1898":[14],"1907":[14]},"rows":["pronunciation-third-reading/Acetanilide#1"]}],"corrections":[{"readIn":{"1898":[14],"1907":[14]},"rows":["page-reading-2/Acetanilide-fbd5a3b1af","page-reading-2/Acetanilide-48442556ad","page-reading-2/Acetanilide-49e070c4ac","restored-wording/inserted-text-2-Acetanilide-ccfa49"]}]}
+{"key":"Acetanilide","text":["1913 text","GCIDE"],"readIn":{"1907":[14]},"pronunciations":[{"readIn":{"1907":[14]},"rows":["pronunciation-existing/Acetanilide#1"]},{"readIn":{"1898":[14],"1907":[14]},"rows":["pronunciation-third-reading/Acetanilide#1"]}],"corrections":[{"readIn":{"1898":[14],"1907":[14]},"rows":["page-reading-2/Acetanilide-fbd5a3b1af","page-reading-2/Acetanilide-48442556ad","page-reading-2/Acetanilide-49e070c4ac","restored-wording/inserted-text-2-Acetanilide-ccfa49","restored-wording/later-text-removal-Acetanilide-363bbc"]}]}
 {"key":"Acetarious","text":["1913 text"],"readIn":{"1907":[14]},"pronunciations":[{"readIn":{"1898":[14],"1907":[14]},"rows":["pronunciation-2/Acetarious#1"]}]}
 {"key":"Acetary","text":["1913 text"],"readIn":{"1907":[15]},"pronunciations":[{"readIn":{"1898":[15],"1907":[15]},"rows":["pronunciation-existing-2/Acetary#1","pronunciation-third-reading/Acetary#1"]}]}
 {"key":"Acetate","text":["1913 text"],"readIn":{"1907":[15]},"pronunciations":[{"readIn":{"1898":[15],"1907":[15]},"rows":["pronunciation-2/Acetate#1","pronunciation-third-reading/Acetate#1"]}]}
@@ -1436,7 +1436,7 @@
 {"key":"Adipose","text":["1913 text","1913 Supplement text"],"readIn":{"1907":[21]},"pronunciations":[{"readIn":{"1898":[21],"1907":[21]},"rows":["pronunciation-existing-2/Adipose#2"]}]}
 {"key":"Adiposity","text":["1913 text"],"readIn":{"1907":[21]}}
 {"key":"Adipous","text":["1913 text"],"readIn":{"1907":[21]},"pronunciations":[{"readIn":{"1898":[21],"1907":[21]},"rows":["pronunciation-existing-2/Adipous#1"]}]}
-{"key":"Adipsia","text":["1913 text"],"readIn":{"1907":[21]},"pronunciations":[{"readIn":{"1898":[21],"1907":[21]},"rows":["pronunciation-third-reading/Adipsia#0:Ad'ip-sy"]}]}
+{"key":"Adipsia","text":["1913 text","GCIDE"],"readIn":{"1907":[21]},"pronunciations":[{"readIn":{"1898":[21],"1907":[21]},"rows":["pronunciation-third-reading/Adipsia#0:Ad'ip-sy"]}]}
 {"key":"Adipsous","text":["1913 text"],"readIn":{"1907":[21]},"pronunciations":[{"readIn":{"1898":[21],"1907":[21]},"rows":["pronunciation-existing-2/Adipsous#1"]}]}
 {"key":"Adit","text":["1913 text"],"readIn":{"1907":[21]},"pronunciations":[{"readIn":{"1898":[21],"1907":[21]},"rows":["pronunciation-existing-2/Adit#1"]}]}
 {"key":"Adjacency","text":["1913 text","GCIDE"],"readIn":{"1907":[21]},"corrections":[{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Adjacency-264885"]},{"readIn":{"1907":[21]},"rows":["restored-wording/restored-wording-2-Adjacency-e2c314"]},{"readIn":{"1898":[21],"1907":[21]},"rows":["restored-wording/restored-wording-2-Adjacency-6fed5b"]}]}
@@ -2486,7 +2486,7 @@
 {"key":"Aldehyde","text":["1913 text","GCIDE"],"readIn":{"1907":[37]},"pronunciations":[{"readIn":{"1898":[37],"1907":[37]},"rows":["pronunciation-existing-2/Aldehyde#1"]}],"corrections":[{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Aldehyde-9be173","later-words-in-place/later-words-in-place-Aldehyde-d3d688"]},{"readIn":{"1898":[37],"1907":[37]},"rows":["restored-wording/inserted-text-2-Aldehyde-a6e850"]}]}
 {"key":"Aldehydic","text":["1913 text"],"readIn":{"1907":[37]},"pronunciations":[{"readIn":{"1898":[37],"1907":[37]},"rows":["pronunciation-existing-2/Aldehydic#1"]}]}
 {"key":"Alder","text":["1913 text"],"readIn":{"1907":[37]},"pronunciations":[{"readIn":{"1898":[37],"1907":[37]},"rows":["pronunciation-existing-2/Alder#1"]}],"corrections":[{"readIn":{"1898":[37],"1907":[37]},"rows":["page-reading-2/Alder-0a394cb5d1","punctuation-2/596f474f82"]}]}
-{"key":"Alder fly","text":["1913 Supplement text"]}
+{"key":"Alder fly","text":["1913 Supplement text","GCIDE"]}
 {"key":"Alder-liefest","text":["1913 text"],"readIn":{"1907":[37]},"pronunciations":[{"readIn":{"1898":[37],"1907":[37]},"rows":["pronunciation-existing-2/Alder-liefest#1"]}]}
 {"key":"Alderman","text":["1913 text"],"readIn":{"1907":[37]},"pronunciations":[{"readIn":{"1898":[37],"1907":[37]},"rows":["pronunciation-existing-2/Alderman#1","pronunciation-third-reading/Alderman#1:Aldermen#1"]}],"corrections":[{"readIn":{"1907":[40]},"rows":["senses-5/senses-5-Alderman-sn2-space"]}]}
 {"key":"Aldermancy","text":["1913 text"],"readIn":{"1907":[37]},"pronunciations":[{"readIn":{"1898":[37],"1907":[37]},"rows":["pronunciation-existing-2/Aldermancy#1"]}]}
@@ -3020,7 +3020,7 @@
 {"key":"Alto-cumulus","text":["1913 Supplement text"]}
 {"key":"Alto-relievo","text":["1913 text"],"readIn":{"1907":[45]},"pronunciations":[{"readIn":{"1898":[45],"1907":[45]},"rows":["pronunciation-existing-2/Alto-relievo#1","pronunciation-third-reading/Alto-relievo#1"]}]}
 {"key":"Alto-rilievo","text":["1913 text"],"readIn":{"1907":[45]},"pronunciations":[{"readIn":{"1907":[45]},"rows":["pronunciation-existing/Alto-rilievo#1"]},{"readIn":{"1898":[45],"1907":[45]},"rows":["pronunciation-forms-existing/Alto-rilievo#1:Alto-rilievos#1","pronunciation-third-reading/Alto-rilievo#1","pronunciation-third-reading/Alto-rilievo#1:Alto-rilievos#1"]}]}
-{"key":"Alto-stratus","text":["1913 Supplement text"]}
+{"key":"Alto-stratus","text":["1913 Supplement text","GCIDE"]}
 {"key":"Altogether","text":["1913 text"],"readIn":{"1907":[45]},"pronunciations":[{"readIn":{"1898":[45],"1907":[45]},"rows":["pronunciation-2/Altogether#1","pronunciation-third-reading/Altogether#1"]}]}
 {"key":"Altometer","text":["1913 text"],"readIn":{"1907":[45]},"pronunciations":[{"readIn":{"1898":[45],"1907":[45]},"rows":["pronunciation-existing-2/Altometer#1","pronunciation-third-reading/Altometer#1"]}]}
 {"key":"Altrical","text":["1913 text"],"readIn":{"1907":[45]},"pronunciations":[{"readIn":{"1898":[45],"1907":[45]},"rows":["pronunciation-existing-2/Altrical#1"]}]}
@@ -3383,7 +3383,7 @@
 {"key":"Ampere","text":["1913 text"],"readIn":{"1907":[50]}}
 {"key":"Ampere foot","text":["1913 Supplement text"]}
 {"key":"Ampere second","text":["1913 Supplement text","GCIDE"],"corrections":[{"readIn":{"1913 Supplement text":[],"1915 New International":[]},"rows":["restored-wording/supplement-homographs-Ampere second-17835f"]}]}
-{"key":"Ampere turn","text":["1913 Supplement text"]}
+{"key":"Ampere turn","text":["1913 Supplement text","GCIDE"]}
 {"key":"Amperometer","text":["1913 text"],"readIn":{"1907":[50]},"pronunciations":[{"readIn":{"1898":[50],"1907":[50]},"rows":["pronunciation-key/Amperometer#0","pronunciation-third-reading/Amperometer#0:Am′père′me′ter","pronunciation-third-reading/Amperometer#0:Am′pe-rom′e-ter","pronunciation-third-reading/Amperometer#0"]}]}
 {"key":"Ampersand","text":["1913 text","GCIDE"],"readIn":{"1907":[50]},"pronunciations":[{"readIn":{"1898":[50],"1907":[50]},"rows":["pronunciation-existing-2/Ampersand#1"]}],"pictures":[{"image":"ampersand-form-one.png","readIn":{"1907":[50]}},{"image":"ampersand-form-two.png","readIn":{"1907":[50]}}]}
 {"key":"Amphi-","text":["1913 text"],"readIn":{"1907":[50]}}
@@ -3579,7 +3579,7 @@
 {"key":"Anadromous","text":["1913 text"],"readIn":{"1907":[52]},"pronunciations":[{"readIn":{"1898":[52],"1907":[52]},"rows":["pronunciation-existing-2/Anadromous#1","pronunciation-third-reading/Anadromous#1"]}]}
 {"key":"Anaemia","text":["1913 text","GCIDE"],"readIn":{"1907":[52]},"pronunciations":[{"readIn":{"1898":[52],"1907":[52]},"rows":["pronunciation-third-reading/Anaemia#0:A-næ′mi-a"]}],"corrections":[{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Anaemia-b56dcd","later-words-in-place/later-words-in-place-Anaemia-f1d0fb"]},{"readIn":{"1898":[52],"1907":[52]},"rows":["page-reading-3/Anaemia-2e2e9ea7d3","page-reading-3/Anaemia-d9f7c9e3ca","restored-wording/restored-wording-2-Anaemia-b5bde6"]},{"readIn":{"1907":[52]},"rows":["restored-wording/doubled-pronunciations-Anaemia"]}]}
 {"key":"Anaemic","text":["1913 text"],"readIn":{"1907":[52]},"pronunciations":[{"readIn":{"1898":[52],"1907":[52]},"rows":["pronunciation-existing/Anaemic#1","pronunciation-third-reading/Anaemic#1"]}]}
-{"key":"Anaerobes","text":["1913 Supplement text"]}
+{"key":"Anaerobes","text":["1913 Supplement text","GCIDE"]}
 {"key":"Anaerobic","text":["1913 text","1913 Supplement text"],"readIn":{"1907":[52]}}
 {"key":"Anaerobies","text":["1913 text","GCIDE"],"readIn":{"1907":[52]},"pronunciations":[{"readIn":{"1898":[52],"1907":[52]},"rows":["pronunciation-existing-2/Anaerobies#1","pronunciation-third-reading/Anaerobies#1"]}],"corrections":[{"readIn":{"1907":[52]},"rows":["restored-wording/restored-wording-2-Anaerobies-68dd0f"]}]}
 {"key":"Anaerobiotic","text":["1913 text"],"readIn":{"1907":[52]},"pronunciations":[{"readIn":{"1898":[52],"1907":[52]},"rows":["pronunciation-existing-2/Anaerobiotic#1","pronunciation-third-reading/Anaerobiotic#1"]}]}
@@ -3587,7 +3587,7 @@
 {"key":"Anaesthesis","text":["1913 text"],"readIn":{"1907":[52]},"corrections":[{"readIn":{"1898":[52],"1907":[52]},"rows":["headword/Anaesthesis#1"]}]}
 {"key":"Anaesthetic","text":["1913 text"],"readIn":{"1907":[52]},"corrections":[{"readIn":{"1898":[52],"1907":[52]},"rows":["page-reading-3/Anaesthetic-c17320f7fb","page-reading-3/Anaesthetic-749b3ee980"]},{"readIn":{"1907":[52]},"rows":["restored-wording/later-text-marks-Anaesthetic-bar"]}]}
 {"key":"Anaesthetization","text":["1913 text"],"readIn":{"1907":[52]},"pronunciations":[{"readIn":{"1898":[52],"1907":[52]},"rows":["pronunciation-existing-2/Anaesthetization#1","pronunciation-third-reading/Anaesthetization#1"]}]}
-{"key":"Anaesthetize","text":["1913 text"],"readIn":{"1907":[52]},"pronunciations":[{"readIn":{"1898":[52],"1907":[52]},"rows":["pronunciation-third-reading/Anaesthetize#0:An-æs′the-tize"]}],"corrections":[{"readIn":{"1898":[52],"1907":[52]},"rows":["page-reading-3/Anaesthetize-209a543a1e","page-reading-3/Anaesthetize-209a543a1e"]},{"readIn":{"1907":[52]},"rows":["restored-wording/doubled-pronunciations-Anaesthetize","restored-wording/later-text-marks-Anaesthetize-bar"]}]}
+{"key":"Anaesthetize","text":["1913 text","GCIDE"],"readIn":{"1907":[52]},"pronunciations":[{"readIn":{"1898":[52],"1907":[52]},"rows":["pronunciation-third-reading/Anaesthetize#0:An-æs′the-tize"]}],"corrections":[{"readIn":{"1898":[52],"1907":[52]},"rows":["page-reading-3/Anaesthetize-209a543a1e","page-reading-3/Anaesthetize-209a543a1e"]},{"readIn":{"1907":[52]},"rows":["restored-wording/doubled-pronunciations-Anaesthetize","restored-wording/later-text-marks-Anaesthetize-bar"]}]}
 {"key":"Anaglyph","text":["1913 text"],"readIn":{"1907":[52]},"pronunciations":[{"readIn":{"1898":[52],"1907":[52]},"rows":["pronunciation-existing-2/Anaglyph#1"]}]}
 {"key":"Anaglyphic","text":["1913 text"],"readIn":{"1907":[52]}}
 {"key":"Anaglyphical","text":["1913 text"],"readIn":{"1907":[52]}}
@@ -3979,7 +3979,7 @@
 {"key":"Anilic","text":["1913 text"],"readIn":{"1907":[58]},"pronunciations":[{"readIn":{"1898":[58],"1907":[58]},"rows":["pronunciation-existing-2/Anilic#1"]}]}
 {"key":"Anilide","text":["1913 text"],"readIn":{"1907":[58]},"pronunciations":[{"readIn":{"1898":[58],"1907":[58]},"rows":["pronunciation-existing-2/Anilide#1"]}]}
 {"key":"Aniline","text":["1913 text"],"readIn":{"1907":[58]},"pronunciations":[{"readIn":{"1898":[58],"1907":[58]},"rows":["pronunciation-existing-2/Aniline#1"]}]}
-{"key":"Anilinism","text":["1913 Supplement text"],"corrections":[{"readIn":{"1913":[],"1913 Supplement text":[]},"rows":["restored-wording/supplement-1913-search-Anilinism"]},{"readIn":{"1913 Supplement text":[]},"rows":["restored-wording/later-text-marks-Anilinism-bar"]}]}
+{"key":"Anilinism","text":["1913 Supplement text","GCIDE"],"corrections":[{"readIn":{"1913":[],"1913 Supplement text":[]},"rows":["restored-wording/supplement-1913-search-Anilinism"]},{"readIn":{"1913 Supplement text":[]},"rows":["restored-wording/later-text-marks-Anilinism-bar"]}]}
 {"key":"Anility","text":["1913 text"],"readIn":{"1907":[58]},"pronunciations":[{"readIn":{"1898":[58],"1907":[58]},"rows":["pronunciation-existing-2/Anility#1"]}]}
 {"key":"Animadversal","text":["1913 text"],"readIn":{"1907":[58]},"pronunciations":[{"readIn":{"1898":[58],"1907":[58]},"rows":["pronunciation-existing-2/Animadversal#1"]}]}
 {"key":"Animadversion","text":["1913 text"],"readIn":{"1907":[58]},"pronunciations":[{"readIn":{"1898":[58],"1907":[58]},"rows":["pronunciation-existing-2/Animadversion#1"]}]}
@@ -4024,7 +4024,7 @@
 {"key":"Anisocoria","text":["1913 Supplement text"]}
 {"key":"Anisodactylous","text":["1913 text"],"readIn":{"1907":[59]},"pronunciations":[{"readIn":{"1898":[59],"1907":[59]},"rows":["pronunciation-existing-2/Anisodactylous#1"]}]}
 {"key":"Anisodactyls","text":["1913 text"],"readIn":{"1907":[59]},"pronunciations":[{"readIn":{"1898":[59],"1907":[59]},"rows":["pronunciation-third-reading/Anisodactyls#0"]}]}
-{"key":"Anisole","text":["1913 Supplement text"]}
+{"key":"Anisole","text":["1913 Supplement text","GCIDE"]}
 {"key":"Anisomeric","text":["1913 text"],"readIn":{"1907":[59]},"pronunciations":[{"readIn":{"1898":[59],"1907":[59]},"rows":["pronunciation-existing-2/Anisomeric#1"]}]}
 {"key":"Anisomerous","text":["1913 text"],"readIn":{"1907":[59]},"pronunciations":[{"readIn":{"1898":[59],"1907":[59]},"rows":["pronunciation-existing-2/Anisomerous#1","pronunciation-third-reading/Anisomerous#1"]}]}
 {"key":"Anisometric","text":["1913 text"],"readIn":{"1907":[59]},"pronunciations":[{"readIn":{"1898":[59],"1907":[59]},"rows":["pronunciation-existing-2/Anisometric#1","pronunciation-third-reading/Anisometric#1"]}]}
@@ -4049,7 +4049,7 @@
 {"key":"Ankus","text":["1913 Supplement text"]}
 {"key":"Ankylose","text":["1913 text"],"readIn":{"1907":[59]},"pronunciations":[{"readIn":{"1898":[59],"1907":[59]},"rows":["pronunciation-existing-2/Ankylose#1"]}]}
 {"key":"Ankylosis","text":["1913 text"],"readIn":{"1907":[59]}}
-{"key":"Ankylostomiasis","text":["1913 Supplement text"]}
+{"key":"Ankylostomiasis","text":["1913 Supplement text","GCIDE"]}
 {"key":"Anlace","text":["1913 text"],"readIn":{"1907":[59]},"pronunciations":[{"readIn":{"1898":[59],"1907":[59]},"rows":["pronunciation-third-reading/Anlace#1"]}],"pictures":[{"image":"anlace-of-time-of-edward-iv.png","readIn":{"1898":[59]}}]}
 {"key":"Anlaut","text":["1913 Supplement text"]}
 {"key":"Anna","text":["1913 text"],"readIn":{"1907":[59]},"pronunciations":[{"readIn":{"1898":[59],"1907":[59]},"rows":["pronunciation-existing-2/Anna#1"]}]}
@@ -8265,7 +8265,7 @@
 {"key":"Bean trefoil","text":["1913 text"],"readIn":{"1907":[128]},"pronunciations":[{"readIn":{"1898":[128],"1907":[128]},"rows":["pronunciation-3/Bean trefoil#1","pronunciation-line-ends/Bean trefoil#1"]}]}
 {"key":"Bear","text":["1913 text","GCIDE"],"readIn":{"1907":[128]},"pronunciations":[{"readIn":{"1898":[128],"1907":[128]},"rows":["pronunciation-existing-2/Bear#1","pronunciation-existing-2/Bear#2","pronunciation-existing-2/Bear#3","pronunciation-existing-2/Bear#4","pronunciation-forms/Bear#1:Borne#1"]}],"corrections":[{"readIn":{"1898":[128],"1907":[128]},"rows":["page-reading-3/Bear-0f06c0b4d0","punctuation-3/00156a29be","punctuation-3/6e7379c16b"]},{"readIn":{"1907":[128]},"rows":["type-styles/919154a60a"]}],"pictures":[{"image":"bear-of-palestine.png","readIn":{"1898":[128]}}]}
 {"key":"Bear State","text":["1913 Supplement text"]}
-{"key":"Bear's-breeches","text":["1913 text"],"readIn":{"1907":[128]},"pronunciations":[{"readIn":{"1898":[128],"1907":[128]},"rows":["pronunciation-third-reading/Bear's-breeches#0:Bear's′-breech′"]}],"corrections":[{"readIn":{"1898":[128],"1907":[128]},"rows":["page-reading-3/Bear's-breeches-3479516693"]}]}
+{"key":"Bear's-breeches","text":["1913 text","GCIDE"],"readIn":{"1907":[128]},"pronunciations":[{"readIn":{"1898":[128],"1907":[128]},"rows":["pronunciation-third-reading/Bear's-breeches#0:Bear's′-breech′"]}],"corrections":[{"readIn":{"1898":[128],"1907":[128]},"rows":["page-reading-3/Bear's-breeches-3479516693"]}]}
 {"key":"Bear's-ear","text":["1913 text"],"readIn":{"1907":[129]},"pronunciations":[{"readIn":{"1898":[129],"1907":[129]},"rows":["pronunciation-existing-2/Bear's-ear#1"]}]}
 {"key":"Bear's-foot","text":["1913 text"],"readIn":{"1907":[129]},"pronunciations":[{"readIn":{"1898":[129],"1907":[129]},"rows":["pronunciation-existing-2/Bear's-foot#1"]}]}
 {"key":"Bear's-paw","text":["1913 text"],"readIn":{"1907":[129]},"pronunciations":[{"readIn":{"1898":[129],"1907":[129]},"rows":["pronunciation-existing-2/Bear's-paw#1"]}]}
@@ -9574,7 +9574,7 @@
 {"key":"Bird-eyed","text":["1913 text"],"readIn":{"1907":[147]},"pronunciations":[{"readIn":{"1898":[147],"1907":[147]},"rows":["pronunciation-existing-2/Bird-eyed#1"]}]}
 {"key":"Bird-witted","text":["1913 text"],"readIn":{"1907":[148]},"pronunciations":[{"readIn":{"1898":[148],"1907":[148]},"rows":["pronunciation-existing-2/Bird-witted#1"]}]}
 {"key":"Birdbolt","text":["1913 text"],"readIn":{"1907":[147]},"pronunciations":[{"readIn":{"1898":[147],"1907":[147]},"rows":["pronunciation-3/Birdbolt#1"]}]}
-{"key":"Birdcage","text":["1913 text"],"readIn":{"1907":[147]},"pronunciations":[{"readIn":{"1898":[147],"1907":[147]},"rows":["pronunciation-third-reading/Birdcage#0:Bird′cage′#3"]}]}
+{"key":"Birdcage","text":["1913 text","GCIDE"],"readIn":{"1907":[147]},"pronunciations":[{"readIn":{"1898":[147],"1907":[147]},"rows":["pronunciation-third-reading/Birdcage#0:Bird′cage′#3"]}]}
 {"key":"Birdcall","text":["1913 text"],"readIn":{"1907":[147]},"pronunciations":[{"readIn":{"1898":[147],"1907":[147]},"rows":["pronunciation-3/Birdcall#1"]}]}
 {"key":"Birdcatcher","text":["1913 text"],"readIn":{"1907":[147]},"pronunciations":[{"readIn":{"1898":[147],"1907":[147]},"rows":["pronunciation-3/Birdcatcher#1"]}]}
 {"key":"Birdcatching","text":["1913 text"],"readIn":{"1907":[147]}}
@@ -10162,7 +10162,7 @@
 {"key":"Blue-bottle","text":["1913 text","GCIDE"],"readIn":{"1907":[159]},"pronunciations":[{"readIn":{"1898":[159],"1907":[159]},"rows":["pronunciation-line-ends/Blue-bottle#1"]}],"corrections":[{"readIn":{"1898":[159],"1907":[159]},"rows":["page-reading-4/Blue-bottle-dba30faf11"]},{"readIn":{"1907":[159]},"rows":["restored-wording/inserted-text-2-Blue-bottle-830ed7"]}]}
 {"key":"Blue-eye","text":["1913 text"],"readIn":{"1907":[159]},"pronunciations":[{"readIn":{"1898":[159],"1907":[159]},"rows":["pronunciation-existing-2/Blue-eye#1"]}]}
 {"key":"Blue-eyed","text":["1913 text"],"readIn":{"1907":[159]}}
-{"key":"Blue-eyed grass","text":["GCIDE"]}
+{"key":"Blue-eyed grass","text":["1913 text"]}
 {"key":"Blue-grass State","text":["1913 Supplement text"],"corrections":[{"readIn":{"1915 New International":["Blue-Grass State"]},"rows":["odd-text"]}]}
 {"key":"Blue-john","text":["1913 text"],"readIn":{"1907":[159]},"pronunciations":[{"readIn":{"1898":[159],"1907":[159]},"rows":["pronunciation-existing-2/Blue-john#1"]}]}
 {"key":"Blue-skylaw","text":["1913 Supplement text"]}
@@ -13573,7 +13573,7 @@
 {"key":"Casse-tete","text":["1913 Supplement text"]}
 {"key":"Cassel earth","text":["1913 Supplement text"]}
 {"key":"Casserole","text":["1913 text"],"readIn":{"1907":[223]},"pronunciations":[{"readIn":{"1898":[223],"1907":[223]},"rows":["pronunciation-4/Casserole#1"]}],"corrections":[{"readIn":{"1907":[223]},"rows":["headword-comma/Casserole#1"]},{"readIn":{"1898":[223],"1907":[223]},"rows":["punctuation-4/ed69f76d01","punctuation-4/ab69e95335"]}]}
-{"key":"Cassette","text":["1913 Supplement text"]}
+{"key":"Cassette","text":["1913 Supplement text","GCIDE"]}
 {"key":"Cassia","text":["1913 text"],"readIn":{"1907":[223]},"pronunciations":[{"readIn":{"1898":[223],"1907":[223]},"rows":["pronunciation-existing-2/Cassia#1"]}],"corrections":[{"readIn":{"1898":[223],"1907":[223]},"rows":["page-reading-4/Cassia-9d5368d96a","punctuation-4/ed46c4e95e"]}]}
 {"key":"Cassican","text":["1913 text"],"readIn":{"1907":[223]},"pronunciations":[{"readIn":{"1898":[223],"1907":[223]},"rows":["pronunciation-4/Cassican#1"]}]}
 {"key":"Cassideous","text":["1913 text"],"readIn":{"1907":[223]},"pronunciations":[{"readIn":{"1898":[223],"1907":[223]},"rows":["pronunciation-4/Cassideous#1","pronunciation-third-reading/Cassideous#1"]}],"corrections":[{"readIn":{"1898":[223],"1907":[223]},"rows":["punctuation-4/b74fa64ac6"]}]}
@@ -15217,7 +15217,7 @@
 {"key":"Chokecherry","text":["1913 text"],"readIn":{"1907":[251]},"pronunciations":[{"readIn":{"1898":[251],"1907":[251]},"rows":["pronunciation-5/Chokecherry#1"]}]}
 {"key":"Chokedar","text":["1913 text"],"readIn":{"1907":[251]},"pronunciations":[{"readIn":{"1898":[251],"1907":[251]},"rows":["pronunciation-5/Chokedar#1"]}]}
 {"key":"Choker","text":["1913 text"],"readIn":{"1907":[251]},"pronunciations":[{"readIn":{"1898":[251],"1907":[251]},"rows":["pronunciation-5/Choker#1"]}]}
-{"key":"Chokey","text":["1913 text"],"readIn":{"1907":[251]},"pronunciations":[{"readIn":{"1898":[251],"1907":[251]},"rows":["pronunciation-third-reading/Chokey#0:Chok′y"]}]}
+{"key":"Chokey","text":["1913 text","GCIDE"],"readIn":{"1907":[251]},"pronunciations":[{"readIn":{"1898":[251],"1907":[251]},"rows":["pronunciation-third-reading/Chokey#0:Chok′y"]}]}
 {"key":"Choking","text":["1913 text"],"readIn":{"1907":[251]},"pronunciations":[{"readIn":{"1898":[251],"1907":[251]},"rows":["pronunciation-5/Choking#1"]}]}
 {"key":"Choking coil","text":["1913 Supplement text"]}
 {"key":"Choky","text":["1913 Supplement text"]}
@@ -16615,7 +16615,7 @@
 {"key":"Coco palm","text":["1913 text"],"readIn":{"1907":[273]}}
 {"key":"Cocoa","text":["1913 text"],"readIn":{"1907":[273]},"corrections":[{"readIn":{"1898":[273],"1907":[273]},"rows":["page-reading-5/Cocoa-c6006c07db","punctuation-5/9e0fc030a2"]}]}
 {"key":"Cocoa palm","text":["1913 text"],"readIn":{"1907":[273]},"corrections":[{"readIn":{"1898":[273],"1907":[273]},"rows":["sample-reading/b6adc2b00b","sample-reading/1d571a4471"]}],"pictures":[{"image":"cocoa-palm.png","readIn":{"1898":[273]}}]}
-{"key":"Cocoanut","text":["1913 text"],"readIn":{"1907":[273]},"pronunciations":[{"readIn":{"1898":[273],"1907":[273]},"rows":["pronunciation-third-reading/Cocoanut#0:Co′coa-nut′"]}],"corrections":[{"readIn":null,"rows":["stray-marks/stray-marks-Cocoanut-1"]}]}
+{"key":"Cocoanut","text":["1913 text","GCIDE"],"readIn":{"1907":[273]},"pronunciations":[{"readIn":{"1898":[273],"1907":[273]},"rows":["pronunciation-third-reading/Cocoanut#0:Co′coa-nut′"]}],"corrections":[{"readIn":null,"rows":["stray-marks/stray-marks-Cocoanut-1"]}]}
 {"key":"Cocobolas","text":["1913 text"],"readIn":{"1907":[273]},"pronunciations":[{"readIn":{"1898":[273],"1907":[273]},"rows":["pronunciation-third-reading/Cocobolas#0:Co′co-bo′lo","pronunciation-third-reading/Cocobolas#0:Co′co-bo′las"]}]}
 {"key":"Cocoon","text":["1913 text"],"readIn":{"1907":[273]},"pronunciations":[{"readIn":{"1898":[273],"1907":[273]},"rows":["pronunciation-5/Cocoon#1"]}]}
 {"key":"Cocoonery","text":["1913 text"],"readIn":{"1907":[273]},"pronunciations":[{"readIn":{"1898":[273],"1907":[273]},"rows":["pronunciation-5/Cocoonery#1"]}]}
@@ -16667,7 +16667,7 @@
 {"key":"Coendoo","text":["1913 text"],"readIn":{"1907":[274]},"pronunciations":[{"readIn":{"1898":[274],"1907":[274]},"rows":["pronunciation-5/Coendoo#1"]}],"corrections":[{"readIn":{"1898":[274],"1907":[274]},"rows":["page-reading-5/Coendoo-42ca8052dc"]},{"readIn":{"1907":[274]},"rows":["type-styles/ed7a7ad7c9"]}]}
 {"key":"Coenenchyma","text":["1913 text"],"readIn":{"1907":[274]},"pronunciations":[{"readIn":{"1898":[274],"1907":[274]},"rows":["pronunciation-third-reading/Coenenchyma#0:Cœ-nen'chym","pronunciation-third-reading/Coenenchyma#0:Cœ-nen'chy-ma"]}],"pictures":[{"image":"coenenchyma.png","readIn":{"1898":[274]}}]}
 {"key":"Coenesthesis","text":["1913 text"],"readIn":{"1907":[274]},"pronunciations":[{"readIn":{"1898":[274],"1907":[274]},"rows":["pronunciation-third-reading/Coenesthesis#1:Cœn'es-the'sis"]}]}
-{"key":"Coenobite","text":["1913 text","GCIDE"],"readIn":{"1907":[274]},"pronunciations":[{"readIn":{"1898":[274],"1907":[274]},"rows":["pronunciation-third-reading/Coenobite#0"]}],"corrections":[{"readIn":{"1907":[274]},"rows":["stray-marks/stray-marks-Coenobite-1"]}]}
+{"key":"Coenobite","text":["1913 text","GCIDE"],"readIn":{"1907":[274]},"pronunciations":[{"readIn":{"1898":[274],"1907":[274]},"rows":["pronunciation-third-reading/Coenobite#0"]}],"corrections":[{"readIn":{"1907":[274]},"rows":["restored-wording/later-text-removal-Coenobite-46753a","stray-marks/stray-marks-Coenobite-1"]}]}
 {"key":"Coenoecium","text":["1913 text"],"readIn":{"1907":[274]},"pronunciations":[{"readIn":{"1898":[274],"1907":[274]},"rows":["pronunciation-5/Coenoecium#1"]}]}
 {"key":"Coenogamy","text":["1913 text"],"readIn":{"1907":[274]},"pronunciations":[{"readIn":{"1898":[274],"1907":[274]},"rows":["pronunciation-5/Coenogamy#1"]}],"corrections":[{"readIn":{"1898":[274],"1907":[274]},"rows":["page-reading-5/Coenogamy-e11b859d74"]}]}
 {"key":"Coenosarc","text":["1913 text"],"readIn":{"1907":[274]},"pronunciations":[{"readIn":{"1898":[274],"1907":[274]},"rows":["pronunciation-5/Coenosarc#1"]}]}
@@ -16912,7 +16912,7 @@
 {"key":"Collectively","text":["1913 text"],"readIn":{"1907":[278]}}
 {"key":"Collectiveness","text":["1913 text"],"readIn":{"1907":[278]}}
 {"key":"Collectivism","text":["1913 text"],"readIn":{"1907":[278]},"pronunciations":[{"readIn":{"1898":[278],"1907":[278]},"rows":["pronunciation-5/Collectivism#1"]}]}
-{"key":"Collectivistic","text":["1913 text"],"readIn":{"1907":[278]},"corrections":[{"readIn":{"1898":[278],"1907":[278]},"rows":["restored-wording/page-reading-5-Collectivistic-31f65e"]}]}
+{"key":"Collectivistic","text":["1913 text","GCIDE"],"readIn":{"1907":[278]},"corrections":[{"readIn":{"1898":[278],"1907":[278]},"rows":["restored-wording/page-reading-5-Collectivistic-31f65e"]}]}
 {"key":"Collectivity","text":["1913 Supplement text"]}
 {"key":"Collectivize","text":["1913 Supplement text"]}
 {"key":"Collector","text":["1913 text"],"readIn":{"1907":[278]},"pronunciations":[{"readIn":{"1898":[278],"1907":[278]},"rows":["pronunciation-5/Collector#1"]}],"corrections":[{"readIn":{"1898":[278],"1907":[278]},"rows":["page-reading-5/Collector-0691fbe150"]}]}
@@ -17290,7 +17290,7 @@
 {"key":"Common","text":["1913 text"],"readIn":{"1907":[286]},"pronunciations":[{"readIn":{"1898":[286],"1907":[286]},"rows":["pronunciation-5/Common#1","pronunciation-5/Common#2","pronunciation-forms/Common#1:Commoner#1"]}],"corrections":[{"readIn":{"1907":[286]},"rows":["compound-headings","compound-headings"]},{"readIn":{"record":[]},"rows":["odd-text"]},{"readIn":{"1898":[286],"1907":[286]},"rows":["punctuation-5/cab0b08498","punctuation-5/206073410b","punctuation-5/0824fea104"]}]}
 {"key":"Commonable","text":["1913 text"],"readIn":{"1907":[286]},"pronunciations":[{"readIn":{"1898":[286],"1907":[286]},"rows":["pronunciation-5/Commonable#1"]}]}
 {"key":"Commonage","text":["1913 text"],"readIn":{"1907":[286]},"pronunciations":[{"readIn":{"1898":[286],"1907":[286]},"rows":["pronunciation-5/Commonage#1"]}]}
-{"key":"Commonality","text":["1913 text"],"readIn":{"1907":[286]},"pronunciations":[{"readIn":{"1898":[286],"1907":[286]},"rows":["pronunciation-third-reading/Commonality#0:Com′mon-al-ty","pronunciation-third-reading/Commonality#0:Commonalties#1"]}],"corrections":[{"readIn":{"1898":[286],"1907":[286]},"rows":["page-reading-5/Commonality-f1d3e007f8"]}]}
+{"key":"Commonality","text":["1913 text","GCIDE"],"readIn":{"1907":[286]},"pronunciations":[{"readIn":{"1898":[286],"1907":[286]},"rows":["pronunciation-third-reading/Commonality#0:Com′mon-al-ty","pronunciation-third-reading/Commonality#0:Commonalties#1"]}],"corrections":[{"readIn":{"1898":[286],"1907":[286]},"rows":["page-reading-5/Commonality-f1d3e007f8"]}]}
 {"key":"Commoner","text":["1913 text"],"readIn":{"1907":[286]},"pronunciations":[{"readIn":{"1898":[286],"1907":[286]},"rows":["pronunciation-5/Commoner#1"]}],"corrections":[{"readIn":{"record":[]},"rows":["odd-text"]}]}
 {"key":"Commonish","text":["1913 text"],"readIn":{"1907":[286]}}
 {"key":"Commonition","text":["1913 text"],"readIn":{"1907":[286]},"pronunciations":[{"readIn":{"1898":[286],"1907":[286]},"rows":["pronunciation-5/Commonition#1"]}]}
@@ -17890,7 +17890,7 @@
 {"key":"Cone clutch","text":["1913 Supplement text"]}
 {"key":"Cone pulley","text":["1913 text"],"readIn":{"1907":[299]},"pronunciations":[{"readIn":{"1898":[299],"1907":[299]},"rows":["pronunciation-5/Cone pulley#1"]}],"pictures":[{"image":"cone-pulley.png","readIn":{"1898":[299]}}]}
 {"key":"Cone-in-cone","text":["1913 text"],"readIn":{"1907":[299]},"pronunciations":[{"readIn":{"1898":[299],"1907":[299]},"rows":["pronunciation-5/Cone-in-cone#1"]}]}
-{"key":"Cone-nose","text":["1913 Supplement text"]}
+{"key":"Cone-nose","text":["1913 Supplement text","GCIDE"]}
 {"key":"Coneflower","text":["1913 Supplement text","GCIDE"]}
 {"key":"Coneine","text":["1913 text"],"readIn":{"1907":[299]},"pronunciations":[{"readIn":{"1898":[299],"1907":[299]},"rows":["pronunciation-5/Coneine#1"]}]}
 {"key":"Conepatl","text":["1913 text"],"readIn":{"1907":[299]}}
@@ -18107,7 +18107,7 @@
 {"key":"Congregational","text":["1913 text"],"readIn":{"1907":[303]},"pronunciations":[{"readIn":{"1898":[303],"1907":[303]},"rows":["pronunciation-5/Congregational#1"]}]}
 {"key":"Congregationalism","text":["1913 text"],"readIn":{"1907":[303]},"pronunciations":[{"readIn":{"1898":[303],"1907":[303]},"rows":["pronunciation-5/Congregationalism#1","pronunciation-third-reading/Congregationalism#1"]}]}
 {"key":"Congregationalist","text":["1913 text"],"readIn":{"1907":[303]}}
-{"key":"Congress","text":["1913 text","GCIDE"],"readIn":{"1907":[303]},"pronunciations":[{"readIn":{"1898":[303],"1907":[303]},"rows":["pronunciation-5/Congress#1","pronunciation-forms/Congress#1:Congresses#1"]}],"corrections":[{"readIn":{"1907":[303]},"rows":["compound-headings","type-styles/acd7847a73"]},{"readIn":{"1898":[303],"1907":[303]},"rows":["page-reading-5/Congress-58fcee39cc","page-reading-5/Congress-9eea5b2bae","punctuation-5/5da12d3dbc"]}]}
+{"key":"Congress","text":["1913 text"],"readIn":{"1907":[303]},"pronunciations":[{"readIn":{"1898":[303],"1907":[303]},"rows":["pronunciation-5/Congress#1","pronunciation-forms/Congress#1:Congresses#1"]}],"corrections":[{"readIn":{"1907":[303]},"rows":["compound-headings","type-styles/acd7847a73"]},{"readIn":{"1898":[303],"1907":[303]},"rows":["page-reading-5/Congress-58fcee39cc","page-reading-5/Congress-9eea5b2bae","punctuation-5/5da12d3dbc"]}]}
 {"key":"Congression","text":["1913 text"],"readIn":{"1907":[303]},"pronunciations":[{"readIn":{"1898":[303],"1907":[303]},"rows":["pronunciation-5/Congression#1"]}]}
 {"key":"Congressional","text":["1913 text"],"readIn":{"1907":[303]},"pronunciations":[{"readIn":{"1898":[303],"1907":[303]},"rows":["pronunciation-5/Congressional#1"]}],"corrections":[{"readIn":{"1898":[303],"1907":[303]},"rows":["punctuation-5/2b21e27ea9"]}]}
 {"key":"Congressive","text":["1913 text"],"readIn":{"1907":[303]},"pronunciations":[{"readIn":{"1898":[303],"1907":[303]},"rows":["pronunciation-5/Congressive#1"]}]}
@@ -20515,7 +20515,7 @@
 {"key":"Crout","text":["1913 text"],"readIn":{"1907":[349]},"pronunciations":[{"readIn":{"1898":[349],"1907":[349]},"rows":["pronunciation-existing-2/Crout#1"]}]}
 {"key":"Crouton","text":["1913 text"],"readIn":{"1907":[349]},"pronunciations":[{"readIn":{"1898":[349],"1907":[349]},"rows":["pronunciation-5/Crouton#1"]}]}
 {"key":"Crow","text":["1913 text"],"readIn":{"1907":[349]},"pronunciations":[{"readIn":{"1898":[349],"1907":[349]},"rows":["pronunciation-existing-2/Crow#1"]}],"corrections":[{"readIn":{"1898":[349],"1907":[349]},"rows":["page-reading-5/Crow-7c00e285cd","page-reading-5/Crow-3dbdb55c55"]}],"pictures":[{"image":"crow-blackbird.png","readIn":{"1898":[349]}}]}
-{"key":"Crow's nest","text":["1913 text"],"readIn":{"1907":[350]},"corrections":[{"readIn":{"1898":[350],"1907":[350]},"rows":["page-reading-5/Crow's nest-b3a300f76e"]}]}
+{"key":"Crow's nest","text":["1913 text","GCIDE"],"readIn":{"1907":[350]},"corrections":[{"readIn":{"1898":[350],"1907":[350]},"rows":["page-reading-5/Crow's nest-b3a300f76e"]}]}
 {"key":"Crow's-foot","text":["1913 text"],"readIn":{"1907":[350]},"pronunciations":[{"readIn":{"1898":[350],"1907":[350]},"rows":["pronunciation-5/Crow's-foot#1"]}]}
 {"key":"Crow-quill","text":["1913 text"],"readIn":{"1907":[350]},"pronunciations":[{"readIn":{"1898":[350],"1907":[350]},"rows":["pronunciation-5/Crow-quill#1"]}]}
 {"key":"Crow-silk","text":["1913 text"],"readIn":{"1907":[350]},"pronunciations":[{"readIn":{"1898":[350],"1907":[350]},"rows":["pronunciation-5/Crow-silk#1"]}]}
@@ -21128,7 +21128,7 @@
 {"key":"Cutling","text":["1913 text"],"readIn":{"1907":[360]},"pronunciations":[{"readIn":{"1898":[360],"1907":[360]},"rows":["pronunciation-existing-2/Cutling#1"]}]}
 {"key":"Cutose","text":["1913 text"],"readIn":{"1907":[360]},"pronunciations":[{"readIn":{"1898":[360],"1907":[360]},"rows":["pronunciation-existing-2/Cutose#1"]}]}
 {"key":"Cutpurse","text":["1913 text"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-existing-2/Cutpurse#1"]}]}
-{"key":"Cutter","text":["1913 text","GCIDE"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-existing-2/Cutter#1"]}],"corrections":[{"readIn":{"1907":[361]},"rows":["type-styles/e9fd1aa248","type-styles/fd84dbc981"]}],"pictures":[{"image":"cutter.png","readIn":{"1898":[361]}}]}
+{"key":"Cutter","text":["1913 text","GCIDE"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-existing-2/Cutter#1"]}],"corrections":[{"readIn":{"1907":[361]},"rows":["restored-wording/later-text-removal-Cutter-58ff9b","type-styles/e9fd1aa248","type-styles/fd84dbc981"]}],"pictures":[{"image":"cutter.png","readIn":{"1898":[361]}}]}
 {"key":"Cutthroat","text":["1913 text"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-existing-2/Cutthroat#1"]}]}
 {"key":"Cutting","text":["1913 text"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-existing-2/Cutting#1"]}]}
 {"key":"Cuttingly","text":["1913 text"],"readIn":{"1907":[361]}}
@@ -21165,7 +21165,7 @@
 {"key":"Cyanurate","text":["1913 text"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-6/Cyanurate#1","pronunciation-third-reading/Cyanurate#1"]}],"corrections":[{"readIn":{"1898":[361],"1907":[361]},"rows":["headword/Cyanurate#1"]}]}
 {"key":"Cyanuret","text":["1913 text"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-6/Cyanuret#1"]}]}
 {"key":"Cyanuric","text":["1913 text"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-6/Cyanuric#1"]}],"corrections":[{"readIn":{"1898":[361],"1907":[361]},"rows":["punctuation-6/2367e36e69"]}]}
-{"key":"Cyanuric acid","text":["GCIDE"]}
+{"key":"Cyanuric acid","text":["1913 text"]}
 {"key":"Cyathiform","text":["1913 text"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-6/Cyathiform#1","pronunciation-third-reading/Cyathiform#1"]}]}
 {"key":"Cyatholith","text":["1913 text","GCIDE"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-6/Cyatholith#1","pronunciation-third-reading/Cyatholith#1"]}],"corrections":[{"readIn":{"1898":[361],"1907":[361]},"rows":["headword/Cyatholith#1"]}]}
 {"key":"Cyathophylloid","text":["1913 text"],"readIn":{"1907":[361]},"pronunciations":[{"readIn":{"1898":[361],"1907":[361]},"rows":["pronunciation-6/Cyathophylloid#1","pronunciation-third-reading/Cyathophylloid#1"]}],"pictures":[{"image":"cyathophylloid.png","readIn":{"1907":[361]}}]}
@@ -22017,7 +22017,7 @@
 {"key":"Decker","text":["1913 text","GCIDE"],"readIn":{"1907":[376]},"pronunciations":[{"readIn":{"1898":[376],"1907":[376]},"rows":["pronunciation-existing-2/Decker#1"]}],"corrections":[{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Decker-b77ccd"]},{"readIn":{"1898":[376],"1907":[376]},"rows":["restored-wording/restored-wording-2-Decker-895a84"]}]}
 {"key":"Deckle","text":["1913 text"],"readIn":{"1907":[376]},"pronunciations":[{"readIn":{"1898":[376],"1907":[376]},"rows":["pronunciation-existing-2/Deckle#1"]}]}
 {"key":"Deckle edge","text":["1913 Supplement text"]}
-{"key":"Deckled","text":["1913 Supplement text"]}
+{"key":"Deckled","text":["1913 Supplement text","GCIDE"]}
 {"key":"Declaim","text":["1913 text"],"readIn":{"1907":[376,377]},"pronunciations":[{"readIn":{"1898":[377],"1907":[377]},"rows":["pronunciation-6/Declaim#2","pronunciation-third-reading/Declaim#2"]},{"readIn":{"1898":[376],"1907":[376]},"rows":["pronunciation-existing-2/Declaim#1","pronunciation-third-reading/Declaim#1"]}]}
 {"key":"Declaimant","text":["1913 text"],"readIn":{"1907":[377]},"pronunciations":[{"readIn":{"1898":[377],"1907":[377]},"rows":["pronunciation-6/Declaimant#1"]}]}
 {"key":"Declaimer","text":["1913 text"],"readIn":{"1907":[377]},"pronunciations":[{"readIn":{"1898":[377],"1907":[377]},"rows":["pronunciation-6/Declaimer#1"]}]}
@@ -23687,7 +23687,7 @@
 {"key":"Devulgarize","text":["1913 text"],"readIn":{"1907":[404]},"pronunciations":[{"readIn":{"1898":[404],"1907":[404]},"rows":["pronunciation-6/Devulgarize#1","pronunciation-third-reading/Devulgarize#1"]}]}
 {"key":"Dew","text":["1913 text"],"readIn":{"1907":[404]},"pronunciations":[{"readIn":{"1898":[404],"1907":[404]},"rows":["pronunciation-existing-2/Dew#1","pronunciation-forms/Dew#2:Dewed#1"]}],"corrections":[{"readIn":{"1898":[404],"1907":[404]},"rows":["punctuation-6/75185f2ce6"]}]}
 {"key":"Dew-point","text":["1913 text"],"readIn":{"1907":[404]},"pronunciations":[{"readIn":{"1898":[404],"1907":[404]},"rows":["pronunciation-6/Dew-point#1"]}]}
-{"key":"Dewar flask","text":["1913 Supplement text"]}
+{"key":"Dewar flask","text":["1913 Supplement text","GCIDE"]}
 {"key":"Dewberry","text":["1913 text"],"readIn":{"1907":[404]},"pronunciations":[{"readIn":{"1898":[404],"1907":[404]},"rows":["pronunciation-6/Dewberry#1"]}]}
 {"key":"Dewclaw","text":["1913 text"],"readIn":{"1907":[404]},"pronunciations":[{"readIn":{"1898":[404],"1907":[404]},"rows":["pronunciation-6/Dewclaw#1"]}]}
 {"key":"Dewdrop","text":["1913 text"],"readIn":{"1907":[404]},"pronunciations":[{"readIn":{"1898":[404],"1907":[404]},"rows":["pronunciation-6/Dewdrop#1"]}]}
@@ -29580,7 +29580,7 @@
 {"key":"Epicurism","text":["1913 text"],"readIn":{"1907":[501]},"pronunciations":[{"readIn":{"1898":[501],"1907":[501]},"rows":["pronunciation-7/Epicurism#1"]}]}
 {"key":"Epicurize","text":["1913 text"],"readIn":{"1907":[501]},"pronunciations":[{"readIn":{"1898":[501],"1907":[501]},"rows":["pronunciation-7/Epicurize#1"]}]}
 {"key":"Epicycle","text":["1913 text"],"readIn":{"1907":[501]},"pronunciations":[{"readIn":{"1898":[501],"1907":[501]},"rows":["pronunciation-7/Epicycle#1"]}]}
-{"key":"Epicyclical","text":["1913 text"],"readIn":{"1907":[501]},"pronunciations":[{"readIn":{"1898":[501],"1907":[501]},"rows":["pronunciation-third-reading/Epicyclical#0:Ep′i-cyc′lic"]}],"pictures":[{"image":"epicyclic-train.png","readIn":{"1898":[501]}}]}
+{"key":"Epicyclical","text":["1913 text","GCIDE"],"readIn":{"1907":[501]},"pronunciations":[{"readIn":{"1898":[501],"1907":[501]},"rows":["pronunciation-third-reading/Epicyclical#0:Ep′i-cyc′lic"]}],"pictures":[{"image":"epicyclic-train.png","readIn":{"1898":[501]}}]}
 {"key":"Epicycloid","text":["1913 text"],"readIn":{"1907":[501]},"pronunciations":[{"readIn":{"1898":[501],"1907":[501]},"rows":["pronunciation-7/Epicycloid#1"]}],"pictures":[{"image":"epicycloid.png","readIn":{"1907":[501]}}]}
 {"key":"Epicycloidal","text":["1913 text"],"readIn":{"1907":[501]},"pronunciations":[{"readIn":{"1898":[501],"1907":[501]},"rows":["pronunciation-7/Epicycloidal#1"]}]}
 {"key":"Epideictic","text":["1913 text"],"readIn":{"1907":[501]},"pronunciations":[{"readIn":{"1898":[501],"1907":[501]},"rows":["pronunciation-7/Epideictic#1"]}]}
@@ -29901,7 +29901,7 @@
 {"key":"Equity","text":["1913 text"],"readIn":{"1907":[505]},"pronunciations":[{"readIn":{"1898":[505],"1907":[505]},"rows":["pronunciation-7/Equity#1","pronunciation-forms/Equity#1:Equities#1"]}]}
 {"key":"Equivalence","text":["1913 text"],"readIn":{"1907":[505]},"pronunciations":[{"readIn":{"1907":[505]},"rows":["pronunciation-existing/Equivalence#1"]},{"readIn":{"1898":[505],"1907":[505]},"rows":["pronunciation-third-reading/Equivalence#1"]}],"corrections":[{"readIn":{"1898":[505],"1907":[505]},"rows":["page-reading-7/Equivalence-3f521b716d"]}]}
 {"key":"Equivalency","text":["1913 text"],"readIn":{"1907":[505]},"pronunciations":[{"readIn":{"1898":[505],"1907":[505]},"rows":["pronunciation-7/Equivalency#1"]}]}
-{"key":"Equivalent","text":["1913 text","GCIDE"],"readIn":{"1907":[505,506]},"pronunciations":[{"readIn":{"1898":[506],"1907":[506]},"rows":["pronunciation-existing-2/Equivalent#2"]}],"corrections":[{"readIn":{"1898":[506],"1907":[506]},"rows":["page-reading-7/Equivalent-5834e707c7","page-reading-7/Equivalent-ea32777a96","page-reading-7/Equivalent-0c2c9db652"]}]}
+{"key":"Equivalent","text":["1913 text","GCIDE"],"readIn":{"1907":[505,506]},"pronunciations":[{"readIn":{"1898":[506],"1907":[506]},"rows":["pronunciation-existing-2/Equivalent#2"]}],"corrections":[{"readIn":{"1898":[506],"1907":[506]},"rows":["page-reading-7/Equivalent-5834e707c7","page-reading-7/Equivalent-ea32777a96","page-reading-7/Equivalent-0c2c9db652","restored-wording/later-text-removal-Equivalent-2a9c97"]}]}
 {"key":"Equivalently","text":["1913 text"],"readIn":{"1907":[506]}}
 {"key":"Equivalue","text":["1913 text"],"readIn":{"1907":[506]},"pronunciations":[{"readIn":{"1898":[506],"1907":[506]},"rows":["pronunciation-7/Equivalue#1","pronunciation-third-reading/Equivalue#1"]}]}
 {"key":"Equivalved","text":["1913 text"],"readIn":{"1907":[506]},"pronunciations":[{"readIn":{"1898":[506],"1907":[506]},"rows":["pronunciation-third-reading/Equivalved#0:E′qui-valve","pronunciation-third-reading/Equivalved#0:E′qui-valved"]}]}
@@ -33296,7 +33296,7 @@
 {"key":"Flatbill","text":["1913 text"],"readIn":{"1907":[568]},"pronunciations":[{"readIn":{"1898":[568],"1907":[568]},"rows":["pronunciation-8/Flatbill#1"]}],"corrections":[{"readIn":{"1898":[568],"1907":[568]},"rows":["page-reading-8/Flatbill-ea022da0c2"]}]}
 {"key":"Flatboat","text":["1913 text"],"readIn":{"1907":[568]},"pronunciations":[{"readIn":{"1898":[568],"1907":[568]},"rows":["pronunciation-8/Flatboat#1"]}]}
 {"key":"Flatfish","text":["1913 text"],"readIn":{"1907":[568]},"pronunciations":[{"readIn":{"1898":[568],"1907":[568]},"rows":["pronunciation-8/Flatfish#1"]}],"corrections":[{"readIn":{"1898":[568],"1907":[568]},"rows":["page-reading-8/Flatfish-c31c626e89"]}]}
-{"key":"Flatfoot","text":["1913 text"],"readIn":{"1907":[568]},"pronunciations":[{"readIn":{"1898":[568],"1907":[568]},"rows":["pronunciation-third-reading/Flatfoot#0:Flat′ foot′"]}]}
+{"key":"Flatfoot","text":["1913 text","GCIDE"],"readIn":{"1907":[568]},"pronunciations":[{"readIn":{"1898":[568],"1907":[568]},"rows":["pronunciation-third-reading/Flatfoot#0:Flat′ foot′"]}]}
 {"key":"Flathead","text":["1913 text"],"readIn":{"1907":[568]},"pronunciations":[{"readIn":{"1898":[568],"1907":[568]},"rows":["pronunciation-8/Flathead#1"]}]}
 {"key":"Flatiron","text":["1913 text"],"readIn":{"1907":[568]},"pronunciations":[{"readIn":{"1898":[568],"1907":[568]},"rows":["pronunciation-8/Flatiron#1"]}]}
 {"key":"Flative","text":["1913 text"],"readIn":{"1907":[568]},"pronunciations":[{"readIn":{"1898":[568],"1907":[568]},"rows":["pronunciation-8/Flative#1"]}],"corrections":[{"readIn":{"1898":[568],"1907":[568]},"rows":["unconfirmed-punctuation/83e9b94004"]}]}
@@ -33373,7 +33373,7 @@
 {"key":"Flector","text":["1913 text"],"readIn":{"1907":[569]},"pronunciations":[{"readIn":{"1898":[569],"1907":[569]},"rows":["pronunciation-8/Flector#1"]}]}
 {"key":"Fled","text":["1913 text"],"readIn":{"1907":[569]},"pronunciations":[{"readIn":{"1898":[569],"1907":[569]},"rows":["pronunciation-8/Fled#1"]}]}
 {"key":"Fledge","text":["1913 text"],"readIn":{"1907":[569]},"pronunciations":[{"readIn":{"1898":[569],"1907":[569]},"rows":["pronunciation-8/Fledge#1","pronunciation-forms/Fledge#2:Fledged#1"]}]}
-{"key":"Fledgling","text":["1913 text"],"readIn":{"1907":[569]},"pronunciations":[{"readIn":{"1898":[569],"1907":[569]},"rows":["pronunciation-third-reading/Fledgling#0:Fledge′ling"]}]}
+{"key":"Fledgling","text":["1913 text","GCIDE"],"readIn":{"1907":[569]},"pronunciations":[{"readIn":{"1898":[569],"1907":[569]},"rows":["pronunciation-third-reading/Fledgling#0:Fledge′ling"]}]}
 {"key":"Flee","text":["1913 text"],"readIn":{"1907":[569]},"pronunciations":[{"readIn":{"1898":[569],"1907":[569]},"rows":["pronunciation-existing-2/Flee#1"]},{"readIn":{"1907":[569]},"rows":["pronunciation-forms/Flee#1:flȳja#1"]}],"corrections":[{"readIn":{"1907":[569]},"rows":["restored-wording/printed-labels-Flee-1","type-styles/bbb5af40dd"]}]}
 {"key":"Fleece","text":["1913 text"],"readIn":{"1907":[569]},"pronunciations":[{"readIn":{"1898":[569],"1907":[569]},"rows":["pronunciation-existing-2/Fleece#1","pronunciation-forms/Fleece#2:Fleeced#1"]}],"corrections":[{"readIn":{"1898":[569],"1907":[569]},"rows":["page-reading-8/Fleece-3e4a904e31"]}]}
 {"key":"Fleeced","text":["1913 text"],"readIn":{"1907":[569]},"pronunciations":[{"readIn":{"1898":[569],"1907":[569]},"rows":["pronunciation-8/Fleeced#1"]}]}
@@ -34644,7 +34644,7 @@
 {"key":"Frap","text":["1913 text"],"readIn":{"1907":[593]},"pronunciations":[{"readIn":{"1898":[593],"1907":[593]},"rows":["pronunciation-8/Frap#1","pronunciation-forms/Frap#1:Frapped#1"]}],"corrections":[{"readIn":{"1898":[593],"1907":[593]},"rows":["page-reading-8/Frap-4b0bd062e6","page-reading-8/Frap-2a1e42f9ef","punctuation-8/2771af0b54"]}]}
 {"key":"Frape","text":["1913 text"],"readIn":{"1907":[593]},"pronunciations":[{"readIn":{"1898":[593],"1907":[593]},"rows":["pronunciation-8/Frape#1"]}],"corrections":[{"readIn":{"1898":[593],"1907":[593]},"rows":["page-reading-8/Frape-d49f669859","punctuation-8/4b7f959e41"]}]}
 {"key":"Frapler","text":["1913 text"],"readIn":{"1907":[593]},"pronunciations":[{"readIn":{"1898":[593],"1907":[593]},"rows":["pronunciation-8/Frapler#1"]}]}
-{"key":"Frappe","text":["1913 Supplement text"]}
+{"key":"Frappe","text":["1913 Supplement text","GCIDE"]}
 {"key":"Frapping","text":["1913 Supplement text"]}
 {"key":"Frater","text":["1913 text"],"readIn":{"1907":[593]},"pronunciations":[{"readIn":{"1898":[593],"1907":[593]},"rows":["pronunciation-8/Frater#1"]}]}
 {"key":"Fraternal","text":["1913 text"],"readIn":{"1907":[593]},"pronunciations":[{"readIn":{"1898":[593],"1907":[593]},"rows":["pronunciation-8/Fraternal#1"]}]}
@@ -34704,7 +34704,7 @@
 {"key":"Free-soil","text":["1913 text"],"readIn":{"1907":[594]},"pronunciations":[{"readIn":{"1898":[594],"1907":[594]},"rows":["pronunciation-8/Free-soil#1","pronunciation-forms/Free-soil#1:Free′-soilˊism#1","pronunciation-forms/Free-soil#1:Free′soilˊer#1"]}],"corrections":[{"readIn":{"1907":[594]},"rows":["headword-comma/Free-soil#1"]},{"readIn":{"1898":[594],"1907":[594]},"rows":["headword/Free-soil#1","page-reading-8/Free-soil-4511948f93"]}]}
 {"key":"Free-spoken","text":["1913 text","GCIDE"],"readIn":{"1907":[594]},"pronunciations":[{"readIn":{"1898":[594],"1907":[594]},"rows":["pronunciation-8/Free-spoken#1"]}],"corrections":[{"readIn":{"1907":[594]},"rows":["restored-wording/restored-wording-2-Free-spoken-923443"]}]}
 {"key":"Free-swimming","text":["1913 text"],"readIn":{"1907":[594]},"pronunciations":[{"readIn":{"1898":[594],"1907":[594]},"rows":["pronunciation-8/Free-swimming#1"]}]}
-{"key":"Free-thinking","text":["1913 text","GCIDE"]}
+{"key":"Free-thinking","text":["GCIDE"]}
 {"key":"Free-tongued","text":["1913 text"],"readIn":{"1907":[594]},"pronunciations":[{"readIn":{"1898":[594],"1907":[594]},"rows":["pronunciation-8/Free-tongued#1"]}]}
 {"key":"Freebooter","text":["1913 text"],"readIn":{"1907":[594]},"pronunciations":[{"readIn":{"1898":[594],"1907":[594]},"rows":["pronunciation-8/Freebooter#1"]}]}
 {"key":"Freebootery","text":["1913 text"],"readIn":{"1907":[594]},"pronunciations":[{"readIn":{"1898":[594],"1907":[594]},"rows":["pronunciation-8/Freebootery#1"]}]}
@@ -35103,7 +35103,7 @@
 {"key":"Fugleman","text":["1913 text"],"readIn":{"1907":[601]},"pronunciations":[{"readIn":{"1898":[601],"1907":[601]},"rows":["pronunciation-8/Fugleman#1","pronunciation-forms/Fugleman#1:Fuglemen#1"]}],"corrections":[{"readIn":{"1907":[601]},"rows":["type-styles/3aa06f1f9d"]}]}
 {"key":"Fugue","text":["1913 text"],"readIn":{"1907":[601]},"pronunciations":[{"readIn":{"1898":[601],"1907":[601]},"rows":["pronunciation-8/Fugue#1"]}],"corrections":[{"readIn":{"1898":[601],"1907":[601]},"rows":["page-reading-8/Fugue-e0985f05e3"]}]}
 {"key":"Fuguist","text":["1913 text"],"readIn":{"1907":[601]},"pronunciations":[{"readIn":{"1898":[601],"1907":[601]},"rows":["pronunciation-8/Fuguist#1"]}]}
-{"key":"Fulani","text":["1913 text"],"readIn":{"1907":[601]},"pronunciations":[{"readIn":{"1907":[601]},"rows":["pronunciation-line-ends/Fulani:Foolah"]},{"readIn":{"1898":[601],"1907":[601]},"rows":["pronunciation-third-reading/Fulani#0:Foo′lahs′"]}],"corrections":[{"readIn":{"1898":[601],"1907":[601]},"rows":["page-reading-8/Fulani-9a0e0e363b","sample-reading/11a64a8278","sample-reading/ae42e6c375"]},{"readIn":{"1907":[601]},"rows":["type-styles/a509eaecde","type-styles/c37ff4402d"]}]}
+{"key":"Fulani","text":["1913 text","GCIDE"],"readIn":{"1907":[601]},"pronunciations":[{"readIn":{"1907":[601]},"rows":["pronunciation-line-ends/Fulani:Foolah"]},{"readIn":{"1898":[601],"1907":[601]},"rows":["pronunciation-third-reading/Fulani#0:Foo′lahs′"]}],"corrections":[{"readIn":{"1898":[601],"1907":[601]},"rows":["page-reading-8/Fulani-9a0e0e363b","sample-reading/11a64a8278","sample-reading/ae42e6c375"]},{"readIn":{"1907":[601]},"rows":["type-styles/a509eaecde","type-styles/c37ff4402d"]}]}
 {"key":"Fulbe","text":["1913 text"],"readIn":{"1907":[601]},"pronunciations":[{"readIn":{"1907":[601]},"rows":["pronunciation-existing/Fulbe#1"]},{"readIn":{"1898":[601],"1907":[601]},"rows":["pronunciation-third-reading/Fulbe#1"]}]}
 {"key":"Fulcible","text":["1913 text"],"readIn":{"1907":[601]},"pronunciations":[{"readIn":{"1898":[601],"1907":[601]},"rows":["pronunciation-existing-2/Fulcible#1"]}]}
 {"key":"Fulciment","text":["1913 text"],"readIn":{"1907":[601]}}
@@ -36522,7 +36522,7 @@
 {"key":"Gin","text":["1913 text","GCIDE"],"readIn":{"1907":[626]},"pronunciations":[{"readIn":{"1898":[626],"1907":[626]},"rows":["pronunciation-8/Gin#1","pronunciation-8/Gin#5","pronunciation-existing-2/Gin#3","pronunciation-existing-2/Gin#4","pronunciation-forms/Gin#3:Gon#1","pronunciation-forms/Gin#3:Gun#1","pronunciation-forms/Gin#6:Ginned#1"]}],"corrections":[{"readIn":{"1898":[626],"1907":[626]},"rows":["punctuation-8/b1621d8dff"]},{"readIn":{"1907":[626]},"rows":["type-styles/5b80f84e04"]}],"pictures":[{"image":"gin.png","readIn":{"1898":[626]}}]}
 {"key":"Ging","text":["1913 text"],"readIn":{"1907":[626]},"pronunciations":[{"readIn":{"1898":[626],"1907":[626]},"rows":["pronunciation-8/Ging#1"]}]}
 {"key":"Gingal","text":["1913 text"],"readIn":{"1907":[626]},"pronunciations":[{"readIn":{"1898":[626],"1907":[626]},"rows":["pronunciation-8/Gingal#1"]}]}
-{"key":"Ginger","text":["1913 text","GCIDE"],"readIn":{"1907":[626]},"pronunciations":[{"readIn":{"1898":[626],"1907":[626]},"rows":["pronunciation-8/Ginger#1"]}],"corrections":[{"readIn":{"1907":[626]},"rows":["compound-headings"]}]}
+{"key":"Ginger","text":["1913 text","GCIDE"],"readIn":{"1907":[626]},"pronunciations":[{"readIn":{"1898":[626],"1907":[626]},"rows":["pronunciation-8/Ginger#1"]}],"corrections":[{"readIn":{"1907":[626]},"rows":["compound-headings","restored-wording/later-text-removal-Ginger-5a4ef7"]}]}
 {"key":"Gingerbread","text":["1913 text"],"readIn":{"1907":[626]},"pronunciations":[{"readIn":{"1898":[626],"1907":[626]},"rows":["pronunciation-8/Gingerbread#1"]}],"corrections":[{"readIn":{"1898":[626],"1907":[626]},"rows":["punctuation-8/87ca494e31"]}]}
 {"key":"Gingerly","text":["1913 text"],"readIn":{"1907":[626]}}
 {"key":"Gingerness","text":["1913 text"],"readIn":{"1907":[626]}}
@@ -37822,7 +37822,7 @@
 {"key":"Grind","text":["1913 text","GCIDE"],"readIn":{"1907":[651]},"pronunciations":[{"readIn":{"1898":[651],"1907":[651]},"rows":["pronunciation-9/Grind#1","pronunciation-9/Grind#2","pronunciation-third-reading/Grind#2"]}],"corrections":[{"readIn":{"1898":[651],"1907":[651]},"rows":["page-reading-9/Grind-701448f784"]},{"readIn":{"1907":[651]},"rows":["restored-wording/restored-wording-2-Grind-ab198d"]}]}
 {"key":"Grinded","text":["1913 text"],"readIn":{"1907":[651]}}
 {"key":"Grindelia","text":["1913 text"],"readIn":{"1907":[651]},"pronunciations":[{"readIn":{"1898":[651],"1907":[651]},"rows":["pronunciation-9/Grindelia#1"]}]}
-{"key":"Grinder","text":["1913 text","GCIDE"],"readIn":{"1907":[651]},"pronunciations":[{"readIn":{"1898":[651],"1907":[651]},"rows":["pronunciation-9/Grinder#1"]}],"corrections":[{"readIn":{"1907":[651]},"rows":["compound-headings"]}]}
+{"key":"Grinder","text":["1913 text"],"readIn":{"1907":[651]},"pronunciations":[{"readIn":{"1898":[651],"1907":[651]},"rows":["pronunciation-9/Grinder#1"]}],"corrections":[{"readIn":{"1907":[651]},"rows":["compound-headings"]}]}
 {"key":"Grindery","text":["1913 text"],"readIn":{"1907":[651]},"pronunciations":[{"readIn":{"1898":[651],"1907":[651]},"rows":["pronunciation-9/Grindery#1"]}]}
 {"key":"Grinding","text":["1913 text"],"readIn":{"1907":[651]},"corrections":[{"readIn":{"1907":[651]},"rows":["type-styles/a32577171d"]}]}
 {"key":"Grindingly","text":["1913 text"],"readIn":{"1907":[651]}}
@@ -38524,7 +38524,7 @@
 {"key":"Haematozoon","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-existing-2/Haematozoon#1"]}],"pictures":[{"image":"haematozoa.png","readIn":{"1898":[663]}}]}
 {"key":"Haemic","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1907":[663]},"rows":["pronunciation-existing/Haemic#1"]},{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-third-reading/Haemic#1"]}]}
 {"key":"Haemin","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-existing/Haemin#1","pronunciation-third-reading/Haemin#1"]}]}
-{"key":"Haemo-","text":["1913 text"],"readIn":{"1907":[662,663]},"pronunciations":[{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-existing-2/Haemo-#1"]}]}
+{"key":"Haemo-","text":["1913 text"],"readIn":{"1907":[662,663]},"pronunciations":[{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-existing-2/Haemo-#1"]}],"corrections":[{"readIn":{"1907":[663]},"rows":["restored-wording/later-text-removal-Haemo--98e030"]}]}
 {"key":"Haemochrome","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-existing-2/Haemochrome#1"]}]}
 {"key":"Haemochromogen","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-existing-2/Haemochromogen#1"]}]}
 {"key":"Haemochromometer","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1907":[663]},"rows":["pronunciation-existing/Haemochromometer#1"]},{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-third-reading/Haemochromometer#1"]}]}
@@ -38540,7 +38540,7 @@
 {"key":"Haemoglobinometer","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1907":[663]},"rows":["pronunciation-existing/Haemoglobinometer#1"]},{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-third-reading/Haemoglobinometer#1"]}],"corrections":[{"readIn":{"1898":[663],"1907":[663]},"rows":["page-reading-9/Haemoglobinometer-d9d6d30216"]}]}
 {"key":"Haemol","text":["1913 Supplement text"]}
 {"key":"Haemolutein","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-existing-2/Haemolutein#1"]}]}
-{"key":"Haemolytic","text":["1913 Supplement text"]}
+{"key":"Haemolytic","text":["1913 Supplement text"],"corrections":[{"readIn":{"1913 Supplement text":[]},"rows":["restored-wording/later-text-removal-Haemolytic-b960df"]}]}
 {"key":"Haemomanometer","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1907":[663]},"rows":["pronunciation-existing/Haemomanometer#1"]},{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-third-reading/Haemomanometer#1"]}]}
 {"key":"Haemometer","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1907":[663]},"rows":["pronunciation-existing/Haemometer#1"]},{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-third-reading/Haemometer#1"]}]}
 {"key":"Haemony","text":["1913 text"],"readIn":{"1907":[663]},"pronunciations":[{"readIn":{"1898":[663],"1907":[663]},"rows":["pronunciation-existing-2/Haemony#1"]}]}
@@ -39002,7 +39002,7 @@
 {"key":"Harmless","text":["1913 text"],"readIn":{"1907":[671]},"pronunciations":[{"readIn":{"1898":[671],"1907":[671]},"rows":["pronunciation-existing-2/Harmless#1"]}],"corrections":[{"readIn":{"1898":[671],"1907":[671]},"rows":["punctuation-9/503dd8a4d1"]}]}
 {"key":"Harmonic","text":["1913 text"],"readIn":{"1907":[671]},"pronunciations":[{"readIn":{"1898":[671],"1907":[671]},"rows":["pronunciation-existing-2/Harmonic#1"]}]}
 {"key":"Harmonica","text":["1913 text","GCIDE"],"readIn":{"1907":[671]},"pronunciations":[{"readIn":{"1898":[671],"1907":[671]},"rows":["pronunciation-existing-2/Harmonica#1"]}]}
-{"key":"Harmonical","text":["1913 text","GCIDE"],"readIn":{"1907":[671]},"corrections":[{"readIn":{"1898":[671],"1907":[671]},"rows":["compound-headings"]}],"pictures":[{"image":"harmonic-motion.png","readIn":{"1898":[671]}}]}
+{"key":"Harmonical","text":["1913 text"],"readIn":{"1907":[671]},"corrections":[{"readIn":{"1898":[671],"1907":[671]},"rows":["compound-headings"]}],"pictures":[{"image":"harmonic-motion.png","readIn":{"1898":[671]}}]}
 {"key":"Harmonically","text":["1913 text"],"readIn":{"1907":[671]},"pronunciations":[{"readIn":{"1898":[671],"1907":[671]},"rows":["pronunciation-existing-2/Harmonically#1"]}]}
 {"key":"Harmonicon","text":["1913 text","GCIDE"],"readIn":{"1907":[671]},"pronunciations":[{"readIn":{"1898":[671],"1907":[671]},"rows":["pronunciation-existing-2/Harmonicon#1"]}]}
 {"key":"Harmonics","text":["1913 text"],"readIn":{"1907":[671]},"pronunciations":[{"readIn":{"1898":[671],"1907":[671]},"rows":["pronunciation-existing-2/Harmonics#1"]}]}
@@ -39585,7 +39585,7 @@
 {"key":"Hellenic","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-existing-2/Hellenic#1","pronunciation-key/Hellenic#0"]}]}
 {"key":"Hellenism","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-9/Hellenism#1"]}],"corrections":[{"readIn":{"1898":[683],"1907":[683]},"rows":["page-reading-9/Hellenism-de6d50e5e4"]}]}
 {"key":"Hellenist","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-9/Hellenist#1"]}]}
-{"key":"Hellenistical","text":["1913 text","GCIDE"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-third-reading/Hellenistical#0:Hel′le-nis′tic","pronunciation-third-reading/Hellenistical#0:Hel′le-nis′tic-al","pronunciation-third-reading/Hellenistical#0"]}],"corrections":[{"readIn":{"1898":[683],"1907":[683]},"rows":["compound-headings"]}]}
+{"key":"Hellenistical","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-third-reading/Hellenistical#0:Hel′le-nis′tic","pronunciation-third-reading/Hellenistical#0:Hel′le-nis′tic-al","pronunciation-third-reading/Hellenistical#0"]}],"corrections":[{"readIn":{"1898":[683],"1907":[683]},"rows":["compound-headings"]}]}
 {"key":"Hellenistically","text":["1913 text"],"readIn":{"1907":[683]}}
 {"key":"Hellenize","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-9/Hellenize#1","pronunciation-9/Hellenize#2"]}]}
 {"key":"Hellenotype","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-9/Hellenotype#1","pronunciation-third-reading/Hellenotype#1"]}]}
@@ -39600,7 +39600,7 @@
 {"key":"Hello","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-line-ends/Hello#1"]}],"corrections":[{"readIn":{"1898":[683],"1907":[683]},"rows":["restored-wording/page-reading-9-Hello-91cba1"]}]}
 {"key":"Hellward","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-9/Hellward#1"]}]}
 {"key":"Helly","text":["1913 text"],"readIn":{"1907":[683]}}
-{"key":"Helm","text":["1913 text","GCIDE"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-9/Helm#1","pronunciation-9/Helm#2","pronunciation-forms/Helm#3:Helmed#1"]}],"corrections":[{"readIn":{"1907":[683]},"rows":["compound-headings","type-styles/3e04694049","type-styles/c539005cbe"]}]}
+{"key":"Helm","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-9/Helm#1","pronunciation-9/Helm#2","pronunciation-forms/Helm#3:Helmed#1"]}],"corrections":[{"readIn":{"1907":[683]},"rows":["compound-headings","type-styles/3e04694049","type-styles/c539005cbe"]}]}
 {"key":"Helmage","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-9/Helmage#1","pronunciation-third-reading/Helmage#1"]}]}
 {"key":"Helmed","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-9/Helmed#1"]}]}
 {"key":"Helmet","text":["1913 text"],"readIn":{"1907":[683]},"pronunciations":[{"readIn":{"1898":[683],"1907":[683]},"rows":["pronunciation-9/Helmet#1"]}],"corrections":[{"readIn":{"1898":[683],"1907":[683]},"rows":["punctuation-9/8038c9e34d"]}],"pictures":[{"image":"barred-helmet.png","readIn":{"1907":[683]}},{"image":"helmet-beetle.png","readIn":{"1898":[683]}},{"image":"helmet-shell.png","readIn":{"1907":[683]}}]}
@@ -39633,7 +39633,7 @@
 {"key":"Helvetian","text":["1913 text"],"readIn":{"1907":[684]},"pronunciations":[{"readIn":{"1898":[684],"1907":[684]},"rows":["pronunciation-9/Helvetian#1"]}]}
 {"key":"Helvetic","text":["1913 text"],"readIn":{"1907":[684]},"pronunciations":[{"readIn":{"1898":[684],"1907":[684]},"rows":["pronunciation-9/Helvetic#1"]}],"corrections":[{"readIn":{"1898":[684],"1907":[684]},"rows":["headword/Helvetic#1"]}]}
 {"key":"Helvite","text":["1913 text"],"readIn":{"1907":[684]},"pronunciations":[{"readIn":{"1898":[684],"1907":[684]},"rows":["pronunciation-third-reading/Helvite#0:Hel′vine","pronunciation-third-reading/Helvite#0:Hel′vite"]}]}
-{"key":"Hem","text":["1913 text","GCIDE"],"readIn":{"1907":[684]},"pronunciations":[{"readIn":{"1898":[684],"1907":[684]},"rows":["pronunciation-existing-2/Hem#1","pronunciation-forms/Hem#6:Hemmed#1"]}],"corrections":[{"readIn":{"1907":[684]},"rows":["compound-headings"]},{"readIn":{"1898":[684],"1907":[684]},"rows":["page-reading-9/Hem-08818e05ab","punctuation-9/46d05374fb","punctuation-9/52791a82df","punctuation-9/e034ca31d4"]}]}
+{"key":"Hem","text":["1913 text"],"readIn":{"1907":[684]},"pronunciations":[{"readIn":{"1898":[684],"1907":[684]},"rows":["pronunciation-existing-2/Hem#1","pronunciation-forms/Hem#6:Hemmed#1"]}],"corrections":[{"readIn":{"1907":[684]},"rows":["compound-headings"]},{"readIn":{"1898":[684],"1907":[684]},"rows":["page-reading-9/Hem-08818e05ab","punctuation-9/46d05374fb","punctuation-9/52791a82df","punctuation-9/e034ca31d4"]}]}
 {"key":"Hema-","text":["1913 text"],"readIn":{"1907":[684]},"pronunciations":[{"readIn":{"1898":[684],"1907":[684]},"rows":["pronunciation-9/Hema-#1"]}]}
 {"key":"Hemachate","text":["1913 text"],"readIn":{"1907":[684]},"pronunciations":[{"readIn":{"1898":[684],"1907":[684]},"rows":["pronunciation-9/Hemachate#1","pronunciation-third-reading/Hemachate#1"]}]}
 {"key":"Hemachrome","text":["1913 text"],"readIn":{"1907":[684]},"pronunciations":[{"readIn":{"1898":[684],"1907":[684]},"rows":["pronunciation-9/Hemachrome#1"]}]}
@@ -41128,7 +41128,7 @@
 {"key":"Hortus siccus","text":["1913 text"],"readIn":{"1907":[708]},"pronunciations":[{"readIn":{"1898":[708],"1907":[708]},"rows":["pronunciation-9/Hortus siccus#1"]}]}
 {"key":"Hortyard","text":["1913 text"],"readIn":{"1907":[708]},"pronunciations":[{"readIn":{"1898":[708],"1907":[708]},"rows":["pronunciation-9/Hortyard#1"]}],"corrections":[{"readIn":{"1898":[708],"1907":[708]},"rows":["headword/Hortyard#1"]}]}
 {"key":"Hosanna","text":["1913 text"],"readIn":{"1907":[708]},"pronunciations":[{"readIn":{"1898":[708],"1907":[708]},"rows":["pronunciation-existing-2/Hosanna#1","pronunciation-third-reading/Hosanna#1"]}]}
-{"key":"Hose","text":["1913 text","GCIDE"],"readIn":{"1907":[708]},"pronunciations":[{"readIn":{"1898":[708],"1907":[708]},"rows":["pronunciation-existing-2/Hose#1"]}],"corrections":[{"readIn":{"1907":[708]},"rows":["compound-headings"]},{"readIn":{"1898":[708],"1907":[708]},"rows":["page-reading-9/Hose-d4be9baca0","page-reading-9/Hose-f377d184d9"]}]}
+{"key":"Hose","text":["1913 text"],"readIn":{"1907":[708]},"pronunciations":[{"readIn":{"1898":[708],"1907":[708]},"rows":["pronunciation-existing-2/Hose#1"]}],"corrections":[{"readIn":{"1907":[708]},"rows":["compound-headings"]},{"readIn":{"1898":[708],"1907":[708]},"rows":["page-reading-9/Hose-d4be9baca0","page-reading-9/Hose-f377d184d9"]}]}
 {"key":"Hosen","text":["1913 text"],"readIn":{"1907":[708]},"pronunciations":[{"readIn":{"1898":[708],"1907":[708]},"rows":["pronunciation-9/Hosen#1"]}]}
 {"key":"Hosier","text":["1913 text"],"readIn":{"1907":[708]},"pronunciations":[{"readIn":{"1898":[708],"1907":[708]},"rows":["pronunciation-9/Hosier#1"]}],"corrections":[{"readIn":{"1898":[708],"1907":[708]},"rows":["page-reading-9/Hosier-a6a2153b87"]}]}
 {"key":"Hosiery","text":["1913 text"],"readIn":{"1907":[708]},"pronunciations":[{"readIn":{"1898":[708],"1907":[708]},"rows":["pronunciation-9/Hosiery#1"]}]}
@@ -41274,7 +41274,7 @@
 {"key":"Hoyman","text":["1913 text"],"readIn":{"1907":[710]},"pronunciations":[{"readIn":{"1898":[710],"1907":[710]},"rows":["pronunciation-9/Hoyman#1","pronunciation-forms/Hoyman#1:Hoymen#1"]}]}
 {"key":"Hsien","text":["1913 Supplement text"]}
 {"key":"Huanaco","text":["1913 text"],"readIn":{"1907":[710]},"pronunciations":[{"readIn":{"1898":[710],"1907":[710]},"rows":["pronunciation-9/Huanaco#1"]}]}
-{"key":"Huaracho","text":["1913 Supplement text"],"corrections":[{"readIn":{"1913":[],"1913 Supplement text":[]},"rows":["restored-wording/supplement-1913-search-Huaracho"]},{"readIn":{"1913 text":[]},"rows":["stray-marks/stray-marks-Huaracho-1"]}]}
+{"key":"Huaracho","text":["1913 Supplement text","GCIDE"],"corrections":[{"readIn":{"1913":[],"1913 Supplement text":[]},"rows":["restored-wording/supplement-1913-search-Huaracho"]},{"readIn":{"1913 text":[]},"rows":["stray-marks/stray-marks-Huaracho-1"]}]}
 {"key":"Hub","text":["1913 text"],"readIn":{"1907":[710]},"pronunciations":[{"readIn":{"1898":[710],"1907":[710]},"rows":["pronunciation-existing-2/Hub#1"]}]}
 {"key":"Hubble-bubble","text":["1913 text","GCIDE"],"readIn":{"1907":[710]},"pronunciations":[{"readIn":{"1898":[710],"1907":[710]},"rows":["pronunciation-9/Hubble-bubble#1"]}],"pictures":[{"image":"hubble-bubble.png","readIn":{"1898":[711]}}]}
 {"key":"Hubbub","text":["1913 text"],"readIn":{"1907":[711]},"pronunciations":[{"readIn":{"1898":[711],"1907":[711]},"rows":["pronunciation-9/Hubbub#1"]}]}
@@ -42080,7 +42080,7 @@
 {"key":"I've","text":["1913 text"],"readIn":{"1907":[793]},"pronunciations":[{"readIn":{"1898":[793],"1907":[793]},"rows":["pronunciation-10/I've#1"]}]}
 {"key":"I-","text":["1913 text"],"readIn":{"1907":[723]},"corrections":[{"readIn":{"1895":[1672],"1898":[1672]},"rows":["restored-wording/supplement-records-I-"]}]}
 {"key":"I. W. W.","text":["1913 Supplement text"]}
-{"key":"I. e.","text":["GCIDE"]}
+{"key":"I. e.","text":["1913 text"]}
 {"key":"I.O.U","text":["1913 text","GCIDE"],"readIn":{"1907":[787]},"corrections":[{"readIn":{"1907":[787]},"rows":["type-styles/b1c6e34f7c"]}]}
 {"key":"IHVH","text":["1913 Supplement text"]}
 {"key":"Iamatology","text":["1913 text"],"readIn":{"1907":[723]},"pronunciations":[{"readIn":{"1898":[723],"1907":[723]},"rows":["pronunciation-9/Iamatology#1"]}],"corrections":[{"readIn":{"1907":[723]},"rows":["resolved-holds/a69-Iamatology-0","resolved-holds/a69-Iamatology-1"]}]}
@@ -44219,7 +44219,7 @@
 {"key":"Inducteous","text":["1913 text"],"readIn":{"1907":[755]},"pronunciations":[{"readIn":{"1898":[755],"1907":[755]},"rows":["pronunciation-10/Inducteous#1"]}]}
 {"key":"Inductile","text":["1913 text"],"readIn":{"1907":[755]},"pronunciations":[{"readIn":{"1898":[755],"1907":[755]},"rows":["pronunciation-10/Inductile#1"]}]}
 {"key":"Inductility","text":["1913 text"],"readIn":{"1907":[755]},"pronunciations":[{"readIn":{"1898":[755],"1907":[755]},"rows":["pronunciation-10/Inductility#1"]}]}
-{"key":"Induction","text":["1913 text","GCIDE"],"readIn":{"1907":[755]},"pronunciations":[{"readIn":{"1898":[755],"1907":[755]},"rows":["pronunciation-10/Induction#1"]}],"corrections":[{"readIn":{"1907":[755]},"rows":["compound-headings"]},{"readIn":{"1898":[755],"1907":[755]},"rows":["page-reading-10/Induction-b843c7d980"]}]}
+{"key":"Induction","text":["1913 text"],"readIn":{"1907":[755]},"pronunciations":[{"readIn":{"1898":[755],"1907":[755]},"rows":["pronunciation-10/Induction#1"]}],"corrections":[{"readIn":{"1907":[755]},"rows":["compound-headings"]},{"readIn":{"1898":[755],"1907":[755]},"rows":["page-reading-10/Induction-b843c7d980"]}]}
 {"key":"Induction generator","text":["1913 Supplement text"]}
 {"key":"Induction motor","text":["1913 Supplement text"]}
 {"key":"Inductional","text":["1913 text"],"readIn":{"1907":[755]},"pronunciations":[{"readIn":{"1898":[755],"1907":[755]},"rows":["pronunciation-10/Inductional#1"]}]}
@@ -46418,7 +46418,7 @@
 {"key":"Iriscope","text":["1913 text"],"readIn":{"1907":[788]},"pronunciations":[{"readIn":{"1898":[788],"1907":[788]},"rows":["pronunciation-10/Iriscope#1"]}]}
 {"key":"Irised","text":["1913 text"],"readIn":{"1907":[788]},"pronunciations":[{"readIn":{"1898":[788],"1907":[788]},"rows":["pronunciation-10/Irised#1"]}]}
 {"key":"Irish","text":["1913 text","GCIDE"],"readIn":{"1907":[788]},"pronunciations":[{"readIn":{"1898":[788],"1907":[788]},"rows":["pronunciation-10/Irish#1"]}],"corrections":[{"readIn":{"1898":[788],"1907":[788]},"rows":["headword/Irish#2","punctuation-10/a950e78a3e","punctuation-10/af77a88986","restored-wording/inserted-text-2-Irish-5b3e2b"]},{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Irish-b3c899"]}]}
-{"key":"Irish-American","text":["1913 Supplement text"]}
+{"key":"Irish-American","text":["1913 Supplement text","GCIDE"]}
 {"key":"Irishism","text":["1913 text"],"readIn":{"1907":[788]},"pronunciations":[{"readIn":{"1898":[788],"1907":[788]},"rows":["pronunciation-10/Irishism#1"]}]}
 {"key":"Irishman","text":["1913 text"],"readIn":{"1907":[788]},"pronunciations":[{"readIn":{"1898":[788],"1907":[788]},"rows":["pronunciation-10/Irishman#1","pronunciation-forms/Irishman#1:Irishmen#1"]}]}
 {"key":"Irishry","text":["1913 text"],"readIn":{"1907":[788]},"pronunciations":[{"readIn":{"1898":[788],"1907":[788]},"rows":["pronunciation-10/Irishry#1"]}]}
@@ -48221,7 +48221,7 @@
 {"key":"Knobbler","text":["1913 text"],"readIn":{"1907":[817]},"pronunciations":[{"readIn":{"1898":[817],"1907":[817]},"rows":["pronunciation-10/Knobbler#1"]}]}
 {"key":"Knobbling fire","text":["1913 text"],"readIn":{"1907":[817]},"pronunciations":[{"readIn":{"1898":[817],"1907":[817]},"rows":["pronunciation-10/Knobbling fire#1"]}],"corrections":[{"readIn":{"1898":[817],"1907":[817]},"rows":["headword/Knobbling fire#1"]}]}
 {"key":"Knobby","text":["1913 text"],"readIn":{"1907":[817]},"pronunciations":[{"readIn":{"1898":[817],"1907":[817]},"rows":["pronunciation-10/Knobby#1"]}]}
-{"key":"Knobkerry","text":["1913 Supplement text"]}
+{"key":"Knobkerry","text":["1913 Supplement text","GCIDE"]}
 {"key":"Knobstick","text":["1913 text","1913 Supplement text"],"readIn":{"1907":[817]},"pronunciations":[{"readIn":{"1898":[817],"1907":[817]},"rows":["pronunciation-10/Knobstick#1"]}],"corrections":[{"readIn":{"1898":[817],"1907":[817]},"rows":["page-reading-10/Knobstick-6024050ffe"]}]}
 {"key":"Knock","text":["1913 text","1913 Supplement text","GCIDE"],"readIn":{"1907":[817,818]},"pronunciations":[{"readIn":{"1898":[817],"1907":[817]},"rows":["pronunciation-existing-2/Knock#1"]},{"readIn":{"1898":[818],"1907":[818]},"rows":["pronunciation-existing-2/Knock#2"]}],"corrections":[{"readIn":{"1898":[818],"1907":[818]},"rows":["own-compounds-27/own-compounds-27-knock-off"]},{"readIn":{"1907":[817,818]},"rows":["restored-wording/restored-wording-2-Knock-404210"]},{"readIn":{"1913 Supplement text":[],"1915 New International":[]},"rows":["restored-wording/supplement-homographs-Knock-bf899f"]},{"readIn":{"1907":[818]},"rows":["type-styles/87c46701f4","type-styles/bd316e809a"]}]}
 {"key":"Knock down","text":["1913 text"],"readIn":{"1907":[818]}}
@@ -48313,7 +48313,7 @@
 {"key":"Koorilian","text":["1913 text"],"readIn":{"1907":[819]},"pronunciations":[{"readIn":{"1898":[819],"1907":[819]},"rows":["pronunciation-10/Koorilian#1"]}]}
 {"key":"Kop","text":["1913 Supplement text"]}
 {"key":"Kopeck","text":["1913 text","GCIDE"],"readIn":{"1907":[819]},"pronunciations":[{"readIn":{"1898":[819],"1907":[819]},"rows":["pronunciation-10/Kopeck#1"]}],"corrections":[{"readIn":{"1898":[819],"1907":[819]},"rows":["page-reading-10/Kopeck-cf7ad05b1a","restored-wording/inserted-text-2-Kopeck-134479"]}]}
-{"key":"Koppie","text":["1913 Supplement text"]}
+{"key":"Koppie","text":["1913 Supplement text","GCIDE"]}
 {"key":"Koran","text":["1913 text"],"readIn":{"1907":[819]},"pronunciations":[{"readIn":{"1898":[819],"1907":[819]},"rows":["pronunciation-existing-2/Koran#1"]}]}
 {"key":"Korin","text":["1913 text"],"readIn":{"1907":[819]},"pronunciations":[{"readIn":{"1898":[819],"1907":[819]},"rows":["pronunciation-10/Korin#1"]}]}
 {"key":"Korrigum","text":["1913 text"],"readIn":{"1907":[819]},"pronunciations":[{"readIn":{"1898":[819],"1907":[819]},"rows":["pronunciation-10/Korrigum#1"]}]}
@@ -48358,7 +48358,7 @@
 {"key":"Krypton","text":["1913 Supplement text"],"corrections":[{"readIn":{"1913":[],"1913 Supplement text":[]},"rows":["restored-wording/supplement-1913-search-Krypton"]}]}
 {"key":"Ksar","text":["1913 text"],"readIn":{"1907":[820]},"pronunciations":[{"readIn":{"1898":[820],"1907":[820]},"rows":["pronunciation-existing-2/Ksar#1"]}]}
 {"key":"Kshatruya","text":["1913 text"],"readIn":{"1907":[820]},"pronunciations":[{"readIn":{"1898":[820],"1907":[820]},"rows":["pronunciation-key/Kshatruya#1","pronunciation-third-reading/Kshatruya#0:Ksha′tru-ya","pronunciation-third-reading/Kshatruya#0"]}],"corrections":[{"readIn":{"1898":[820],"1907":[820]},"rows":["page-reading-10/Kshatruya-84f013a0dd"]}]}
-{"key":"Ku Klux Klan","text":["1913 text"],"readIn":{"1907":[820]},"pronunciations":[{"readIn":{"1898":[820],"1907":[820]},"rows":["pronunciation-line-ends/Ku Klux Klan#1"]}],"corrections":[{"readIn":{"1898":[820],"1907":[820]},"rows":["page-reading-10/Ku Klux Klan-1a5951ceb6"]}]}
+{"key":"Ku Klux Klan","text":["1913 text","GCIDE"],"readIn":{"1907":[820]},"pronunciations":[{"readIn":{"1898":[820],"1907":[820]},"rows":["pronunciation-line-ends/Ku Klux Klan#1"]}],"corrections":[{"readIn":{"1898":[820],"1907":[820]},"rows":["page-reading-10/Ku Klux Klan-1a5951ceb6"]}]}
 {"key":"Kuda","text":["1913 text"],"readIn":{"1907":[820]},"pronunciations":[{"readIn":{"1898":[820],"1907":[820]},"rows":["pronunciation-existing-2/Kuda#1"]}]}
 {"key":"Kudos","text":["1913 text"],"readIn":{"1907":[820]},"pronunciations":[{"readIn":{"1898":[820],"1907":[820]},"rows":["pronunciation-existing-2/Kudos#1"]}],"corrections":[{"readIn":{"1898":[820],"1907":[820]},"rows":["page-reading-10/Kudos-1a0987e368"]}]}
 {"key":"Kudu","text":["1913 text"],"readIn":{"1907":[820]},"pronunciations":[{"readIn":{"1898":[820],"1907":[820]},"rows":["pronunciation-existing-2/Kudu#1"]}]}
@@ -48413,7 +48413,7 @@
 {"key":"L","text":["1913 text","1913 Supplement text"],"readIn":{"1907":[821]},"pronunciations":[{"readIn":{"1898":[821],"1907":[821]},"rows":["pronunciation-existing-2/L#1","pronunciation-existing-2/L#2"]}],"corrections":[{"readIn":{"1898":[821],"1907":[821]},"rows":["glyphs-20261116/L#0","page-reading-10/L-803dea6ba6","page-reading-10/L-bd3cc94542"]},{"readIn":{"1907":[821]},"rows":["resolved-holds/untracked-L-0"]}]}
 {"key":"L'envoy","text":["1913 text"],"readIn":{"1907":[843]}}
 {"key":"La","text":["1913 text"],"readIn":{"1907":[821]},"pronunciations":[{"readIn":{"1898":[821],"1907":[821]},"rows":["pronunciation-10/La#2","pronunciation-existing-2/La#1"]}]}
-{"key":"La valliere","text":["1913 Supplement text"]}
+{"key":"La valliere","text":["1913 Supplement text","GCIDE"]}
 {"key":"Laager","text":["1913 Supplement text","GCIDE"],"corrections":[{"readIn":{"1913 Supplement text":[],"1915 New International":[]},"rows":["restored-wording/structure-holds-Laager-8c2dec"]}]}
 {"key":"Laas","text":["1913 text"],"readIn":{"1907":[821]},"pronunciations":[{"readIn":{"1898":[821],"1907":[821]},"rows":["pronunciation-10/Laas#1"]}]}
 {"key":"Lab","text":["1913 text"],"readIn":{"1907":[821]},"pronunciations":[{"readIn":{"1898":[821],"1907":[821]},"rows":["pronunciation-10/Lab#1"]}],"corrections":[{"readIn":{"1907":[821]},"rows":["homograph-order/Lab-order"]}]}
@@ -49560,7 +49560,7 @@
 {"key":"Leisure","text":["1913 text"],"readIn":{"1907":[842]},"pronunciations":[{"readIn":{"1907":[842]},"rows":["pronunciation-existing/Leisure#1"]},{"readIn":{"1898":[842],"1907":[842]},"rows":["pronunciation-third-reading/Leisure#1"]}]}
 {"key":"Leisured","text":["1913 text"],"readIn":{"1907":[842]},"pronunciations":[{"readIn":{"1907":[842]},"rows":["pronunciation-existing/Leisured#1"]},{"readIn":{"1898":[842],"1907":[842]},"rows":["pronunciation-third-reading/Leisured#1"]}]}
 {"key":"Leisurely","text":["1913 text"],"readIn":{"1907":[842]},"pronunciations":[{"readIn":{"1907":[842]},"rows":["pronunciation-existing/Leisurely#1"]},{"readIn":{"1898":[842],"1907":[842]},"rows":["pronunciation-third-reading/Leisurely#1"]}]}
-{"key":"Leitmotiv","text":["1913 text"],"readIn":{"1907":[842]},"pronunciations":[{"readIn":{"1898":[842],"1907":[842]},"rows":["pronunciation-third-reading/Leitmotiv#0:Leit′mo-tif′"]}],"corrections":[{"readIn":{"1898":[842],"1907":[842]},"rows":["restored-wording/page-reading-10-Leitmotiv-8385df"]}]}
+{"key":"Leitmotiv","text":["1913 text","GCIDE"],"readIn":{"1907":[842]},"pronunciations":[{"readIn":{"1898":[842],"1907":[842]},"rows":["pronunciation-third-reading/Leitmotiv#0:Leit′mo-tif′"]}],"corrections":[{"readIn":{"1898":[842],"1907":[842]},"rows":["restored-wording/page-reading-10-Leitmotiv-8385df"]}]}
 {"key":"Leman","text":["1913 text"],"readIn":{"1907":[842]},"pronunciations":[{"readIn":{"1898":[842],"1907":[842]},"rows":["pronunciation-existing-2/Leman#1"]}]}
 {"key":"Leme","text":["1913 text"],"readIn":{"1907":[842]},"pronunciations":[{"readIn":{"1898":[842],"1907":[842]},"rows":["pronunciation-existing-2/Leme#1"]}]}
 {"key":"Lemma","text":["1913 text","GCIDE"],"readIn":{"1907":[842]},"pronunciations":[{"readIn":{"1898":[842],"1907":[842]},"rows":["pronunciation-existing-2/Lemma#1"]}]}
@@ -49753,7 +49753,7 @@
 {"key":"Leucadendron","text":["1913 text"],"readIn":{"1907":[845]},"pronunciations":[{"readIn":{"1898":[845],"1907":[845]},"rows":["pronunciation-existing-2/Leucadendron#1"]}]}
 {"key":"Leucaniline","text":["1913 text"],"readIn":{"1907":[845]},"pronunciations":[{"readIn":{"1898":[845],"1907":[845]},"rows":["pronunciation-existing-2/Leucaniline#1"]}]}
 {"key":"Leuchaemia","text":["1913 text","GCIDE"],"readIn":{"1907":[845]},"pronunciations":[{"readIn":{"1898":[845],"1907":[845]},"rows":["pronunciation-existing-2/Leuchaemia#1"]}],"corrections":[{"readIn":{"1898":[845],"1907":[845]},"rows":["page-reading-10/Leuchaemia-980df8aed0"]},{"readIn":{"1907":[845]},"rows":["restored-wording/structure-holds-Leuchaemia-05f194"]}]}
-{"key":"Leucin","text":["1913 text"],"readIn":{"1907":[845]}}
+{"key":"Leucin","text":["1913 text","GCIDE"],"readIn":{"1907":[845]}}
 {"key":"Leucinic","text":["1913 text"],"readIn":{"1907":[845]}}
 {"key":"Leucite","text":["1913 text","GCIDE"],"readIn":{"1907":[845]},"pronunciations":[{"readIn":{"1898":[845],"1907":[845]},"rows":["pronunciation-existing-2/Leucite#1"]}],"corrections":[{"readIn":{"1907":[845]},"rows":["restored-wording/restored-wording-2-Leucite-08a42a"]}]}
 {"key":"Leucitic","text":["1913 text"],"readIn":{"1907":[845]},"pronunciations":[{"readIn":{"1898":[845],"1907":[845]},"rows":["pronunciation-existing-2/Leucitic#1"]}]}
@@ -51377,7 +51377,7 @@
 {"key":"Lycanthropist","text":["1913 text"],"readIn":{"1907":[877]},"pronunciations":[{"readIn":{"1898":[877],"1907":[877]},"rows":["pronunciation-11/Lycanthropist#1"]}]}
 {"key":"Lycanthropous","text":["1913 text"],"readIn":{"1907":[877]},"pronunciations":[{"readIn":{"1898":[877],"1907":[877]},"rows":["pronunciation-11/Lycanthropous#1"]}]}
 {"key":"Lycanthropy","text":["1913 text"],"readIn":{"1907":[877]},"pronunciations":[{"readIn":{"1898":[877],"1907":[877]},"rows":["pronunciation-11/Lycanthropy#1"]}]}
-{"key":"Lycee","text":["1913 Supplement text"]}
+{"key":"Lycee","text":["1913 Supplement text","GCIDE"]}
 {"key":"Lyceum","text":["1913 text"],"readIn":{"1907":[877]},"pronunciations":[{"readIn":{"1898":[877],"1907":[877]},"rows":["pronunciation-11/Lyceum#1","pronunciation-forms/Lyceum#1:Lycea#1","pronunciation-forms/Lyceum#1:Lyceums#1"]}]}
 {"key":"Lych gate","text":["1913 text"],"readIn":{"1907":[877]},"pronunciations":[{"readIn":{"1898":[877],"1907":[877]},"rows":["pronunciation-11/Lych gate#1"]}]}
 {"key":"Lyche","text":["1913 text"],"readIn":{"1907":[877]},"pronunciations":[{"readIn":{"1898":[877],"1907":[877]},"rows":["pronunciation-11/Lyche#1"]}]}
@@ -51590,7 +51590,7 @@
 {"key":"Macule","text":["1913 text"],"readIn":{"1907":[880]},"pronunciations":[{"readIn":{"1898":[880],"1907":[880]},"rows":["pronunciation-11/Macule#1"]}]}
 {"key":"Maculose","text":["1913 text"],"readIn":{"1907":[880]},"pronunciations":[{"readIn":{"1898":[880],"1907":[880]},"rows":["pronunciation-11/Maculose#1"]}]}
 {"key":"Mad","text":["1913 text"],"readIn":{"1907":[880]},"pronunciations":[{"readIn":{"1898":[880],"1907":[880]},"rows":["pronunciation-11/Mad#1","pronunciation-11/Mad#2","pronunciation-forms/Mad#2:Madder#1","pronunciation-forms/Mad#2:Maddest#1"]}],"corrections":[{"readIn":{"1898":[880],"1907":[880]},"rows":["reopened-1/a125-Mad-0"]}]}
-{"key":"Mad apple","text":["1913 text","GCIDE"],"readIn":{"1907":[880]},"pronunciations":[{"readIn":{"1898":[880],"1907":[880]},"rows":["pronunciation-third-reading/Mad apple#0:Mad′-ap′ple"]}]}
+{"key":"Mad apple","text":["1913 text","GCIDE"],"readIn":{"1907":[880]},"pronunciations":[{"readIn":{"1898":[880],"1907":[880]},"rows":["pronunciation-third-reading/Mad apple#0:Mad′-ap′ple"]}],"corrections":[{"readIn":{"1907":[880]},"rows":["restored-wording/later-text-removal-Mad apple-af0483"]}]}
 {"key":"Mad-headed","text":["1913 text"],"readIn":{"1907":[880]},"pronunciations":[{"readIn":{"1898":[880],"1907":[880]},"rows":["pronunciation-11/Mad-headed#1"]}]}
 {"key":"Madam","text":["1913 text","GCIDE"],"readIn":{"1907":[880]},"pronunciations":[{"readIn":{"1898":[880],"1907":[880]},"rows":["pronunciation-11/Madam#1","pronunciation-forms/Madam#1:Mesdames#1"]}]}
 {"key":"Madame","text":["1913 text"],"readIn":{"1907":[880]},"pronunciations":[{"readIn":{"1898":[880],"1907":[880]},"rows":["pronunciation-11/Madame#1","pronunciation-forms/Madame#1:Mesdames#1"]}]}
@@ -51662,7 +51662,7 @@
 {"key":"Magdaleon","text":["1913 text"],"readIn":{"1907":[881]},"pronunciations":[{"readIn":{"1898":[881],"1907":[881]},"rows":["pronunciation-11/Magdaleon#1"]}]}
 {"key":"Magdeburg","text":["1913 text"],"readIn":{"1907":[881]},"pronunciations":[{"readIn":{"1898":[881],"1907":[881]},"rows":["pronunciation-11/Magdeburg#1"]}]}
 {"key":"Mage","text":["1913 text"],"readIn":{"1907":[881]},"pronunciations":[{"readIn":{"1898":[881],"1907":[881]},"rows":["pronunciation-11/Mage#1"]}]}
-{"key":"Magellanic","text":["1913 text","GCIDE"],"readIn":{"1907":[881]},"pronunciations":[{"readIn":{"1898":[881],"1907":[881]},"rows":["pronunciation-11/Magellanic#1"]}],"corrections":[{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Magellanic-c44790","later-words-in-place/later-words-in-place-Magellanic-2c23b1"]},{"readIn":{"1898":[881],"1907":[881]},"rows":["restored-wording/restored-wording-2-Magellanic-278bf2","restored-wording/inserted-text-2-Magellanic-9ad248"]}]}
+{"key":"Magellanic","text":["1913 text","GCIDE"],"readIn":{"1907":[881]},"pronunciations":[{"readIn":{"1898":[881],"1907":[881]},"rows":["pronunciation-11/Magellanic#1"]}],"corrections":[{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Magellanic-c44790","later-words-in-place/later-words-in-place-Magellanic-2c23b1"]},{"readIn":{"1898":[881],"1907":[881]},"rows":["restored-wording/restored-wording-2-Magellanic-278bf2","restored-wording/inserted-text-2-Magellanic-9ad248"]},{"readIn":{"1907":[881]},"rows":["restored-wording/later-text-removal-Magellanic-f9a090"]}]}
 {"key":"Magellanic cloud","text":["GCIDE"]}
 {"key":"Magenta","text":["1913 text","GCIDE"],"readIn":{"1907":[881]},"pronunciations":[{"readIn":{"1898":[881],"1907":[881]},"rows":["pronunciation-existing-2/Magenta#1"]}],"corrections":[{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Magenta-9cac9e"]},{"readIn":{"1898":[881],"1907":[881]},"rows":["restored-wording/inserted-text-2-Magenta-86765b"]}]}
 {"key":"Magged","text":["1913 text"],"readIn":{"1907":[881]},"pronunciations":[{"readIn":{"1898":[881],"1907":[881]},"rows":["pronunciation-existing-2/Magged#1"]}]}
@@ -51767,9 +51767,9 @@
 {"key":"Mahdi","text":["1913 text"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-11/Mahdi#1"]}],"corrections":[{"readIn":{"1898":[883],"1907":[883]},"rows":["page-reading-11/Mahdi-c45fe6bb27","page-reading-11/Mahdi-a5cf58243c","page-reading-11/Mahdi-73a843dc27"]}]}
 {"key":"Mahdiism","text":["1913 Supplement text"]}
 {"key":"Mahdism","text":["1913 Supplement text"],"corrections":[{"readIn":{"1913 text":[]},"rows":["stray-marks/stray-marks-Mahdism-1"]}]}
-{"key":"Mahl-stick","text":["1913 text","GCIDE"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-third-reading/Mahl-stick#0:Mahl′-stick′#2"]}]}
+{"key":"Mahl-stick","text":["1913 text","GCIDE"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-third-reading/Mahl-stick#0:Mahl′-stick′#2"]}],"corrections":[{"readIn":{"1907":[883]},"rows":["restored-wording/later-text-removal-Mahl-stick-e79b1c"]}]}
 {"key":"Mahoe","text":["1913 text"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-11/Mahoe#1"]}]}
-{"key":"Mahogany tree","text":["1913 text"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-third-reading/Mahogany tree#0:Ma-hog′a-ny"]}],"corrections":[{"readIn":{"1898":[883],"1907":[883]},"rows":["page-reading-11/Mahogany tree-dcc0c79163"]}]}
+{"key":"Mahogany tree","text":["1913 text","GCIDE"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-third-reading/Mahogany tree#0:Ma-hog′a-ny"]}],"corrections":[{"readIn":{"1898":[883],"1907":[883]},"rows":["page-reading-11/Mahogany tree-dcc0c79163"]}]}
 {"key":"Maholi","text":["1913 text"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-11/Maholi#1"]}]}
 {"key":"Mahomet","text":["GCIDE"]}
 {"key":"Mahometan","text":["1913 text"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-third-reading/Mahometan#0:Ma-hom′ed-an","pronunciation-third-reading/Mahometan#0:Ma-hom′et-an"]}]}
@@ -51796,7 +51796,7 @@
 {"key":"Maid's hair","text":["1913 text"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-11/Maid's hair#1"]}]}
 {"key":"Maidan","text":["1913 Supplement text"]}
 {"key":"Maiden","text":["1913 text","GCIDE"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-existing-2/Maiden#1"]}],"corrections":[{"readIn":{"1898":[883],"1907":[883]},"rows":["page-reading-11/Maiden-b099071eca","page-reading-11/Maiden-51b285cd19","punctuation-11/3a69d9538b"]}],"pictures":[{"image":"maiden.png","readIn":{"1898":[883]}}]}
-{"key":"Maidenhair fern","text":["1913 text"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-third-reading/Maidenhair fern#0:Maid′en-hair′"]}],"corrections":[{"readIn":{"1898":[883],"1907":[883]},"rows":["page-reading-11/Maidenhair fern-hand","restored-wording/page-reading-11-Maidenhair fern-d2bf6e"]}]}
+{"key":"Maidenhair fern","text":["1913 text","GCIDE"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-third-reading/Maidenhair fern#0:Maid′en-hair′"]}],"corrections":[{"readIn":{"1898":[883],"1907":[883]},"rows":["page-reading-11/Maidenhair fern-hand","restored-wording/page-reading-11-Maidenhair fern-d2bf6e"]}]}
 {"key":"Maidenhead","text":["1913 text"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-11/Maidenhead#1"]}]}
 {"key":"Maidenhood","text":["1913 text"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-11/Maidenhood#1"]}],"corrections":[{"readIn":{"1898":[883],"1907":[883]},"rows":["page-reading-11/Maidenhood-66ab57847f"]}]}
 {"key":"Maidenlike","text":["1913 text"],"readIn":{"1907":[883]},"pronunciations":[{"readIn":{"1898":[883],"1907":[883]},"rows":["pronunciation-11/Maidenlike#1"]}]}
@@ -51875,7 +51875,7 @@
 {"key":"Majuscule","text":["1913 text"],"readIn":{"1907":[885]},"pronunciations":[{"readIn":{"1898":[885],"1907":[885]},"rows":["pronunciation-11/Majuscule#1","pronunciation-third-reading/Majuscule#1"]}]}
 {"key":"Makable","text":["1913 text"],"readIn":{"1907":[885]},"pronunciations":[{"readIn":{"1898":[885],"1907":[885]},"rows":["pronunciation-11/Makable#1"]}]}
 {"key":"Makaron","text":["1913 text"],"readIn":{"1907":[885]},"pronunciations":[{"readIn":{"1898":[885],"1907":[885]},"rows":["pronunciation-11/Makaron#1"]}]}
-{"key":"Make","text":["1913 text","GCIDE"],"readIn":{"1907":[885]},"pronunciations":[{"readIn":{"1898":[885],"1907":[885]},"rows":["pronunciation-existing-2/Make#1","pronunciation-existing-2/Make#3"]}],"corrections":[{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Make-940502"]},{"readIn":{"1907":[885]},"rows":["loose-marks","restored-wording/restored-wording-2-Make-c20c86","type-styles/7f3fd62ea9","type-styles/9a244d26b3"]},{"readIn":{"1898":[885],"1907":[885]},"rows":["punctuation-11/ce04c3c539","restored-wording/restored-wording-2-Make-5a91f8"]}]}
+{"key":"Make","text":["1913 text","GCIDE"],"readIn":{"1907":[885]},"pronunciations":[{"readIn":{"1898":[885],"1907":[885]},"rows":["pronunciation-existing-2/Make#1","pronunciation-existing-2/Make#3"]}],"corrections":[{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Make-940502"]},{"readIn":{"1907":[885]},"rows":["loose-marks","restored-wording/restored-wording-2-Make-c20c86","restored-wording/later-text-removal-Make-8d55f2","type-styles/7f3fd62ea9","type-styles/9a244d26b3"]},{"readIn":{"1898":[885],"1907":[885]},"rows":["punctuation-11/ce04c3c539","restored-wording/restored-wording-2-Make-5a91f8"]}]}
 {"key":"Make and break","text":["1913 Supplement text"]}
 {"key":"Make water","text":["GCIDE"]}
 {"key":"Make-belief","text":["1913 text"],"readIn":{"1907":[885]},"pronunciations":[{"readIn":{"1898":[885],"1907":[885]},"rows":["pronunciation-11/Make-belief#1","pronunciation-third-reading/Make-belief#1"]}]}
@@ -53413,7 +53413,7 @@
 {"key":"Melting","text":["1913 text","GCIDE"],"readIn":{"1907":[911]},"corrections":[{"readIn":{"1907":[911]},"rows":["headword-comma/Melting#2"]}]}
 {"key":"Melton","text":["1913 text"],"readIn":{"1907":[911]},"pronunciations":[{"readIn":{"1898":[911],"1907":[911]},"rows":["pronunciation-11/Melton#1"]}]}
 {"key":"Melungeon","text":["1913 Supplement text"]}
-{"key":"Mem-sahib","text":["1913 Supplement text"]}
+{"key":"Mem-sahib","text":["1913 Supplement text","GCIDE"]}
 {"key":"Member","text":["1913 text","GCIDE"],"readIn":{"1907":[911]},"pronunciations":[{"readIn":{"1898":[911],"1907":[911]},"rows":["pronunciation-11/Member#1"]}]}
 {"key":"Membered","text":["1913 text"],"readIn":{"1907":[911]},"pronunciations":[{"readIn":{"1898":[911],"1907":[911]},"rows":["pronunciation-line-ends/Membered#1"]}]}
 {"key":"Membership","text":["1913 text"],"readIn":{"1907":[911]}}
@@ -54433,7 +54433,7 @@
 {"key":"Mindful","text":["1913 text"],"readIn":{"1907":[925]},"pronunciations":[{"readIn":{"1898":[925],"1907":[925]},"rows":["pronunciation-11/Mindful#1"]}]}
 {"key":"Minding","text":["1913 text"],"readIn":{"1907":[925]}}
 {"key":"Mindless","text":["1913 text"],"readIn":{"1907":[925]}}
-{"key":"Mine","text":["1913 text","GCIDE"],"readIn":{"1907":[925]},"pronunciations":[{"readIn":{"1898":[925],"1907":[925]},"rows":["pronunciation-existing-2/Mine#1","pronunciation-existing-2/Mine#2","pronunciation-forms/Mine#4:Mined#1"]}],"corrections":[{"readIn":{"1898":[925],"1907":[925]},"rows":["page-reading-11/Mine-b4f56790c4"]},{"readIn":{"1907":[926]},"rows":["type-styles/149c95e23f"]}]}
+{"key":"Mine","text":["1913 text","GCIDE"],"readIn":{"1907":[925]},"pronunciations":[{"readIn":{"1898":[925],"1907":[925]},"rows":["pronunciation-existing-2/Mine#1","pronunciation-existing-2/Mine#2","pronunciation-forms/Mine#4:Mined#1"]}],"corrections":[{"readIn":{"1898":[925],"1907":[925]},"rows":["page-reading-11/Mine-b4f56790c4"]},{"readIn":{"1907":[926]},"rows":["restored-wording/later-text-removal-Mine-ae5b9d","type-styles/149c95e23f"]}]}
 {"key":"Miner","text":["1913 text"],"readIn":{"1907":[926]},"pronunciations":[{"readIn":{"1898":[926],"1907":[926]},"rows":["pronunciation-11/Miner#1"]}],"corrections":[{"readIn":{"1898":[926],"1907":[926]},"rows":["page-reading-11/Miner-ec2db3b1d1"]}]}
 {"key":"Mineral","text":["1913 text"],"readIn":{"1907":[926]},"pronunciations":[{"readIn":{"1898":[926],"1907":[926]},"rows":["pronunciation-11/Mineral#1"]}],"corrections":[{"readIn":{"1898":[926],"1907":[926]},"rows":["page-reading-11/Mineral-da9a01074f","page-reading-11/Mineral-3795d61da1","punctuation-11/d26430f472"]}]}
 {"key":"Mineralist","text":["1913 text"],"readIn":{"1907":[926]}}
@@ -56671,7 +56671,7 @@
 {"key":"Mustee","text":["1913 text"],"readIn":{"1907":[957]},"pronunciations":[{"readIn":{"1898":[957],"1907":[957]},"rows":["pronunciation-11/Mustee#1"]}]}
 {"key":"Musteline","text":["1913 text"],"readIn":{"1907":[957]},"pronunciations":[{"readIn":{"1898":[957],"1907":[957]},"rows":["pronunciation-11/Musteline#1"]}]}
 {"key":"Muster","text":["1913 text"],"readIn":{"1907":[957]},"pronunciations":[{"readIn":{"1898":[957],"1907":[957]},"rows":["pronunciation-11/Muster#1","pronunciation-forms/Muster#2:Mustered#1"]}],"corrections":[{"readIn":{"1898":[957],"1907":[957]},"rows":["page-reading-11/Muster-d9f7e698d3","page-reading-11/Muster-1c39db19b2"]},{"readIn":{"1907":[957]},"rows":["type-styles/b5439e5e74","type-styles/10a458d554"]}]}
-{"key":"Musth","text":["1913 Supplement text"]}
+{"key":"Musth","text":["1913 Supplement text","GCIDE"]}
 {"key":"Mustily","text":["1913 text"],"readIn":{"1907":[957]},"pronunciations":[{"readIn":{"1898":[957],"1907":[957]},"rows":["pronunciation-11/Mustily#1"]}],"corrections":[{"readIn":{"1907":[957]},"rows":["restored-wording/printed-labels-Mustily-1"]}]}
 {"key":"Mustiness","text":["1913 text"],"readIn":{"1907":[957]}}
 {"key":"Musty","text":["1913 text"],"readIn":{"1907":[957]},"pronunciations":[{"readIn":{"1898":[957],"1907":[957]},"rows":["pronunciation-11/Musty#1","pronunciation-forms/Musty#1:Mustier#1"]}]}
@@ -56751,7 +56751,7 @@
 {"key":"Myelencephalic","text":["1913 text"],"readIn":{"1907":[959]},"pronunciations":[{"readIn":{"1898":[959],"1907":[959]},"rows":["pronunciation-11/Myelencephalic#1"]}]}
 {"key":"Myelencephalon","text":["1913 text"],"readIn":{"1907":[959]},"pronunciations":[{"readIn":{"1898":[959],"1907":[959]},"rows":["pronunciation-11/Myelencephalon#1"]}],"corrections":[{"readIn":{"1898":[959],"1907":[959]},"rows":["page-reading-11/Myelencephalon-2552d5ff1c"]}]}
 {"key":"Myelencephalous","text":["1913 text"],"readIn":{"1907":[959]},"pronunciations":[{"readIn":{"1898":[959],"1907":[959]},"rows":["pronunciation-11/Myelencephalous#1"]}]}
-{"key":"Myeline","text":["1913 text"],"readIn":{"1907":[959]},"pronunciations":[{"readIn":{"1898":[959],"1907":[959]},"rows":["pronunciation-third-reading/Myeline#0:My′e-lin"]}],"corrections":[{"readIn":{"1898":[959],"1907":[959]},"rows":["page-reading-11/Myeline-9dc988da1e"]}]}
+{"key":"Myeline","text":["1913 text","GCIDE"],"readIn":{"1907":[959]},"pronunciations":[{"readIn":{"1898":[959],"1907":[959]},"rows":["pronunciation-third-reading/Myeline#0:My′e-lin"]}],"corrections":[{"readIn":{"1898":[959],"1907":[959]},"rows":["page-reading-11/Myeline-9dc988da1e"]}]}
 {"key":"Myelitis","text":["1913 text"],"readIn":{"1907":[959]},"pronunciations":[{"readIn":{"1898":[959],"1907":[959]},"rows":["pronunciation-11/Myelitis#1"]}]}
 {"key":"Myelocoele","text":["1913 text"],"readIn":{"1907":[959]},"pronunciations":[{"readIn":{"1898":[959],"1907":[959]},"rows":["pronunciation-11/Myelocoele#1","pronunciation-third-reading/Myelocoele#1"]}]}
 {"key":"Myelogenic","text":["1913 text"],"readIn":{"1907":[959]},"pronunciations":[{"readIn":{"1898":[959],"1907":[959]},"rows":["pronunciation-11/Myelogenic#1"]}]}
@@ -57470,7 +57470,7 @@
 {"key":"Neocarida","text":["1913 text"],"readIn":{"1895":[970]},"pronunciations":[{"readIn":{"1895":[970],"1898":[970]},"rows":["pronunciation-12/Neocarida#1"]}]}
 {"key":"Neocene","text":["1913 text"],"readIn":{"1895":[970]},"pronunciations":[{"readIn":{"1895":[970],"1898":[970]},"rows":["pronunciation-12/Neocene#1"]}]}
 {"key":"Neoclassic architecture","text":["1913 Supplement text"]}
-{"key":"Neoclassical","text":["1913 Supplement text"]}
+{"key":"Neoclassical","text":["1913 Supplement text","GCIDE"]}
 {"key":"Neocomian","text":["1913 text"],"readIn":{"1895":[970]},"pronunciations":[{"readIn":{"1895":[970],"1898":[970]},"rows":["pronunciation-12/Neocomian#1"]}],"corrections":[{"readIn":{"1895":[970],"1898":[970]},"rows":["page-reading-12/Neocomian-76e87c8ce3"]}]}
 {"key":"Neocosmic","text":["1913 text"],"readIn":{"1895":[970]},"pronunciations":[{"readIn":{"1895":[970],"1898":[970]},"rows":["pronunciation-12/Neocosmic#1"]}]}
 {"key":"Neocracy","text":["1913 text"],"readIn":{"1895":[970]},"pronunciations":[{"readIn":{"1895":[970],"1898":[970]},"rows":["pronunciation-12/Neocracy#1"]}]}
@@ -59335,7 +59335,7 @@
 {"key":"Oedematous","text":["1913 text"],"readIn":{"1895":[997]},"pronunciations":[{"readIn":{"1895":[997],"1898":[997]},"rows":["pronunciation-12/Oedematous#1"]}],"corrections":[{"readIn":{"1895":[997],"1898":[997]},"rows":["headword/Oedematous#1","page-reading-12/Oedematous-e3cea65530","page-reading-12/Oedematous-bc5d35d2b3"]}]}
 {"key":"Oeil-de-boeuf","text":["1913 Supplement text"],"corrections":[{"readIn":{"1913 text":[]},"rows":["stray-marks/stray-marks-Oeil-de-boeuf-1"]}]}
 {"key":"Oeil-de-perdrix","text":["1913 Supplement text"]}
-{"key":"Oeillade","text":["1913 text"],"readIn":{"1895":[997]},"pronunciations":[{"readIn":{"1895":[997],"1898":[997]},"rows":["pronunciation-short-forms/Oeillade#0","pronunciation-third-reading/Oeillade#0"]}],"corrections":[{"readIn":{"1895":[997],"1898":[997]},"rows":["sample-reading/8b58a66488"]}]}
+{"key":"Oeillade","text":["1913 text"],"readIn":{"1895":[997]},"pronunciations":[{"readIn":{"1895":[997],"1898":[997]},"rows":["pronunciation-short-forms/Oeillade#0","pronunciation-third-reading/Oeillade#0"]}],"corrections":[{"readIn":{"1895":[997]},"rows":["restored-wording/later-text-removal-Oeillade-0ecad9"]},{"readIn":{"1895":[997],"1898":[997]},"rows":["sample-reading/8b58a66488"]}]}
 {"key":"Oelet","text":["1913 text"],"readIn":{"1895":[997]},"pronunciations":[{"readIn":{"1895":[997],"1898":[997]},"rows":["pronunciation-12/Oelet#1"]}],"corrections":[{"readIn":{"1895":[997],"1898":[997]},"rows":["headword/Oelet#1"]}]}
 {"key":"Oenanthate","text":["1913 text","GCIDE"],"readIn":{"1895":[997]},"pronunciations":[{"readIn":{"1895":[997],"1898":[997]},"rows":["pronunciation-line-ends/Oenanthate#1","pronunciation-third-reading/Oenanthate#0:Œ-nan′thate"]}],"corrections":[{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Oenanthate-669fba"]},{"readIn":{"1895":[997],"1898":[997]},"rows":["page-reading-12/Oenanthate-c4cc7fd04c","restored-wording/restored-wording-2-Oenanthate-3fa1d5"]}]}
 {"key":"Oenanthic","text":["1913 text","GCIDE"],"readIn":{"1895":[997]},"pronunciations":[{"readIn":{"1895":[997],"1898":[997]},"rows":["pronunciation-12/Oenanthic#1"]}],"corrections":[{"readIn":{"1895":[997],"1898":[997]},"rows":["headword/Oenanthic#1","punctuation-12/fc87caf986","restored-wording/restored-wording-2-Oenanthic-a0f7ea","restored-wording/inserted-text-2-Oenanthic-6f34e6"]},{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Oenanthic-97fe5b","later-words-in-place/later-words-in-place-Oenanthic-018f7d"]}]}
@@ -59670,7 +59670,7 @@
 {"key":"Ondometer","text":["1913 Supplement text"]}
 {"key":"Ondoyant","text":["1913 Supplement text"]}
 {"key":"One","text":["1913 text","GCIDE"],"readIn":{"1895":[1002,1003]},"pronunciations":[{"readIn":{"1895":[1002],"1898":[1002]},"rows":["pronunciation-existing-2/One#1"]},{"readIn":{"1895":[1003],"1898":[1003]},"rows":["pronunciation-existing-2/One#3"]}],"corrections":[{"readIn":{"1895":[1002],"1898":[1002]},"rows":["punctuation-12/e53518e6f4"]},{"readIn":{"1895":[1003],"1898":[1003]},"rows":["punctuation-12/c1d257b806"]},{"readIn":{"1895":[1002,1003]},"rows":["restored-wording/restored-wording-2-One-e9d240","restored-wording/restored-wording-2-One-dc8050"]}]}
-{"key":"One-handed","text":["1913 text"],"readIn":{"1895":[1003]},"pronunciations":[{"readIn":{"1895":[1003],"1898":[1003]},"rows":["pronunciation-third-reading/One-handed#0:One′-hand′"]}]}
+{"key":"One-handed","text":["1913 text","GCIDE"],"readIn":{"1895":[1003]},"pronunciations":[{"readIn":{"1895":[1003],"1898":[1003]},"rows":["pronunciation-third-reading/One-handed#0:One′-hand′"]}]}
 {"key":"One-horse","text":["1913 text","GCIDE"],"readIn":{"1895":[1003]},"pronunciations":[{"readIn":{"1895":[1003],"1898":[1003]},"rows":["pronunciation-12/One-horse#1"]}],"corrections":[{"readIn":{"1895":[1003]},"rows":["restored-wording/restored-wording-2-One-horse-ac910b"]}]}
 {"key":"One-sided","text":["1913 text","GCIDE"],"readIn":{"1895":[1003]},"pronunciations":[{"readIn":{"1895":[1003],"1898":[1003]},"rows":["pronunciation-existing-2/One-sided#1"]}]}
 {"key":"Oneberry","text":["1913 text"],"readIn":{"1895":[1003]},"pronunciations":[{"readIn":{"1895":[1003],"1898":[1003]},"rows":["pronunciation-12/Oneberry#1"]}]}
@@ -61376,7 +61376,7 @@
 {"key":"Overstrike","text":["1913 text"],"readIn":{"1895":[1024]},"pronunciations":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["pronunciation-12/Overstrike#1"]}]}
 {"key":"Overstrow","text":["1913 text"],"readIn":{"1895":[1024]},"pronunciations":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["pronunciation-12/Overstrow#1"]}]}
 {"key":"Overstudious","text":["1913 text"],"readIn":{"1895":[1024]},"pronunciations":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["pronunciation-12/Overstudious#1"]}],"corrections":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["heading-accents/Overstudious#1","headword/Overstudious#1"]}]}
-{"key":"Oversubtle","text":["1913 text"],"readIn":{"1895":[1024]},"pronunciations":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["pronunciation-third-reading/Oversubtle#0:O′ver-sub′tile"]}],"corrections":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["page-reading-12/Oversubtle-d4e143572b"]}]}
+{"key":"Oversubtle","text":["1913 text","GCIDE"],"readIn":{"1895":[1024]},"pronunciations":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["pronunciation-third-reading/Oversubtle#0:O′ver-sub′tile"]}],"corrections":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["page-reading-12/Oversubtle-d4e143572b"]}]}
 {"key":"Oversum","text":["1913 text"],"readIn":{"1895":[1024]},"pronunciations":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["pronunciation-12/Oversum#1"]}]}
 {"key":"Oversupply","text":["1913 text","GCIDE"],"readIn":{"1895":[1024]},"pronunciations":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["pronunciation-12/Oversupply#1"]}],"corrections":[{"readIn":{"1895":[1024]},"rows":["restored-wording/restored-wording-2-Oversupply-36da32"]}]}
 {"key":"Oversure","text":["1913 text"],"readIn":{"1895":[1024]},"pronunciations":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["pronunciation-12/Oversure#1"]}],"corrections":[{"readIn":{"1895":[1024],"1898":[1024]},"rows":["heading-accents/Oversure#1","headword/Oversure#1"]}]}
@@ -61754,7 +61754,7 @@
 {"key":"Paedogenetic","text":["1913 text"],"readIn":{"1895":[1030]}}
 {"key":"Paeon","text":["1913 text"],"readIn":{"1895":[1030]},"pronunciations":[{"readIn":{"1895":[1030],"1898":[1030]},"rows":["pronunciation-existing-2/Paeon#1"]}]}
 {"key":"Paeonine","text":["1913 text"],"readIn":{"1895":[1030]},"pronunciations":[{"readIn":{"1895":[1030],"1898":[1030]},"rows":["pronunciation-existing-2/Paeonine#1","pronunciation-third-reading/Paeonine#1"]}]}
-{"key":"Paeony","text":["1913 text","GCIDE"],"readIn":{"1895":[1030]}}
+{"key":"Paeony","text":["1913 text","GCIDE"],"readIn":{"1895":[1030]},"corrections":[{"readIn":{"1895":[1030]},"rows":["restored-wording/later-text-removal-Paeony-c0fd32"]}]}
 {"key":"Pagan","text":["1913 text"],"readIn":{"1895":[1030]},"pronunciations":[{"readIn":{"1895":[1030],"1898":[1030]},"rows":["pronunciation-existing-2/Pagan#1"]}],"corrections":[{"readIn":{"1895":[1030],"1898":[1030]},"rows":["punctuation-12/73c30682f9"]}]}
 {"key":"Pagandom","text":["1913 text"],"readIn":{"1895":[1030]},"pronunciations":[{"readIn":{"1895":[1030],"1898":[1030]},"rows":["pronunciation-existing-2/Pagandom#1"]}]}
 {"key":"Paganical","text":["1913 text"],"readIn":{"1895":[1030]},"corrections":[{"readIn":{"1895":[1030],"1898":[1030]},"rows":["page-reading-12/Paganical-cca579b5b8"]}]}
@@ -63029,7 +63029,7 @@
 {"key":"Patina","text":["1913 text"],"readIn":{"1895":[1051]},"pronunciations":[{"readIn":{"1895":[1051],"1898":[1051]},"rows":["pronunciation-existing-2/Patina#1"]}],"corrections":[{"readIn":{"1895":[1051],"1898":[1051]},"rows":["headword/Patina#1"]}]}
 {"key":"Patine","text":["1913 text"],"readIn":{"1895":[1051]},"pronunciations":[{"readIn":{"1895":[1051],"1898":[1051]},"rows":["pronunciation-third-reading/Patine#0:Pat′in"]}]}
 {"key":"Patio","text":["1913 text","1913 Supplement text"],"readIn":{"1895":[1051]},"pronunciations":[{"readIn":{"1895":[1051],"1898":[1051]},"rows":["pronunciation-existing-2/Patio#1"]}],"corrections":[{"readIn":{"1895":[1051],"1898":[1051]},"rows":["punctuation-12/f382ae2d27","punctuation-12/7a8bf92229"]},{"readIn":{"1895":[1051],"1913 Supplement text":[]},"rows":["restored-wording/supplement-homograph-Patio"]}]}
-{"key":"Patisserie","text":["1913 Supplement text"]}
+{"key":"Patisserie","text":["1913 Supplement text","GCIDE"]}
 {"key":"Patly","text":["1913 text"],"readIn":{"1895":[1051]},"pronunciations":[{"readIn":{"1895":[1051],"1898":[1051]},"rows":["pronunciation-12/Patly#1"]}]}
 {"key":"Patness","text":["1913 text"],"readIn":{"1895":[1051]}}
 {"key":"Patois","text":["1913 text"],"readIn":{"1895":[1051]},"pronunciations":[{"readIn":{"1895":[1051],"1898":[1051]},"rows":["pronunciation-existing-2/Patois#1"]}]}
@@ -63089,7 +63089,7 @@
 {"key":"Pattened","text":["1913 text"],"readIn":{"1895":[1052]},"pronunciations":[{"readIn":{"1895":[1052],"1898":[1052]},"rows":["pronunciation-12/Pattened#1"]}],"corrections":[{"readIn":{"1895":[1052],"1898":[1052]},"rows":["headword/Pattened#1"]}]}
 {"key":"Patter","text":["1913 text","1913 Supplement text"],"readIn":{"1895":[1052]},"pronunciations":[{"readIn":{"1895":[1052],"1898":[1052]},"rows":["pronunciation-12/Patter#1","pronunciation-forms/Patter#1:Pattered#1"]}],"corrections":[{"readIn":{"1895":[1052],"1898":[1052]},"rows":["punctuation-12/e7cda8060d"]}]}
 {"key":"Patterer","text":["1913 text"],"readIn":{"1895":[1052]},"pronunciations":[{"readIn":{"1895":[1052],"1898":[1052]},"rows":["pronunciation-12/Patterer#1"]}]}
-{"key":"Pattern","text":["1913 text","1913 Supplement text","GCIDE"],"readIn":{"1895":[1052]},"pronunciations":[{"readIn":{"1895":[1052],"1898":[1052]},"rows":["pronunciation-existing-2/Pattern#1","pronunciation-forms/Pattern#2:Patterned#1"]}],"corrections":[{"readIn":{"1895":[1052]},"rows":["compound-headings"]}]}
+{"key":"Pattern","text":["1913 text","1913 Supplement text"],"readIn":{"1895":[1052]},"pronunciations":[{"readIn":{"1895":[1052],"1898":[1052]},"rows":["pronunciation-existing-2/Pattern#1","pronunciation-forms/Pattern#2:Patterned#1"]}],"corrections":[{"readIn":{"1895":[1052]},"rows":["compound-headings"]}]}
 {"key":"Pattinson's process","text":["1913 Supplement text"]}
 {"key":"Patty","text":["1913 text"],"readIn":{"1895":[1052]},"pronunciations":[{"readIn":{"1895":[1052],"1898":[1052]},"rows":["pronunciation-12/Patty#1","pronunciation-forms/Patty#1:Patties#1"]}]}
 {"key":"Pattypan","text":["1913 text"],"readIn":{"1895":[1052]},"pronunciations":[{"readIn":{"1895":[1052],"1898":[1052]},"rows":["pronunciation-12/Pattypan#1"]}]}
@@ -65694,8 +65694,8 @@
 {"key":"Pinnulated","text":["1913 text"],"readIn":{"1895":[1089]},"pronunciations":[{"readIn":{"1895":[1089],"1898":[1089]},"rows":["pronunciation-13/Pinnulated#1"]}]}
 {"key":"Pinnule","text":["1913 text"],"readIn":{"1895":[1089]},"pronunciations":[{"readIn":{"1895":[1089],"1898":[1089]},"rows":["pronunciation-13/Pinnule#1"]}]}
 {"key":"Pinnywinkles","text":["1913 text"],"readIn":{"1895":[1089]},"pronunciations":[{"readIn":{"1895":[1089],"1898":[1089]},"rows":["pronunciation-13/Pinnywinkles#1"]}]}
-{"key":"Pinochle","text":["1913 text"],"readIn":{"1895":[1062]},"pronunciations":[{"readIn":{"1895":[1062],"1898":[1062]},"rows":["pronunciation-third-reading/Pinochle#0:Pin′o-cle","pronunciation-third-reading/Pinochle#0:Pe′nu-chle"]}]}
-{"key":"Pinocle","text":["1913 text"],"readIn":{"1895":[1089]},"pronunciations":[{"readIn":{"1895":[1089],"1898":[1089]},"rows":["pronunciation-line-ends/Pinocle#1"]}],"corrections":[{"readIn":{"1895":[1089],"1898":[1089]},"rows":["restored-wording/page-reading-13-Pinocle-6c6c8b"]}]}
+{"key":"Pinochle","text":["1913 text","GCIDE"],"readIn":{"1895":[1062]},"pronunciations":[{"readIn":{"1895":[1062],"1898":[1062]},"rows":["pronunciation-third-reading/Pinochle#0:Pin′o-cle","pronunciation-third-reading/Pinochle#0:Pe′nu-chle"]}]}
+{"key":"Pinocle","text":["1913 text","GCIDE"],"readIn":{"1895":[1089]},"pronunciations":[{"readIn":{"1895":[1089],"1898":[1089]},"rows":["pronunciation-line-ends/Pinocle#1"]}],"corrections":[{"readIn":{"1895":[1089],"1898":[1089]},"rows":["restored-wording/page-reading-13-Pinocle-6c6c8b"]}]}
 {"key":"Pinole","text":["1913 text"],"readIn":{"1895":[1089]},"pronunciations":[{"readIn":{"1895":[1089],"1898":[1089]},"rows":["pronunciation-13/Pinole#1"]}]}
 {"key":"Pinpatch","text":["1913 text"],"readIn":{"1895":[1089]},"pronunciations":[{"readIn":{"1895":[1089],"1898":[1089]},"rows":["pronunciation-13/Pinpatch#1"]}]}
 {"key":"Pint","text":["1913 text"],"readIn":{"1895":[1089]},"pronunciations":[{"readIn":{"1895":[1089],"1898":[1089]},"rows":["pronunciation-13/Pint#1"]}]}
@@ -65838,7 +65838,7 @@
 {"key":"Pita","text":["1913 text"],"readIn":{"1895":[1091]},"pronunciations":[{"readIn":{"1895":[1091],"1898":[1091]},"rows":["pronunciation-13/Pita#1"]}]}
 {"key":"Pitahaya","text":["1913 text"],"readIn":{"1895":[1091]},"pronunciations":[{"readIn":{"1895":[1091],"1898":[1091]},"rows":["pronunciation-13/Pitahaya#1"]}],"corrections":[{"readIn":{"1895":[1091],"1898":[1091]},"rows":["punctuation-13/71ddf4307f"]}]}
 {"key":"Pitapat","text":["1913 text"],"readIn":{"1895":[1091]},"pronunciations":[{"readIn":{"1895":[1091],"1898":[1091]},"rows":["pronunciation-13/Pitapat#1"]}]}
-{"key":"Pitch","text":["1913 text","GCIDE","1913 Supplement text"],"readIn":{"1895":[1091]},"pronunciations":[{"readIn":{"1895":[1091],"1898":[1091]},"rows":["pronunciation-13/Pitch#1","pronunciation-13/Pitch#3","pronunciation-forms/Pitch#2:Pitched#1"]}],"corrections":[{"readIn":{"1895":[1091]},"rows":["glyphs-20261101"]},{"readIn":{"1895":[1091],"1898":[1091]},"rows":["page-reading-13/Pitch-dcfa798748","punctuation-13/ef832007ce"]}],"pictures":[{"image":"pitch-lines.png","readIn":{"1898":[1091]}}]}
+{"key":"Pitch","text":["1913 text","1913 Supplement text"],"readIn":{"1895":[1091]},"pronunciations":[{"readIn":{"1895":[1091],"1898":[1091]},"rows":["pronunciation-13/Pitch#1","pronunciation-13/Pitch#3","pronunciation-forms/Pitch#2:Pitched#1"]}],"corrections":[{"readIn":{"1895":[1091]},"rows":["glyphs-20261101"]},{"readIn":{"1895":[1091],"1898":[1091]},"rows":["page-reading-13/Pitch-dcfa798748","punctuation-13/ef832007ce"]}],"pictures":[{"image":"pitch-lines.png","readIn":{"1898":[1091]}}]}
 {"key":"Pitch-black","text":["1913 text"],"readIn":{"1895":[1091]},"pronunciations":[{"readIn":{"1895":[1091],"1898":[1091]},"rows":["pronunciation-13/Pitch-black#1"]}]}
 {"key":"Pitch-dark","text":["1913 text"],"readIn":{"1895":[1091]}}
 {"key":"Pitch-faced","text":["1913 text"],"readIn":{"1895":[1091]},"pronunciations":[{"readIn":{"1895":[1091],"1898":[1091]},"rows":["pronunciation-13/Pitch-faced#1"]}]}
@@ -66189,7 +66189,7 @@
 {"key":"Plausibleness","text":["1913 text"],"readIn":{"1895":[1097]}}
 {"key":"Plausibly","text":["1913 text"],"readIn":{"1895":[1097]},"corrections":[{"readIn":{"1895":[1097],"1898":[1097]},"rows":["punctuation-13/5fca1a91e1"]}]}
 {"key":"Plausive","text":["1913 text"],"readIn":{"1895":[1097]},"pronunciations":[{"readIn":{"1895":[1097],"1898":[1097]},"rows":["pronunciation-13/Plausive#1"]}],"corrections":[{"readIn":{"1895":[1097],"1898":[1097]},"rows":["punctuation-13/ee654631f0"]}]}
-{"key":"Play","text":["1913 text","1913 Supplement text","GCIDE"],"readIn":{"1895":[1097]},"pronunciations":[{"readIn":{"1895":[1097],"1898":[1097]},"rows":["pronunciation-13/Play#1","pronunciation-forms/Play#1:Played#1"]}],"corrections":[{"readIn":{"1895":[1097],"1898":[1097]},"rows":["page-reading-13/Play-acb05b5eec","page-reading-13/Play-1a03e32139","page-reading-13/Play-22373105b5","page-reading-13/Play-c21136ad9c","page-reading-13/Play-b507e293ed","punctuation-13/2af1a00b50","punctuation-13/78e536bf75"]},{"readIn":{"1895":[1098],"1898":[1098]},"rows":["page-reading-13/Play-224ccc997c"]}]}
+{"key":"Play","text":["1913 text","1913 Supplement text"],"readIn":{"1895":[1097]},"pronunciations":[{"readIn":{"1895":[1097],"1898":[1097]},"rows":["pronunciation-13/Play#1","pronunciation-forms/Play#1:Played#1"]}],"corrections":[{"readIn":{"1895":[1097],"1898":[1097]},"rows":["page-reading-13/Play-acb05b5eec","page-reading-13/Play-1a03e32139","page-reading-13/Play-22373105b5","page-reading-13/Play-c21136ad9c","page-reading-13/Play-b507e293ed","punctuation-13/2af1a00b50","punctuation-13/78e536bf75"]},{"readIn":{"1895":[1098],"1898":[1098]},"rows":["page-reading-13/Play-224ccc997c"]}]}
 {"key":"Playa","text":["1913 text"],"readIn":{"1895":[1098]},"pronunciations":[{"readIn":{"1895":[1098],"1898":[1098]},"rows":["pronunciation-13/Playa#1"]}],"corrections":[{"readIn":{"1895":[1098],"1898":[1098]},"rows":["page-reading-13/Playa-eef33a21b4"]}]}
 {"key":"Playbill","text":["1913 text"],"readIn":{"1895":[1098]},"pronunciations":[{"readIn":{"1895":[1098],"1898":[1098]},"rows":["pronunciation-13/Playbill#1"]}]}
 {"key":"Playbook","text":["1913 text"],"readIn":{"1895":[1098]},"pronunciations":[{"readIn":{"1895":[1098],"1898":[1098]},"rows":["pronunciation-13/Playbook#1"]}]}
@@ -67814,7 +67814,7 @@
 {"key":"Pragmatist","text":["1913 text"],"readIn":{"1895":[1124]},"pronunciations":[{"readIn":{"1895":[1124],"1898":[1124]},"rows":["pronunciation-13/Pragmatist#1"]}]}
 {"key":"Pragmatize","text":["1913 text"],"readIn":{"1895":[1124]},"pronunciations":[{"readIn":{"1895":[1124],"1898":[1124]},"rows":["pronunciation-13/Pragmatize#1"]}]}
 {"key":"Prairial","text":["1913 text"],"readIn":{"1895":[1124]},"pronunciations":[{"readIn":{"1895":[1124],"1898":[1124]},"rows":["pronunciation-13/Prairial#1","pronunciation-third-reading/Prairial#1"]}]}
-{"key":"Prairie","text":["1913 text","GCIDE"],"readIn":{"1895":[1124]},"pronunciations":[{"readIn":{"1895":[1124],"1898":[1124]},"rows":["pronunciation-13/Prairie#1"]}],"corrections":[{"readIn":{"1895":[1124]},"rows":["compound-headings"]},{"readIn":{"1895":[1124],"1898":[1124]},"rows":["page-reading-13/Prairie-68976c2bfd","page-reading-13/Prairie-baa6a85d74"]}],"pictures":[{"image":"prairie-chicken.png","readIn":{"1898":[1124]}},{"image":"prairie-dog.png","readIn":{"1898":[1124]}},{"image":"prairie-hawk.png","readIn":{"1898":[1124]}}]}
+{"key":"Prairie","text":["1913 text"],"readIn":{"1895":[1124]},"pronunciations":[{"readIn":{"1895":[1124],"1898":[1124]},"rows":["pronunciation-13/Prairie#1"]}],"corrections":[{"readIn":{"1895":[1124]},"rows":["compound-headings"]},{"readIn":{"1895":[1124],"1898":[1124]},"rows":["page-reading-13/Prairie-68976c2bfd","page-reading-13/Prairie-baa6a85d74"]}],"pictures":[{"image":"prairie-chicken.png","readIn":{"1898":[1124]}},{"image":"prairie-dog.png","readIn":{"1898":[1124]}},{"image":"prairie-hawk.png","readIn":{"1898":[1124]}}]}
 {"key":"Prairie State","text":["1913 Supplement text"]}
 {"key":"Praisable","text":["1913 text"],"readIn":{"1895":[1124]},"pronunciations":[{"readIn":{"1895":[1124],"1898":[1124]},"rows":["pronunciation-13/Praisable#1"]}]}
 {"key":"Praisably","text":["1913 text"],"readIn":{"1895":[1124]}}
@@ -73652,7 +73652,7 @@
 {"key":"Reservist","text":["1913 text"],"readIn":{"1895":[1225]}}
 {"key":"Reservoir","text":["1913 text"],"readIn":{"1895":[1225]},"pronunciations":[{"readIn":{"1895":[1225],"1898":[1225]},"rows":["pronunciation-existing-2/Reservoir#1"]}]}
 {"key":"Reservor","text":["1913 text"],"readIn":{"1895":[1225]},"pronunciations":[{"readIn":{"1895":[1225],"1898":[1225]},"rows":["pronunciation-14/Reservor#1","pronunciation-third-reading/Reservor#1"]}]}
-{"key":"Reset","text":["1913 text"],"readIn":{"1895":[1225]},"pronunciations":[{"readIn":{"1895":[1225],"1898":[1225]},"rows":["glyphs-20261116-pronunciations/Reset#pr0","pronunciation-14/Reset#1","pronunciation-14/Reset#2","pronunciation-third-reading/Reset#2"]}]}
+{"key":"Reset","text":["1913 text","GCIDE"],"readIn":{"1895":[1225]},"pronunciations":[{"readIn":{"1895":[1225],"1898":[1225]},"rows":["glyphs-20261116-pronunciations/Reset#pr0","pronunciation-14/Reset#1","pronunciation-14/Reset#2","pronunciation-third-reading/Reset#2"]}]}
 {"key":"Resetter","text":["1913 text"],"readIn":{"1895":[1225]},"pronunciations":[{"readIn":{"1895":[1225],"1898":[1225]},"rows":["pronunciation-14/Resetter#1","pronunciation-14/Resetter#2"]}],"corrections":[{"readIn":{"1895":[1225],"1898":[1225]},"rows":["page-reading-14/Resetter-7a583dff12"]}]}
 {"key":"Resettle","text":["1913 text"],"readIn":{"1895":[1225]},"pronunciations":[{"readIn":{"1895":[1225],"1898":[1225]},"rows":["pronunciation-14/Resettle#1"]}]}
 {"key":"Resettlement","text":["1913 text"],"readIn":{"1895":[1225]},"pronunciations":[{"readIn":{"1895":[1225],"1898":[1225]},"rows":["pronunciation-existing-2/Resettlement#1"]}]}
@@ -74869,7 +74869,7 @@
 {"key":"Roebuck","text":["1913 text"],"readIn":{"1895":[1248]},"pronunciations":[{"readIn":{"1895":[1248],"1898":[1248]},"rows":["pronunciation-14/Roebuck#1"]}],"pictures":[{"image":"roebuck.png","readIn":{"1898":[1248]}}]}
 {"key":"Roed","text":["1913 text"],"readIn":{"1895":[1248]},"pronunciations":[{"readIn":{"1895":[1248],"1898":[1248]},"rows":["pronunciation-14/Roed#1"]}]}
 {"key":"Roedeer","text":["1913 text"],"readIn":{"1895":[1248]},"pronunciations":[{"readIn":{"1895":[1248],"1898":[1248]},"rows":["pronunciation-line-ends/Roedeer#1"]}]}
-{"key":"Roentgen","text":["1913 Supplement text"]}
+{"key":"Roentgen","text":["1913 Supplement text","GCIDE"]}
 {"key":"Roentgen ray","text":["1913 Supplement text","GCIDE"],"corrections":[{"readIn":{"1913 Supplement text":[],"1915 New International":[]},"rows":["restored-wording/supplement-homographs-Roentgen ray-a0bc2f","restored-wording/supplement-homographs-Roentgen ray-f3b919","restored-wording/supplement-homographs-Roentgen ray-bbdd82","restored-wording/supplement-homographs-Roentgen ray-ad5f47"]}]}
 {"key":"Roentgenize","text":["1913 Supplement text"]}
 {"key":"Roestone","text":["1913 text"],"readIn":{"1895":[1248]},"pronunciations":[{"readIn":{"1895":[1248],"1898":[1248]},"rows":["pronunciation-line-ends/Roestone#1"]}]}
@@ -75434,7 +75434,7 @@
 {"key":"Ruinous","text":["1913 text"],"readIn":{"1895":[1259]},"pronunciations":[{"readIn":{"1895":[1259],"1898":[1259]},"rows":["pronunciation-14/Ruinous#1","pronunciation-forms/Ruinous#1:Ru′in-ous-ly#1"]}]}
 {"key":"Rukh","text":["1913 text"],"readIn":{"1895":[1259]},"pronunciations":[{"readIn":{"1895":[1259],"1898":[1259]},"rows":["pronunciation-14/Rukh#1"]}],"corrections":[{"readIn":{"1895":[1259],"1898":[1259]},"rows":["page-reading-14/Rukh-5bc2b015a8"]}]}
 {"key":"Rulable","text":["1913 text"],"readIn":{"1895":[1259]},"pronunciations":[{"readIn":{"1895":[1259],"1898":[1259]},"rows":["pronunciation-14/Rulable#1"]}]}
-{"key":"Rule","text":["1913 text","1913 Supplement text","GCIDE"],"readIn":{"1895":[1259]},"pronunciations":[{"readIn":{"1895":[1259],"1898":[1259]},"rows":["pronunciation-14/Rule#1","pronunciation-forms/Rule#2:Ruled#1"]}],"corrections":[{"readIn":{"1895":[1259],"1898":[1259]},"rows":["page-reading-14/Rule-c3827fdea5","page-reading-14/Rule-c300a5439c","page-reading-14/Rule-67e55c437a","page-reading-17/Rule-hand","punctuation-14/7cb723381c","punctuation-14/389b781e40"]},{"readIn":{"1895":[1259]},"rows":["type-styles/ccf02377d3"]}]}
+{"key":"Rule","text":["1913 text","1913 Supplement text"],"readIn":{"1895":[1259]},"pronunciations":[{"readIn":{"1895":[1259],"1898":[1259]},"rows":["pronunciation-14/Rule#1","pronunciation-forms/Rule#2:Ruled#1"]}],"corrections":[{"readIn":{"1895":[1259],"1898":[1259]},"rows":["page-reading-14/Rule-c3827fdea5","page-reading-14/Rule-c300a5439c","page-reading-14/Rule-67e55c437a","page-reading-17/Rule-hand","punctuation-14/7cb723381c","punctuation-14/389b781e40"]},{"readIn":{"1895":[1259]},"rows":["type-styles/ccf02377d3"]}]}
 {"key":"Rule-monger","text":["1913 text"],"readIn":{"1895":[1259]},"pronunciations":[{"readIn":{"1895":[1259],"1898":[1259]},"rows":["pronunciation-14/Rule-monger#1"]}],"corrections":[{"readIn":{"1895":[1259],"1898":[1259]},"rows":["punctuation-14/f34bd8e130"]}]}
 {"key":"Ruleless","text":["1913 text"],"readIn":{"1895":[1259]}}
 {"key":"Ruler","text":["1913 text"],"readIn":{"1895":[1260]},"pronunciations":[{"readIn":{"1895":[1260],"1898":[1260]},"rows":["pronunciation-existing-2/Ruler#1"]}]}
@@ -80085,7 +80085,7 @@
 {"key":"Singhalese","text":["1913 text"],"readIn":{"1895":[1344]},"pronunciations":[{"readIn":{"1895":[1344],"1898":[1344]},"rows":["pronunciation-15/Singhalese#1"]}]}
 {"key":"Singing","text":["1913 text","GCIDE"],"readIn":{"1895":[1344]},"pronunciations":[{"readIn":{"1895":[1344],"1898":[1344]},"rows":["pronunciation-15/Singing#1"]}],"corrections":[{"readIn":{"1895":[1344]},"rows":["compound-headings"]}]}
 {"key":"Singingly","text":["1913 text"],"readIn":{"1895":[1344]}}
-{"key":"Single","text":["1913 text","GCIDE"],"readIn":{"1895":[1344]},"pronunciations":[{"readIn":{"1895":[1344],"1898":[1344]},"rows":["pronunciation-15/Single#1","pronunciation-forms/Single#2:Singled#1","pronunciation-forms/Single#2:Singling#1"]}],"corrections":[{"readIn":{"1895":[1344]},"rows":["compound-headings","type-styles/4f18ecbcfa"]},{"readIn":{"1895":[1344],"1898":[1344]},"rows":["page-reading-15/Single-8d460ff930","page-reading-15/Single-18b8ae6fb2","page-reading-15/Single-5c0d0cb004","punctuation-15/b5c2ed7a4c","punctuation-15/db27b63078"]}]}
+{"key":"Single","text":["1913 text"],"readIn":{"1895":[1344]},"pronunciations":[{"readIn":{"1895":[1344],"1898":[1344]},"rows":["pronunciation-15/Single#1","pronunciation-forms/Single#2:Singled#1","pronunciation-forms/Single#2:Singling#1"]}],"corrections":[{"readIn":{"1895":[1344]},"rows":["compound-headings","type-styles/4f18ecbcfa"]},{"readIn":{"1895":[1344],"1898":[1344]},"rows":["page-reading-15/Single-8d460ff930","page-reading-15/Single-18b8ae6fb2","page-reading-15/Single-5c0d0cb004","punctuation-15/b5c2ed7a4c","punctuation-15/db27b63078"]}]}
 {"key":"Single tax","text":["1913 Supplement text"]}
 {"key":"Single-acting","text":["1913 text"],"readIn":{"1895":[1344]},"pronunciations":[{"readIn":{"1895":[1344],"1898":[1344]},"rows":["pronunciation-15/Single-acting#1"]}]}
 {"key":"Single-breasted","text":["1913 text"],"readIn":{"1895":[1344]},"pronunciations":[{"readIn":{"1895":[1344],"1898":[1344]},"rows":["pronunciation-15/Single-breasted#1"]}]}
@@ -81829,7 +81829,7 @@
 {"key":"Sowne","text":["1913 text"],"readIn":{"1895":[1376]},"pronunciations":[{"readIn":{"1895":[1376],"1898":[1376]},"rows":["pronunciation-16/Sowne#1"]}]}
 {"key":"Sowse","text":["1913 text"],"readIn":{"1895":[1376]},"pronunciations":[{"readIn":{"1895":[1376],"1898":[1376]},"rows":["pronunciation-16/Sowse#1"]}],"corrections":[{"readIn":{"1895":[1376],"1898":[1376]},"rows":["page-reading-16/Sowse-70efeb6a37"]}]}
 {"key":"Sowter","text":["1913 text"],"readIn":{"1895":[1376]},"pronunciations":[{"readIn":{"1895":[1376],"1898":[1376]},"rows":["pronunciation-16/Sowter#1"]}]}
-{"key":"Soya","text":["1913 text"],"readIn":{"1895":[1376]},"corrections":[{"readIn":{"1895":[1376],"1898":[1376]},"rows":["page-reading-16/Soya-9e9dcb34a6","page-reading-16/Soya-b3de7e1f14","page-reading-16/Soya-6e679ea9a2"]}]}
+{"key":"Soya","text":["1913 text","GCIDE"],"readIn":{"1895":[1376]},"corrections":[{"readIn":{"1895":[1376],"1898":[1376]},"rows":["page-reading-16/Soya-9e9dcb34a6","page-reading-16/Soya-b3de7e1f14","page-reading-16/Soya-6e679ea9a2"]}]}
 {"key":"Soybean","text":["GCIDE"]}
 {"key":"Soyle","text":["1913 text"],"readIn":{"1895":[1376]},"pronunciations":[{"readIn":{"1895":[1376],"1898":[1376]},"rows":["pronunciation-16/Soyle#1"]}],"corrections":[{"readIn":{"1895":[1376],"1898":[1376]},"rows":["page-reading-16/Soyle-fbb32058a8","punctuation-16/e5b1e6eb0c"]}]}
 {"key":"Soyned","text":["1913 text"],"readIn":{"1895":[1376]},"pronunciations":[{"readIn":{"1895":[1376],"1898":[1376]},"rows":["pronunciation-16/Soyned#1"]}]}
@@ -81894,7 +81894,7 @@
 {"key":"Spank","text":["1913 text"],"readIn":{"1895":[1377]},"pronunciations":[{"readIn":{"1895":[1377],"1898":[1377]},"rows":["pronunciation-existing-2/Spank#1"]}],"corrections":[{"readIn":{"1895":[1377],"1898":[1377]},"rows":["page-reading-16/Spank-f2524b5855"]}]}
 {"key":"Spanker","text":["1913 text"],"readIn":{"1895":[1377]},"pronunciations":[{"readIn":{"1895":[1377],"1898":[1377]},"rows":["pronunciation-existing-2/Spanker#1"]}],"corrections":[{"readIn":{"1895":[1377]},"rows":["type-styles/1f8ff02542"]}]}
 {"key":"Spanking","text":["1913 text"],"readIn":{"1895":[1377]}}
-{"key":"Spanking breeze","text":["GCIDE"]}
+{"key":"Spanking breeze","text":["1913 text"]}
 {"key":"Spanless","text":["1913 text"],"readIn":{"1895":[1377]},"pronunciations":[{"readIn":{"1895":[1377],"1898":[1377]},"rows":["pronunciation-existing-2/Spanless#1"]}]}
 {"key":"Spanner","text":["1913 text","GCIDE"],"readIn":{"1895":[1377]}}
 {"key":"Spannishing","text":["1913 text"],"readIn":{"1895":[1377]}}
@@ -83149,7 +83149,7 @@
 {"key":"Staphyloplasty","text":["1913 text"],"readIn":{"1895":[1403]},"pronunciations":[{"readIn":{"1895":[1403],"1898":[1403]},"rows":["pronunciation-existing-2/Staphyloplasty#1"]}]}
 {"key":"Staphylorrhaphy","text":["1913 text"],"readIn":{"1895":[1403]}}
 {"key":"Staphylotomy","text":["1913 text"],"readIn":{"1895":[1403]},"pronunciations":[{"readIn":{"1895":[1403]},"rows":["pronunciation-existing/Staphylotomy#1"]},{"readIn":{"1895":[1403],"1898":[1403]},"rows":["pronunciation-third-reading/Staphylotomy#1"]}]}
-{"key":"Staple","text":["1913 text","GCIDE"],"readIn":{"1895":[1403]},"pronunciations":[{"readIn":{"1895":[1403],"1898":[1403]},"rows":["pronunciation-existing-2/Staple#1"]}],"corrections":[{"readIn":{"1895":[1403]},"rows":["homograph-order/Staple-order"]},{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Staple-5415ec"]},{"readIn":{"1895":[1403],"1898":[1403]},"rows":["restored-wording/restored-wording-2-Staple-e74d83"]}]}
+{"key":"Staple","text":["1913 text","GCIDE"],"readIn":{"1895":[1403]},"pronunciations":[{"readIn":{"1895":[1403],"1898":[1403]},"rows":["pronunciation-existing-2/Staple#1"]}],"corrections":[{"readIn":{"1895":[1403]},"rows":["homograph-order/Staple-order","restored-wording/later-text-removal-Staple-61913b"]},{"readIn":{"GCIDE":[]},"rows":["later-words-in-place/later-words-in-place-Staple-5415ec"]},{"readIn":{"1895":[1403],"1898":[1403]},"rows":["restored-wording/restored-wording-2-Staple-e74d83"]}]}
 {"key":"Stapler","text":["1913 text"],"readIn":{"1895":[1403]},"pronunciations":[{"readIn":{"1895":[1403],"1898":[1403]},"rows":["pronunciation-existing-2/Stapler#1"]}]}
 {"key":"Star","text":["1913 text"],"readIn":{"1895":[1403,1404]},"pronunciations":[{"readIn":{"1895":[1403],"1898":[1403]},"rows":["pronunciation-existing-2/Star#1"]},{"readIn":{"1895":[1404],"1898":[1404]},"rows":["pronunciation-existing-2/Star#2"]}],"corrections":[{"readIn":{"1895":[1403],"1898":[1403]},"rows":["punctuation-16/060a0bda2b"]},{"readIn":{"1895":[1404],"1898":[1404]},"rows":["punctuation-16/8c9a0d748e","restored-wording/page-reading-16-Star-336dc5"]}],"pictures":[{"image":"star-coral.png","readIn":{"1898":[1404]}},{"image":"star-forts.png","readIn":{"1898":[1404]}},{"image":"star-polygons.png","readIn":{"1898":[1404]}}]}
 {"key":"Star drift","text":["1913 Supplement text"],"corrections":[{"readIn":{"1913 Supplement text":[]},"rows":["stray-marks/stray-marks-Star drift-1"]}]}
@@ -85131,7 +85131,7 @@
 {"key":"Sudra","text":["1913 text"],"readIn":{"1895":[1440]},"pronunciations":[{"readIn":{"1895":[1440],"1898":[1440]},"rows":["pronunciation-existing-2/Sudra#1"]}]}
 {"key":"Suds","text":["1913 text"],"readIn":{"1895":[1440]},"pronunciations":[{"readIn":{"1895":[1440],"1898":[1440]},"rows":["pronunciation-16/Suds#1"]}]}
 {"key":"Sue","text":["1913 text"],"readIn":{"1895":[1440]},"pronunciations":[{"readIn":{"1895":[1440],"1898":[1440]},"rows":["pronunciation-16/Sue#1","pronunciation-16/Sue#2","pronunciation-forms/Sue#1:Sued#1","pronunciation-forms/Sue#1:Suing#1"]}],"corrections":[{"readIn":{"1895":[1440]},"rows":["resolved-holds/z13e-Sue-0"]}]}
-{"key":"Suede","text":["1913 Supplement text"]}
+{"key":"Suede","text":["1913 Supplement text","GCIDE"]}
 {"key":"Suent","text":["1913 text"],"readIn":{"1895":[1440]},"pronunciations":[{"readIn":{"1895":[1440],"1898":[1440]},"rows":["pronunciation-16/Suent#1"]}]}
 {"key":"Suently","text":["1913 text"],"readIn":{"1895":[1440]}}
 {"key":"Suer","text":["1913 text"],"readIn":{"1895":[1440]},"pronunciations":[{"readIn":{"1895":[1440],"1898":[1440]},"rows":["pronunciation-16/Suer#1"]}]}
@@ -89387,7 +89387,7 @@
 {"key":"Tomentous","text":["1913 text"],"readIn":{"1895":[1516]},"pronunciations":[{"readIn":{"1895":[1516],"1898":[1516]},"rows":["pronunciation-17/Tomentous#1","pronunciation-third-reading/Tomentous#1"]}]}
 {"key":"Tomentum","text":["1913 text"],"readIn":{"1895":[1516]},"pronunciations":[{"readIn":{"1895":[1516],"1898":[1516]},"rows":["pronunciation-17/Tomentum#1","pronunciation-forms/Tomentum#1:Tomenta#1"]}]}
 {"key":"Tomfool","text":["1913 text"],"readIn":{"1895":[1516]},"pronunciations":[{"readIn":{"1895":[1516],"1898":[1516]},"rows":["pronunciation-existing-2/Tomfool#1"]}]}
-{"key":"Tomfoolery","text":["1913 text","GCIDE"],"readIn":{"1895":[1516]},"pronunciations":[{"readIn":{"1895":[1516],"1898":[1516]},"rows":["pronunciation-line-ends/Tomfoolery#1"]}]}
+{"key":"Tomfoolery","text":["1913 text","GCIDE"],"readIn":{"1895":[1516]},"pronunciations":[{"readIn":{"1895":[1516],"1898":[1516]},"rows":["pronunciation-line-ends/Tomfoolery#1"]}],"corrections":[{"readIn":{"1895":[1516],"1898":[1516]},"rows":["restored-wording/later-text-removal-Tomfoolery-f357f9"]}]}
 {"key":"Tomium","text":["1913 text"],"readIn":{"1895":[1516]},"pronunciations":[{"readIn":{"1895":[1516],"1898":[1516]},"rows":["pronunciation-existing-2/Tomium#1"]},{"readIn":{"1895":[1516]},"rows":["pronunciation-short-forms/Tomium#1"]}]}
 {"key":"Tomjohn","text":["1913 text"],"readIn":{"1895":[1516]},"pronunciations":[{"readIn":{"1895":[1516],"1898":[1516]},"rows":["pronunciation-17/Tomjohn#1"]}]}
 {"key":"Tommy","text":["1913 text"],"readIn":{"1895":[1516]},"pronunciations":[{"readIn":{"1895":[1516],"1898":[1516]},"rows":["pronunciation-17/Tommy#1"]}]}
@@ -93054,7 +93054,7 @@
 {"key":"Underput","text":["1913 text"],"readIn":{"1895":[1570]},"pronunciations":[{"readIn":{"1895":[1570],"1898":[1570]},"rows":["pronunciation-18/Underput#1"]}],"corrections":[{"readIn":{"1895":[1570],"1898":[1570]},"rows":["page-reading-18/Underput-e47342fe9e"]}]}
 {"key":"Underrate","text":["1913 text"],"readIn":{"1895":[1570]},"pronunciations":[{"readIn":{"1895":[1570],"1898":[1570]},"rows":["pronunciation-18/Underrate#1","pronunciation-18/Underrate#2"]}]}
 {"key":"Underreckon","text":["1913 text"],"readIn":{"1895":[1570]},"pronunciations":[{"readIn":{"1895":[1570],"1898":[1570]},"rows":["pronunciation-18/Underreckon#1"]}]}
-{"key":"Underrun","text":["1913 text","1913 Supplement text","GCIDE"],"readIn":{"1895":[1570]},"pronunciations":[{"readIn":{"1895":[1570],"1898":[1570]},"rows":["pronunciation-18/Underrun#1"]}]}
+{"key":"Underrun","text":["1913 text","1913 Supplement text"],"readIn":{"1895":[1570]},"pronunciations":[{"readIn":{"1895":[1570],"1898":[1570]},"rows":["pronunciation-18/Underrun#1"]}]}
 {"key":"Undersail","text":["1913 text"],"readIn":{"1895":[1570]},"pronunciations":[{"readIn":{"1895":[1570],"1898":[1570]},"rows":["pronunciation-18/Undersail#1"]}]}
 {"key":"Undersailed","text":["1913 text"],"readIn":{"1895":[1570]},"pronunciations":[{"readIn":{"1895":[1570],"1898":[1570]},"rows":["pronunciation-18/Undersailed#1"]}]}
 {"key":"Undersaturated","text":["1913 text"],"readIn":{"1895":[1570]},"pronunciations":[{"readIn":{"1895":[1570],"1898":[1570]},"rows":["pronunciation-18/Undersaturated#1"]}]}
@@ -97487,7 +97487,7 @@
 {"key":"Vis","text":["1913 text"],"readIn":{"1895":[1613]},"pronunciations":[{"readIn":{"1895":[1613],"1898":[1613]},"rows":["pronunciation-18/Vis#1"]}],"corrections":[{"readIn":{"1895":[1613],"1898":[1613]},"rows":["page-reading-18/Vis-385751c4c7"]}]}
 {"key":"Vis major","text":["1913 Supplement text"]}
 {"key":"Vis-a-vis","text":["1913 text"],"readIn":{"1895":[1613]},"pronunciations":[{"readIn":{"1895":[1613],"1898":[1613]},"rows":["pronunciation-18/Vis-a-vis#1"]}]}
-{"key":"Visa","text":["1913 text","GCIDE"],"readIn":{"1895":[1613]},"pronunciations":[{"readIn":{"1895":[1613],"1898":[1613]},"rows":["pronunciation-forms/Visa#2:Visaed#1","pronunciation-line-ends/Visa#2"]}]}
+{"key":"Visa","text":["1913 text","GCIDE"],"readIn":{"1895":[1613]},"pronunciations":[{"readIn":{"1895":[1613],"1898":[1613]},"rows":["pronunciation-forms/Visa#2:Visaed#1","pronunciation-line-ends/Visa#2"]}],"corrections":[{"readIn":{"1895":[1613],"1898":[1613]},"rows":["restored-wording/later-text-removal-Visa-f848c2"]}]}
 {"key":"Visage","text":["1913 text"],"readIn":{"1895":[1613]},"pronunciations":[{"readIn":{"1895":[1613],"1898":[1613]},"rows":["pronunciation-18/Visage#1","pronunciation-18/Visage#2"]}]}
 {"key":"Visaged","text":["1913 text"],"readIn":{"1895":[1613]},"pronunciations":[{"readIn":{"1895":[1613],"1898":[1613]},"rows":["pronunciation-18/Visaged#1"]}]}
 {"key":"Visard","text":["1913 text"],"readIn":{"1895":[1613]},"pronunciations":[{"readIn":{"1895":[1613],"1898":[1613]},"rows":["pronunciation-18/Visard#1"]}]}
@@ -98998,7 +98998,7 @@
 {"key":"What","text":["1913 text","GCIDE"],"readIn":{"1895":[1643]},"pronunciations":[{"readIn":{"1895":[1643],"1898":[1643]},"rows":["pronunciation-18/What#2","pronunciation-existing-2/What#1"]}],"corrections":[{"readIn":{"1895":[1643],"1898":[1643]},"rows":["compound-headings","punctuation-18/dd9d026afd","punctuation-18/348ee902ac","restored-wording/inserted-text-2-What-6b1708"]},{"readIn":{"1895":[1643]},"rows":["type-styles/253475179d"]}]}
 {"key":"Whate'er","text":["1913 text"],"readIn":{"1895":[1643]},"pronunciations":[{"readIn":{"1895":[1643],"1898":[1643]},"rows":["pronunciation-18/Whate'er#1"]}]}
 {"key":"Whatever","text":["1913 text"],"readIn":{"1895":[1643]},"pronunciations":[{"readIn":{"1895":[1643],"1898":[1643]},"rows":["pronunciation-18/Whatever#1"]}],"corrections":[{"readIn":{"1895":[1643],"1898":[1643]},"rows":["page-reading-18/Whatever-844f82191f"]}]}
-{"key":"Whatnot shelf","text":["1913 text"],"readIn":{"1895":[1643]}}
+{"key":"Whatnot shelf","text":["1913 text","GCIDE"],"readIn":{"1895":[1643]}}
 {"key":"Whatso","text":["1913 text"],"readIn":{"1895":[1643]},"pronunciations":[{"readIn":{"1895":[1643],"1898":[1643]},"rows":["pronunciation-18/Whatso#1"]}]}
 {"key":"Whatsoe'er","text":["1913 text"],"readIn":{"1895":[1643]},"pronunciations":[{"readIn":{"1895":[1643],"1898":[1643]},"rows":["pronunciation-18/Whatsoe'er#1"]}]}
 {"key":"Whatsoever","text":["1913 text"],"readIn":{"1895":[1643]},"pronunciations":[{"readIn":{"1895":[1643],"1898":[1643]},"rows":["pronunciation-18/Whatsoever#1"]}]}
@@ -100110,7 +100110,7 @@
 {"key":"Writable","text":["1913 text"],"readIn":{"1895":[1669]},"pronunciations":[{"readIn":{"1895":[1669],"1898":[1669]},"rows":["pronunciation-18/Writable#1"]}]}
 {"key":"Writative","text":["1913 text"],"readIn":{"1895":[1669]},"pronunciations":[{"readIn":{"1895":[1669],"1898":[1669]},"rows":["pronunciation-18/Writative#1"]}]}
 {"key":"Write","text":["1913 text"],"readIn":{"1895":[1669]},"pronunciations":[{"readIn":{"1895":[1669],"1898":[1669]},"rows":["pronunciation-18/Write#1","pronunciation-forms/Write#1:Writ#1","pronunciation-forms/Write#1:Written#1","pronunciation-forms/Write#1:Wrote#1","pronunciation-third-reading/Write#1:Written#1"]}],"corrections":[{"readIn":{"1895":[1669]},"rows":["restored-wording/label-details-Write-1"]}]}
-{"key":"Writer","text":["1913 text","GCIDE"],"readIn":{"1895":[1669]},"pronunciations":[{"readIn":{"1895":[1669],"1898":[1669]},"rows":["pronunciation-18/Writer#1"]}],"corrections":[{"readIn":{"1895":[1669]},"rows":["compound-headings"]}]}
+{"key":"Writer","text":["1913 text"],"readIn":{"1895":[1669]},"pronunciations":[{"readIn":{"1895":[1669],"1898":[1669]},"rows":["pronunciation-18/Writer#1"]}],"corrections":[{"readIn":{"1895":[1669]},"rows":["compound-headings"]}]}
 {"key":"Writership","text":["1913 text"],"readIn":{"1895":[1669]},"pronunciations":[{"readIn":{"1895":[1669],"1898":[1669]},"rows":["pronunciation-18/Writership#1"]}]}
 {"key":"Writhe","text":["1913 text"],"readIn":{"1895":[1669]},"pronunciations":[{"readIn":{"1895":[1669],"1898":[1669]},"rows":["pronunciation-18/Writhe#1","pronunciation-forms/Writhe#1:Writhed#1","pronunciation-key/Writhe#2","pronunciation-third-reading/Writhe#1","pronunciation-third-reading/Writhe#1:Writhed#1"]}]}
 {"key":"Writhen","text":["1913 text"],"readIn":{"1895":[1669]},"pronunciations":[{"readIn":{"1895":[1669],"1898":[1669]},"rows":["pronunciation-18/Writhen#1"]}]}

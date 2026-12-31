@@ -10,6 +10,7 @@ import {
   wordPagesFile,
   type DictionaryChunk,
 } from '~/(dictionary)/format';
+import { useChunks } from '~/(dictionary)/purist';
 import { Icon } from '~/(dictionary)/svg-icon';
 import { WordSearch } from '~/(dictionary)/word-search';
 import { linkWords, openWord } from '~/(dictionary)/words';
@@ -54,7 +55,8 @@ function scrollToPlace(article: HTMLElement, id: string): void {
 }
 
 /** One word at a time, for the window that floats over the reader's other windows. */
-export function FloatingEntry({ chunks }: { chunks: ReadonlyArray<DictionaryChunk> }) {
+export function FloatingEntry({ chunks: all }: { chunks: ReadonlyArray<DictionaryChunk> }) {
+  const chunks = useChunks(all);
   const article = useRef<HTMLElement>(null);
   const [html, setHtml] = useState('');
   /** The words shown so far and the place in view, since a browser does not go back in a floating window. */
@@ -66,7 +68,8 @@ export function FloatingEntry({ chunks }: { chunks: ReadonlyArray<DictionaryChun
   const [searchKey, setSearchKey] = useState(0);
 
   useEffect(() => {
-    async function show() {
+    if (!chunks) return;
+    async function show(chunks: ReadonlyArray<DictionaryChunk>) {
       const id = readId();
       const entry = await readEntry(id, chunks);
       if (id !== readId()) return;
@@ -80,7 +83,7 @@ export function FloatingEntry({ chunks }: { chunks: ReadonlyArray<DictionaryChun
       });
       if (article.current) scrollToPlace(article.current, id);
     }
-    const onHashChange = () => void show();
+    const onHashChange = () => void show(chunks);
     onHashChange();
     addEventListener('hashchange', onHashChange);
     return () => removeEventListener('hashchange', onHashChange);

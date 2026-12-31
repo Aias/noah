@@ -4,19 +4,19 @@
 
 ## Counts
 
-17,697 rows over 10,511 keys.
+17,951 rows over 10,522 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
-| `wordnet`            |    34 |     68 |    102 |
-| `gcide-editor`       |    34 |    190 |    224 |
+| `wordnet`            |    35 |     77 |    112 |
+| `gcide-editor`       |    34 |    198 |    232 |
 | `supplement-1913`    | 3,489 |  4,496 |  7,985 |
-| `later-unattributed` | 2,067 |  7,090 |  9,157 |
-| `uncertain`          |    47 |    145 |    192 |
+| `later-unattributed` | 2,110 |  7,379 |  9,489 |
+| `uncertain`          |     0 |     96 |     96 |
 | `modernized`         |     0 |     37 |     37 |
-| total                | 5,671 | 12,026 | 17,697 |
+| total                | 5,668 | 12,283 | 17,951 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 12,026 span rows, 12,026 have an `owner` pointer and 0 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 12,283 span rows, 12,283 have an `owner` pointer and 0 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
@@ -179,3 +179,5 @@ Element-table replaces the row that marked Element's whole table. The table of t
 Small-fixes marks GCIDE's part of 37 labels that no printed label had been compared with. 20 have "n." or "a." in the 1913 Supplement, and "proper" is marked. 17 have no printed label or belong to GCIDE's own entries, and the whole label is marked. GCIDE's pronunciation, label and plural of Obiter dictum are marked too, and so is Lateen's "pertaining to a lateen sail". Eight rows are retired. Six covered Supplement entries that only restate the main entry, or a sense that has rejoined Piña, and two covered words that the page prints or replaces, in Jasperize and Palæographer.
 
 Stray-marks retires 25 rows. Six marked fractions and words that the printed page has. Eight had no owner, because a later correction had reworded or moved their words. The other 11 named words that give way to the printed clause, sentences of Pellagra that one row now covers, the repeated entry Candle power, and marks that this batch takes out. Fabric, Hausen and Morin regain three runs of later words, each with a row, and so does Installation's later sense. Blindside is `later-unattributed`, because the Supplement has no such entry.
+
+Later-text-removal takes every marked run out of all entries, as the website does in Purist mode, and corrects what does not read as printed without them. It settles the 47 `uncertain` entries: Gutenberg's 1913 text has Blue-eyed grass, Cyanuric acid, I. e. and Spanking breeze, whose rows are retired, and 43 are `later-unattributed`. So are 49 `uncertain` spans that are plainly later, such as Stylite's passage. 252 rows mark spellings that neither Gutenberg's text nor the scanned pages have in their headings, such as Adipsia's, and whole headings of phrases and homographs that were marked in part. 53 rows are retired. 35 of them marked the first word of a printed phrase, such as Out of tune, because the survey had matched the words one place too late. 17 entries change in the source. Among them, Make, Cutter and Staple have their senses in the printed order, and Coenobite, Mahl-stick, Paeony, Visa and Mad apple have their printed text in front of GCIDE's.
