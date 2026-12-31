@@ -349,7 +349,7 @@ export function addContent(
         text.addHtml(block.html, 0);
         break;
       case 'label':
-        text.add(' ', 0);
+        if (!text.text.endsWith('(')) text.add(' ', 0);
         text.addHtml(block.html, MUTED | ITALIC | SMALL);
         break;
       case 'etymology':

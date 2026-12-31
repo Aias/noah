@@ -14,6 +14,11 @@ const CORRECTED = new Set([
   'retained',
   'separated',
 ]);
+/** What each category of later text names as its source, where that is not GCIDE. */
+const TEXTS = new Map<unknown, string>([
+  ['supplement-1913', '1913 Supplement text'],
+  ['noah-editor', 'Noah'],
+]);
 const NOT_CORRECTIONS = new Set(['classification-2-retired', 'holds', 'illustrations']);
 
 type Row = Record<string, unknown>;
@@ -79,7 +84,7 @@ export function buildSources(): string {
   for (const row of readRows('dictionary-later-additions.jsonl')) {
     const entry = entryOf(row);
     if (!entry) continue;
-    entry.text.add(row.category === 'supplement-1913' ? '1913 Supplement text' : 'GCIDE');
+    entry.text.add(TEXTS.get(row.category) ?? 'GCIDE');
     if (row.scope === 'entry') added.add(entry.key);
   }
   for (const row of readRows('dictionary-entry-pages.jsonl')) {

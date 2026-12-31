@@ -52,6 +52,14 @@ describe('headwords and sections', () => {
     ).toEqual(['First', 'or', 'Second']);
   });
 
+  test('finds the part of speech of a word form at the start of its definition', () => {
+    const [homograph] = parseEntry(
+      'Wook',
+      '<h2>Wook</h2>, <div class="def">obs. <div class="pos">imperfect </div>of <div class="er">Wake</div>.</div>'
+    ).homographs;
+    expect(homograph.partOfSpeech).toBe('imperfect');
+  });
+
   test('keeps header attributions before grammatical labels', () => {
     const entry = parseEntry(
       'Example',

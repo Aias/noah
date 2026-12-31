@@ -11,7 +11,7 @@ import {
 import { LATER_ADDITIONS_FILE } from './dictionary-source';
 import { textNodes } from './source-dom';
 
-const MARKED_CATEGORIES = new Set(['wordnet', 'gcide-editor', 'later-unattributed']);
+const MARKED_CATEGORIES = new Set(['wordnet', 'gcide-editor', 'later-unattributed', 'noah-editor']);
 const LOAD_OPTIONS: CheerioOptions = {
   xml: { xmlMode: false, recognizeSelfClosing: true, encodeEntities: 'utf8' },
 };
@@ -252,7 +252,8 @@ function printedHomograph(homograph: Homograph): Homograph {
       part.kind === kind && 'text' in part ? part.text.replace(/^‖\s*/, '') : []
     );
   const [headword = '', ...alternateHeadwords] = texts('headword');
-  const [partOfSpeech = null] = texts('partOfSpeech');
+  const isLabeled = homograph.header.some(({ kind }) => kind === 'partOfSpeech');
+  const [partOfSpeech = isLabeled ? null : homograph.partOfSpeech] = texts('partOfSpeech');
   const content = printedBlocks(homograph.content);
   return { ...homograph, headword, alternateHeadwords, partOfSpeech, header, content };
 }

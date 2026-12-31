@@ -59,7 +59,7 @@ Pictures are cut from the 1898 scan, or from the 1907 or 1895 scan where the 189
 }
 ```
 
-- **`text`** names the electronic text: the 1913 text, the 1913 Supplement text, or GCIDE for words added later.
+- **`text`** names the electronic text: the 1913 text, the 1913 Supplement text, GCIDE for words added later, or Noah for a part of speech that we added.
 - **`readIn`** gives each printing that we read and the printed pages in it. An entry without it is one we did not find on any page we have. Besides the printings above, a few rows name the 1890 printing, the 1900 Supplement, the 1914 London printing, or Liddell and Scott's Greek lexicon. An empty list means that we have no page number for that source, and `null` means that we cannot trace the correction to a source, usually because it follows a general rule.
 - **`rows`** names the ledger in [`reports/`](reports) and the row in it. `page-reading-10/Isobar-9c96057de8` is that row of `dictionary-audit-page-reading-10.jsonl`, with the old and new text.
 - **`pictures`** lists the pictures of the entry, each with its printing and page.
@@ -69,6 +69,8 @@ Pictures are cut from the 1898 scan, or from the 1907 or 1895 scan where the 189
 ### Text from after 1913
 
 GCIDE added definitions, notes, and examples after 1913. We keep them in place. The website and the macOS dictionary put them between small corner marks. [`dictionary-later-additions.jsonl`](reports/dictionary-later-additions.jsonl) lists each addition with its origin, so the printed text can be separated from the rest. The same list covers the 1913 Supplement.
+
+The book prints no part of speech at most headings of two or more words, such as _Daddy longlegs_, and at most prefixes and suffixes. We add one, between the same corner marks. Its category in the list is `noah-editor`.
 
 Readers who want only the printed text can turn on Purist mode in the account menu. `bun run build:db` leaves out the marked additions, and the entries and spellings that contain nothing else, and writes what is left to a second database, `dictionary-1913.db`. The thesaurus of this mode is also without the words under "Nearest" and "Cf.", which [a model chose](#synonyms). The API and the pages for search engines always have the whole text.
 
