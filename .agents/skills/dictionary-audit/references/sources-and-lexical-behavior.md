@@ -99,9 +99,10 @@ The user's rulings of 2026-12-21 settle these classes:
 - **One printed sense that GCIDE cut into two.** The record goes back to the one printed sense, with the printed punctuation and capitals where GCIDE divided it. GCIDE's added words stay marked inside it where taking them out leaves the printed text, and otherwise follow it as later text. GCIDE's own sense number and the mark it set at the cut are kept only in the register. Lukewarm reads "Moderately warm; neither cold nor hot; tepid; not ardent; not zealous; cool; indifferent." as one sense.
 - **A printed entry that GCIDE copied under a second heading.** The pointer the print sets there returns as the entry's first text. The copy follows it, marked as later in that entry, and the entry it was copied from does not change. Osmosis opens with the printed "[NL.] Osmose."
 
-The user's ruling of 2026-12-31 settles this class:
+The user's ruling of 2026-12-31, that text which is not in the original is hidden in Purist mode, settles these classes:
 
 - **Entries of uncertain origin.** An entry that is not in the original is marked and hidden like any other later text, so no entry row stays `uncertain`. Look for the word in Gutenberg's 1913 text, its Supplement and the text of the scanned pages. If none has it, the entry is `later-unattributed`. If the book prints its text under another headword and our record of that headword has it too, the separate entry is also later. If the book prints the entry, retire its row.
+- **Entries of the 1913 Supplement.** The tag "Webster 1913 Suppl." does not show that every word is printed, because GCIDE's editors extended and reworded these entries under it. Compare the entry with its own text in `reports/gutenberg-1913-supplement.jsonl`. Mark the words that this text lacks. Where they replaced printed words, the printed ones return, and GCIDE's go in the row's `later`. Martian's note about 1998 stood under this tag.
 
 Purist mode shows the entries without their marked runs, so read an entry both ways after changing its rows. Nothing may be left behind, such as an empty "Syn." or a dash. A row that marks only the first word of a printed phrase is usually a survey match that is one word too late.
 

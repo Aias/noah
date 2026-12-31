@@ -70,7 +70,7 @@ Pictures are cut from the 1898 scan, or from the 1907 or 1895 scan where the 189
 
 GCIDE added definitions, notes, and examples after 1913. We keep them in place. The website and the macOS dictionary put them between small corner marks. [`dictionary-later-additions.jsonl`](reports/dictionary-later-additions.jsonl) lists each addition with its origin, so the printed text can be separated from the rest. The same list covers the 1913 Supplement.
 
-Readers who want only the printed text can turn on Purist mode in the account menu. `bun run build:db` leaves out the marked additions, and the entries and spellings that contain nothing else, and writes what is left to a second database, `dictionary-1913.db`. The API and the pages for search engines always have the whole text.
+Readers who want only the printed text can turn on Purist mode in the account menu. `bun run build:db` leaves out the marked additions, and the entries and spellings that contain nothing else, and writes what is left to a second database, `dictionary-1913.db`. The thesaurus of this mode is also without the words under "Nearest" and "Cf.", which [a model chose](#synonyms). The API and the pages for search engines always have the whole text.
 
 ### Synonyms
 

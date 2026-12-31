@@ -198,7 +198,7 @@ function writeTextChunks(db: Database, isPrinted: boolean): number {
     insertFile.run(file, text);
     return file;
   }
-  const thesaurus = buildThesaurus(db);
+  const thesaurus = buildThesaurus(db, isPrinted);
   const order = db
     .query<{ key: string; slug: string }, []>('SELECT key, slug FROM entries')
     .all()

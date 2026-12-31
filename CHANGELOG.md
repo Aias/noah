@@ -6,11 +6,12 @@ These are the changes to Noah since the website became public. The website publi
 
 ### Added
 
-- Turn on Purist mode in the account menu to read only the text of 1913. It hides every word, phrase and entry that was added later, on the pages, in the thesaurus, in the lists and in every search, so _Stooge_ is gone and _Adipsia_ is _Adipsy_ again.
+- Turn on Purist mode in the account menu to read only the text of 1913. It hides every word, phrase and entry that was added later, on the pages, in the thesaurus, in the lists and in every search, so _Stooge_ is gone and _Adipsia_ is _Adipsy_ again. The thesaurus of this mode leaves out the words under "Nearest" and "Cf.", which we added.
 - Click the small A or the large A beside the slider for the size of the text to make the text one size smaller or larger ([#182](https://github.com/Aias/noah/pull/182)).
 
 ### Fixed
 
+- 102 entries of the 1913 Supplement have their printed words again, such as _Radium_, _Limousine_ and _Morse code_. What was added to the Supplement later, such as the sentence about 1998 under _Martian_, is now between the corner marks like other later text.
 - The menu with this slider no longer moves while you change the size of the text, and its double border no longer turns into a single line ([#182](https://github.com/Aias/noah/pull/182)).
 
 ## 1.8.0 (2026-12-30)
