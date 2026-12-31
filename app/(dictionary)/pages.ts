@@ -1,7 +1,7 @@
 import { BOOKMARKS, bookmarkNear, isBookmark, markBookmarks } from './bookmarks';
 import { startsEntry } from './chunk';
 import { Edition } from './edition';
-import { findPage, type Page } from './find-page';
+import { findPage, startAt, type Page } from './find-page';
 import { chunkFor, hrefOf, type ChunkSummary, type DictionaryChunk } from './format';
 import type { FoundMatch } from './found-marks';
 import { cursorAt, isBefore, isSamePlace, lastAtOrBefore, type Placed } from './place';
@@ -245,6 +245,22 @@ export class Pages {
       const address = edition.address ?? (isAmongBookmarks ? BOOKMARKS + id : id);
       const page = await findPage(address, book, view.track).catch(() => undefined);
       if (entry === this.entry) view.show(page);
+    });
+  }
+
+  /** Opens any one of the headwords that the pages contain, or of the pictures if the gallery is in view. */
+  openRandom(): void {
+    this.opening = this.opening.then(async () => {
+      const { entry, edition, view } = this;
+      const isPicture = view.place.chunk >= edition.gallery;
+      const place = await edition.randomPlace(isPicture).catch(() => undefined);
+      if (!place || entry !== this.entry) return;
+      view.leave();
+      // The address changes once the page is in view, except among the words of an author or a label.
+      history.pushState(null, '', location.href);
+      this.entry = navigation.currentEntry?.key ?? '';
+      const opened = { ...place, id: edition.headwordAt(place) };
+      view.show({ edition, place, opened, ...startAt(place, edition, view.track.grid) });
     });
   }
 

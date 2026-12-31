@@ -146,11 +146,16 @@ export function Dictionary({
   }, [isGallery]);
 
   useEffect(() => {
-    function pressButton(event: KeyboardEvent) {
+    function press(event: KeyboardEvent) {
       const { key, shiftKey, altKey, metaKey, ctrlKey, repeat } = event;
       if (altKey || metaKey || ctrlKey || repeat || isTaken(event)) return;
       // Some keyboards have the slash on a key with Shift.
       if (shiftKey && key !== '/') return;
+      if (key.toLowerCase() === 'r') {
+        setIsListed(false);
+        pages.current?.openRandom();
+        return;
+      }
       const button = Array.from(document.querySelectorAll<HTMLElement>('button, a')).find(
         ({ ariaKeyShortcuts }) => ariaKeyShortcuts === key.toUpperCase()
       );
@@ -158,8 +163,8 @@ export function Dictionary({
       event.preventDefault();
       if (key !== '/' || !focusFloatingSearch()) button.click();
     }
-    addEventListener('keydown', pressButton);
-    return () => removeEventListener('keydown', pressButton);
+    addEventListener('keydown', press);
+    return () => removeEventListener('keydown', press);
   }, []);
 
   useEffect(() => {

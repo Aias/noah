@@ -13,11 +13,13 @@ import {
   SIGN,
   type ChunkSummary,
 } from './format';
-import { lastAtOrBefore, type Place } from './place';
+import { cursorAt, lastAtOrBefore, type Cursor, type Place } from './place';
 import { isPurist, readAuthors, readLabels } from './purist';
 import type { Typesetter } from './typesetter';
 
 const ENTRY_TEXT = new RegExp(`${ENTRY}([^${ENTRY}]*)${ENTRY}([^${ENTRY}]*)`, 'g');
+
+const randomBelow = (count: number) => Math.floor(Math.random() * count);
 
 /** What an edition contains, if it is not a whole book. */
 interface Selection {
@@ -117,6 +119,23 @@ export class Edition {
   headwordAt(place: Place): string {
     const text = this.chunks[place.chunk];
     return text ? headwordAt(text, place.word) : this.slugAt(place);
+  }
+
+  /** Where any one of the headwords stands, or of the pictures in the gallery. */
+  async randomPlace(isPicture: boolean): Promise<Cursor> {
+    const { index, chunks, charactersBefore, gallery, whole } = this;
+    const first = isPicture ? gallery + 1 : index.findIndex(({ first }) => !isSection(first));
+    const start = charactersBefore[first];
+    const end = isPicture ? this.characters : charactersBefore[gallery];
+    // The longer a chunk, the more headwords it has, except that each bookmark has its own.
+    const chunk = whole
+      ? randomBelow(index.length)
+      : lastAtOrBefore(charactersBefore, start + Math.random() * (end - start));
+    await this.load(chunk);
+    // The first entry of a subject in the gallery is its name.
+    const entries = chunks[chunk]?.headwords.slice(isPicture ? 1 : 0) ?? [];
+    const words = entries.flatMap((starts) => starts.filter((word, i) => word < starts[i + 1]));
+    return cursorAt(chunk, words[randomBelow(words.length)]);
   }
 
   /** Characters before a place. */
