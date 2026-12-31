@@ -6,7 +6,7 @@ import { isExact, type FoundText } from '~/lib/text-index';
 import type { FoundHeadword } from '~/lib/types';
 import { hasDefinition, isIn, type Part } from './entry-parts';
 import { excerptOf, excerptOfDefinition, type Excerpt } from './excerpt';
-import { hrefOf, type DictionaryChunk } from './format';
+import { escapeHtml, hrefOf, type DictionaryChunk } from './format';
 import { showFound, type FoundMatch } from './found-marks';
 import { readHeadword } from './read-headword';
 import { SearchField, type SearchFieldHandle } from './search-field';
@@ -70,12 +70,15 @@ function ResultRow({ result, part, chunks }: { result: Result; part?: Part; chun
     return () => watching.disconnect();
   }, [slug, chunks, text]);
 
+  const speech = abbreviateSpeech(partOfSpeech);
+  const shown = text === undefined ? '' : shownOf(result, text, part).html;
+  /** The definition of a word form does, as "imp. of Wake" does. */
+  const opensWithSpeech = shown.replace(/<[^>]*>/g, '').startsWith(escapeHtml(speech));
+
   return (
     <p ref={row} aria-busy={text === undefined}>
-      <b>{key}</b> <i>{abbreviateSpeech(partOfSpeech)}</i>{' '}
-      {text !== undefined && (
-        <span dangerouslySetInnerHTML={{ __html: shownOf(result, text, part).html }} />
-      )}
+      <b>{key}</b> {!opensWithSpeech && <i>{speech}</i>}{' '}
+      <span dangerouslySetInnerHTML={{ __html: shown }} />
     </p>
   );
 }

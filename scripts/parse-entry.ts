@@ -157,11 +157,14 @@ function parseHomograph(
       return [$part.text()];
     })
     .find((text) => !/^\([\d,\s]+\)$/.test(text));
+  /** The definition of a word form opens with its label, as in "imperfect of Wake". */
+  const formLabel = $(body).find('.pos').addBack('.pos').first().text();
   return {
     headword: headwords[0] ?? key,
     alternateHeadwords: headwords.slice(1),
     pronunciation: pronunciation ? unwrapParenthesized(pronunciation) : null,
-    partOfSpeech: header.find((part) => part.kind === 'partOfSpeech')?.text ?? null,
+    partOfSpeech:
+      header.find((part) => part.kind === 'partOfSpeech')?.text ?? (formLabel.trim() || null),
     header,
     content: parseContent($, body),
   };

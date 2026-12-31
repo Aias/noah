@@ -41,7 +41,7 @@ A reference link's fragment names the sense, homograph, or compound the source i
 
 Nested `sd` markup can identify either a definition or a reference to another definition. An explicitly witnessed `data-role="definition"` marker inside `def` or `cd` opens a sibling subsense at the current sense or compound level. Unmarked nested markers remain inline. Inline fragments retain their original word joins, and marker role does not imply the scope of following notes or quotations.
 
-For example, a masculine headword followed by its plural and a feminine headword followed by its plural keeps those associations. Lookup metadata exposes the first headword, alternate headwords, first pronunciation, and first part of speech. A record without a source headword uses its dictionary key.
+For example, a masculine headword followed by its plural and a feminine headword followed by its plural keeps those associations. Lookup metadata exposes the first headword, alternate headwords, first pronunciation, and first part of speech. The heading of a word form has no label, so its part of speech is the label that opens its definition, such as “imperfect” in “imperfect of Wake”. A record without a source headword uses its dictionary key.
 
 ## Ordered content
 
