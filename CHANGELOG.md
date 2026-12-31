@@ -9,10 +9,13 @@ These are the changes to Noah since the website became public. The website publi
 - Press R to open a random entry. Among your bookmarks, the illustrations, the quotations of an author or the words of one field or usage, it opens another one of those. In the thesaurus, it stays there ([#183](https://github.com/Aias/noah/pull/183)).
 - Turn on Purist mode in the account menu to read only the text of 1913. It hides every word, phrase and entry that was added later, on the pages, in the thesaurus, in the lists and in every search, so _Stooge_ is gone and _Adipsia_ is _Adipsy_ again. The thesaurus of this mode leaves out the words under "Nearest" and "Cf.", which we added ([#184](https://github.com/Aias/noah/pull/184)).
 - Click the small A or the large A beside the slider for the size of the text to make the text one size smaller or larger ([#182](https://github.com/Aias/noah/pull/182)).
+- See the part of speech of every headword. The book prints none at 5,294 of them, mostly names of two or more words such as _Daddy longlegs_ and words that begin with _Un-_. The ones that we added are between small corner marks, like other text from after 1913, and Purist mode hides them. The API and the downloads have them too ([#185](https://github.com/Aias/noah/pull/185)).
 
 ### Fixed
 
 - 102 entries of the 1913 Supplement have their printed words again, such as _Radium_, _Limousine_ and _Morse code_. What was added to the Supplement later, such as the sentence about 1998 under _Martian_, is now between the corner marks like other later text ([#184](https://github.com/Aias/noah/pull/184)).
+- _Crêpe_, _Pygargus_, _Dahoon_, _Demountable_ and _Carborundum_ have the part of speech that the book prints for them. Word forms such as _Forgot_ have theirs in the lists of words too ([#185](https://github.com/Aias/noah/pull/185)).
+- A label in parentheses no longer has a space before it, as in "( Fig.)" ([#185](https://github.com/Aias/noah/pull/185)).
 - The menu with this slider no longer moves while you change the size of the text, and its double border no longer turns into a single line ([#182](https://github.com/Aias/noah/pull/182)).
 
 ## 1.8.0 (2026-12-30)

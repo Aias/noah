@@ -4,7 +4,7 @@
 
 ## Counts
 
-18,621 rows over 10,504 keys.
+23,915 rows over 12,456 keys.
 
 | category             | entry |   span |  total |
 | -------------------- | ----: | -----: | -----: |
@@ -14,15 +14,17 @@
 | `later-unattributed` | 2,127 |  8,054 | 10,181 |
 | `uncertain`          |     0 |      0 |      0 |
 | `modernized`         |     0 |    132 |    132 |
-| total                | 5,668 | 12,953 | 18,621 |
+| `noah-editor`        |     0 |  5,294 |  5,294 |
+| total                | 5,668 | 18,247 | 23,915 |
 
-Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 12,953 span rows, 12,953 have an `owner` pointer and 0 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
+Left out: 1,168 `ours-extra` hunks whose print vote supports ours, and 721 ours-only entries whose text mostly appears in the print OCR (Gutenberg dropped them; see `excluded-entries.jsonl`). Of the 18,247 span rows, 18,247 have an `owner` pointer and 0 await location or fragment reconciliation. Rows for text that a print restoration later replaced are removed once their complete disposition is established.
 
 ## Row fields
 
 - Entry: `key`, `scope` "entry", `category`, `gcideSource`, `evidence`.
 - Span: `key`, `scope` "span", `text`, `owner`, `occurrence` when the run repeats in its field, `category`, `gcideSource`, `printVote`, `surveyHunkId`, `evidence`.
 - Modernized word: a span row whose `category` is `modernized`, where GCIDE replaced a printed word with a later one. Its `text` is the printed word the record sets, and `later` is the word GCIDE has in its place.
+- Label that Noah adds: a span row whose `category` is `noah-editor`, with the part of speech of a heading that the book prints without one. See [Labels that the book leaves out](#labels-that-the-book-leaves-out).
 - Later wording out of the record: a span row of any other category that also has `later`, where GCIDE changed or replaced printed words, or set later words that cannot stand in place beside the printed text or cannot be marked there. Its `text` is the printed words the record sets at that place, and `later` is GCIDE's wording there, as in Perineum's "περίναιον about + περίνεος" for the printed "περίναιον, περίνεος".
 - `gcideSource` lists the GCIDE 0.53 `<source>` tags (`none` means a paragraph with no tag), or `null` when no GCIDE paragraph was found.
 - `owner` is a JSON Pointer to the one field of `parseEntry(key, html)` from `scripts/build-db.ts` that holds the run: a header part, a block with `html`, a compound (its `headwordHtml`), a sense's `number` or one quotation author line (`/authors/N`). It is `null` when no field of the record holds the row's text.
@@ -62,6 +64,22 @@ Spans from classification batch 2 have no `surveyHunkId`. Each is a reviewed run
 A span that both readings lack becomes `supplement-1913` when the same words stand in the key's Gutenberg Supplement paragraph, and `later-unattributed` otherwise. Where a printed entry also holds later words, such as Azederach's "of the mahogany family, native to Northern India and China", those words become span rows. `uncertain` falls from 3,593 rows to 246: spans on which the readers differ or that occur several times in their entry, and entries that only one reading shows or that no page reading covers.
 
 Reviewed entry rows bind source tags to the exact paragraphs supplying the current text. Separate normalized headings and absent GCIDE senses retain their own provenance. A mixed paragraph does not establish that every word came from its latest contributor. [Own-compounds-1/2](dictionary-audit-own-compounds-2.md) corrects six rows under this distinction. [Own-compounds-3-6](dictionary-audit-own-compounds-3-6.md) corrects seven more entry rows and adds Humming bird, whose additional text has no identified contributor. The sole span pointer on its changed owner keys, Lancet's knife-like fragment, retains its matching lexical context.
+
+## Labels that the book leaves out
+
+The book prints no part of speech at most headings of two or more words, at most prefixes, suffixes and letters, and at the words that it only lists under Un-. Noah adds one to each of these 5,294 headings, after the heading and its printed punctuation, so that the text without the label is the printed text.
+
+| Heading                |  Rows | What decides the label                                                |
+| ---------------------- | ----: | --------------------------------------------------------------------- |
+| Two or more words      | 2,717 | The definition                                                        |
+| Words listed under Un- | 2,019 | The printed list, which is of "adjectives, or words used adjectively" |
+| Prefixes and suffixes  |   342 | The definition's own word, or that of the entry that it points to     |
+| Letters                |    24 | The heading names the letter, so it is a noun                         |
+| Other single words     |   192 | The definition, or the entry that it points to                        |
+
+- A label in an entry that is later as a whole has a row too, because the origin of the label is not that of the entry.
+- A word form such as Forgot has its printed label at the start of the definition, "imp. & p. p. of Forget", so nothing is added there.
+- A label that a page or the text search of the 1913 printing shows is printed text and has no row here. Crêpe, Pygargus, Dahoon, Demountable and Carborundum are in the [ledger of restored wording](dictionary-audit-restored-wording.jsonl).
 
 ## Known limits
 

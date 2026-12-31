@@ -11,7 +11,7 @@ import {
 import { LATER_ADDITIONS_FILE } from './dictionary-source';
 import { textNodes } from './source-dom';
 
-const MARKED_CATEGORIES = new Set(['wordnet', 'gcide-editor', 'later-unattributed']);
+const MARKED_CATEGORIES = new Set(['wordnet', 'gcide-editor', 'later-unattributed', 'noah-editor']);
 const LOAD_OPTIONS: CheerioOptions = {
   xml: { xmlMode: false, recognizeSelfClosing: true, encodeEntities: 'utf8' },
 };
