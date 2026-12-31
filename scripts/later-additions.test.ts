@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import type { DictionaryEntry } from '../app/lib/types';
-import { markLaterAdditions, type Occurrence } from './later-additions';
+import { markLaterAdditions, printedEntry, type Occurrence } from './later-additions';
 
 function entry(): DictionaryEntry {
   return {
@@ -106,4 +106,41 @@ test('returns the spans it cannot place instead of marking a guess', () => {
   ];
   expect(markLaterAdditions(marked, rows)).toEqual(rows);
   expect(JSON.stringify(marked)).not.toContain('later');
+});
+
+test('leaves what the book printed when the later additions are taken out', () => {
+  const marked = entry();
+  markLaterAdditions(marked, [
+    span('journalist', '/homographs/0/header/0'),
+    span('proper ', '/homographs/0/header/2'),
+    span(' a diarist.', definitionPath),
+    span('The journal of the day.', '/homographs/0/content/0/content/1'),
+  ]);
+  const { entry: printed } = printedEntry(marked) ?? {};
+  expect(printed?.homographs).toMatchObject([
+    {
+      headword: 'Jour′nal-ist',
+      partOfSpeech: 'noun',
+      content: [
+        {
+          kind: 'sense',
+          content: [{ html: 'One who keeps a <i>journal</i>. Mickle.' }],
+        },
+      ],
+    },
+  ]);
+  expect(printedEntry({ ...marked, later: true })).toBeUndefined();
+});
+
+test('files an entry under its printed spelling when its key is a later one', () => {
+  const adipsia = entry();
+  adipsia.key = 'Adipsia';
+  adipsia.homographs[0].header = [
+    { kind: 'headword', text: 'A-dip′si-a' },
+    { kind: 'headword', text: 'A-dip′sy' },
+  ];
+  markLaterAdditions(adipsia, [span('A-dip′si-a', '/homographs/0/header/0')]);
+  const { entry: printed, isLater } = printedEntry(adipsia) ?? {};
+  expect(printed?.key).toBe('Adipsy');
+  expect(['adipsia', 'adipsy'].map((name) => isLater?.(name))).toEqual([true, false]);
 });

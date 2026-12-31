@@ -6,8 +6,11 @@ import { FRONT_MATTER_FILE } from '../app/lib/printed-blocks';
 import { GUIDE_FILE } from '../app/lib/pronunciation-guide';
 
 export const SOURCE_FILE = join(import.meta.dir, '..', 'src', 'dict.jsonl');
-/** In the folder that Cloudflare saves from one build to the next. */
-export const DATABASE_FILE = join(import.meta.dir, '..', '.next', 'cache', 'dictionary.db');
+/** The folder that Cloudflare saves from one build to the next. */
+const CACHE = join(import.meta.dir, '..', '.next', 'cache');
+export const DATABASE_FILE = join(CACHE, 'dictionary.db');
+/** Only what the book printed, without the later additions. */
+export const PRINTED_DATABASE_FILE = join(CACHE, 'dictionary-1913.db');
 export const LATER_ADDITIONS_FILE = join(
   import.meta.dir,
   '..',

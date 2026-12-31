@@ -3,6 +3,7 @@ import { abbreviateSpeech } from '~/lib/part-of-speech';
 import type { SearchResult } from '~/lib/types';
 import { BOOKMARKS, followStorage, readBookmarks } from './bookmarks';
 import { filingKey, headwordId } from './format';
+import { usePurist } from './purist';
 import { ListLink, SideList, type ListProps } from './side-list';
 import { findEntries } from './words';
 
@@ -36,6 +37,7 @@ function rowsOf(entries: ReadonlyArray<SearchResult>, ids: ReadonlySet<string>):
 /** The reader's bookmarks beside the page. Each opens among the others, without the words between. */
 export function BookmarkList({ current, isOpen, onOpen }: ListProps) {
   const stored = useSyncExternalStore(followStorage, readBookmarks, () => '');
+  const isPurist = usePurist();
   const [entries, setEntries] = useState<SearchResult[]>([]);
   const rows = rowsOf(entries, new Set(stored.split(' ')));
   const filing = filingKey(current.split('/')[0]);
@@ -44,7 +46,7 @@ export function BookmarkList({ current, isOpen, onOpen }: ListProps) {
   useEffect(() => {
     const slugs = new Set(stored.split(' ').map((id) => id.split('/')[0]));
     void findEntries(slugs).then(setEntries);
-  }, [stored]);
+  }, [stored, isPurist]);
 
   return (
     <SideList

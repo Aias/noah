@@ -135,3 +135,7 @@ export function partsOf(text: string): EntryPart[] {
 export function definitionsIn(text: string): EntryPart[] {
   return partsOf(text).filter(({ kind, runs }) => kind === 'definition' && hasWord(textOf(runs)));
 }
+
+export function hasDefinition(text: string, definition: string): boolean {
+  return definitionsIn(text).some(({ runs }) => textOf(runs).trim() === definition);
+}

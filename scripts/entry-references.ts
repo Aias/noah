@@ -93,10 +93,17 @@ export function createEntryReferences(
     definedByEntry.set(key, defined);
     if (deferred.length) pointersByEntry.set(key, deferred);
   }
-  const aliases = unambiguousAliases(aliasesByEntry, pointersByEntry, [
-    headwordsByEntry,
-    definedByEntry,
-  ]);
+  /** The names that lead to one entry alone among some of the entries. */
+  const aliasesAmong = (keys: ReadonlySet<string>) => {
+    const [names, pointers, ...preferred] = [
+      aliasesByEntry,
+      pointersByEntry,
+      headwordsByEntry,
+      definedByEntry,
+    ].map((byEntry) => new Map(Array.from(byEntry).filter(([key]) => keys.has(key))));
+    return unambiguousAliases(names, pointers, preferred);
+  };
+  const aliases = aliasesAmong(new Set(aliasesByEntry.keys()));
   const resolve: EntryResolver = (slug) => {
     const name = normalizeLookup(slug.replaceAll('_', ' '));
     const folded = name
@@ -214,7 +221,7 @@ export function createEntryReferences(
     }
     return (ordinal ?? labeled[0])?.id;
   };
-  return { aliases, resolve, unlinked };
+  return { aliases, aliasesAmong, resolve, unlinked };
 }
 
 export function entryReferenceSlug(

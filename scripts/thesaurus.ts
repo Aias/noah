@@ -85,8 +85,11 @@ function lemmaItems(text = ''): string[] {
     .filter((item) => /^\p{L}[\p{L}\p{M} '’-]+$/u.test(item) && !/^see\b/i.test(item));
 }
 
-/** The synonyms of each headword that has any, by the id of the headword. */
-export function buildThesaurus(db: Database): Map<string, Synonyms> {
+/**
+ * The synonyms of each headword that has any, by the id of the headword. Those of the printed text
+ * are without the words that a model chose.
+ */
+export function buildThesaurus(db: Database, isPrinted = false): Map<string, Synonyms> {
   const names = new Map(
     db
       .query<{ name: string; slug: string }, []>(
@@ -217,7 +220,7 @@ export function buildThesaurus(db: Database): Map<string, Synonyms> {
     }
   }
 
-  for (const { key, nearest = [], related = [] } of judged) {
+  for (const { key, nearest = [], related = [] } of isPrinted ? [] : judged) {
     const [slug, place = '1'] = key.split('/');
     const headword = headwords.get(slug)?.[Number(place) - 1];
     if (!headword) continue;

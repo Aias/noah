@@ -14,6 +14,7 @@ import { showFound } from './found-marks';
 import { Pages } from './pages';
 import { PictureSearch } from './picture-search';
 import { PlatePopover } from './plate-popover';
+import { useChunks } from './purist';
 import { Bar, Edge, focusFloatingSearch, Rail } from './rail';
 import { SearchDialog } from './search-dialog';
 import type { SearchFieldHandle } from './search-field';
@@ -38,13 +39,15 @@ function buttonAt(target: EventTarget): HTMLButtonElement | null | undefined {
 
 export function Dictionary({
   contents,
-  chunks,
+  chunks: all,
   pairs,
 }: {
   contents: string;
   chunks: ReadonlyArray<DictionaryChunk>;
   pairs: ReadonlyArray<string>;
 }) {
+  const chunks = useChunks(all);
+  const isKnown = Boolean(chunks);
   /** The id of the headword in view, or the slug of the section. */
   const [headword, setHeadword] = useState('');
   /** The address of the author or label whose meanings are in view. */
@@ -66,7 +69,7 @@ export function Dictionary({
   const sought = useRef('');
 
   useEffect(() => {
-    if (!scroller.current) return;
+    if (!scroller.current || !chunks) return;
     const { current } = scroller;
     const unlinkWords = linkWords(current);
     let left = false;
@@ -87,7 +90,6 @@ export function Dictionary({
           setSelection(selection);
         }
       );
-      loadWords();
       current.focus();
     });
     return () => {
@@ -96,15 +98,22 @@ export function Dictionary({
       pages.current?.destroy();
       pages.current = null;
     };
-  }, [contents, chunks]);
+  }, [contents, isKnown]);
+
+  useEffect(() => {
+    if (!chunks) return;
+    pages.current?.changeText(chunks);
+    loadWords();
+  }, [chunks]);
 
   /** Searches the full text for some words, or for what the reader looked for last. */
   function searchText(text?: string) {
     // While the dialog is open, the panel can't have the focus.
     flushSync(() => setIsSearching(false));
     const { current: field } = textField;
-    if (!field) setTextSearch(text || sought.current);
-    else if (text) field.find(text);
+    if (field && text) field.find(text);
+    if (text) sought.current = text;
+    setTextSearch(sought.current);
     field?.focus();
   }
 
@@ -241,12 +250,12 @@ export function Dictionary({
       </div>
       <Edge pair={pair} isBookmarks={isBookmarks} />
       <Bar {...controls} />
-      {!isThesaurus && <SynonymsPopover chunks={chunks} />}
+      {!isThesaurus && chunks && <SynonymsPopover chunks={chunks} />}
       <PlatePopover read={readPlate} />
       <AbbreviationTooltip />
       <AccountMenu />
-      <WordKeys id={headword} chunks={chunks} isThesaurus={isThesaurus} />
-      {textSearch !== undefined && (
+      {chunks && <WordKeys id={headword} chunks={chunks} isThesaurus={isThesaurus} />}
+      {textSearch !== undefined && chunks && (
         <TextSearch
           start={textSearch}
           sought={sought}

@@ -3,21 +3,29 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { filingKey } from '~/(dictionary)/format';
 
-const db = new DatabaseSync(join(process.cwd(), '.next', 'cache', 'dictionary.db'), {
-  readOnly: true,
-});
+const open = (name: string) =>
+  new DatabaseSync(join(process.cwd(), '.next', 'cache', name), { readOnly: true });
+const db = open('dictionary.db');
+/** Only what the book printed, without the later additions. */
+const printed = open('dictionary-1913.db');
 
 /** The names of the files that the browser loads. */
 export function getTextFiles(): Array<{ file: string }> {
-  return db
-    .prepare('SELECT file FROM text_files')
-    .all()
-    .map(({ file }) => ({ file: String(file) }));
+  const files = [db, printed].flatMap((database) =>
+    database
+      .prepare('SELECT file FROM text_files')
+      .all()
+      .map(({ file }) => String(file))
+  );
+  return Array.from(new Set(files), (file) => ({ file }));
 }
 
 export function getText(file: string): string | undefined {
-  const found = db.prepare('SELECT text FROM text_files WHERE file = ?').get(file);
-  return found && String(found.text);
+  for (const database of [db, printed]) {
+    const found = database.prepare('SELECT text FROM text_files WHERE file = ?').get(file);
+    if (found) return String(found.text);
+  }
+  return undefined;
 }
 
 export function getSlugs(): string[] {

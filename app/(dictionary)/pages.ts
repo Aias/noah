@@ -2,7 +2,7 @@ import { BOOKMARKS, bookmarkNear, isBookmark, markBookmarks } from './bookmarks'
 import { startsEntry } from './chunk';
 import { Edition } from './edition';
 import { findPage, type Page } from './find-page';
-import { chunkFor, hrefOf, type DictionaryChunk } from './format';
+import { chunkFor, hrefOf, type ChunkSummary, type DictionaryChunk } from './format';
 import type { FoundMatch } from './found-marks';
 import { cursorAt, isBefore, isSamePlace, lastAtOrBefore, type Placed } from './place';
 import { noteHtml, plateHtml } from './plates';
@@ -25,6 +25,9 @@ function lineOf(target: EventTarget | null): Element | undefined {
   return line || undefined;
 }
 
+const thesaurusIn = (index: ReadonlyArray<DictionaryChunk>): ChunkSummary[] =>
+  index.map((chunk) => ({ ...chunk, ...chunk.thesaurus }));
+
 /**
  * Shows the dictionary as pages the size of the window. The word in the address starts a page, and
  * the others are laid out from there in both directions as the reader scrolls. The track that they
@@ -32,6 +35,7 @@ function lineOf(target: EventTarget | null): Element | undefined {
  * scroll smoothly instead, in stretches as tall as their text.
  */
 export class Pages {
+  private bookOf: (index: ReadonlyArray<ChunkSummary>) => Edition;
   private dictionary: Edition;
   private thesaurus: Edition;
   private view: View;
@@ -68,12 +72,9 @@ export class Pages {
   ) {
     const { signal } = this.stopped;
     const typesetter = dictionaryTypesetter(getComputedStyle(scroller).fontFamily);
-    this.dictionary = new Edition(index, typesetter, signal);
-    this.thesaurus = new Edition(
-      index.map((chunk) => ({ ...chunk, ...chunk.thesaurus })),
-      typesetter,
-      signal
-    );
+    this.bookOf = (index) => new Edition(index, typesetter, signal);
+    this.dictionary = this.bookOf(index);
+    this.thesaurus = this.bookOf(thesaurusIn(index));
     const track = new Track(scroller, this.dictionary, typesetter, contentsHtml);
     this.view = new View(
       track,
@@ -223,6 +224,16 @@ export class Pages {
     if (entry === this.entry) view.show(page);
   }
 
+  /** Shows the word in view again in the text that other files contain. */
+  changeText(index: ReadonlyArray<DictionaryChunk>): void {
+    const { book, thesaurus, edition } = this;
+    this.dictionary = this.bookOf(index);
+    this.thesaurus = this.bookOf(thesaurusIn(index));
+    this.visited.clear();
+    this.prepared = undefined;
+    this.reopen(book === thesaurus ? this.thesaurus : this.dictionary, Boolean(edition.whole));
+  }
+
   /** Shows the word in view again in another book. */
   private reopen(book: Edition, isAmongBookmarks: boolean): void {
     this.opening = this.opening.then(async () => {
@@ -231,7 +242,7 @@ export class Pages {
       const headword = edition.headwordAt(place);
       const id = opened && edition.headwordAt(opened) === headword ? opened.id : headword;
       view.leave();
-      const address = isAmongBookmarks ? BOOKMARKS + id : id;
+      const address = edition.address ?? (isAmongBookmarks ? BOOKMARKS + id : id);
       const page = await findPage(address, book, view.track).catch(() => undefined);
       if (entry === this.entry) view.show(page);
     });

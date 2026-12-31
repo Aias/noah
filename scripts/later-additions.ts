@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import * as cheerio from 'cheerio';
 import type { CheerioOptions } from 'cheerio';
-import { type DictionaryEntry, LATER_TITLE, type LexicalBlock } from '../app/lib/types';
+import {
+  type DictionaryEntry,
+  type HeaderPart,
+  type Homograph,
+  LATER_TITLE,
+  type LexicalBlock,
+} from '../app/lib/types';
 import { LATER_ADDITIONS_FILE } from './dictionary-source';
 import { textNodes } from './source-dom';
 
@@ -179,4 +185,116 @@ export function markLaterAdditions(
     field.write($.html());
   }
   return unplaced;
+}
+
+/** What is left of some HTML without the words that are marked in it. */
+export function printedHtml(html: string): string {
+  if (!html.includes('class="later"')) return html;
+  const $ = cheerio.load(html, LOAD_OPTIONS, false);
+  for (const later of $('.later').toArray()) {
+    let removed = $(later);
+    while (removed.parent().length && removed.parent().text() === removed.text())
+      removed = removed.parent();
+    removed.remove();
+  }
+  return $.text().trim() && $.html().replace(/(\s)((?:<[^>]*>)*)\s+/g, '$1$2');
+}
+
+function printedBlocks(blocks: ReadonlyArray<LexicalBlock>): LexicalBlock[] {
+  return blocks.flatMap((block): LexicalBlock[] => {
+    if (block.kind === 'figure') return [block];
+    if (block.kind === 'compound') {
+      const headwordHtml = printedHtml(block.headwordHtml);
+      const content = printedBlocks(block.content);
+      if (!headwordHtml) return content;
+      const isLater = isOnlyLater(block.headwordHtml, headwordHtml);
+      const headwords = block.headwords.filter((name) => !isLater(name));
+      return [{ ...block, headwords, headwordHtml, content }];
+    }
+    if ('content' in block) {
+      const content = printedBlocks(block.content);
+      if (block.kind === 'sense' && block.numberLater) return content;
+      return content.length ? [{ ...block, content }] : [];
+    }
+    const html = printedHtml(block.html);
+    if (!html) return [];
+    if (block.kind !== 'quotation' || !block.authorsHtml) return [{ ...block, html }];
+    const { authors: written, authorsHtml: marked } = block;
+    const authors = written
+      .map((author, i) => printedHtml(marked[i] ?? escapeHtml(author)))
+      .filter(Boolean);
+    return [
+      {
+        ...block,
+        html,
+        authors: authors.map(textOf),
+        authorsHtml: Object.fromEntries(authors.entries()),
+      },
+    ];
+  });
+}
+
+const textOf = (html: string) => load(html).text;
+
+function printedHeader(parts: ReadonlyArray<HeaderPart>): HeaderPart[] {
+  return parts.flatMap((part): HeaderPart[] => {
+    if (!part.html) return [part];
+    const html = printedHtml(part.html);
+    if (!html) return [];
+    return ['text' in part ? { ...part, html, text: textOf(html).trim() } : { ...part, html }];
+  });
+}
+
+function printedHomograph(homograph: Homograph): Homograph {
+  const header = printedHeader(homograph.header);
+  const texts = (kind: HeaderPart['kind']) =>
+    header.flatMap((part) =>
+      part.kind === kind && 'text' in part ? part.text.replace(/^‖\s*/, '') : []
+    );
+  const [headword = '', ...alternateHeadwords] = texts('headword');
+  const [partOfSpeech = null] = texts('partOfSpeech');
+  const content = printedBlocks(homograph.content);
+  return { ...homograph, headword, alternateHeadwords, partOfSpeech, header, content };
+}
+
+const lettersOf = (html: string) =>
+  html
+    .replace(/<[^>]*>/g, '')
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/æ/g, 'ae')
+    .replace(/œ/g, 'oe')
+    .replace(/[^a-z0-9]/g, '');
+
+/** Tells which names some HTML has only in the words that `printed` is without. */
+function isOnlyLater(html: string, printed: string): (name: string) => boolean {
+  const all = lettersOf(html);
+  const left = lettersOf(printed);
+  return (name) => all.includes(lettersOf(name)) && !left.includes(lettersOf(name));
+}
+
+/**
+ * The key that a printed headword would have. The hyphens between its syllables are left out, but not
+ * one between two of the same vowel, or any if the later spelling also has one.
+ */
+function printedKey({ key }: DictionaryEntry, headword: string): string {
+  const name = headword.replace(/[′ˊ]/g, '').replaceAll('’', "'");
+  if (key.includes('-')) return name;
+  return name.replace(/([aeiou])-(?=\1)|-/g, (hyphen, vowel) => (vowel ? hyphen : ''));
+}
+
+/**
+ * An entry as the book printed it, without what is marked as later, or nothing if all of it is. A key
+ * that is a later spelling gives way to the printed one. `isLater` tells which names are gone.
+ */
+export function printedEntry(
+  entry: DictionaryEntry
+): { entry: DictionaryEntry; isLater: (name: string) => boolean } | undefined {
+  const homographs = entry.homographs
+    .map(printedHomograph)
+    .filter(({ header }) => header.length > 0);
+  if (entry.later || !homographs.length) return undefined;
+  const isLater = isOnlyLater(JSON.stringify(entry.homographs), JSON.stringify(homographs));
+  const key = isLater(entry.key) ? printedKey(entry, homographs[0].headword) : entry.key;
+  return { entry: { ...entry, key, homographs }, isLater };
 }
