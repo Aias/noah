@@ -252,7 +252,8 @@ function printedHomograph(homograph: Homograph): Homograph {
       part.kind === kind && 'text' in part ? part.text.replace(/^‖\s*/, '') : []
     );
   const [headword = '', ...alternateHeadwords] = texts('headword');
-  const [partOfSpeech = null] = texts('partOfSpeech');
+  const isLabeled = homograph.header.some(({ kind }) => kind === 'partOfSpeech');
+  const [partOfSpeech = isLabeled ? null : homograph.partOfSpeech] = texts('partOfSpeech');
   const content = printedBlocks(homograph.content);
   return { ...homograph, headword, alternateHeadwords, partOfSpeech, header, content };
 }
